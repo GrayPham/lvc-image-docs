@@ -8,17 +8,17 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Trang **1. Nhân vật/cảnh** giúp bạn xem và sửa dàn nhân vật, bối cảnh **trước khi** chia cảnh. Có dàn nhân vật, AI gọi đúng tên và tool đính đúng ảnh tham chiếu, nên nhân vật giữ nguyên khuôn mặt, hình dáng qua mọi cảnh.
+Trang **1. Nhân vật/cảnh** giúp bạn xem và sửa dàn nhân vật, bối cảnh **trước khi** chia cảnh. Có dàn nhân vật, AI gọi đúng tên và tool đính đúng ảnh tham chiếu, nên nhân vật giữ nguyên khuôn mặt, hình dáng qua mọi cảnh. Bối cảnh cũng vậy: cùng một căn bếp thì cảnh nào cũng là căn bếp đó.
 
-Trang này có ở cả **Phụ đề/âm thanh → Video** và **Kịch Bản → Video**.
+Trang này có ở cả **Phụ đề/âm thanh → Video** và **Kịch Bản → Video**, cách dùng giống nhau.
 
 <TutorialVideo id="cast-page" />
 
 Mở trang bằng một trong ba cách:
 
-- Bấm **1. Nhân vật/cảnh** ở khung kết quả bên phải.
-- Nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>.
-- Bấm nút <kbd>🎭 Nhân vật && bối cảnh…</kbd>.
+- Bấm nút trang **1. Nhân vật/cảnh** ở trên cùng khung kết quả bên phải. Số trong ngoặc là số dòng đang có.
+- Nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>. Nhấn <kbd>Ctrl</kbd>+<kbd>2</kbd> để quay về bảng phân cảnh.
+- Ở tab Kịch Bản → Video: bấm nút <kbd>🎭 Nhân vật & bối cảnh…</kbd> ở thẻ **2 · Nhân vật**.
 
 ## Các bước
 
@@ -26,80 +26,195 @@ Mở trang bằng một trong ba cách:
 
 1. **Chuẩn bị nội dung**:
    - Tab Phụ đề/âm thanh → Video: chạy bước *1. Tách sub* trước, hoặc nạp file `.srt`.
-   - Tab Kịch Bản → Video: cần có lời dẫn.
+   - Tab Kịch Bản → Video: cần có lời dẫn (AI viết hoặc bạn dán vào ô **Lời dẫn**).
 
 2. Bấm <kbd>✨ Phân tích nhân vật</kbd>. AI đọc nội dung và lập dàn nhân vật, bối cảnh (tối đa 12 nhân vật, 8 bối cảnh). Tên bạn đã đặt được giữ nguyên.
 
-3. **Kiểm tra bảng**. Nhấp đúp một dòng để sửa **Tên**, **Loại** và **Mô tả**. Mô tả là thứ AI dùng để vẽ ảnh, nên tả càng rõ càng đúng.
+3. **Kiểm tra bảng**. Nhấp đúp một dòng để sửa **Tên**, **Loại** và **Mô tả**. Mô tả là thứ AI dùng để vẽ ảnh, tả càng rõ càng đúng.
 
-4. **Gắn ảnh của bạn** nếu có (xem mục dưới). Dòng có ảnh của bạn thì tool dùng luôn, **không vẽ lại, không tốn lượt**.
+4. **Gắn ảnh của bạn** nếu có (xem [Gắn ảnh của bạn](#gắn-ảnh-của-bạn)). Dòng có ảnh của bạn thì tool dùng luôn, **không vẽ lại, không tốn lượt**.
 
 5. Bấm <kbd>🎨 Tạo ảnh</kbd> để vẽ ảnh cho các dòng còn thiếu.
    - Đang chọn dòng nào thì vẽ đúng các dòng đó.
    - Không chọn dòng nào thì vẽ mọi dòng chưa có ảnh.
    - Mỗi ảnh tốn 1 lượt tạo ảnh.
 
-6. Bấm <kbd>▶ Tạo kịch bản với nhân vật</kbd> để chia cảnh bằng đúng dàn này.
+6. Bấm <kbd>▶ Tạo kịch bản với nhân vật</kbd> để chia cảnh bằng đúng dàn này. Tool chuyển sang trang **2. Phân cảnh & ảnh**.
+
+7. Chọn chế độ chạy để vẽ ảnh cảnh và xuất video, ví dụ *Tạo lại từ ảnh tới video* ở tab Kịch Bản → Video.
 
 </Steps>
 
 <Aside type="tip" title="Nhân vật không phải người">
-Nhân vật có thể là con vật, đồ vật, hay bất cứ thứ gì trong truyện. Hãy mở đầu mô tả bằng việc nó **là gì** (một chú chó, một viên kim cương…). Từ bản 1.1.61, tool vẽ đúng bản chất, không biến chúng thành người.
+Nhân vật có thể là con vật, đồ vật, hay bất cứ thứ gì trong truyện. Hãy mở đầu mô tả bằng việc nó **là gì** (một chú chó, một viên kim cương…) để tool vẽ đúng bản chất, không biến nó thành người.
 </Aside>
+
+## Giải thích từng nút
+
+### Đầu trang
+
+| Thứ trên màn hình | Ý nghĩa |
+| --- | --- |
+| Tiêu đề **🎭 Nhân vật & bối cảnh** | Tên trang. |
+| Dòng tóm tắt | Ví dụ *— 3 nhân vật · 2 bối cảnh · 4/5 có ảnh*. Bảng trống thì ghi *— chưa có ai. Bấm "✨ Phân tích nhân vật" hoặc "➕ Thêm".* |
+
+### Hàng nút
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>✨ Phân tích nhân vật</kbd> | AI đọc thoại / lời dẫn rồi lập dàn nhân vật và bối cảnh, thêm vào bảng. Tên bạn đã đặt được giữ nguyên, AI chỉ thêm người, nơi còn thiếu và điền mô tả còn trống. | Dùng model viết kịch bản đang chọn ở tab, và giới hạn ở ô **Số nhân vật**, **Số địa điểm** (nếu tab có). Không tốn lượt tạo ảnh. |
+| <kbd>🎨 Tạo ảnh</kbd> | Vẽ ảnh tham chiếu: nhân vật vẽ chân dung hoặc bộ 9 góc, bối cảnh vẽ ảnh nền không người. | Đang chọn dòng → vẽ (lại) đúng các dòng đó. Không chọn → vẽ mọi dòng còn thiếu ảnh. Mỗi ảnh tốn 1 lượt. |
+| <kbd>➕ Thêm</kbd> | Mở menu thêm dòng (bảng ngay dưới). | Cũng có thể kéo thả ảnh vào bảng. |
+| <kbd>🗃️ Kho nhân vật</kbd> | Mở hộp **Kho nhân vật & bối cảnh** để lấy nhân vật, bối cảnh đã lưu từ các dự án trước. | Mục có ảnh dùng thẳng, không tốn lượt vẽ. |
+| <kbd>🔄 Đặt lại</kbd> | Bỏ ảnh của các dòng đang chọn để vẽ lại. Không chọn dòng nào thì áp cho mọi dòng có ảnh (có hỏi trước). | Chỉ bỏ ảnh khỏi dàn, file trên ổ đĩa vẫn giữ. Sau đó bấm <kbd>🎨 Tạo ảnh</kbd>. |
+| <kbd>🗑️ Xóa</kbd> | Xoá các dòng đang chọn khỏi dự án (có hỏi trước). | Phải chọn dòng trước. Kho nhân vật không bị ảnh hưởng. |
+| <kbd>▶ Tạo kịch bản với nhân vật</kbd> | Chạy bước chia cảnh bằng đúng dàn trong bảng: AI buộc gọi đúng tên, cảnh nào có ai thì đính ảnh người đó. | Bảng trống thì tool hỏi *Dàn đang trống* trước khi chạy. Ở tab Kịch Bản → Video, nút này chỉ chạy bước phân cảnh rồi dừng. |
+
+Khi tool đang chạy một bước, các nút trên bị khoá cho tới khi xong hoặc bấm <kbd>Dừng</kbd>.
+
+Menu của nút <kbd>➕ Thêm</kbd>:
+
+| Mục | Làm gì |
+| --- | --- |
+| *🧍 Thêm nhân vật…* | Mở hộp thêm một nhân vật. |
+| *🏞️ Thêm bối cảnh…* | Mở hộp thêm một bối cảnh. |
+| *🖼️ Thêm nhiều ảnh nhân vật…* | Chọn nhiều file ảnh một lúc. Mỗi ảnh thành một nhân vật, tên lấy theo tên file. Tên đã có thì chỉ thay ảnh. |
+| *🖼️ Thêm nhiều ảnh bối cảnh…* | Như trên, cho bối cảnh. |
+
+### Bảng dàn nhân vật
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **ID** | Mã dòng: *NV01, NV02…* cho nhân vật, *BC01, BC02…* cho bối cảnh. |
+| **Tên** | Tên gọi trong kịch bản. AI sẽ gọi đúng tên này. |
+| **Loại** | *🧍 Nhân vật* hoặc *🏞️ Bối cảnh*. |
+| **Mô tả (dùng để vẽ ảnh)** | Ngoại hình cố định (nhân vật) hoặc dáng vẻ không gian (bối cảnh). Chưa có thì ghi *(chưa có mô tả — tool vẽ theo tên)*. |
+| **Ảnh** | Ảnh nhỏ. Chưa có ảnh thì hiện dấu *—*. |
+| **Trạng thái** | Xem [Ý nghĩa cột Trạng thái](#ý-nghĩa-cột-trạng-thái). Rê chuột lên ô lỗi để đọc lý do. |
+
+Thao tác chuột trên bảng:
+
+| Thao tác | Kết quả |
+| --- | --- |
+| Bấm vào ô **Ảnh** | Mở ảnh cỡ lớn. Bấm vào đâu trong cửa sổ xem ảnh cũng đóng lại. |
+| Nhấp đúp một dòng | Mở hộp sửa dòng đó. |
+| Chọn nhiều dòng | Giữ <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> khi bấm. |
+| Kéo thả ảnh | Xem [Gắn ảnh của bạn](#gắn-ảnh-của-bạn). |
+
+### Menu chuột phải
+
+Chuột phải **một dòng**:
+
+| Mục | Làm gì |
+| --- | --- |
+| *✏️ Sửa…* | Mở hộp sửa dòng. |
+| *🖼️ Chọn ảnh của bạn…* | Chọn file ảnh cho dòng này. Trạng thái đổi thành *📌 Ảnh của bạn*. |
+| *🔍 Xem ảnh* | Xem ảnh cỡ lớn. Chỉ có khi dòng đã có ảnh. |
+| *📂 Mở thư mục ảnh* | Mở thư mục chứa ảnh của dòng. Chỉ có khi dòng đã có ảnh. |
+| *🎨 Vẽ (lại) ảnh dòng này* | Vẽ ảnh cho riêng dòng này. Dòng đang dùng ảnh của bạn thì tool hỏi *Vẽ đè ảnh của bạn?* trước. |
+| *🗃️ Lưu vào kho* | Lưu tên, mô tả và ảnh vào kho dùng chung. |
+| *🧹 Bỏ ảnh (để vẽ lại)* | Bỏ ảnh khỏi dòng. Chỉ có khi dòng đã có ảnh. |
+| *🗑️ Xóa* | Xoá dòng khỏi dự án (có hỏi trước). |
+
+Chọn **nhiều dòng** rồi chuột phải: còn *🎨 Vẽ (lại) ảnh N dòng đã chọn*, *🗃️ Lưu vào kho (N dòng)*, *🧹 Bỏ ảnh (để vẽ lại)* và *🗑️ Xóa N dòng*, áp cho cả nhóm.
+
+Chuột phải vào **vùng trống** của bảng: *🧍 Thêm nhân vật…* và *🏞️ Thêm bối cảnh…*.
+
+### Hộp thêm / sửa một dòng
+
+Mở khi bấm *Thêm nhân vật… / Thêm bối cảnh…*, nhấp đúp một dòng, hoặc chuột phải → *✏️ Sửa…*.
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Tên** | Tên gọi trong kịch bản. | Bắt buộc. Trùng tên với dòng cùng loại thì tool báo **Trùng tên**. |
+| **Loại** | *🧍 Nhân vật* hoặc *🏞️ Bối cảnh*. | Đổi loại thì dòng chuyển sang nhóm kia. |
+| **Mô tả** | Ngoại hình cố định của nhân vật, hoặc dáng vẻ của nơi chốn. | Dùng để vẽ ảnh khi dòng chưa có ảnh. Tả rõ màu tóc, trang phục, tuổi, chất liệu… |
+| Khung ảnh xem trước | Ảnh đang gắn. Chưa có thì ghi *Chưa có ảnh (tool sẽ vẽ)*. | |
+| <kbd>🖼️ Chọn ảnh…</kbd> | Chọn file ảnh cho dòng. | Ô **Tên** đang trống thì tool lấy tên file điền vào. |
+| <kbd>Bỏ ảnh</kbd> | Bỏ ảnh đang gắn. | Dòng không có ảnh thì tool sẽ vẽ. |
+| <kbd>Lưu</kbd> | Lưu thay đổi. | |
+| <kbd>Huỷ</kbd> | Đóng, không lưu. | |
+
+### Hộp Kho nhân vật & bối cảnh
+
+Kho dùng chung **mọi dự án** và mọi tab. Mở bằng nút <kbd>🗃️ Kho nhân vật</kbd>.
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Ô lọc loại | *Tất cả*, *🧍 Nhân vật*, *🏞️ Bối cảnh*. | |
+| Ô tìm | Tìm theo tên hoặc mô tả. | Gõ tới đâu lọc tới đó. |
+| <kbd>➕ Thêm vào kho…</kbd> | Thêm một mục mới thẳng vào kho (cùng hộp thêm/sửa ở trên). | |
+| Bảng kho | Cột ô tích, **Ảnh**, **Tên**, **Loại**, **Mô tả**. | Nhấp đúp một dòng để sửa mục trong kho. |
+| Dòng đếm | Ví dụ *3 / 10 mục trong kho* (số đang hiện / tổng số). | |
+| <kbd>🗑️ Xoá khỏi kho</kbd> | Xoá các mục **đã tích** khỏi kho, kể cả ảnh lưu trong kho. | Có hỏi trước. Dự án đã dùng mục đó vẫn giữ nguyên. |
+| <kbd>Đóng</kbd> | Đóng hộp, không đưa gì vào dự án. | |
+| <kbd>✅ Đưa vào dự án</kbd> | Đưa các mục đã tích vào bảng của dự án. | Không tích ô nào thì lấy các dòng đang chọn. Dự án đã có dòng cùng tên thì tool cập nhật mô tả và ảnh cho dòng đó. |
+
+Kho giữ **bản sao** của ảnh, nên xoá dự án cũ thì ảnh trong kho vẫn còn. Muốn lưu thêm, chuột phải một dòng ở bảng → *🗃️ Lưu vào kho*.
 
 ## Gắn ảnh của bạn
 
 | Cách | Kết quả |
 | --- | --- |
 | Kéo thả **1 ảnh** lên một dòng | Dòng đó dùng ảnh ấy. |
+| Kéo thả **nhiều ảnh** lên một dòng | Mỗi ảnh thành một dòng mới cùng loại với dòng đó, tên theo tên file. |
 | Kéo thả ảnh ra **vùng trống** của bảng | Mỗi ảnh thành một nhân vật mới, tên theo tên file. |
 | <kbd>➕ Thêm</kbd> → *Thêm nhân vật… / Thêm bối cảnh… / Thêm nhiều ảnh…* | Thêm dòng mới, có hoặc không kèm ảnh. |
 | Chuột phải một dòng → *🖼️ Chọn ảnh của bạn…* | Thay ảnh cho dòng đó. |
 
-Tool nhận ảnh `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`.
+Tool nhận ảnh `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. Đặt tên file đúng tên nhân vật (ví dụ `Mimi.png`) để tool tự khớp. Tool so tên không phân biệt hoa thường và có dấu hay không, nên `khu vuon.png` vẫn khớp dòng *khu vườn*.
 
-Gắn ảnh xong, tool tự bật ô **Giữ nhân vật cố định** hoặc **Giữ bối cảnh cố định**.
+Gắn ảnh xong, tool tự bật ô dùng ảnh tham chiếu của tab, log báo *☑️ Đã bật … để ảnh vừa gắn được đính vào cảnh*:
+
+- Tab Kịch Bản → Video: ô **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** và **Giữ bối cảnh cố định**.
+- Tab Phụ đề/âm thanh → Video: ô **🧍 Giữ nhân vật cố định (bộ 9 góc)** và **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)**.
+
+## Trang này dùng cài đặt nào của tab
+
+Trang không có ô cài đặt riêng. Khi vẽ và phân tích, nó lấy cài đặt ở cột trái của tab:
+
+| Cài đặt của tab | Dùng cho |
+| --- | --- |
+| **Model ảnh**, **Tỉ lệ ảnh** | Vẽ ảnh nhân vật, bối cảnh. Model phải nhận ảnh tham chiếu. |
+| **Phong cách (ảnh)** | Nét vẽ của ảnh nhân vật, bối cảnh, để khớp với ảnh cảnh. |
+| Ô bộ 9 góc | Kịch Bản → Video: theo ô **Vẽ bộ 9 góc thay vì một ảnh chân dung**. Phụ đề/âm thanh → Video: luôn vẽ bộ 9 góc. |
+| **Bối cảnh** (câu bối cảnh chung) | Giúp ảnh đúng vùng đất, thời kỳ. |
+| Model viết kịch bản | Dùng cho <kbd>✨ Phân tích nhân vật</kbd>. |
+| **Số nhân vật**, **Số địa điểm** | Giới hạn số dòng AI lập ra. |
+| **Tài khoản xoay** | Phải có ít nhất một tài khoản đang tích và đã đăng nhập. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (chỉ tab Phụ đề/âm thanh → Video) | Từ bản 1.1.65, ảnh nhân vật / bối cảnh vẽ từ trang này cũng đi qua Kho proxy như ảnh cảnh khi ô này bật, nên không còn bị Google báo “bất thường” vì đi bằng IP thật của máy. Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
 
 ## Ý nghĩa cột Trạng thái
 
 | Trạng thái | Nghĩa |
 | --- | --- |
-| ⏳ Chưa có ảnh | Chưa vẽ. |
+| ⏳ Chưa có ảnh | Chưa vẽ. Tool sẽ vẽ theo mô tả (hoặc theo tên nếu chưa có mô tả). |
 | ⚡ Đang tạo… | Đang vẽ. |
 | ✅ Đã có ảnh | Tool đã vẽ xong. |
-| 📌 Ảnh của bạn | Đang dùng ảnh bạn gắn. |
-| ❌ Lỗi | Không vẽ được. Bấm chuột phải → *🎨 Vẽ (lại) ảnh dòng này* để thử lại. |
-
-## Kho nhân vật dùng chung
-
-Kho lưu nhân vật, bối cảnh kèm ảnh để **dùng lại ở mọi dự án**, không tốn lượt vẽ lại.
-
-- **Lưu vào kho**: chuột phải một dòng → *🗃️ Lưu vào kho*.
-- **Lấy từ kho**: bấm <kbd>🗃️ Kho nhân vật</kbd>, tìm theo tên hoặc mô tả, tích các mục cần dùng rồi bấm <kbd>✅ Đưa vào dự án</kbd>.
-
-Kho giữ **bản sao** của ảnh, nên xoá dự án cũ thì ảnh trong kho vẫn còn.
-
-## Các nút khác
-
-| Nút | Làm gì |
-| --- | --- |
-| <kbd>🔄 Đặt lại</kbd> | Bỏ ảnh để vẽ lại. Không chọn dòng thì áp cho mọi dòng (có hỏi trước). File trên đĩa giữ nguyên. |
-| <kbd>🗑️ Xóa</kbd> | Xoá dòng khỏi dự án. Kho không bị ảnh hưởng. |
-| Chuột phải → *🔍 Xem ảnh* | Xem ảnh lớn. Bấm vào ảnh trong bảng cũng được. |
-| Chuột phải → *📂 Mở thư mục ảnh* | Mở thư mục chứa ảnh nhân vật. |
+| 📌 Ảnh của bạn | Đang dùng ảnh bạn gắn hoặc lấy từ kho. |
+| ❌ Lỗi | Không vẽ được. Rê chuột để xem lý do, rồi chuột phải → *🎨 Vẽ (lại) ảnh dòng này* để thử lại. |
 
 ## Lưu ý
 
 <Aside type="caution" title="Model ảnh phải nhận được ảnh tham chiếu">
-Ảnh nhân vật chỉ có tác dụng với **Banana2, BananaPro, BananaLite, Muse AI** và **GPT Image**. Model **ImageGen4** không nhận ảnh tham chiếu.
+Ảnh nhân vật chỉ có tác dụng với **Banana 2.1, BananaPro, BananaLite, 🎭 Muse AI** và **💬 GPT Image (ChatGPT)**. Model **ImageGen4** không nhận ảnh tham chiếu. (Banana 2.1 là tên mới của Banana2 từ bản 1.1.66; chữ trong vài hộp báo của tool vẫn ghi *Banana2*.)
 </Aside>
 
-- Log báo *“…có ảnh nhưng không khớp nhân vật/bối cảnh nào trong kịch bản”*: tên bạn đặt khác hẳn tên trong truyện. Sửa tên cho khớp.
-- Vẽ lại một dòng đang dùng ảnh của bạn, tool sẽ hỏi trước *“Vẽ đè ảnh của bạn?”*.
+- Xoá một dòng ở bảng thì nhân vật đó cũng bị bỏ khỏi dàn tool dùng để vẽ cảnh.
+- Tab Phụ đề/âm thanh → Video: log báo *“…dòng bạn khai có ảnh nhưng không khớp nhân vật/bối cảnh nào trong kịch bản”* nghĩa là tên bạn đặt khác hẳn tên trong truyện. Sửa tên cho khớp.
+- Dàn nhân vật được lưu cùng dự án. Tắt tool mở lại vẫn còn.
+
+## Lỗi hay gặp
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| **Chưa có nội dung** | Chạy *1. Tách sub* (hoặc nạp `.srt`), hay viết lời dẫn trước, rồi bấm *Phân tích nhân vật*. |
-| **Model này không dùng được ảnh tham chiếu** | Đổi model ảnh sang Banana2, BananaPro, BananaLite, Muse hoặc GPT Image. |
-| **Mọi dòng đã có ảnh** | Không có gì cần vẽ. Muốn vẽ lại thì chọn dòng rồi bấm *Đặt lại*. |
-| **Trùng tên** | Đã có dòng cùng tên. Đặt tên khác. |
+| **Chưa có nội dung** | Chạy *1. Tách sub* (hoặc nạp `.srt`), hay viết / dán lời dẫn trước, rồi bấm <kbd>✨ Phân tích nhân vật</kbd>. Cũng có thể tự thêm bằng <kbd>➕ Thêm</kbd>. |
+| **Không phân tích được nhân vật** | AI trả về nội dung không đọc được sau 3 lần thử. Bấm lại, hoặc đổi model viết kịch bản. |
+| **Chưa chọn model ảnh** | Chọn model ảnh ở thẻ Tạo ảnh trước. |
+| **Model này không dùng được ảnh tham chiếu** | Đổi model ảnh sang Banana 2.1, BananaPro, BananaLite, Muse AI hoặc GPT Image. |
+| **Chưa có tài khoản dùng được** | Tích tài khoản đã đăng nhập ở danh sách **Tài khoản xoay** của tab. |
+| **Mọi dòng đã có ảnh** | Không có gì cần vẽ. Muốn vẽ lại thì chọn dòng rồi bấm <kbd>🎨 Tạo ảnh</kbd>, hoặc bấm <kbd>🔄 Đặt lại</kbd> trước. |
+| **Chưa chọn dòng nào** | Chọn dòng cần xoá rồi bấm <kbd>🗑️ Xóa</kbd> lại. |
+| **Trùng tên** | Đã có dòng cùng tên, cùng loại. Đặt tên khác. |
+| **Thiếu tên** | Hộp thêm/sửa cần có tên. |
+| *❌ Vẽ ảnh tham chiếu dừng giữa chừng…* | Ảnh vẽ xong trước đó vẫn được giữ. Xem lý do trong log, rồi bấm <kbd>🎨 Tạo ảnh</kbd> để vẽ nốt. |

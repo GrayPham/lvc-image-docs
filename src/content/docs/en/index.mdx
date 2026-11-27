@@ -16,7 +16,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 <TutorialVideo id="intro" />
@@ -28,7 +28,13 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 		Paste hundreds of prompts. The tool splits the work across many accounts and saves the images automatically. Supports Google Flow, Muse AI and GPT Image.
 	</Card>
 	<Card title="Subtitles / audio → Video" icon="seti:video">
-		Add a subtitle file, audio, video or a YouTube link. The tool transcribes the speech, draws an image for each scene and exports a video.
+		Add a subtitle file, audio, video or a YouTube link. The tool transcribes the speech, draws an image for each scene and exports a video. Each video comes packaged ready to post: the video, a thumbnail with the title on it, and a metadata file (title, description, hashtags).
+	</Card>
+	<Card title="Overnight queue" icon="list-format">
+		Paste many links at once and go to sleep. The tool skips duplicate links, reruns failed rows, and picks up where it left off if the computer shut down.
+	</Card>
+	<Card title="Proxy pool" icon="setting">
+		Each account takes a random IP from the pool; a blocked IP is swapped automatically. Includes a YouTube cookie pool so link downloads get blocked less.
 	</Card>
 	<Card title="Script → Video" icon="pencil">
 		All you need is a one-sentence idea: AI writes the narration, creates the characters, draws the images and exports the video.
@@ -46,3 +52,69 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 	<LinkCard title="Make your first video" description="A 10-minute path to your first video." href="/en/bat-dau/video-dau-tien/" />
 	<LinkCard title="Got an error?" description="Common errors and how to fix them." href="/en/ho-tro/loi-thuong-gap/" />
 </CardGrid>
+
+## What the main window looks like
+
+The window is titled **LVC Image Gen Tool v1.1.66** and has three parts:
+
+- **Left sidebar** (dark): choose a section, plus Support, Update and license info.
+- **Middle area**: the content of the selected section.
+- **Blue bar at the bottom**: tool account name, license expiry, Support, Sign out, version number.
+
+### Left sidebar: sections
+
+Click a section to open it. The open section is highlighted. The first time you click a section the tool builds it, so it may take a moment.
+
+| Section | What it does | Guide |
+| --- | --- | --- |
+| <kbd>👤 Tài Khoản</kbd> (Accounts) | Add, check, enable/disable image accounts. It has three tabs: **🎬 Google Flow**, **🎭 Muse AI**, **💬 ChatGPT**. Open by default when you enter the tool. | [Accounts overview](/en/tai-khoan/tong-quan/) |
+| <kbd>🔥 Tạo Image</kbd> (Create images) | Create images in bulk from a prompt list. | [Create images](/en/tao-anh/tao-image/) |
+| <kbd>🔄 Thay Thế</kbd> (Replace) | Replace a character across a set of existing images. | [Replace characters](/en/tao-anh/thay-the/) |
+| <kbd>📖 Kịch Bản → Video</kbd> (Script → Video) | From a one-line idea or a story, AI writes, draws and exports a video. | [Script → Video](/en/lam-video/kich-ban/) |
+| <kbd>🎞️ Phụ đề/âm thanh → Video</kbd> (Subtitles/audio → Video) | From subtitles, audio, video or a link: transcribe, split into scenes, draw, export. Includes an overnight queue. | [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/) |
+| <kbd>✂️ Auto Cap</kbd> | Assemble images, audio and subtitles into a CapCut project. | [Auto Cap](/en/cong-cu/auto-cap/) |
+| <kbd>🔌 API Server</kbd> | Let other software create images through the tool's API. | [API Server](/en/cong-cu/api-server/) |
+| <kbd>🧩 Trợ lý AI</kbd> (AI assistant) | Let Claude, Cursor… control the tool (MCP). | [AI assistant](/en/cong-cu/tro-ly-ai/) |
+| <kbd>⚙️ Cài Đặt</kbd> (Settings) | General settings: API keys, video download, how verification codes are fetched… | [Settings tab](/en/cong-cu/cai-dat/) |
+
+### Left sidebar: bottom part
+
+| Button / label | What it does | Notes |
+| --- | --- | --- |
+| <kbd>💬 Hỗ trợ</kbd> (Support) | Opens the LVC Media Fanpage in your browser so you can message support. | See [Contact support](/en/ho-tro/lien-he/) for what to include. |
+| <kbd>🔄 Cập nhật</kbd> (Update) | Checks for a new version now. | See [Update the tool](/en/bat-dau/cap-nhat/). |
+| **v1.1.66** | The running version. **Click it** to reopen the **🎉 Có gì mới?** (What's new?) box. | |
+| Account name | The tool account you are signed in with. | View only. |
+| **License: Hợp lệ** (License: valid) | Your license is usable. | See the expiry date on the blue bottom bar. |
+| <kbd>« Thu gọn</kbd> (Collapse) | Shrinks the sidebar to icons only, giving more room to the middle area. The button becomes <kbd>»</kbd>; click again to expand. | When collapsed, hover over an icon to see the section name. Version, name and License are hidden. |
+
+### Blue bar at the bottom of the window
+
+| Button / label | What it does | Notes |
+| --- | --- | --- |
+| **👤 account name** | The tool account you are signed in with. | |
+| **📋 Hết hạn: dd/mm/yyyy (còn N ngày)** | License expiry date and days left. Lifetime keys show **📋 License không giới hạn** (unlimited). | With fewer than 7 days left, the tool reminds you to renew when it opens. |
+| <kbd>💬 Hỗ trợ</kbd> (Support) | Opens the LVC Media Fanpage. | Same as the sidebar Support button. |
+| <kbd>🚪 Đăng xuất</kbd> (Sign out) | Signs out of the tool account and returns to the sign-in screen. | You must paste your license key again afterwards. See [License sign-in](/en/bat-dau/dang-nhap/). |
+| **🔖 v1.1.66** | Version number. Click it to reopen the **🎉 Có gì mới?** box. | |
+
+### What happens each time you open the tool
+
+1. The blue **LVC Image Gen — Đang khởi động...** (Starting...) screen.
+2. The tool signs in and checks your license with the server (needs the Internet).
+3. The main window opens on **👤 Tài Khoản**.
+4. The **🎉 Có gì mới?** box appears. Click <kbd>👍 Bắt đầu sử dụng</kbd> (Start using).
+5. About 2 seconds later the tool checks for updates. It only shows a box if there is a new version.
+6. If you ticked **Tự bật khi mở tool** (Start with the tool) in **🔌 API Server** or **🧩 Trợ lý AI**, those servers start after about 3 seconds.
+7. If a **Phụ đề/âm thanh → Video** (Subtitles/audio → Video) queue was running last time and the tool was cut off (power cut, frozen computer), the tool schedules that queue to continue. See [Queue](/en/lam-video/hang-doi/).
+
+### Closing the tool
+
+Click the window's X button. The **Xác nhận thoát** (Confirm exit) box asks *“Bạn có chắc muốn đóng ứng dụng?”* (Close the app?)
+
+- <kbd>Yes</kbd>: the tool saves the state of each tab, **stops everything running** (image creation, transcription, video export), closes the browsers it opened, then exits.
+- <kbd>No</kbd> (default): back to work.
+
+<Aside type="caution">
+Do not close the tool while an overnight queue is running: the current work stops immediately.
+</Aside>

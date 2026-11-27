@@ -8,9 +8,9 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-Google accounts are used for the **Banana 2, Banana Pro, Banana Lite, ImageGen4** models and for the **Gemini** AI that writes scripts. Go to **👤 Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
+Google accounts are used for the **Banana 2.1, Banana Pro, Banana Lite, ImageGen4** models and for the **Gemini** AI that writes scripts. Go to **👤 Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
 
-Each account runs in its own browser: **🦊 Firefox Portable** (bundled with the tool, the default) or **🌐 Chrome** installed on your computer.
+Each account runs in its own browser with its own profile: **🦊 Firefox Portable** (bundled with the tool, the default for new accounts) or **🌐 Chrome** installed on your computer.
 
 ## Add accounts
 
@@ -23,18 +23,18 @@ The tool signs in with your email and password and fills in the 2FA code by itse
 
 <Steps>
 
-1. Click <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add Account Automatically).
-2. Choose the **Trình duyệt** (Browser): Firefox Portable or Chrome.
-3. Fill in **Email** and **Password**. If the account has 2-Step Verification turned on, paste the **Khoá 2FA** (2FA key).
-4. Fill in **Proxy** if you have one, then click **OK**.
-5. If Google asks for extra verification (scan a QR code, tap “Yes” on your phone…), the browser window **waits for you to do it by hand**. Once you finish, the tool saves the account by itself.
+1. Click <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add account automatically).
+2. Choose the **🧭 Trình duyệt** (Browser): 🦊 Firefox Portable or 🌐 Chrome.
+3. Fill in **📧 Email** and **🔑 Password**. If the account uses 2-step verification, paste the **🔐 Khoá 2FA** (2FA key).
+4. Fill in **🌐 Proxy** if you have one, then click **OK**.
+5. If Google asks for more verification (captcha, scanning a QR code, tapping “Yes” on your phone…), the Firefox window **waits for you to do it by hand** right there (up to 10 minutes). When you are done, the tool continues and saves by itself.
 
 </Steps>
 
-After signing in, the tool checks that account's credits by itself.
+After signing in, the tool fetches the Flow + Gemini cookies and checks that account's credits automatically.
 
 <Aside type="caution" title="The 2FA key is not the 6-digit code">
-The **Khoá 2FA** field needs the secret key Google gave you when you turned on 2-Step Verification (only letters A–Z and digits 2–7, in the form `ABCD EFGH IJKL MNOP`). Do not paste the 6-digit code shown on your phone.
+The **Khoá 2FA** box needs the secret key Google showed when you turned on 2-step verification (only letters A–Z and digits 2–7, like `ABCD EFGH IJKL MNOP`). Do not paste the 6-digit code shown on your phone.
 </Aside>
 
 </TabItem>
@@ -46,14 +46,15 @@ Use this when you want to sign in yourself in the browser window.
 
 <Steps>
 
-1. Click <kbd>➕ Thêm Tài Khoản Thủ Công</kbd> (Add Account Manually).
-2. Choose a browser, then fill in the Email (password is optional) and a Proxy if you have one.
-3. The tool opens the Google sign-in page. Sign in as usual.
-4. When you are signed in, **close the browser window**. The tool saves the session by itself.
+1. Click <kbd>➕ Thêm Tài Khoản Thủ Công</kbd> (Add account manually).
+2. Choose the browser, fill in the Email (the password is optional, fill it in to keep it), and a Proxy if you have one. Click **OK**.
+3. The tool opens the Google sign-in page in a new profile. Sign in as usual.
+4. When you are signed in, **close the browser window**.
 
 </Steps>
 
-If you use Chrome: after signing in, right-click the account row → *🔄 Reload cookie* so the tool picks up the session.
+- **Firefox Portable**: closing the window makes the tool save the session, then fetch the Flow + Gemini cookies and check credits. The tool waits up to 15 minutes.
+- **Chrome**: after closing the window, right-click the account row → *🔄 Reload cookie (Flow + Gemini)* so the tool picks up the session.
 
 </TabItem>
 <TabItem label="📋 Bulk">
@@ -62,10 +63,10 @@ If you use Chrome: after signing in, right-click the account row → *🔄 Reloa
 
 <Steps>
 
-1. Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in Bulk).
-2. Choose the **Trình duyệt cho cả mẻ** (Browser for the whole batch).
-3. Paste your list, **one account per line**. Only the email is required. Columns are separated by `|`, Tab (copied from Excel) or `:`, in any order.
-4. Check the preview table. If the tool guesses a column type wrong, pick the right type at the top of that column.
+1. Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in bulk).
+2. Choose the **🧭 Trình duyệt cho cả mẻ** (Browser for the whole batch).
+3. Paste your list, **one account per line**. Only the email is required. Columns can be separated by `|`, Tab (copied from Excel) or `:`, in any order.
+4. Check the preview table. If the tool guessed a column wrong, pick the right type in the drop-down at the top of that column.
 5. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
 
 </Steps>
@@ -73,74 +74,306 @@ If you use Chrome: after signing in, right-click the account row → *🔄 Reloa
 Example line:
 
 ```text
-ten@gmail.com|matkhau|khoiphuc@gmail.com|ABCD EFGH IJKL MNOP|1.2.3.4:8080
+ten.demo@gmail.com|password|recovery.demo@gmail.com|ABCD EFGH IJKL MNOP|1.2.3.4:8080
 ```
 
-Empty lines and lines starting with `#` are skipped. Errors for each line show right in the dialog, with the line number. The tool signs in automatically to accounts that have a password.
+Empty lines and lines starting with `#` are skipped. Bad lines are listed right in the window, with the line number and the reason. After adding, the tool signs in, one by one, the accounts **that have a password**, then tells you which ones still need your help.
 
 </TabItem>
 </Tabs>
 
-<Aside type="tip" title="Passwords are encrypted">
-Passwords and 2FA keys are encrypted on your computer. When you move the tool to another computer, you must sign in to the accounts again.
-</Aside>
-
 ## Check credits
 
-Tick the accounts, then click <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> (Check Credits of Selected). The tool checks up to 3 accounts at a time.
+Tick the accounts and click <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> (Check credits of selected). The tool checks up to **3 accounts at a time**.
 
-- Out of credits: the account is **turned off** automatically, with the note *Hết credit* (Out of credits).
-- Signed-in session expired: the tool tries once to get the session back. If that fails, the account is **turned off** automatically, with the note *Hết phiên* (Session expired).
+- It asks for credits with the saved cookies. If that fails, it opens the profile (hidden) to get fresh cookies and asks once more.
+- **Out of credits**: the account is **switched off** automatically and the Status column shows **⛔ Hết credit · đã tắt** (Out of credits · switched off).
+- **Session expired** (still failing after fresh cookies): the account is **switched off** and shows **⛔ Hết phiên · đã tắt** (Session expired · switched off).
+- The profile is not signed in to Google: shows **🔒 Cần đăng nhập** (Sign-in needed).
+- A one-off network error does **not** switch the account off.
 
-## What the Status column means
+When you have fixed the problem, remember to **switch the account back on** in the **Dùng** column.
 
-| Status | Meaning and what to do |
+## When Google reports “unusual activity”
+
+When you create many images in a row, Google may return `PUBLIC_ERROR_UNUSUAL_ACTIVITY` (“hoạt động bất thường”, unusual activity) for an IP or an account. Since version 1.1.65 the tool handles it itself; you don't have to stop the batch:
+
+- First time: with the **proxy pool** on, the tool switches to another IP and resends straight away; without it, the image moves to another account.
+- Still blocked: **the whole account rests** for 2 minutes, then 5 minutes, then 10 minutes if it keeps happening. Its waiting images move to other free accounts.
+- When the rest ends: the tool sends 1 test image. If it comes out, the account runs with all its threads again.
+
+Resting only shows in the **Log** of the running tab (lines with 😴). It does not appear in this table's **Trạng thái** (Status) column and does not switch **Dùng** off. Details, and how to give each account its own IP: see [Proxy pool & YouTube cookies](/en/tai-khoan/kho-proxy/).
+
+## Every button explained
+
+### ⚡ Thực Tác Nhanh (Quick actions) row
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **🔌 Tài khoản đang dùng — a / b** (right of the title strip) | Accounts switched on in the **Dùng** column out of all accounts. | Not the number of ticked rows. |
+| <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> | Opens a window for email, password, 2FA key and proxy. The tool signs in by itself. | Recommended when you have the password (and 2FA key). |
+| <kbd>➕ Thêm Tài Khoản Thủ Công</kbd> | Creates a new profile and opens the Google sign-in page for you to sign in. | When you do not want to give the tool the password, or the account often gets verification prompts. |
+| <kbd>📋 Thêm Hàng Loạt</kbd> | Opens a window to paste many accounts, one per line. | For long lists. The tool detects which column is which. |
+| <kbd>🔎 Quét Thư Mục</kbd> (Scan folders) | Compares the profile folders on disk with the account list. | After copying profile folders from another computer, or when the table seems to miss accounts. Never deletes a record. |
+| <kbd>📁 Profiles Đã Lưu</kbd> (Saved profiles) | Lists every Chrome and Firefox profile on the computer; open or delete each one. | To find a specific profile or clean up leftovers. |
+
+Every button changes to ⏳ and locks for a moment after a click, so you know the tool got the command. Do not click repeatedly.
+
+### ⚙️ Quản Lý (Manage) row
+
+| Button | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> | Checks credits for the selected rows, 3 accounts at a time. While running the button reads **⏳ Đang kiểm tra...** (Checking...). | Before every big image batch. Accounts out of credits or with an expired session are switched off. |
+| <kbd>🗑️ Xoá Đã Chọn</kbd> (Delete selected) | **Completely** deletes the ticked rows: email, password, 2FA, proxy, cookies and the Chrome/Firefox profile folders. | Asks for confirmation, default **No**. Refuses when nothing is ticked. **Cannot be undone.** |
+| <kbd>▶ Mở Đã Chọn</kbd> (Open selected) | Opens the browser for the selected rows. | How many windows open at once follows **Số trình duyệt mở cùng lúc** (Browsers open at once) in Settings; extra rows wait in a queue. |
+| <kbd>■ Đóng Đã Chọn</kbd> (Close selected) | Closes the browser of the selected rows. | Does not touch other accounts' windows. |
+| <kbd>🚫 Đóng Trình Duyệt</kbd> (Close browsers) | Closes **every** browser the tool opened, including the window used for verification tokens (the Google Flow window). | Asks first. Your personal Chrome is not affected. |
+
+### Filter bar
+
+| Field / button | What it does | Default · notes |
+| --- | --- | --- |
+| **🔍 Tìm theo email / nhóm / ghi chú** (Search by email / group / note) | Filters by text in the email, group or note. Paste several lines (one email per line) to filter exactly those emails. | Has an ✕ to clear quickly. |
+| **Tất cả nhóm** (All groups) | Filters by group, including **(chưa có nhóm)** (no group). | The list comes from your data. |
+| **Tất cả trạng thái** (All statuses) | Filters by status: ✅ Hoạt động tốt, ⚠️ Token hết hạn, 🚫 Bị giới hạn, ❌ Lỗi, 🌐 Proxy lỗi, 📱 Cần quét QR, 🔒 Cần đăng nhập… | Only statuses present in the table are listed. |
+| **Tất cả loại TK** (All account types) | Filters by plan: Ultra, Pro, Free… | Only types present are listed. |
+| **Cả hai trình duyệt** (Both browsers) | Choose **🌐 Chỉ Chrome** (Chrome only) or **🦊 Chỉ Firefox Portable**. | |
+| **Đang dùng & đã tắt** (In use & switched off) | Choose **🔌 Chỉ tài khoản đang dùng** (in use only) or **⛔ Chỉ tài khoản đã tắt** (switched off only). | Follows the Use switch, not the tick box. |
+| **Hiện a / b — đang lọc** | Tells you the filter is hiding rows. | Only shown while filtering. |
+| <kbd>⚙️ Cài đặt</kbd> (Settings) | Opens the **⚙️ Cài đặt tab Tài khoản** window (see below). | |
+
+### Account table
+
+Columns from left to right. Columns marked * are hidden by default; turn them on in <kbd>⚙️ Cài đặt</kbd> → **Cột hiển thị** (Visible columns).
+
+| Column | Meaning | Notes |
+| --- | --- | --- |
+| **✓** | Tick box to select the row. | Cannot be hidden. |
+| **#** | Row number. | |
+| **Email** | The account email, in bold. | Cannot be hidden. |
+| **Hành động** (Actions) | Three buttons ▶/■, 🔄, 🔍 (see below). | |
+| **Dùng** (Use) | The **● Bật** / **● Tắt** switch. Saved immediately. | Cannot be hidden. |
+| **Loại TK** (Account type) | The plan: Ultra (purple), Pro (blue), Free / Thường/Free (grey). | Filled in by credit checks, or set by hand in the right-click menu. |
+| **Nhóm** (Group) | The group you assigned. | |
+| **Trình duyệt** (Browser) | **🦊 FF Portable** or **🌐 Chrome**. | Updates as soon as *🔁 Chuyển trình duyệt* (Switch browser) finishes. The YouTube cookie pool can only take cookies automatically from 🦊 FF Portable accounts. |
+| **Đang chạy** (Running) | **—** means the browser is closed, **▶ đang chạy** means it is open. While a job runs: **⏳ …** (working) or **🕒 Chờ lượt: …** (waiting in queue). | Refreshes every 2 seconds. |
+| **Credits** | Credits left at the last check. | **—** means not checked yet. |
+| **Proxy** | The account's own proxy, **—** if none. | Double-click to edit. An account's own proxy always wins over the [proxy pool](/en/tai-khoan/kho-proxy/). |
+| **Trạng thái** (Status) | Sign-in state (meanings below). | Hover to read the reason. Cannot be hidden. |
+| **Ghi chú** (Note) | Your note. Folder scan may add **⚠ Thiếu thư mục hồ sơ** (profile folder missing). | |
+| **Cookie*** | Number of saved cookies. | |
+| **Mật khẩu*** (Password) | `••••••••`, or the real password if **Hiện mật khẩu trong bảng** is on. | |
+| **Mail khôi phục*** (Recovery email) | The saved recovery email. | |
+| **2FA*** | **✓ có** (yes) if a 2FA key is saved. The table never shows the key. | |
+| **Project ID*** | The Flow project id. | |
+| **User agent*** | The custom user agent, if set. | |
+| **Thêm lúc*** (Added at) | When the account was added. | |
+| **Quét lần cuối*** (Last scan) | The last time the tool saved cookies. | |
+
+**Row colours**: pale yellow = a job is running on the row, pale blue = the browser is open, grey = the account is switched off.
+
+### Hành động (Actions) column
+
+| Button | What it does | Notes |
+| --- | --- | --- |
+| <kbd>▶</kbd> (blue) | Opens the browser with the account's profile. | For signing in by hand, verifying, or looking at the account. |
+| <kbd>■</kbd> (red) | Stops this account's browser. | The button switches ▶ ↔ ■ together with the **Đang chạy** column. |
+| <kbd>🔄</kbd> | Reloads fresh cookies from the profile (Flow + Gemini), then **checks credits** in the same pass. | When the status says expired, or after you signed in again by hand. |
+| <kbd>🔍</kbd> | Checks the remaining credits of this row only. | The result goes to the Credits and Status columns. |
+
+### Status column meanings
+
+| Status | Meaning and fix |
 | --- | --- |
 | ✅ Hoạt động (Active) | Ready to use. |
-| ⚠️ Hết hạn (Expired) | The session has expired. Right-click → *🔄 Reload cookie*. |
-| 🔒 Cần đăng nhập (Sign-in needed) | Right-click → *🔐 Đăng nhập tự động* (Automatic sign-in) or *👤 Đăng nhập thủ công* (Manual sign-in). |
-| 📱 Cần quét QR · ✋ Cần xác minh (QR scan needed · Verification needed) | Open the browser (<kbd>▶</kbd>) and follow Google's instructions. |
-| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA (Wrong password · Wrong 2FA code) | Fix it in the edit dialog (right-click → *✏️ Sửa* (Edit)). |
+| ⚠️ Hết hạn (Expired) | The session expired. Click <kbd>🔄</kbd> or right-click → *🔄 Reload cookie (Flow + Gemini)*. |
+| 🔒 Cần đăng nhập (Sign-in needed) | The profile is not signed in to Google. Right-click → *🔐 Đăng nhập tự động (mail\|pass\|2fa)* or *👤 Đăng nhập thủ công*. |
+| 📱 Cần quét QR · ✋ Cần xác minh (QR scan / verification needed) | Click <kbd>▶</kbd> to open the profile and follow Google's prompt, close the window, then click <kbd>🔄</kbd>. |
+| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA (Wrong password / wrong 2FA) | Fix it via right-click → *✏️ Sửa ▸*. |
 | 📧 Cần OTP (OTP needed) | Google sent a code to the recovery email. |
-| ⛔ Google tạm chặn · 🚫 Giới hạn (Temporarily blocked by Google · Limited) | Let the account rest and use another one. |
-| 🌐 Proxy lỗi (Proxy error) | Change the proxy. |
-| ❓ Chưa kiểm (Not checked) | Click <kbd>🔍</kbd> to check it. |
+| ⛔ Google tạm chặn · 🚫 Giới hạn (Temporarily blocked / Limited) | Let the account rest and use another one. |
+| 🌐 Proxy lỗi (Proxy error) | Change the proxy, then run *🔍 Kiểm tra ▸ Proxy* again. |
+| ❌ Lỗi (Error) | The last job failed. Hover over the cell to read why. |
+| ❓ Chưa kiểm · ❓ Chưa kiểm được (Not checked / Could not check) | No conclusion yet. Click <kbd>🔍</kbd>. |
+| ❓ Chưa tạo profile (No profile yet) | The account has no profile folder. Right-click → *🧩 Tạo profile* before opening the browser. |
+| ⛔ Hết credit · đã tắt · ⛔ Hết phiên · đã tắt | The tool switched the account off. Switch **Dùng** back on once fixed. |
 
-## Management buttons
+### Status bar under the table
 
-| Button | What it does |
+The green strip shows: **📊 Tổng** (Total) · **🔌 Đang dùng a / b** (In use) · **✅ Đã đăng nhập** (Signed in: accounts with cookies) · **▶ Đang chạy a / b luồng** (Running a / b slots; b is **Số trình duyệt mở cùng lúc**) · **💰 Credits** (total credits) · **📁 Profiles** (accounts with a profile folder) · **🦊 Firefox · 🌐 Chrome**. On the right: *⟳ cột "Đang chạy" tự làm mới 2 giây/lần* (the Running column refreshes every 2 seconds).
+
+### Right-click menu
+
+Items in the order they appear.
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| *▶ Mở profile* / *■ Dừng profile* (Open / Stop profile) | Opens or stops the browser. | With a mix of open and closed rows, both items appear and each one acts on its own group. |
+| *🔄 Reload cookie (Flow + Gemini)* | Opens the profile, gets fresh Flow and Gemini cookies and merges them into the account. | Needs a signed-in profile. |
+| *🧩 Tạo profile* (Create profile) | Creates an empty profile folder for the account. | For rows showing **❓ Chưa tạo profile**. |
+| *🗑 Xoá acc (N tài khoản đã tích)* (Delete account) | Completely deletes the ticked accounts and their profile folders. | Only takes **ticked** rows; greyed out when nothing is ticked. Cannot be undone. |
+| *📂 Mở thư mục profile* (Open profile folder) | Opens the profile folder in Explorer. | One row at a time. |
+| *🔍 Kiểm tra ▸ Sống/chết* (Check ▸ Alive/dead) | Opens the profile hidden and checks whether the account still works or is locked. | If the profile's session expired, the tool draws no conclusion and tells you to sign in again to be sure. |
+| *🔍 Kiểm tra ▸ Credit* | Same as the 🔍 button. | |
+| *🔍 Kiểm tra ▸ Loại tài khoản* (Account type) | Asks Flow for the plan (Ultra / Pro / Free) and writes it to the Loại TK column. | Overwrites a type you set by hand. |
+| *🔍 Kiểm tra ▸ Phiên đăng nhập* (Sign-in session) | Checks whether the profile opens Flow directly or gets asked to sign in. | |
+| *🔍 Kiểm tra ▸ Proxy* | Tests the proxy and writes the outgoing IP to the Log. | Does not open a browser. |
+| *📋 Copy ▸ Email / Mật khẩu / Mail khôi phục / Proxy / Đường dẫn profile* | Copies that item to the clipboard, one account per line. | Accounts without it are skipped and reported in the Log. |
+| *📋 Copy ▸ Mã 2FA (6 số, đang hiện)* (current 6-digit 2FA code) | Copies the 6-digit code computed right now from the saved 2FA key. | Paste it into Google's code box within about 30 seconds. |
+| *📋 Copy ▸ mail\|pass\|2fa* | Copies `email\|password\|6-digit code`. | Handy for signing in by hand. |
+| *📋 Copy ▸ ⚙️ Tuỳ chọn trường…* (Custom fields) | Opens the **Copy tuỳ chọn trường** window to choose fields, order and separator. | Your choice is remembered. |
+| *👤 Đăng nhập thủ công* (Manual sign-in) | Opens the profile for you to sign in. Closing the window makes the tool save the session. | One row at a time. Waits up to 15 minutes. |
+| *🔐 Đăng nhập tự động (mail\|pass\|2fa)* (Automatic sign-in) | The tool signs in with the saved email, password and 2FA key. | Needs a saved password. If a human step comes up, the window waits for you. |
+| *🔄 Reload cookie Flow* | Reloads only the Flow cookies. | Merged into the existing cookies; Gemini cookies are kept. |
+| *🔄 Tải lại cookie Gemini* (Reload Gemini cookie) | Reloads only the Gemini cookies. | When Gemini script writing says the session expired. |
+| *📤 Xuất cookie ra tệp…* (Export cookies to file) | Pick a folder; the tool saves one `.json` file per account. | A cookie file is a sign-in key. Never send it to strangers. |
+| *📥 Nhập cookie từ tệp…* (Import cookies from file) | Loads cookies from a previously exported `.json` file. | With several rows selected, the same file is loaded into all of them. |
+| *💰 Kiểm tra Credit* | Same as <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. | |
+| *✏️ Sửa ▸ Email… / Mật khẩu… / Mail khôi phục… / Khoá xác minh 2 bước (2FA)… / Ghi chú…* (Edit ▸ field) | Asks for a new value and writes it to the selected rows. | With several rows, the **same value** goes to all of them. Password and 2FA key are typed in a hidden field. |
+| *✏️ Sửa ▸ 🗂 Mở hộp chỉnh sửa đầy đủ…* (Open full edit window) | Opens the **✏️ Chỉnh Sửa Tài Khoản** window. | One row at a time. |
+| *🏷 Đánh dấu loại TK ▸ Ultra / Pro / Thường/Free* (Mark account type) | Sets the account type by hand. | Later credit checks do not overwrite a hand-set type. |
+| *🏷 Đánh dấu loại TK ▸ ✖ Xoá dấu (để kiểm credit tự điền)* (Clear mark) | Removes the hand-set type. | |
+| *📁 Chuyển vào nhóm ▸ (group) / ＋ Nhóm mới… / ✖ Bỏ khỏi nhóm* (Move to group / New group / Remove from group) | Assigns a group, creates a new one, or removes the group. | Groups are used by the filter bar. |
+| *🔑 Đổi proxy…* / *🔑 Đổi proxy cho N tài khoản…* (Change proxy) | Sets the account's proxy. With several rows, paste one proxy per line in order. | Takes effect the next time the browser opens. To avoid assigning proxies one by one, use the [proxy pool](/en/tai-khoan/kho-proxy/). |
+| *🔄 Đổi user agent ▸* (Change user agent) | Pick a preset (Chrome · Windows 10/11, Chrome · macOS, Firefox · Windows 10/11, Edge · Windows 10/11, matching the versions installed), *⌨ Tự gõ…* (type your own) or *✖ Về mặc định của trình duyệt* (browser default). | Takes effect the next time the browser opens. If unsure, keep the default. |
+| *🔁 Chuyển trình duyệt ▸ 🦊 Sang Firefox (mang cookie theo)* / *🌐 Sang Chrome (mang cookie theo)* (Switch browser, keeping cookies) | Moves the account to the other browser and copies the sign-in session over. | Greyed out if the account already uses that browser or the target browser is not ready. When it finishes, the **Trình duyệt** column updates straight away, no refresh needed. |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* (Switch on / off) | Turns the Use switch on or off for the selected rows. | Saved immediately. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* (Clean browser ▸ Clear cache) | Deletes the profile's temporary data, **keeping** cookies and the session. | When a profile grows large. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá file cài đặt thừa · sắp có*, *🧩 Cài extension vào Firefox… · sắp có*, *🧩 Gỡ extension · sắp có* | Not available in this version; always greyed out. | Hover to read the manual workaround. |
+| *🗑 Xoá thư mục profile* (Delete profile folder) | Deletes only the profile folder (session, cache). The account stays in the table with its email, password, 2FA and proxy. | The next open creates a new profile; you must sign in again. Cannot be undone. |
+
+### 🤖 Thêm Tài Khoản Tự Động window
+
+| Field / button | What it does | Default · notes |
+| --- | --- | --- |
+| Hint box (blue) | Explains what the tool will do; changes with the chosen browser. | |
+| **🧭 Trình duyệt** (Browser) | 🦊 Firefox Portable or 🌐 Chrome. | Follows **Mặc định cho tài khoản mới** in Settings (Firefox Portable out of the box). |
+| **📧 Email** | The Google email. | Required. |
+| **🔑 Password** + <kbd>👁️</kbd> | The password. 👁️ shows or hides it (turns into 🔒 while shown). | Required. |
+| **🔐 Khoá 2FA** (2FA key) | The 2-step secret key. | Optional. Letters A–Z and digits 2–7 only, not the 6-digit code. |
+| **🌐 Proxy** + <kbd>?</kbd> | The account's proxy. ? opens the proxy format help. | Empty = direct connection. |
+| **OK** / **Cancel** | Save and start signing in / cancel. | A missing email shows *“Vui lòng nhập email!”*, a missing password *“Vui lòng nhập password!”*. |
+
+If the email already exists but uses the other browser, the tool does not add it and suggests *🔁 Chuyển trình duyệt* instead.
+
+### ➕ Thêm Tài Khoản Thủ Công window
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **🧭 Trình duyệt** (Browser) | The browser for the new profile. | |
+| **📧 Email** | The Google email. | Required. |
+| **🔑 Password** + <kbd>👁️</kbd> | A password to keep. | Optional. |
+| **🌐 Proxy** + <kbd>?</kbd> | The account's proxy. | Set it before opening so the first sign-in already uses the right proxy. |
+| **OK** / **Cancel** | Create the profile and open the browser / cancel. | |
+
+### Bulk add window
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **🧭 Trình duyệt cho cả mẻ** (Browser for the batch) | Every account in the batch uses this browser. | |
+| Paste box | Paste your list, one account per line. | Empty lines and lines starting with `#` are skipped. |
+| **Phân cách** (Separator) | **Tự nhận** (auto), **dấu "\|"**, **Tab**, **dấu ":"**. | Auto is fine in most cases. |
+| Line *“Nhận ra N dòng, M cột, phân cách bằng …”* (Detected N lines, M columns…) | Shows how the tool understood the data. | |
+| Preview table | The top row has a type drop-down per column: Email, Tài khoản / UID, Mật khẩu, Email khôi phục, 2FA, Cookie, Proxy, Token, Ghi chú, Bỏ qua cột này (skip column). Below are the first 5 lines. | Re-pick a wrong guess. Two columns of the same type turn the summary red and block adding. |
+| Summary line | **N dòng dùng được · M dòng bị bỏ qua** (N usable lines · M skipped). | |
+| Error box (yellow) | *“Mấy dòng này sẽ KHÔNG được thêm:”* (These lines will NOT be added) with line numbers and reasons. | E.g. missing email, duplicate email, bad proxy, bad 2FA key, unreadable cookie. |
+| <kbd>Proxy ghi thế nào?</kbd> (How to write a proxy?) | Proxy format help. | |
+| <kbd>Huỷ</kbd> / <kbd>Thêm N tài khoản</kbd> | Cancel / add the usable lines. | Disabled until at least one line is usable. |
+
+After adding, the tool reports how many accounts were added and signs in those with a password. If a captcha appears, the browser window comes to the front so you can tick *“I'm not a robot”*. For an OTP sent to the recovery email the tool waits 3 minutes. At the end, the **Đăng nhập sau khi thêm hàng loạt** (Sign-in after bulk add) window lists the accounts that still need you.
+
+### ✏️ Chỉnh Sửa Tài Khoản (Edit account) window
+
+Open it via right-click → *✏️ Sửa ▸ 🗂 Mở hộp chỉnh sửa đầy đủ…*, or the <kbd>✏️ Sửa</kbd> button in the Details window.
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **📧 Email**, **🔑 Mật khẩu**, **📨 Mail khôi phục**, **🔢 Khoá 2FA**, **🔐 Token**, **🌐 Proxy** | Edit each field. Each has a <kbd>📋</kbd> copy button. | Password and 2FA key are shown **in plain text**. |
+| <kbd>📋 Chép mail \| pass \| 2fa</kbd> | Copies `email\|password\|2FA key` at once. | The button reads **✓ Đã chép** (Copied) for 2 seconds. |
+| Red warning line | This computer cannot open the saved password / 2FA key; both boxes are locked so the old values are not wiped. | Happens when data was copied from another computer. |
+| **OK** / **Cancel** | Save / cancel. | A bad proxy or 2FA key keeps the window open with a warning. |
+
+### 👤 Chi tiết tài khoản (Account details) window
+
+Open it by **double-clicking** a row. The window does not block the tool.
+
+| Area / button | What it does | Notes |
+| --- | --- | --- |
+| Header | Email, account type, **Bật/Tắt** (On/Off), status, running or closed. | |
+| <kbd>◀</kbd> <kbd>▶</kbd> and **dòng a / b** (row a / b) | Show the row above / below in the table. | Only moves through rows currently visible (filter applied). |
+| **CHÉP NHANH — ĐỂ ĐĂNG NHẬP TAY** (Quick copy for manual sign-in) | <kbd>📋 email \| mật khẩu \| 2fa</kbd> (copies `email\|password\|current 6-digit code`), <kbd>Chỉ email</kbd>, <kbd>Chỉ mật khẩu</kbd>, <kbd>Mail khôi phục</kbd>. | The button turns into **✓ Đã chép** after copying. |
+| **MÃ 2FA — TÍNH NGAY TẠI ĐÂY** (2FA code computed here) | The 6-digit code, a 📋 button, seconds left and a time bar. | The code changes every 30 seconds. Under 5 seconds it turns red: wait for the next code before copying. |
+| **TOÀN BỘ THÔNG TIN** (All information) | Email, Mật khẩu, Mail khôi phục, Khoá bí mật 2FA, Loại TK, Nhóm, Trình duyệt, Proxy, User agent, Project ID, Credits, Trạng thái, Ghi chú, Thư mục profile, Cookie, Quét lần cuối, Thêm lúc. Each line has a 📋 button. | Password and 2FA key have a 👁 / 🔒 toggle, default following **Hiện mật khẩu trong bảng**. The Cookie line's 📋 copies the whole cookie set as JSON. |
+| <kbd>▶ Mở profile</kbd> | Opens the account's browser. | Greyed out while the profile is running. |
+| <kbd>👤 Đăng nhập thủ công</kbd> | Same as the right-click item. | When Google asks for verification and automatic sign-in is stuck. |
+| <kbd>✏️ Sửa</kbd> | Opens the Edit account window. | |
+| <kbd>Đóng</kbd> (Close) | Closes the window. | |
+
+<Aside type="caution">
+The Details and Edit windows can show the password and 2FA key. Do not open them while sharing your screen or recording.
+</Aside>
+
+### Copy tuỳ chọn trường (Custom copy) window
+
+| Field / button | What it does | Default |
+| --- | --- | --- |
+| Field list | Tick the fields to copy: Email, Mật khẩu, Khoá 2FA (chuỗi bí mật), Mã 2FA 6 số (đang hiện), Mail khôi phục, Proxy, User agent, Trình duyệt, Loại TK, Credits, Nhóm, Ghi chú, Đường dẫn profile, Cookie (JSON). Drag to reorder. | Email, Mật khẩu, Khoá 2FA. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Move the selected field up or down. | |
+| **Dấu phân cách** (Separator) | `\|`, `:`, `;`, `,`, Tab (for Excel), space, or **Tự gõ…** (custom). | `\|` |
+| **Xem trước (tài khoản đầu tiên)** (Preview, first account) | The line that will be copied for the first account. | |
+| <kbd>Chép N tài khoản</kbd> / <kbd>Huỷ</kbd> | Copy one line per account / cancel. | Your choice is remembered. |
+
+### ⚙️ Cài đặt tab Tài khoản (Accounts tab settings) window
+
+Everything in this window **is remembered** between sessions. <kbd>Lưu</kbd> (Save) writes it, <kbd>Huỷ</kbd> (Cancel) changes nothing.
+
+| Item | What it does | Default |
+| --- | --- | --- |
+| **🌐 Chrome** + <kbd>Chọn…</kbd> (Browse) | Path to `chrome.exe`. | Empty |
+| ☑ **Dùng Chrome có sẵn trên máy (mặc định)** (Use installed Chrome) | On: the tool finds the installed Chrome. Off: it uses the file you picked. | On |
+| **🦊 Firefox Portable** + <kbd>Chọn…</kbd> | Path to `FirefoxPortable.exe`. | Empty |
+| ☑ **Dùng bản đi kèm tool (mặc định)** (Use the bundled copy) | On: uses the Firefox Portable in the tool folder. | On |
+| Firefox check line | **⏳ Đang kiểm tra Firefox trên máy…** then **✅ Dùng được Firefox: …** or **⚠️** with the reason and fix. | |
+| **Mặc định cho tài khoản mới** (Default for new accounts) | 🦊 Firefox Portable or 🌐 Chrome, preselected in the add windows. | 🦊 Firefox Portable. Existing accounts keep their browser. |
+| **Số trình duyệt mở cùng lúc** (Browsers open at once) | Maximum windows opened in one go when opening or signing in many accounts. | 5 windows (1–20). Keep it low on weak computers: each Firefox window uses a few hundred MB of memory. |
+| ☑ **Hiện mật khẩu trong bảng** (Show passwords in the table) | Off: the Password column always shows `••••••••`. | On |
+| **Cột hiển thị** (Visible columns) | Tick to show a column. **✓ (ô tích)**, **Email**, **Dùng**, **Trạng thái** are locked on. Columns with a yellow background are hidden by default. | First 13 columns shown, last 8 hidden. |
+
+### Quét thư mục hồ sơ (Profile folder scan) window
+
+Opened by <kbd>🔎 Quét Thư Mục</kbd>. If disk and list match, the tool only says *“Kho tài khoản và thư mục hồ sơ trên đĩa khớp nhau.”* (Accounts and profile folders match.)
+
+| Area / button | What it does | Notes |
+| --- | --- | --- |
+| **Đã quét: …** (Scanned) | The profile folder that was scanned. | |
+| **📁 Thư mục có trên đĩa mà chưa có tài khoản (N)** (Folders on disk without an account) | Profiles not in the table yet. Ticked lines are added as accounts. | All ticked by default. |
+| **⚠ Tài khoản không còn thư mục hồ sơ (N) — chỉ ĐÁNH DẤU** (Accounts missing their folder — mark only) | Accounts in the table whose folder is gone. Ticked lines get **⚠ Thiếu thư mục hồ sơ** in the Note column. | The tool **never deletes** records (an unconnected network drive or USB looks exactly like a missing folder). |
+| **✅ N tài khoản đã tìm lại được thư mục** (N accounts found their folder again) | Their “missing folder” mark is removed. | |
+| <kbd>Tích hết</kbd> / <kbd>Bỏ tích hết</kbd> (Tick all / Untick all) | Ticks or unticks both lists. | |
+| <kbd>Huỷ</kbd> / <kbd>Áp dụng</kbd> (Cancel / Apply) | Write nothing / apply the ticked lines. | |
+
+### 📁 Profiles Đã Lưu (Saved profiles) window
+
+| Area / button | What it does | Notes |
+| --- | --- | --- |
+| **📋 Danh Sách Profiles — 🦊 Firefox: a · 🌐 Chrome: b** | Number of profiles of each type. | |
+| **Hiện** (Show) | **Cả hai trình duyệt** (both), **🦊 Chỉ Firefox Portable**, **🌐 Chỉ Chrome**. | |
+| List | Each profile: name, browser, creation date, path. Notes *· chưa gắn tài khoản nào trong bảng* (not linked to any account) or *· tài khoản đang dùng …* (account now uses …) after a browser switch. | Firefox accounts never opened show *chưa mở lần nào*. |
+| Red warning line | The Firefox Portable installer was unpacked into the profile folder by mistake. | Move that folder out, then pick it again in Settings. |
+| <kbd>🦊 Mở Firefox</kbd> / <kbd>🌐 Mở Chrome</kbd> | Opens the selected profile. The label follows the profile type. | A Firefox profile must belong to a Firefox account in the table. |
+| <kbd>🍪 Lưu phiên đăng nhập</kbd> / <kbd>🔐 Lấy Token</kbd> | Firefox: reads the session from the profile and saves it to the account. Chrome: opens the profile to get the session. | |
+| <kbd>🗑️ Xóa Profile</kbd> | **Completely** deletes the selected profile; if it belongs to an account, the account record is deleted too. | Asks first. Cannot be undone. |
+| <kbd>❌ Đóng</kbd> | Closes the window. | |
+
+## Common errors
+
+| The tool says | What to do |
 | --- | --- |
-| <kbd>▶ Mở Đã Chọn</kbd> / <kbd>■ Đóng Đã Chọn</kbd> (Open Selected / Close Selected) | Opens or closes the browsers of the ticked accounts. |
-| <kbd>🚫 Đóng Trình Duyệt</kbd> (Close Browsers) | Closes every browser the tool opened. Does not touch your personal Chrome. |
-| <kbd>🗑️ Xoá Đã Chọn</kbd> (Delete Selected) | **Completely** deletes the accounts and their profile folders. This cannot be undone. |
-| <kbd>🔎 Quét Thư Mục</kbd> (Scan Folders) | Compares the profile folders on disk with the list. Adds back missing profiles and marks accounts whose profile is gone (without deleting them). |
-| <kbd>📁 Profiles Đã Lưu</kbd> (Saved Profiles) | View, open or delete individual browser profiles. |
-
-## Right-click menu
-
-Right-click an account to:
-
-- **Sign in again**: *🔄 Reload cookie (Flow + Gemini)*, *🔐 Đăng nhập tự động* (Automatic sign-in), *👤 Đăng nhập thủ công* (Manual sign-in).
-- **Kiểm tra ▸** (Check ▸): alive/dead, credits, account type, signed-in session, proxy.
-- **Copy ▸**: email, password, the 6-digit 2FA code currently shown, proxy…
-- **Cookie**: *📤 Xuất cookie ra tệp…* (Export cookies to file…), *📥 Nhập cookie từ tệp…* (Import cookies from file…).
-- **Organize**: *🏷 Đánh dấu loại TK* (Mark account type: Ultra/Pro/Thường/Free, where Thường means Regular), *📁 Chuyển vào nhóm* (Move to group).
-- **🔁 Chuyển trình duyệt** (Switch browser): switches between Firefox and Chrome, taking the cookies along.
-- **🔌 Bật dùng / ⛔ Tắt** (Enable / Disable) the account.
-
-Double-click a row to open **Chi tiết tài khoản** (Account details): quickly copy the email and password, and see the 2FA code that changes every 30 seconds.
-
-## Tab settings
-
-Click <kbd>⚙️ Cài đặt</kbd> (Settings) in the filter bar:
-
-| Item | Default |
-| --- | --- |
-| 🌐 Chrome | Uses the Chrome already installed on your computer |
-| 🦊 Firefox Portable | Uses the copy bundled with the tool |
-| Mặc định cho tài khoản mới (Default for new accounts) | Firefox Portable |
-| Số trình duyệt mở cùng lúc (Browsers open at the same time) | 5 (1–20) |
-| Hiện mật khẩu trong bảng (Show passwords in the table) | On |
-| Cột hiển thị (Visible columns) | Turn on hidden columns such as Cookie, 2FA, Mail khôi phục (Recovery email)… |
-
-The filter bar above the table lets you search by email, group or note. Paste several emails, one per line, to filter many accounts at once.
+| *“Chưa tích dòng nào — kiểm tra credit cả N tài khoản?”* (Nothing ticked — check credits for all N?) | Click **No**, tick the rows you want, click again. Click **Yes** to do the whole table. |
+| *“Chưa tích dòng nào. … Nút này cố ý không nhận dòng bôi đen — xoá là không hoàn tác được.”* (Nothing ticked… deleting cannot be undone) | Tick ✓ on the rows to delete and click again. |
+| *“… đã có trong bảng và đang chạy Firefox Portable/Chrome.”* (Already in the table using …) | The account exists. To change browser, right-click → *🔁 Chuyển trình duyệt*. |
+| *“Tài khoản này chưa lưu mật khẩu nên tool không tự đăng nhập được…”* (No saved password) | Enter it via *✏️ Sửa ▸ Mật khẩu…*, or use *👤 Đăng nhập thủ công*. |
+| *“Đang có một lượt kiểm credit chạy — đợi nó xong rồi bấm lại.”* (A credit check is already running) | Wait for it to finish. |
+| *“… đang bận (…). Đợi xong rồi bấm lại — tool đã nhận lệnh trước đó.”* (… is busy) in the Log | That row has a job running. Do not click again. |
+| *“Không mở được mật khẩu đã lưu — dữ liệu này được khoá theo máy…”* (Cannot open the saved password) | Click **Sửa** and enter the password again on this computer. |
+| Log of the running tab: *“😴 … "bất thường" … — CẢ tài khoản nghỉ … phút …”* (the whole account rests … minutes) | Google is throttling that account. The tool rests it and tests again; nothing to do. If it happens often, lower **Luồng** (threads), add accounts, or turn on the [proxy pool](/en/tai-khoan/kho-proxy/). |

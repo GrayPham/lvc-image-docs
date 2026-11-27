@@ -8,9 +8,9 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Tài khoản Google dùng cho các model **Banana 2, Banana Pro, Banana Lite, ImageGen4** và cho AI **Gemini** viết kịch bản. Vào **👤 Tài Khoản → 🎬 Google Flow**.
+Tài khoản Google dùng cho các model **Banana 2.1, Banana Pro, Banana Lite, ImageGen4** và cho AI **Gemini** viết kịch bản. Vào **👤 Tài Khoản → 🎬 Google Flow**.
 
-Mỗi tài khoản chạy trong trình duyệt riêng: **🦊 Firefox Portable** (đi kèm tool, mặc định) hoặc **🌐 Chrome** cài trên máy.
+Mỗi tài khoản chạy trong trình duyệt riêng, với hồ sơ (profile) riêng: **🦊 Firefox Portable** (đi kèm tool, mặc định cho tài khoản mới) hoặc **🌐 Chrome** cài trên máy.
 
 ## Thêm tài khoản
 
@@ -24,14 +24,14 @@ Tool tự đăng nhập bằng email, mật khẩu và tự điền mã 2FA.
 <Steps>
 
 1. Bấm <kbd>🤖 Thêm Tài Khoản Tự Động</kbd>.
-2. Chọn **Trình duyệt** (Firefox Portable hoặc Chrome).
-3. Điền **Email**, **Password**. Nếu tài khoản bật xác minh 2 bước, dán **Khoá 2FA**.
-4. Điền **Proxy** nếu có, rồi bấm **OK**.
-5. Nếu Google đòi xác minh thêm (quét QR, bấm “Có” trên điện thoại…), cửa sổ trình duyệt sẽ **chờ bạn làm tay**. Làm xong, tool tự lưu.
+2. Chọn **🧭 Trình duyệt** (🦊 Firefox Portable hoặc 🌐 Chrome).
+3. Điền **📧 Email**, **🔑 Password**. Nếu tài khoản bật xác minh 2 bước, dán **🔐 Khoá 2FA**.
+4. Điền **🌐 Proxy** nếu có, rồi bấm **OK**.
+5. Nếu Google đòi xác minh thêm (captcha, quét QR, bấm “Có” trên điện thoại…), cửa sổ Firefox **chờ bạn làm tay** ngay trên đó (tối đa 10 phút). Làm xong, tool tự đi tiếp và tự lưu.
 
 </Steps>
 
-Đăng nhập xong, tool tự kiểm credit của tài khoản đó.
+Đăng nhập xong, tool tự lấy cookie Flow + Gemini rồi tự kiểm credit của tài khoản đó.
 
 <Aside type="caution" title="Khoá 2FA không phải mã 6 số">
 Ô **Khoá 2FA** cần chuỗi bí mật Google đưa lúc bạn bật xác minh 2 bước (chỉ gồm chữ A–Z và số 2–7, dạng `ABCD EFGH IJKL MNOP`). Không dán mã 6 số đang hiện trên điện thoại.
@@ -47,13 +47,14 @@ Dùng khi bạn muốn tự đăng nhập trên cửa sổ trình duyệt.
 <Steps>
 
 1. Bấm <kbd>➕ Thêm Tài Khoản Thủ Công</kbd>.
-2. Chọn trình duyệt, điền Email (mật khẩu không bắt buộc), Proxy nếu có.
-3. Tool mở trang đăng nhập Google. Bạn đăng nhập như bình thường.
-4. Đăng nhập xong, **đóng cửa sổ trình duyệt**. Tool tự lưu phiên.
+2. Chọn trình duyệt, điền Email (mật khẩu không bắt buộc, điền để lưu lại), Proxy nếu có. Bấm **OK**.
+3. Tool mở trang đăng nhập Google trong hồ sơ mới. Bạn đăng nhập như bình thường.
+4. Đăng nhập xong, **đóng cửa sổ trình duyệt**.
 
 </Steps>
 
-Nếu dùng Chrome: đăng nhập xong, chuột phải dòng tài khoản → *🔄 Reload cookie* để tool lấy phiên.
+- **Firefox Portable**: đóng cửa sổ là tool tự lưu phiên, rồi tự lấy cookie Flow + Gemini và kiểm credit. Tool chờ tối đa 15 phút.
+- **Chrome**: đóng cửa sổ xong, chuột phải dòng tài khoản → *🔄 Reload cookie (Flow + Gemini)* để tool lấy phiên.
 
 </TabItem>
 <TabItem label="📋 Hàng loạt">
@@ -63,9 +64,9 @@ Nếu dùng Chrome: đăng nhập xong, chuột phải dòng tài khoản → *�
 <Steps>
 
 1. Bấm <kbd>📋 Thêm Hàng Loạt</kbd>.
-2. Chọn **Trình duyệt cho cả mẻ**.
+2. Chọn **🧭 Trình duyệt cho cả mẻ**.
 3. Dán danh sách, **mỗi dòng một tài khoản**. Chỉ email là bắt buộc. Các cột cách nhau bằng `|`, Tab (chép từ Excel) hoặc `:`, thứ tự tuỳ ý.
-4. Xem bảng xem trước. Nếu tool đoán sai loại cột, chọn lại loại ở đầu cột.
+4. Xem bảng xem trước. Nếu tool đoán sai loại cột, chọn lại loại ở ô đầu cột.
 5. Bấm <kbd>Thêm N tài khoản</kbd>.
 
 </Steps>
@@ -73,74 +74,306 @@ Nếu dùng Chrome: đăng nhập xong, chuột phải dòng tài khoản → *�
 Ví dụ một dòng:
 
 ```text
-ten@gmail.com|matkhau|khoiphuc@gmail.com|ABCD EFGH IJKL MNOP|1.2.3.4:8080
+ten.demo@gmail.com|matkhau|khoiphuc.demo@gmail.com|ABCD EFGH IJKL MNOP|1.2.3.4:8080
 ```
 
-Dòng trống hoặc bắt đầu bằng `#` bị bỏ qua. Lỗi của từng dòng hiện ngay trong hộp, kèm số dòng. Tool tự đăng nhập các tài khoản có mật khẩu.
+Dòng trống hoặc bắt đầu bằng `#` bị bỏ qua. Dòng lỗi hiện ngay trong hộp, kèm số dòng và lý do. Thêm xong, tool tự đăng nhập lần lượt các tài khoản **có mật khẩu**, rồi báo tài khoản nào cần bạn làm tiếp.
 
 </TabItem>
 </Tabs>
 
-<Aside type="tip" title="Mật khẩu được mã hoá">
-Mật khẩu và khoá 2FA được mã hoá trên máy bạn. Khi chuyển tool sang máy khác, phải đăng nhập lại các tài khoản.
-</Aside>
-
 ## Kiểm tra credit
 
-Tích các tài khoản rồi bấm <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. Tool kiểm tối đa 3 tài khoản cùng lúc.
+Tích các tài khoản rồi bấm <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. Tool kiểm tối đa **3 tài khoản cùng lúc**.
 
-- Hết credit: tài khoản tự **tắt**, ghi chú *Hết credit*.
-- Hết phiên đăng nhập: tool thử lấy lại phiên một lần. Không được thì tài khoản tự **tắt**, ghi chú *Hết phiên*.
+- Tool hỏi credit bằng cookie đang lưu. Không được thì tool tự mở hồ sơ (ẩn) lấy cookie mới rồi hỏi lại một lần.
+- **Hết credit**: tài khoản tự **tắt**, cột Trạng thái ghi **⛔ Hết credit · đã tắt**.
+- **Hết phiên** (đã lấy lại cookie mà vẫn hỏng): tài khoản tự **tắt**, ghi **⛔ Hết phiên · đã tắt**.
+- Hồ sơ chưa đăng nhập Google: ghi **🔒 Cần đăng nhập**.
+- Lỗi mạng một lượt: tool **không** tắt tài khoản.
 
-## Ý nghĩa cột Trạng thái
+Xử lý xong thì nhớ **bật lại** công tắc **Dùng**.
+
+## Khi Google báo “hoạt động bất thường”
+
+Chạy nhiều ảnh liên tục, Google có thể trả mã `PUBLIC_ERROR_UNUSUAL_ACTIVITY` (hoạt động bất thường) cho một IP hoặc một tài khoản. Từ bản 1.1.65 tool tự xử lý, bạn không phải dừng mẻ:
+
+- Lần đầu: có bật **Kho proxy** thì tool đổi sang IP khác rồi gửi lại ngay; không bật thì chuyển ảnh sang tài khoản khác.
+- Vẫn bị: **cả tài khoản nghỉ** 2 phút, bị lại thì 5 phút, rồi 10 phút. Ảnh đang chờ của nó chuyển sang tài khoản khác đang rảnh.
+- Hết giờ nghỉ: tool gửi thử 1 ảnh. Ra ảnh thì tài khoản chạy lại đủ luồng.
+
+Trạng thái nghỉ chỉ hiện trong **Nhật ký** của tab đang chạy (dòng có 😴), không hiện ở cột **Trạng thái** của bảng này và không tắt công tắc **Dùng**. Chi tiết và cách cho mỗi tài khoản một IP: xem [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/).
+
+## Giải thích từng nút
+
+### Hàng ⚡ Thực Tác Nhanh
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **🔌 Tài khoản đang dùng — a / b** (bên phải dải tiêu đề) | Số tài khoản đang bật ở cột **Dùng** trên tổng số tài khoản. | Không phải số dòng đang tích. |
+| <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> | Mở hộp nhập email, mật khẩu, khoá 2FA, proxy. Tool tự đăng nhập. | Cách khuyên dùng khi có mật khẩu (và khoá 2FA). |
+| <kbd>➕ Thêm Tài Khoản Thủ Công</kbd> | Tạo hồ sơ mới, mở trang đăng nhập Google để bạn tự đăng nhập. | Khi không muốn đưa mật khẩu cho tool, hoặc tài khoản hay bị hỏi xác minh. |
+| <kbd>📋 Thêm Hàng Loạt</kbd> | Mở hộp dán nhiều tài khoản, mỗi dòng một tài khoản. | Khi có danh sách dài. Tool tự nhận cột nào là gì. |
+| <kbd>🔎 Quét Thư Mục</kbd> | So thư mục hồ sơ trên đĩa với danh sách tài khoản. | Sau khi chép thư mục hồ sơ từ máy khác, hoặc khi nghi bảng thiếu tài khoản. Không xoá bản ghi nào. |
+| <kbd>📁 Profiles Đã Lưu</kbd> | Liệt kê mọi hồ sơ Chrome và Firefox trên máy, mở hoặc xoá từng hồ sơ. | Khi cần tìm một hồ sơ cụ thể hoặc dọn hồ sơ thừa. |
+
+Mọi nút bấm vào là đổi chữ thành ⏳ và khoá lại một lúc, để bạn biết tool đã nhận lệnh. Không bấm lại liên tục.
+
+### Hàng ⚙️ Quản Lý
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> | Kiểm credit các dòng đã chọn, 3 tài khoản cùng lúc. Trong lúc chạy nút ghi **⏳ Đang kiểm tra...**. | Trước mỗi mẻ tạo ảnh lớn. Tài khoản hết credit hoặc hết phiên tự tắt. |
+| <kbd>🗑️ Xoá Đã Chọn</kbd> | Xoá **sạch** các dòng đã tích: email, mật khẩu, 2FA, proxy, cookie và cả thư mục hồ sơ Chrome/Firefox. | Hỏi xác nhận, mặc định **No**. Chưa tích dòng nào thì tool từ chối. **Không hoàn tác được.** |
+| <kbd>▶ Mở Đã Chọn</kbd> | Mở trình duyệt cho các dòng đã chọn. | Số cửa sổ mở cùng lúc theo **Số trình duyệt mở cùng lúc** trong Cài đặt; dòng dư xếp hàng chờ. |
+| <kbd>■ Đóng Đã Chọn</kbd> | Đóng trình duyệt của các dòng đã chọn. | Không đụng cửa sổ của tài khoản khác. |
+| <kbd>🚫 Đóng Trình Duyệt</kbd> | Đóng **mọi** trình duyệt do tool bật, kể cả cửa sổ lấy mã xác minh (cửa sổ Google Flow). | Hỏi xác nhận trước. Chrome cá nhân của bạn không bị ảnh hưởng. |
+
+### Thanh lọc
+
+| Ô / nút | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| Ô **🔍 Tìm theo email / nhóm / ghi chú** | Lọc theo chữ có trong email, nhóm hoặc ghi chú. Dán nhiều dòng (mỗi dòng một email) để lọc đúng các email đó. | Có nút ✕ để xoá nhanh. |
+| **Tất cả nhóm** | Lọc theo nhóm. Có mục **(chưa có nhóm)**. | Danh sách nhóm lấy từ dữ liệu thật. |
+| **Tất cả trạng thái** | Lọc theo trạng thái: ✅ Hoạt động tốt, ⚠️ Token hết hạn, 🚫 Bị giới hạn, ❌ Lỗi, 🌐 Proxy lỗi, 📱 Cần quét QR, 🔒 Cần đăng nhập… | Chỉ hiện các trạng thái đang có trong bảng. |
+| **Tất cả loại TK** | Lọc theo gói: Ultra, Pro, Free… | Chỉ hiện loại đang có. |
+| **Cả hai trình duyệt** | Chọn **🌐 Chỉ Chrome** hoặc **🦊 Chỉ Firefox Portable**. | |
+| **Đang dùng & đã tắt** | Chọn **🔌 Chỉ tài khoản đang dùng** hoặc **⛔ Chỉ tài khoản đã tắt**. | Lọc theo công tắc Dùng, không theo ô tích. |
+| **Hiện a / b — đang lọc** | Cho biết bộ lọc đang giấu bớt dòng. | Chỉ hiện khi có lọc. |
+| <kbd>⚙️ Cài đặt</kbd> | Mở hộp **⚙️ Cài đặt tab Tài khoản** (xem bên dưới). | |
+
+### Bảng tài khoản
+
+Thứ tự cột từ trái sang phải. Cột có dấu * mặc định ẩn, bật trong <kbd>⚙️ Cài đặt</kbd> → **Cột hiển thị**.
+
+| Cột | Ý nghĩa | Lưu ý |
+| --- | --- | --- |
+| **✓** | Ô tích chọn dòng. | Không tắt được. |
+| **#** | Số thứ tự. | |
+| **Email** | Email tài khoản, chữ đậm. | Không tắt được. |
+| **Hành động** | Ba nút ▶/■, 🔄, 🔍 (xem bên dưới). | |
+| **Dùng** | Công tắc **● Bật** / **● Tắt**. Bấm là lưu ngay. | Không tắt được. |
+| **Loại TK** | Gói của tài khoản: Ultra (tím), Pro (xanh), Free / Thường/Free (xám). | Tự điền khi kiểm credit, hoặc đặt tay ở menu chuột phải. |
+| **Nhóm** | Nhóm bạn gán cho tài khoản. | |
+| **Trình duyệt** | **🦊 FF Portable** hoặc **🌐 Chrome**. | Đổi ngay sau khi *🔁 Chuyển trình duyệt* xong. Kho cookie YouTube chỉ lấy tự động được từ tài khoản 🦊 FF Portable. |
+| **Đang chạy** | **—** là trình duyệt đang đóng, **▶ đang chạy** là đang mở. Khi có việc: **⏳ …** (đang làm) hoặc **🕒 Chờ lượt: …** (đang chờ). | Tự làm mới mỗi 2 giây. |
+| **Credits** | Credit còn lại ở lần kiểm gần nhất. | **—** là chưa kiểm. |
+| **Proxy** | Proxy riêng của tài khoản, **—** là không có. | Nhấp đúp để sửa. Proxy riêng luôn được ưu tiên hơn [Kho proxy](/tai-khoan/kho-proxy/). |
+| **Trạng thái** | Tình trạng đăng nhập (bảng ý nghĩa ở dưới). | Rê chuột lên để đọc lý do. Không tắt được. |
+| **Ghi chú** | Ghi chú của bạn. Quét Thư Mục có thể thêm **⚠ Thiếu thư mục hồ sơ**. | |
+| **Cookie*** | Số cookie đang lưu. | |
+| **Mật khẩu*** | `••••••••`, hoặc mật khẩu thật nếu bật **Hiện mật khẩu trong bảng**. | |
+| **Mail khôi phục*** | Mail khôi phục đã lưu. | |
+| **2FA*** | **✓ có** nếu đã lưu khoá 2FA. Bảng không bao giờ hiện khoá. | |
+| **Project ID*** | Mã dự án Flow. | |
+| **User agent*** | User agent riêng, nếu có đặt. | |
+| **Thêm lúc*** | Thời điểm thêm tài khoản. | |
+| **Quét lần cuối*** | Lần cuối tool lưu cookie. | |
+
+**Màu nền dòng**: vàng nhạt là dòng đang có việc chạy, xanh nhạt là trình duyệt đang mở, xám là tài khoản đã tắt.
+
+### Cột Hành động
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>▶</kbd> (xanh) | Mở trình duyệt với hồ sơ của tài khoản. | Dùng để đăng nhập tay, xác minh, xem tài khoản. |
+| <kbd>■</kbd> (đỏ) | Dừng trình duyệt của tài khoản này. | Nút tự đổi ▶ ↔ ■ theo cột **Đang chạy**. |
+| <kbd>🔄</kbd> | Nạp lại cookie mới từ hồ sơ (Flow + Gemini), rồi **tự kiểm credit** trong cùng một lượt. | Dùng khi Trạng thái báo hết hạn, hoặc sau khi bạn tự đăng nhập lại. |
+| <kbd>🔍</kbd> | Kiểm tra credit còn lại của riêng dòng này. | Kết quả ghi vào cột Credits và Trạng thái. |
+
+### Ý nghĩa cột Trạng thái
 
 | Trạng thái | Nghĩa và cách xử lý |
 | --- | --- |
 | ✅ Hoạt động | Dùng được. |
-| ⚠️ Hết hạn | Phiên hết hạn. Chuột phải → *🔄 Reload cookie*. |
-| 🔒 Cần đăng nhập | Chuột phải → *🔐 Đăng nhập tự động* hoặc *👤 Đăng nhập thủ công*. |
-| 📱 Cần quét QR · ✋ Cần xác minh | Mở trình duyệt (<kbd>▶</kbd>) và làm theo yêu cầu của Google. |
-| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA | Sửa ở hộp chỉnh sửa (chuột phải → *✏️ Sửa*). |
+| ⚠️ Hết hạn | Phiên hết hạn. Bấm <kbd>🔄</kbd> hoặc chuột phải → *🔄 Reload cookie (Flow + Gemini)*. |
+| 🔒 Cần đăng nhập | Hồ sơ chưa đăng nhập Google. Chuột phải → *🔐 Đăng nhập tự động (mail\|pass\|2fa)* hoặc *👤 Đăng nhập thủ công*. |
+| 📱 Cần quét QR · ✋ Cần xác minh | Bấm <kbd>▶</kbd> mở hồ sơ và làm theo yêu cầu của Google, đóng cửa sổ rồi bấm <kbd>🔄</kbd>. |
+| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA | Sửa ở chuột phải → *✏️ Sửa ▸*. |
 | 📧 Cần OTP | Google gửi mã về mail khôi phục. |
 | ⛔ Google tạm chặn · 🚫 Giới hạn | Cho tài khoản nghỉ, dùng tài khoản khác. |
-| 🌐 Proxy lỗi | Đổi proxy. |
-| ❓ Chưa kiểm | Bấm <kbd>🔍</kbd> để kiểm tra. |
+| 🌐 Proxy lỗi | Đổi proxy, rồi *🔍 Kiểm tra ▸ Proxy* lại. |
+| ❌ Lỗi | Việc vừa chạy bị lỗi. Rê chuột lên ô để đọc lý do. |
+| ❓ Chưa kiểm · ❓ Chưa kiểm được | Chưa có kết luận. Bấm <kbd>🔍</kbd>. |
+| ❓ Chưa tạo profile | Tài khoản chưa có thư mục hồ sơ. Chuột phải → *🧩 Tạo profile* trước khi mở trình duyệt. |
+| ⛔ Hết credit · đã tắt · ⛔ Hết phiên · đã tắt | Tool đã tự tắt tài khoản. Xử lý xong thì bật lại công tắc **Dùng**. |
 
-## Các nút quản lý
+### Thanh trạng thái dưới bảng
 
-| Nút | Làm gì |
+Dải xanh ghi: **📊 Tổng** · **🔌 Đang dùng a / b** · **✅ Đã đăng nhập** (số tài khoản có cookie) · **▶ Đang chạy a / b luồng** (b là **Số trình duyệt mở cùng lúc**) · **💰 Credits** (tổng credit) · **📁 Profiles** (số tài khoản đã có thư mục hồ sơ) · **🦊 Firefox · 🌐 Chrome**. Bên phải ghi *⟳ cột "Đang chạy" tự làm mới 2 giây/lần*.
+
+### Menu chuột phải
+
+Các mục theo đúng thứ tự trong menu.
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *▶ Mở profile* / *■ Dừng profile* | Mở hoặc dừng trình duyệt. | Chọn nhiều dòng lẫn đang mở và đang đóng thì hiện cả hai mục, mỗi mục làm đúng nhóm của nó. |
+| *🔄 Reload cookie (Flow + Gemini)* | Mở hồ sơ lấy cookie mới của Flow và Gemini, gộp vào tài khoản. | Cần hồ sơ đã đăng nhập. |
+| *🧩 Tạo profile* | Tạo thư mục hồ sơ rỗng cho tài khoản. | Cho dòng báo **❓ Chưa tạo profile**. |
+| *🗑 Xoá acc (N tài khoản đã tích)* | Xoá sạch tài khoản đã tích và thư mục hồ sơ. | Chỉ nhận dòng **đã tích**; chưa tích thì mục mờ. Không hoàn tác được. |
+| *📂 Mở thư mục profile* | Mở thư mục hồ sơ bằng Explorer. | Một dòng mỗi lần. |
+| *🔍 Kiểm tra ▸ Sống/chết* | Mở hồ sơ ẩn, xem tài khoản còn dùng được hay bị khoá. | Hồ sơ hết phiên thì tool không kết luận, chỉ báo cần đăng nhập lại để biết chắc. |
+| *🔍 Kiểm tra ▸ Credit* | Như nút 🔍. | |
+| *🔍 Kiểm tra ▸ Loại tài khoản* | Hỏi Flow gói của tài khoản (Ultra / Pro / Free), ghi vào cột Loại TK. | Ghi đè cả loại bạn đã đặt tay. |
+| *🔍 Kiểm tra ▸ Phiên đăng nhập* | Xem hồ sơ còn vào thẳng được Flow không, hay bị hỏi đăng nhập lại. | |
+| *🔍 Kiểm tra ▸ Proxy* | Thử proxy, ghi IP ra ngoài vào Nhật ký. | Không mở trình duyệt. |
+| *📋 Copy ▸ Email / Mật khẩu / Mail khôi phục / Proxy / Đường dẫn profile* | Chép thứ đó ra bộ nhớ tạm, mỗi tài khoản một dòng. | Tài khoản chưa có thứ đó thì bỏ qua, báo ở Nhật ký. |
+| *📋 Copy ▸ Mã 2FA (6 số, đang hiện)* | Chép mã 6 số tính ngay lúc bấm từ khoá 2FA đã lưu. | Dán vào ô mã của Google trong khoảng 30 giây. |
+| *📋 Copy ▸ mail\|pass\|2fa* | Chép `email\|mật khẩu\|mã 6 số`. | Tiện khi đăng nhập tay. |
+| *📋 Copy ▸ ⚙️ Tuỳ chọn trường…* | Mở hộp **Copy tuỳ chọn trường** để chọn trường, thứ tự và dấu phân cách. | Tool nhớ lựa chọn cho lần sau. |
+| *👤 Đăng nhập thủ công* | Mở hồ sơ để bạn tự đăng nhập. Đóng cửa sổ là tool tự lưu phiên. | Một dòng mỗi lần. Chờ tối đa 15 phút. |
+| *🔐 Đăng nhập tự động (mail\|pass\|2fa)* | Tool tự đăng nhập bằng email, mật khẩu, khoá 2FA đã lưu. | Cần đã lưu mật khẩu. Gặp bước cần người thì cửa sổ chờ bạn làm tay. |
+| *🔄 Reload cookie Flow* | Chỉ lấy lại cookie Flow. | Gộp vào cookie đang có, không xoá cookie Gemini. |
+| *🔄 Tải lại cookie Gemini* | Chỉ lấy lại cookie Gemini. | Dùng khi Gemini viết kịch bản báo hết phiên. |
+| *📤 Xuất cookie ra tệp…* | Chọn thư mục, tool lưu mỗi tài khoản một tệp `.json`. | Tệp cookie là chìa khoá đăng nhập. Không gửi cho người lạ. |
+| *📥 Nhập cookie từ tệp…* | Nạp cookie từ tệp `.json` đã xuất trước đó. | Chọn nhiều dòng thì cùng một tệp nạp cho tất cả. |
+| *💰 Kiểm tra Credit* | Như nút <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. | |
+| *✏️ Sửa ▸ Email… / Mật khẩu… / Mail khôi phục… / Khoá xác minh 2 bước (2FA)… / Ghi chú…* | Hỏi giá trị mới rồi ghi cho các dòng đã chọn. | Chọn nhiều dòng là ghi **cùng một giá trị** cho tất cả. Mật khẩu và khoá 2FA gõ vào ô ẩn ký tự. |
+| *✏️ Sửa ▸ 🗂 Mở hộp chỉnh sửa đầy đủ…* | Mở hộp **✏️ Chỉnh Sửa Tài Khoản**. | Một dòng mỗi lần. |
+| *🏷 Đánh dấu loại TK ▸ Ultra / Pro / Thường/Free* | Đặt tay loại tài khoản. | Lần kiểm credit sau không ghi đè loại đặt tay. |
+| *🏷 Đánh dấu loại TK ▸ ✖ Xoá dấu (để kiểm credit tự điền)* | Bỏ loại đặt tay. | |
+| *📁 Chuyển vào nhóm ▸ (tên nhóm) / ＋ Nhóm mới… / ✖ Bỏ khỏi nhóm* | Gán, tạo nhóm mới hoặc bỏ nhóm. | Nhóm dùng để lọc ở thanh lọc. |
+| *🔑 Đổi proxy…* / *🔑 Đổi proxy cho N tài khoản…* | Đặt proxy riêng. Nhiều dòng thì dán mỗi dòng một proxy theo thứ tự. | Áp dụng từ lần mở trình duyệt sau. Không muốn gán tay từng tài khoản thì dùng [Kho proxy](/tai-khoan/kho-proxy/). |
+| *🔄 Đổi user agent ▸* | Chọn user agent có sẵn (Chrome · Windows 10/11, Chrome · macOS, Firefox · Windows 10/11, Edge · Windows 10/11, theo phiên bản trên máy), *⌨ Tự gõ…* hoặc *✖ Về mặc định của trình duyệt*. | Áp dụng từ lần mở sau. Không chắc thì để mặc định. |
+| *🔁 Chuyển trình duyệt ▸ 🦊 Sang Firefox (mang cookie theo)* / *🌐 Sang Chrome (mang cookie theo)* | Đổi tài khoản sang trình duyệt kia, chép phiên đăng nhập sang. | Mục mờ nếu tài khoản đã ở trình duyệt đó, hoặc trình duyệt đích chưa sẵn sàng. Chuyển xong, cột **Trình duyệt** đổi ngay, không phải bấm làm mới. |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* | Bật hoặc tắt công tắc Dùng cho các dòng đã chọn. | Lưu ngay. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* | Xoá dữ liệu tạm của hồ sơ, **giữ** cookie và phiên đăng nhập. | Khi hồ sơ phình to. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá file cài đặt thừa · sắp có*, *🧩 Cài extension vào Firefox… · sắp có*, *🧩 Gỡ extension · sắp có* | Chưa có trong bản này, luôn mờ. | Rê chuột để đọc cách làm tay thay thế. |
+| *🗑 Xoá thư mục profile* | Chỉ xoá thư mục hồ sơ (phiên, cache). Tài khoản vẫn ở lại trên bảng với email, mật khẩu, 2FA, proxy. | Mở lại là hồ sơ mới, phải đăng nhập lại. Không hoàn tác được. |
+
+### Hộp 🤖 Thêm Tài Khoản Tự Động
+
+| Ô / nút | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| Khung lời dặn (nền xanh) | Nói trước tool sẽ làm gì, đổi theo trình duyệt đang chọn. | |
+| **🧭 Trình duyệt** | 🦊 Firefox Portable hoặc 🌐 Chrome. | Theo **Mặc định cho tài khoản mới** trong Cài đặt (gốc là Firefox Portable). |
+| **📧 Email** | Email Google. | Bắt buộc. |
+| **🔑 Password** + <kbd>👁️</kbd> | Mật khẩu. Nút 👁️ hiện hoặc che chữ (đổi thành 🔒 khi đang hiện). | Bắt buộc. |
+| **🔐 Khoá 2FA** | Khoá bí mật 2 bước. | Tuỳ chọn. Chỉ chữ A–Z và số 2–7, không phải mã 6 số. |
+| **🌐 Proxy** + <kbd>?</kbd> | Proxy riêng. Nút ? mở hướng dẫn cách ghi proxy. | Để trống là đi thẳng. |
+| **OK** / **Cancel** | Lưu và bắt đầu đăng nhập / huỷ. | Thiếu email báo *“Vui lòng nhập email!”*, thiếu mật khẩu báo *“Vui lòng nhập password!”*. |
+
+Email đã có trong bảng nhưng đang chạy trình duyệt khác thì tool không thêm, mà nhắc dùng *🔁 Chuyển trình duyệt*.
+
+### Hộp ➕ Thêm Tài Khoản Thủ Công
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **🧭 Trình duyệt** | Chọn trình duyệt cho hồ sơ mới. | |
+| **📧 Email** | Email Google. | Bắt buộc. |
+| **🔑 Password** + <kbd>👁️</kbd> | Mật khẩu để lưu lại. | Tuỳ chọn. |
+| **🌐 Proxy** + <kbd>?</kbd> | Proxy riêng. | Ghi trước khi mở để lần đăng nhập đầu đã đi đúng proxy. |
+| **OK** / **Cancel** | Tạo hồ sơ và mở trình duyệt / huỷ. | |
+
+### Hộp Thêm hàng loạt tài khoản
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **🧭 Trình duyệt cho cả mẻ** | Mọi tài khoản trong mẻ dùng trình duyệt này. | |
+| Ô dán | Dán danh sách, mỗi dòng một tài khoản. | Dòng trống, dòng bắt đầu bằng `#` bị bỏ qua. |
+| **Phân cách** | **Tự nhận**, **dấu "\|"**, **Tab**, **dấu ":"**. | Để Tự nhận là đủ trong đa số trường hợp. |
+| Dòng *“Nhận ra N dòng, M cột, phân cách bằng …”* | Tool cho biết đã hiểu dữ liệu thế nào. | |
+| Bảng xem trước | Hàng đầu là ô chọn loại cột: Email, Tài khoản / UID, Mật khẩu, Email khôi phục, 2FA, Cookie, Proxy, Token, Ghi chú, Bỏ qua cột này. Bên dưới là 5 dòng đầu. | Đoán sai thì chọn lại. Hai cột cùng một loại thì tool báo đỏ và không cho thêm. |
+| Dòng tổng kết | **N dòng dùng được · M dòng bị bỏ qua**. | |
+| Khung lỗi (nền vàng) | *“Mấy dòng này sẽ KHÔNG được thêm:”* kèm số dòng và lý do. | Ví dụ: thiếu email, email trùng, proxy sai dạng, mã 2FA sai dạng, cookie không đọc được. |
+| <kbd>Proxy ghi thế nào?</kbd> | Hướng dẫn cách ghi proxy. | |
+| <kbd>Huỷ</kbd> / <kbd>Thêm N tài khoản</kbd> | Huỷ / thêm các dòng dùng được. | Nút mờ khi chưa có dòng nào dùng được. |
+
+Thêm xong, tool báo số tài khoản đã thêm và tự đăng nhập các tài khoản có mật khẩu. Gặp captcha thì cửa sổ trình duyệt hiện lên, bạn bấm giúp ô *“Tôi không phải là rô-bốt”*. Mã OTP gửi về mail khôi phục thì tool chờ 3 phút. Hết lượt, hộp **Đăng nhập sau khi thêm hàng loạt** liệt kê tài khoản cần bạn làm tiếp.
+
+### Hộp ✏️ Chỉnh Sửa Tài Khoản
+
+Mở bằng chuột phải → *✏️ Sửa ▸ 🗂 Mở hộp chỉnh sửa đầy đủ…*, hoặc nút <kbd>✏️ Sửa</kbd> trong hộp Chi tiết.
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **📧 Email**, **🔑 Mật khẩu**, **📨 Mail khôi phục**, **🔢 Khoá 2FA**, **🔐 Token**, **🌐 Proxy** | Sửa từng trường. Mỗi ô có nút <kbd>📋</kbd> để chép. | Mật khẩu và khoá 2FA **hiện rõ chữ**. |
+| <kbd>📋 Chép mail \| pass \| 2fa</kbd> | Chép `email\|mật khẩu\|khoá 2FA` một lần. | Nút đổi thành **✓ Đã chép** trong 2 giây. |
+| Dòng cảnh báo đỏ | Máy này không mở được mật khẩu / khoá 2FA đã lưu, hai ô bị khoá để không ghi đè mất giá trị cũ. | Gặp khi chép dữ liệu từ máy khác. |
+| **OK** / **Cancel** | Lưu / huỷ. | Proxy hoặc khoá 2FA sai dạng thì tool báo và giữ hộp mở. |
+
+### Hộp 👤 Chi tiết tài khoản
+
+Mở bằng **nhấp đúp** vào dòng. Hộp không khoá tool.
+
+| Vùng / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Đầu hộp | Email, loại TK, **Bật/Tắt**, trạng thái, đang chạy hay đã đóng. | |
+| <kbd>◀</kbd> <kbd>▶</kbd> và **dòng a / b** | Xem dòng phía trên / phía dưới trong bảng. | Chỉ đi qua các dòng đang hiện (theo bộ lọc). |
+| **CHÉP NHANH — ĐỂ ĐĂNG NHẬP TAY** | <kbd>📋 email \| mật khẩu \| 2fa</kbd> (chép `email\|mật khẩu\|mã 6 số đang hiện`), <kbd>Chỉ email</kbd>, <kbd>Chỉ mật khẩu</kbd>, <kbd>Mail khôi phục</kbd>. | Bấm xong nút đổi thành **✓ Đã chép**. |
+| **MÃ 2FA — TÍNH NGAY TẠI ĐÂY** | Mã 6 số, nút 📋, số giây còn lại và thanh thời gian. | Mã đổi mỗi 30 giây. Còn dưới 5 giây thì chữ chuyển đỏ: đợi mã mới rồi hãy chép. |
+| **TOÀN BỘ THÔNG TIN** | Email, Mật khẩu, Mail khôi phục, Khoá bí mật 2FA, Loại TK, Nhóm, Trình duyệt, Proxy, User agent, Project ID, Credits, Trạng thái, Ghi chú, Thư mục profile, Cookie, Quét lần cuối, Thêm lúc. Mỗi dòng có nút 📋. | Mật khẩu và khoá 2FA có nút 👁 / 🔒 để hiện hoặc che. Mặc định theo **Hiện mật khẩu trong bảng**. Nút 📋 dòng Cookie chép cả bộ cookie dạng JSON. |
+| <kbd>▶ Mở profile</kbd> | Mở trình duyệt của tài khoản. | Mờ khi hồ sơ đang chạy. |
+| <kbd>👤 Đăng nhập thủ công</kbd> | Như mục cùng tên ở menu chuột phải. | Khi Google hỏi xác minh và đường tự động bị tắc. |
+| <kbd>✏️ Sửa</kbd> | Mở hộp Chỉnh Sửa Tài Khoản. | |
+| <kbd>Đóng</kbd> | Đóng hộp. | |
+
+<Aside type="caution">
+Hộp Chi tiết và hộp Chỉnh Sửa có thể hiện mật khẩu, khoá 2FA. Không mở khi đang chia sẻ màn hình hoặc quay video.
+</Aside>
+
+### Hộp Copy tuỳ chọn trường
+
+| Ô / nút | Làm gì | Mặc định |
+| --- | --- | --- |
+| Danh sách trường | Tích trường cần chép: Email, Mật khẩu, Khoá 2FA (chuỗi bí mật), Mã 2FA 6 số (đang hiện), Mail khôi phục, Proxy, User agent, Trình duyệt, Loại TK, Credits, Nhóm, Ghi chú, Đường dẫn profile, Cookie (JSON). Kéo lên xuống để đổi thứ tự. | Email, Mật khẩu, Khoá 2FA. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Đổi thứ tự trường đang chọn. | |
+| **Dấu phân cách** | `\|` (gạch đứng), `:` (hai chấm), `;` (chấm phẩy), `,` (phẩy), Tab (dán vào Excel), Dấu cách, hoặc **Tự gõ…**. | `\|` |
+| **Xem trước (tài khoản đầu tiên)** | Dòng sẽ được chép của tài khoản đầu tiên. | |
+| <kbd>Chép N tài khoản</kbd> / <kbd>Huỷ</kbd> | Chép mỗi tài khoản một dòng / huỷ. | Tool nhớ lựa chọn cho lần sau. |
+
+### Hộp ⚙️ Cài đặt tab Tài khoản
+
+Mọi thứ trong hộp này **được nhớ** qua lần mở tool. Bấm <kbd>Lưu</kbd> mới ghi, <kbd>Huỷ</kbd> là không đổi gì.
+
+| Mục | Làm gì | Mặc định |
+| --- | --- | --- |
+| **🌐 Chrome** + <kbd>Chọn…</kbd> | Đường dẫn tệp `chrome.exe`. | Trống |
+| ☑ **Dùng Chrome có sẵn trên máy (mặc định)** | Bật: tool tự tìm Chrome đã cài. Tắt: dùng đúng tệp bạn chọn. | Bật |
+| **🦊 Firefox Portable** + <kbd>Chọn…</kbd> | Đường dẫn tệp `FirefoxPortable.exe`. | Trống |
+| ☑ **Dùng bản đi kèm tool (mặc định)** | Bật: dùng Firefox Portable trong thư mục tool. | Bật |
+| Dòng kiểm tra Firefox | **⏳ Đang kiểm tra Firefox trên máy…** rồi **✅ Dùng được Firefox: …** hoặc **⚠️** kèm lý do và cách sửa. | |
+| **Mặc định cho tài khoản mới** | 🦊 Firefox Portable hoặc 🌐 Chrome, chọn sẵn trong các hộp thêm tài khoản. | 🦊 Firefox Portable. Không đổi trình duyệt của tài khoản đang có. |
+| **Số trình duyệt mở cùng lúc** | Trần số cửa sổ mở một lượt khi mở hoặc đăng nhập nhiều tài khoản. | 5 cửa sổ (1–20). Máy yếu thì để thấp: mỗi cửa sổ Firefox ăn vài trăm MB bộ nhớ. |
+| ☑ **Hiện mật khẩu trong bảng** | Tắt thì cột Mật khẩu luôn hiện `••••••••`. | Bật |
+| **Cột hiển thị** | Tích để hiện cột. Bốn cột **✓ (ô tích)**, **Email**, **Dùng**, **Trạng thái** bị khoá, không tắt được. Cột nền vàng là cột mặc định ẩn. | 13 cột đầu hiện, 8 cột sau ẩn. |
+
+### Hộp Quét thư mục hồ sơ
+
+Mở bằng <kbd>🔎 Quét Thư Mục</kbd>. Nếu đĩa và danh sách khớp nhau, tool chỉ báo *“Kho tài khoản và thư mục hồ sơ trên đĩa khớp nhau.”*
+
+| Vùng / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Đã quét: …** | Thư mục hồ sơ vừa quét. | |
+| **📁 Thư mục có trên đĩa mà chưa có tài khoản (N)** | Danh sách hồ sơ chưa có trong bảng. Dòng được tích sẽ được thêm thành tài khoản. | Mặc định tích hết. |
+| **⚠ Tài khoản không còn thư mục hồ sơ (N) — chỉ ĐÁNH DẤU** | Tài khoản có trong bảng nhưng mất thư mục. Dòng được tích sẽ được ghi **⚠ Thiếu thư mục hồ sơ** ở cột Ghi chú. | Tool **không xoá** bản ghi nào (ổ mạng chưa kết nối hay USB chưa cắm trông y như thư mục đã mất). |
+| **✅ N tài khoản đã tìm lại được thư mục** | Dấu “thiếu thư mục” của chúng sẽ được bỏ. | |
+| <kbd>Tích hết</kbd> / <kbd>Bỏ tích hết</kbd> | Tích hoặc bỏ tích cả hai danh sách. | |
+| <kbd>Huỷ</kbd> / <kbd>Áp dụng</kbd> | Không ghi gì / ghi theo các dòng đã tích. | |
+
+### Hộp 📁 Profiles Đã Lưu
+
+| Vùng / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **📋 Danh Sách Profiles — 🦊 Firefox: a · 🌐 Chrome: b** | Số hồ sơ mỗi loại. | |
+| **Hiện** | **Cả hai trình duyệt**, **🦊 Chỉ Firefox Portable**, **🌐 Chỉ Chrome**. | |
+| Danh sách | Mỗi hồ sơ: tên, trình duyệt, ngày tạo, đường dẫn. Ghi thêm *· chưa gắn tài khoản nào trong bảng* hoặc *· tài khoản đang dùng …* nếu tài khoản đã chuyển trình duyệt. | Tài khoản Firefox chưa mở lần nào ghi *chưa mở lần nào*. |
+| Dòng cảnh báo đỏ | Bộ cài Firefox Portable bị giải nén nhầm vào thư mục hồ sơ. | Chuyển thư mục đó ra ngoài, rồi chọn lại trong Cài đặt. |
+| <kbd>🦊 Mở Firefox</kbd> / <kbd>🌐 Mở Chrome</kbd> | Mở hồ sơ đang chọn. Chữ nút đổi theo loại hồ sơ. | Hồ sơ Firefox phải gắn với một tài khoản Firefox trong bảng. |
+| <kbd>🍪 Lưu phiên đăng nhập</kbd> / <kbd>🔐 Lấy Token</kbd> | Firefox: đọc phiên trong hồ sơ, lưu vào tài khoản. Chrome: mở hồ sơ lấy phiên. | |
+| <kbd>🗑️ Xóa Profile</kbd> | Xoá **sạch** hồ sơ đang chọn; nếu hồ sơ gắn với tài khoản thì xoá luôn bản ghi tài khoản. | Hỏi xác nhận. Không hoàn tác được. |
+| <kbd>❌ Đóng</kbd> | Đóng hộp. | |
+
+## Lỗi hay gặp
+
+| Tool báo | Cách xử lý |
 | --- | --- |
-| <kbd>▶ Mở Đã Chọn</kbd> / <kbd>■ Đóng Đã Chọn</kbd> | Mở hoặc đóng trình duyệt của các tài khoản đã tích. |
-| <kbd>🚫 Đóng Trình Duyệt</kbd> | Đóng mọi trình duyệt do tool mở. Không đụng Chrome cá nhân của bạn. |
-| <kbd>🗑️ Xoá Đã Chọn</kbd> | Xoá **sạch** tài khoản và thư mục hồ sơ. Không hoàn tác được. |
-| <kbd>🔎 Quét Thư Mục</kbd> | So thư mục hồ sơ trên đĩa với danh sách. Thêm lại hồ sơ bị sót, đánh dấu tài khoản mất hồ sơ (không xoá). |
-| <kbd>📁 Profiles Đã Lưu</kbd> | Xem, mở hoặc xoá từng hồ sơ trình duyệt. |
-
-## Menu chuột phải
-
-Chuột phải một tài khoản để:
-
-- **Đăng nhập lại**: *🔄 Reload cookie (Flow + Gemini)*, *🔐 Đăng nhập tự động*, *👤 Đăng nhập thủ công*.
-- **Kiểm tra ▸**: sống/chết, credit, loại tài khoản, phiên đăng nhập, proxy.
-- **Copy ▸**: email, mật khẩu, mã 2FA 6 số đang hiện, proxy…
-- **Cookie**: *📤 Xuất cookie ra tệp…*, *📥 Nhập cookie từ tệp…*.
-- **Sắp xếp**: *🏷 Đánh dấu loại TK* (Ultra/Pro/Thường/Free), *📁 Chuyển vào nhóm*.
-- **🔁 Chuyển trình duyệt**: đổi giữa Firefox và Chrome, mang theo cookie.
-- **🔌 Bật dùng / ⛔ Tắt** tài khoản.
-
-Nhấp đúp một dòng để mở **Chi tiết tài khoản**: copy nhanh email, mật khẩu, xem mã 2FA tự đổi mỗi 30 giây.
-
-## Cài đặt của tab
-
-Bấm <kbd>⚙️ Cài đặt</kbd> ở thanh lọc:
-
-| Mục | Mặc định |
-| --- | --- |
-| 🌐 Chrome | Dùng Chrome có sẵn trên máy |
-| 🦊 Firefox Portable | Dùng bản đi kèm tool |
-| Mặc định cho tài khoản mới | Firefox Portable |
-| Số trình duyệt mở cùng lúc | 5 (1–20) |
-| Hiện mật khẩu trong bảng | Bật |
-| Cột hiển thị | Bật thêm các cột ẩn như Cookie, 2FA, Mail khôi phục… |
-
-Thanh lọc phía trên bảng cho phép tìm theo email, nhóm, ghi chú. Dán nhiều email, mỗi dòng một email, để lọc nhiều tài khoản cùng lúc.
+| *“Chưa tích dòng nào — kiểm tra credit cả N tài khoản?”* | Bấm **No**, tích các dòng cần làm rồi bấm lại. Bấm **Yes** nếu muốn làm cả bảng. |
+| *“Chưa tích dòng nào. … Nút này cố ý không nhận dòng bôi đen — xoá là không hoàn tác được.”* | Tích ô ✓ các dòng cần xoá rồi bấm lại. |
+| *“… đã có trong bảng và đang chạy Firefox Portable/Chrome.”* | Tài khoản đã có. Muốn đổi trình duyệt thì chuột phải → *🔁 Chuyển trình duyệt*. |
+| *“Tài khoản này chưa lưu mật khẩu nên tool không tự đăng nhập được…”* | Nhập mật khẩu ở *✏️ Sửa ▸ Mật khẩu…*, hoặc dùng *👤 Đăng nhập thủ công*. |
+| *“Đang có một lượt kiểm credit chạy — đợi nó xong rồi bấm lại.”* | Đợi lượt kiểm hiện tại xong. |
+| *“… đang bận (…). Đợi xong rồi bấm lại — tool đã nhận lệnh trước đó.”* (Nhật ký) | Dòng đó đang có việc chạy. Không bấm thêm. |
+| *“Không mở được mật khẩu đã lưu — dữ liệu này được khoá theo máy…”* | Bấm **Sửa** và nhập lại mật khẩu trên máy này. |
+| Nhật ký tab đang chạy: *“😴 … "bất thường" … — CẢ tài khoản nghỉ … phút …”* | Google đang siết tài khoản đó. Tool tự cho nghỉ rồi gửi thử lại, không cần làm gì. Hay bị thì giảm **Luồng**, thêm tài khoản, hoặc bật [Kho proxy](/tai-khoan/kho-proxy/). |

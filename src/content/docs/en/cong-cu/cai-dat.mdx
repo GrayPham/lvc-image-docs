@@ -1,48 +1,139 @@
 ---
 title: Settings Tab
-description: Gemini and OpenRouter API keys, the video downloader, cookies, user-agent and shared proxies.
+description: Gemini and OpenRouter API keys, the video downloader, cookies, how verification codes are fetched, user-agent and the shared proxy pool.
 sidebar:
   order: 4
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-Open it with **⚙️ Cài Đặt** (Settings) at the bottom of the left sidebar. When you're done editing, click <kbd>💾 Lưu cài đặt</kbd> (Save settings).
+Open it with **⚙️ Cài Đặt** (Settings) at the bottom of the left sidebar. Every setting is laid out on one page, nothing is hidden. Accounts and per-account proxies are set in the **Tài Khoản** (Accounts) tab.
 
 <TutorialVideo id="settings" />
 
-## ① API keys
+## Quick start
 
-| Field | Meaning |
-| --- | --- |
-| Gemini API key | One key per line. When a key runs out of quota, the tool switches to another one automatically. Used for the script-writing step. **Image generation doesn't need a key.** |
-| OpenRouter API key | Optional, for using OpenRouter's script models. Click <kbd>Kiểm tra key</kbd> (Check key; uses no quota), then reopen the tool to see the model list. |
+<Steps>
 
-## ② Download video from links
+1. In the left sidebar, click **⚙️ Cài Đặt**.
 
-- **Công cụ tải (yt-dlp)** (Downloader): click <kbd>Cập nhật</kbd> (Update) to get the latest version (~17 MB).
-- **Cookie tải video** (Download cookies): load or paste cookies for sites that require login.
+2. To write scripts with AI: paste your **Gemini API key** into **① Khoá API** (API keys), one key per line.
 
-<Aside type="tip" title="Video download says “403 Forbidden”?">
-This is almost always because yt-dlp is outdated. Click **Cập nhật** in this section, then download again.
+3. To download videos from links: in **② Tải video từ link** (Download video from link), click <kbd>Cập nhật</kbd> (Update) for yt-dlp and load cookies if the site needs a login.
+
+4. Leave the other sections at their defaults unless support tells you otherwise.
+
+5. No need to click anything after editing: the tool **saves automatically** about 0.8 seconds later and the log shows **💾 Đã tự lưu cài đặt** (Settings auto-saved). Click <kbd>💾 Lưu cài đặt</kbd> (Save settings) if you want to save right now and see a confirmation box.
+
+</Steps>
+
+<Aside type="note" title="Saving here doesn't wipe settings elsewhere">
+When saving, the tool only writes this page's fields. Chrome/Firefox paths, browser count, account groups… set in the Accounts tab are kept as they are.
 </Aside>
 
-## ③ Verification code
+## Every button explained
 
-How the tool gets the verification code when generating images with Google Flow:
+The page has a top bar (three buttons), five numbered cards ①–⑤ in two columns (left ① ②, right ③ ④ ⑤; a narrow window stacks them in one column), and a log at the bottom.
 
-| Option | Notes |
+### Top bar
+
+| Button | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>Khôi phục mặc định</kbd> (Restore defaults) | Asks for confirmation (*Bạn có chắc muốn reset tất cả cài đặt về mặc định? ⚠️ Tất cả API keys sẽ bị xóa! (Accounts sẽ được giữ lại)* — reset everything? all API keys will be deleted, accounts are kept). **Yes** clears the Gemini keys, OpenRouter key and User-Agent; sets code fetching back to **Theo profile tài khoản**; re-enables the new-API box and auto-save. Saved immediately, then *✅ Đã reset về cài đặt mặc định!* appears. | When settings are a mess and you want to start over. It does **not** delete accounts, video cookies, yt-dlp or the **proxy pool** (to empty the pool, open it and click <kbd>Xoá hết</kbd>). Copy your keys somewhere first. |
+| <kbd>Kiểm tra kết nối</kbd> (Check connection) | Only **checks the format**: whether the first Gemini API key starts with `AIza`. Results go to the log, then a *Kiểm tra hoàn tất* (Check complete) box appears. | No network call, no proxy or OpenRouter check. The line *❌ Gemini Bearer Token: Chưa nhập* refers to an old, removed field — ignore it. To really test OpenRouter, use <kbd>Kiểm tra key</kbd>. |
+| <kbd>💾 Lưu cài đặt</kbd> (Save settings) | Saves every field on the page now, shows *✅ Đã lưu cài đặt thành công!* (Saved successfully), and logs how many Gemini keys were saved. | Required when **Tự động lưu khi thay đổi** is off. With auto-save on, clicking it is optional. |
+
+### ① Khoá API (API keys)
+
+Used for script writing, scene breakdown and stories. **Image generation needs no key** — it runs on your accounts.
+
+| Button / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Gemini API key** (multi-line box) | List of Gemini keys, one per line. When a key runs out of quota (error 429) the tool rotates to another. The corner shows the count, e.g. **3 key**. | Lines that are too short (10 characters or fewer) are ignored; duplicates are kept once. This box **shows keys in plain text** — blur it when recording your screen. | Empty |
+| **OpenRouter API key · tuỳ chọn** (optional) | Your OpenRouter key, shown as dots. With a key, the **Phân cảnh** (Scene breakdown) step in the **Phụ đề/âm thanh → Video** tab can use the **"OpenRouter · …"** models. | Get a free key at openrouter.ai/keys. Empty = Gemini web only. | Empty |
+| <kbd>Kiểm tra key</kbd> (Check key) | Asks OpenRouter whether the key works (**uses no quota**), then downloads the latest free model list. The result appears under the field: *✅ Key hợp lệ · đã dùng $… · N model free (mở lại app để thấy trong tab Phụ đề/âm thanh → Video)* — key valid, N free models, reopen the app to see them. | Red messages: *❌ Chưa nhập key* (no key entered), *❌ Key không hợp lệ hoặc đã bị thu hồi* (invalid or revoked), *❌ Không kết nối được: …* (can't connect). **Reopen the tool** to see new models. The window may freeze for a few seconds while checking. | — |
+
+### ② Tải video từ link (Download video from link)
+
+For the "paste link" box and the queue in the **Phụ đề/âm thanh → Video** tab.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **Công cụ tải (yt-dlp)** line (Download tool) | Shows the version in use: *Đang dùng yt-dlp …*, or *Chưa có yt-dlp — bấm Cập nhật để tải về (~17MB)* (in orange) when it's missing. | A *403 Forbidden* error while downloading is almost always an outdated version. |
+| <kbd>Cập nhật</kbd> (Update) | Downloads the newest yt-dlp next to the tool. Status shows *⏳ Đang hỏi bản mới nhất…*, then *✅ Đã cập nhật lên …* (updated to …) or *✅ Đang dùng bản mới nhất (…)* (already latest). | Click when video downloads fail. If it says *Không thay được file cũ… Đóng mọi lượt tải đang chạy rồi thử lại* (couldn't replace the old file), wait for running downloads to finish and click again. The window may freeze for a few seconds. |
+| **Cookie tải video** line (Video download cookies) | Shows loaded cookies per platform, e.g. *✓ đã nạp: YouTube 23 · TikTok 12*; when none, *chưa nạp — YouTube hay đòi cookie (xác minh không phải bot)* (not loaded — YouTube often asks for cookies). | Shares one file with the **Thêm nhanh** (Quick add) box of the Phụ đề/âm thanh → Video tab. Cookies are saved as soon as they're loaded, no Save click needed. |
+| <kbd>Nạp file…</kbd> (Load file) | Pick **one or more** `cookies.txt` / JSON files exported from an extension (Cookie-Editor, EditThisCookie…). | One file per platform is fine. Loading a new platform keeps the others; reloading a platform replaces its old cookies. |
+| <kbd>Dán cookie…</kbd> (Paste cookies) | Opens the **Dán cookie tải video** dialog (table below). | When you have cookies as text, not a file. |
+| <kbd>Xoá…</kbd> (Remove) | Opens a menu: **Bỏ cookie *platform* (count)** for each platform, and **Bỏ hết cookie** (Remove all). Asks to confirm: *Link cần đăng nhập sẽ tải lỗi cho tới khi nạp lại* (links needing login will fail until you reload). | Greyed out when there are no cookies. |
+
+**The “Dán cookie tải video” dialog**
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| **Nền tảng** (Platform) | The cookie's platform: **Tự nhận theo nội dung** (Detect from content, default), YouTube, TikTok, Douyin, Facebook, Instagram, X (Twitter), Bilibili, Vimeo. | cookies.txt / JSON carry the site name, so *Tự nhận* is fine — one paste can hold several platforms. A `name=value; …` string names no site, so pick the platform (with *Tự nhận* the tool guesses from cookie names). |
+| **Dán cookie vào đây…** box | Where you paste the cookie content. | Cookies are login data — **blur when recording**. |
+| <kbd>Lưu, dán tiếp</kbd> (Save, paste another) | Saves, clears the box and resets **Nền tảng** to *Tự nhận* so you can paste another platform. | Shows *✓ Đã lưu N cookie …* in green. |
+| <kbd>Lưu</kbd> (Save) | Saves and closes the dialog. | An empty box shows *Chưa dán gì.* (Nothing pasted.) |
+| <kbd>Đóng</kbd> (Close) | Closes the dialog without saving what's in the box. | — |
+
+<Aside type="tip" title="Downloads fail with “403 Forbidden”?">
+Almost always an outdated yt-dlp. Click <kbd>Cập nhật</kbd> in section ② and download again. If YouTube still fails, load YouTube cookies.
+</Aside>
+
+### ③ Lấy mã xác minh (Verification code / reCAPTCHA token)
+
+Every image made with Flow needs a verification code. This section chooses **which browser the tool uses to fetch the code**. Click anywhere on a card to choose it; the selected card has a blue border.
+
+| Card / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Theo profile tài khoản** (Follow the account's profile) · *Khuyên dùng* (Recommended) | Chrome accounts fetch codes with Chrome on your machine, Firefox accounts with Firefox Portable — the same version as the account's browser, with a matching user agent. The card shows the Chrome/Firefox versions found. | Keep the default. Codes are fetched in a logged-out guest profile (Flow blocks codes fetched in a logged-in profile). To change an account's browser: Accounts tab → right-click → **🔁 Chuyển trình duyệt** (Switch browser). | ✔ Selected |
+| **Chrome · hồ sơ khách** (Chrome · guest profile) | **All** accounts fetch codes with Chrome on your machine, using a temporary guest profile each time. If Flow refuses, it switches guest profile and retries. No extension needed. | When support tells you to. Needs Chrome installed. | — |
+| **Firefox riêng tư (Camoufox)** (Private Firefox) | Fetches codes with an anti-fingerprinting Firefox, a different "fingerprint" each time — less likely to be blocked when making many images in a row. | Downloads about **470 MB** the first time. Only changes the code step; adding accounts and getting cookies still use the account's browser. | — |
+| Yellow box *… (đã ngừng hỗ trợ)* (no longer supported) | Only appears when your machine still has an old method saved (Browser Mode / Extension Pool). No card is selected then. | Click one of the three cards to switch; the yellow box disappears. | Hidden |
+| **Dùng API mới của flow.google.com (batchexecute)** (Use Flow's new API) | All four image tabs call Flow through Google's new API. | If the new route fails, the tool falls back to the old one without breaking the run. Prompts with reference images still use the old route. Unticking switches fully to the old route — only do this if support asks. | On |
+
+### ④ User-Agent & proxy dùng chung (Shared User-Agent & proxy)
+
+Rarely needs changing. Leave empty and the tool picks the right one.
+
+| Button / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **User-Agent gửi kèm API** (User-Agent sent with API calls) | The browser string declared to Google on every call (image generation, replacement, stories, scripts). | Empty = the UA matching the account's browser. Only fill it if support asks; a UA that doesn't match the code-fetching browser can get codes refused. | Empty |
+| <kbd>Lấy UA Chrome</kbd> (Get Chrome UA) | Fills in the UA of the Chrome installed on your machine. The log shows *🔍 Đã quét Chrome UA: …* | Without Chrome installed, a generic Chrome UA is filled in. | — |
+| <kbd>Lấy UA Firefox</kbd> (Get Firefox UA) | Fills in the UA of the Firefox installed on your machine (regular Firefox, not the tool's Firefox Portable). The log shows *🦊 Đã quét Firefox UA: …* | Without Firefox installed, a generic Firefox UA is filled in. | — |
+| <kbd>Xoá</kbd> (Clear) | Empties the User-Agent field — back to automatic. | When you entered a wrong UA. | — |
+| **Kho proxy dùng chung** (Shared proxy pool) + counter | The corner shows how many proxies are in the pool, e.g. **5 proxy**; if some are blocked by Google it adds e.g. **5 proxy · 2 đang bị chặn** (2 blocked). | The counter updates when you close the pool window opened from here. Since 1.1.65 this replaces the old paste box. | Empty |
+| <kbd>Mở kho proxy…</kbd> (Open proxy pool) | Opens the **🌐 Kho proxy** window: paste proxies, check IPs, unflag, enable/disable, delete. | Every button in the window: see [Proxy pool & YouTube cookies](/en/tai-khoan/kho-proxy/). The window's table never shows proxy passwords, but the paste box does — blur it when recording. | — |
+| Hint line under the button | *Bật "Lấy proxy ngẫu nhiên từ kho" ở tab Tạo ảnh / Phụ đề → Video để tài khoản chưa có proxy riêng bốc IP trong kho. Proxy riêng từng tài khoản đặt ở tab Tài khoản (chuột phải → Đổi proxy).* (Turn on "Pick a random proxy from the pool" in the Create Image / Subtitles → Video tab so accounts without their own proxy get an IP from the pool. Per-account proxies are set in the Accounts tab.) | Opening the pool here only manages the list. For accounts to use it, tick **🌐 Lấy proxy ngẫu nhiên từ kho** in the running tab (**🔥 Tạo Image** or **🎞️ Phụ đề/âm thanh → Video**). | — |
+
+- **Old proxies move to the pool automatically.** If you had pasted proxies into *Proxy dùng chung cho bể trình duyệt* (version 1.1.64 and earlier), the first time you open the new version the tool copies that list into the pool (skipping duplicates) and the log shows *🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy* (Moved N proxies from Settings to the proxy pool). The next settings save (auto-save or <kbd>💾 Lưu cài đặt</kbd>) clears the old list for good, so proxies you later delete from the pool don't come back.
+- The **Sử dụng Proxy** (Use proxy) box in the **Thay Thế** (Replace) tab now also takes the enabled proxies from this pool.
+- Per-account proxies are set in the **Tài Khoản** (Accounts) tab (right-click → **🔑 Đổi proxy…**) and always win over the pool. See [Proxy](/en/tai-khoan/tong-quan/#proxy).
+
+### ⑤ Chung (General)
+
+| Field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Tự động lưu khi thay đổi** (Auto-save on change) | Changing any field in ①, ③ or ④ saves automatically about **0.8 seconds** after your last keystroke (typing doesn't write to disk on every letter). The log shows *💾 Đã tự lưu cài đặt*, with no pop-up. | Toggling this box itself is saved immediately. With it off you must click <kbd>💾 Lưu cài đặt</kbd>, or closing the tool loses your edits. | On |
+
+### Log (bottom of the page)
+
+| Button / field | What it does |
 | --- | --- |
-| Theo profile tài khoản (Per account profile) | **Recommended.** |
-| Chrome · hồ sơ khách (Chrome · guest profile) | Uses Chrome. |
-| Firefox riêng tư (Camoufox) (Private Firefox) | Downloads about 470 MB extra the first time. |
+| **Nhật ký** (Log) box | Records recent actions: auto-save, save, connection check, UA scan, cookie loading, save errors. |
+| <kbd>Xoá nhật ký</kbd> (Clear log) | Empties the log box. Doesn't affect settings. |
 
-Unless support has told you otherwise, leave the default.
+## Common errors
 
-## ④ Shared User-Agent & proxy
-
-- **User-Agent**: click <kbd>Lấy UA Chrome</kbd> (Get Chrome UA) or <kbd>Lấy UA Firefox</kbd> (Get Firefox UA) to fill it in automatically.
-- **Proxy**: one proxy per line (`ip:port` or `ip:port:user:pass`). This list is used when you tick **🌐 Sử dụng Proxy** (Use proxy) in the Tạo Image (Create Image) or Thay Thế (Replace) tab.
-
-Per-account proxies are set in the **Tài Khoản** (Accounts) tab. See [Proxy](/en/tai-khoan/tong-quan/#proxy).
+| Message | Meaning · fix |
+| --- | --- |
+| **Lỗi** — *Không thể lưu settings: …* (Can't save settings) | The tool couldn't write its settings file next to the tool (folder not writable, or the file is held by another program). Put the tool in a folder you can write to (not inside `Program Files`), reopen it and save again; if it still fails, send a screenshot of the log to support. |
+| *❌ Key không hợp lệ hoặc đã bị thu hồi* (OpenRouter) | The key is wrong or was deleted on openrouter.ai. Create a new key, paste it, click <kbd>Kiểm tra key</kbd>. |
+| *❌ Không kết nối được: …* | Your network blocks OpenRouter. Check your network/VPN and retry. |
+| **Quét UA** — *Không quét được Chrome UA* / *Firefox UA* | Couldn't read the browser version. Leaving the User-Agent field empty is fine. |
+| **Không nạp được cookie** / **Có file không nạp được** (Cookie couldn't be loaded) | The file isn't a valid cookies.txt or cookie JSON. Re-export it with Cookie-Editor and load again. |
+| Video download fails with *403 Forbidden* | yt-dlp is outdated — click <kbd>Cập nhật</kbd>; for YouTube also load cookies. |
+| Log shows *❌ Gemini Bearer Token: Chưa nhập* after <kbd>Kiểm tra kết nối</kbd> | An old field that's no longer used. Ignore it. |
+| The proxy paste box in section ④ is gone | Since 1.1.65 it's replaced by the **proxy pool**. Click <kbd>Mở kho proxy…</kbd>. Your old proxies were moved into the pool automatically. |
+| Log shows *⚠️ Không chuyển được danh sách proxy cũ sang kho: …* (Couldn't move the old proxy list to the pool) | The tool couldn't write the pool file next to itself (folder not writable). Put the tool in a folder you can write to and reopen it. If it still fails, click <kbd>Mở kho proxy…</kbd> and paste the proxies again by hand. |

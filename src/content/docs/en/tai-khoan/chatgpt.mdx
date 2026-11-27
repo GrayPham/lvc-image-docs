@@ -8,80 +8,203 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-ChatGPT accounts are used for the **💬 GPT Image** image model and for **ChatGPT script writing**. Go to **👤 Tài Khoản → 💬 ChatGPT** (Accounts → ChatGPT).
+ChatGPT accounts are used by the **💬 GPT Image** model and by **ChatGPT script writing**. Go to **👤 Tài Khoản → 💬 ChatGPT** (Accounts → ChatGPT).
+
+This tab mainly runs on **tokens** (no browser is opened for each image). Firefox only opens when you sign in by hand.
 
 <TutorialVideo id="accounts-chatgpt" />
 
 ## Add accounts
 
 <Tabs>
-<TabItem label="🔑 Via the session page (recommended)">
+<TabItem label="🔑 Session page (recommended)">
 
-The fastest method, and the one that lasts the longest.
+The fastest way, and the one that lasts longest.
 
 <Steps>
 
 1. In a browser where you are signed in to ChatGPT, open `https://chatgpt.com/api/auth/session`.
 2. Press <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy the whole page.
-3. In the tool, click <kbd>🔑 Thêm 1 Tài Khoản</kbd> (Add 1 Account).
-4. Paste into the **🍪 Cookie / token** field and fill in the **Email** (a nickname is optional).
-5. Click <kbd>➕ Thêm</kbd> (Add), then turn on the switch in the **Dùng** (Use) column.
+3. In the tool, click <kbd>🔑 Thêm 1 Tài Khoản</kbd> (Add 1 account).
+4. Fill in **📧 Email / tài khoản** (Email / account) and paste into **🍪 Cookie / token**. Leave **🏷 Tên gợi nhớ** (Nickname) empty to use the email as the name.
+5. Click <kbd>➕ Thêm</kbd> (Add). The tool signs in with the token and reads the quota right away.
+6. Turn on the **Dùng** (Use) switch.
 
 </Steps>
 
-The Cookie / token field also accepts an export from the Cookie-Editor extension, or a single token on its own.
+The **🍪 Cookie / token** box also accepts a chatgpt.com cookie (a `name=value; …` string or Cookie-Editor JSON), or a single access / refresh / session token. The tool detects the type.
+
+<Aside type="caution">
+The session page shows your email and sign-in token. Do not screenshot it or send its contents to anyone.
+</Aside>
 
 </TabItem>
 <TabItem label="🌐 Manual sign-in">
 
 <Steps>
 
-1. Click <kbd>🌐 Đăng Nhập Tay</kbd> (Manual Sign-in).
-2. The tool opens Firefox with a small panel that has *Chép* (Copy) buttons, so you can copy your email and password and paste them (<kbd>Ctrl</kbd>+<kbd>V</kbd>) into the sign-in page.
-3. Finish signing in within 5 minutes. The tool saves the session by itself.
+1. Click <kbd>🌐 Đăng Nhập Tay</kbd> (Manual sign-in).
+2. Fill in email, password and 2FA if any (saved; password and 2FA are encrypted). Leave Cookie / token empty. Click <kbd>➕ Thêm</kbd>.
+3. The tool opens Firefox with the account's own profile, plus a **🔐 Thông tin đăng nhập** (Sign-in info) window with *Chép* (Copy) buttons so you can copy the email, password and 2FA code and paste them (<kbd>Ctrl</kbd>+<kbd>V</kbd>) into the sign-in page.
+4. Finish signing in within 5 minutes. The tool notices, closes the window and reads the quota.
 
 </Steps>
 
-The tool does not fill in the password for you. You paste it into the page yourself.
+The tool never types your password. This button **adds a new account**; to sign in again for an existing account, click <kbd>▶</kbd> on its row.
 
 </TabItem>
 <TabItem label="📋 Bulk">
 
-Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in Bulk) and paste your list, one account per line.
+<Steps>
+
+1. Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in bulk).
+2. Paste the list, one account per line: email/account, password, 2FA, cookie, token, proxy… in any order.
+3. Check the preview table and re-pick a column type if the guess is wrong.
+4. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
+
+</Steps>
+
+Each line needs at least one of: email, account, cookie, token. Lines with a cookie/token are signed in with it first. Without one (or if it is broken), the Status column shows **🔒 Cần đăng nhập** (Sign-in needed): click <kbd>▶</kbd> on that row to sign in by hand.
 
 </TabItem>
 </Tabs>
 
-<Aside type="tip" title="The session renews itself">
-When you paste the session page, the tool keeps a **refresh token**: you never have to paste it again. If you only paste an access token, that token lasts about 10 days and then you must paste a new one (right-click → *🔑 Dán token mới* (Paste new token)).
+<Aside type="tip" title="Self-renewing session">
+With a **refresh token** (the Nguồn column shows **♾️ refresh**) you never have to paste again. With only an access token (**⏳ token**) it lives about 10 days, then you need a new one: right-click → *🔑 Dán token mới* (Paste new token).
 </Aside>
 
-## Threads
+<Aside type="caution">
+When an account's session ends in the middle of creating images, the tool **switches that account off** so later images are not ruined. After signing in again, remember to turn the **Dùng** switch back on.
+</Aside>
 
-The **🧵 Luồng/tài khoản** (Threads per account) field (default 1, max 4) sets how many images each account draws at once. The tool always shows the total *“= N ảnh cùng lúc”* (= N images at once).
+## Every button explained
 
-This number applies to the Tạo Image (Create Image), Phụ đề/âm thanh → Video (Subtitles/audio → Video) and Kịch Bản → Video (Script → Video) tabs.
+### ⚡ Thao Tác Nhanh (Quick actions) row
 
-## Management
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **🔌 Đang dùng — a / b** (right side) | Accounts switched on in the Use column out of all accounts. | Green when at least one is on, red when none. |
+| <kbd>🔑 Thêm 1 Tài Khoản</kbd> | Opens the add window with the cursor in the Cookie / token box. | When you have the session page, a cookie or a token. |
+| <kbd>🌐 Đăng Nhập Tay</kbd> | Opens the same add window. Without a cookie/token, the tool then opens Firefox for you to sign in. | When you only have an email and password. |
+| <kbd>📋 Thêm Hàng Loạt</kbd> | Opens the bulk paste window. | For lists. |
 
-| Button | What it does |
+### ⚙️ Quản Lý (Manage) row
+
+| Button / field | What it does | Default · notes |
+| --- | --- | --- |
+| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> (Check selected) | Gets a new token, then reads the image quota of the selected rows. | Uses **no** image credits. Up to 3 accounts at a time. |
+| <kbd>🗑 Xóa Đã Chọn</kbd> (Delete selected) | Deletes the selected rows **and** their Firefox profiles. | Asks first. Refuses when nothing is selected. Busy rows are not deleted. |
+| <kbd>☑ Tích Tất Cả</kbd> (Tick all) | Ticks every visible row. | Rows hidden by a filter are not ticked. |
+| <kbd>☐ Bỏ Tích</kbd> (Untick) | Unticks every visible row. | |
+| **🧵 Luồng/tài khoản** (Threads per account) | How many images each ChatGPT account draws at once. Next to it: **= N ảnh cùng lúc** (= N images at once: accounts on × threads). | Default 1, max 4. Applies to Tạo Image, Phụ đề → Video and Kịch Bản → Video. High values can get throttled by ChatGPT. |
+
+### Filter bar
+
+| Field | What it does |
 | --- | --- |
-| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> (Check Selected) | Reads the remaining quota. Does **not** use up any image generations. |
-| <kbd>🗑 Xóa Đã Chọn</kbd> (Delete Selected) | Deletes the accounts along with their Firefox profiles. |
-| <kbd>☑ Tích Tất Cả</kbd> / <kbd>☐ Bỏ Tích</kbd> (Tick All / Untick) | Quick selection. |
+| **🔍 Tìm theo tên / proxy / gói** (Search by name / proxy / plan) | Filters by name, proxy or plan (Free / Plus…). Paste several lines to filter exactly those names. |
+| **Tất cả trạng thái** (All statuses) | Filters by the statuses present in the table. |
+| **Tất cả nguồn** (All sources) | Filters by the Nguồn column (refresh, session, cookie, token, profile). |
+| **Đang dùng & đã tắt** (In use & switched off) | **🔌 Chỉ tài khoản đang dùng** / **⛔ Chỉ tài khoản đã tắt**. |
+| Counter | **N tài khoản** (N accounts), or **Hiện a / b — đang lọc** while filtering. |
 
-The **Nguồn** (Source) column shows how the account is signed in: ♾️ refresh token (long-lasting), 🍪 session, 🍪 cookie, ⏳ token (expires), 🌐 profile.
+### Account table
 
-## Status
+| Column | Meaning | Notes |
+| --- | --- | --- |
+| **✓** | Tick box to select the row. | |
+| **Tên** (Name) | The account name. Hover to see the email, what is saved, and the last error. | |
+| **Hành động** (Actions) | Three buttons ▶, 🔄, 🔍. | |
+| **Dùng** (Use) | The **● Bật** / **● Tắt** switch, saved immediately. | |
+| **Nguồn** (Source) | How the account signs in: **♾️ refresh** (long-lasting), **🍪 session**, **🍪 cookie**, **⏳ token** (about 10 days), **🌐 profile**, **—** (nothing yet). | |
+| **Hạn mức** (Quota) | Number of images: red at 0, orange under 15, green otherwise. **?** means not read yet. | This is ChatGPT's published **ceiling for a rolling 24 hours**, not a countdown. It only drops when you get close to the limit. |
+| **Proxy** | The account's proxy, or **(không có)** (none). | |
+| **Thêm lúc** · **Kiểm tra lúc** (Added at · Checked at) | When added, and the last check. | |
+| **Trạng thái** (Status) | See the table below. | Hover to read what to do and why. |
+
+### Hành động (Actions) column
+
+| Button | What it does | Notes |
+| --- | --- | --- |
+| <kbd>▶</kbd> | Opens Firefox with the account's own profile so you can sign in to chatgpt.com yourself (including OTP). The **🔐 Thông tin đăng nhập** window appears alongside for copying. | The tool never types your password. |
+| <kbd>🔄</kbd> | Gets a new token, then reads the image quota. | Uses no image credits. |
+| <kbd>🔍</kbd> | Same as 🔄. | |
+
+### Status column meanings
 
 | Status | What to do |
 | --- | --- |
 | ✅ Hoạt động (Active) | Ready to use. |
-| 🔒 Cần đăng nhập (Sign-in needed) | The session has ended. Paste a new session page or sign in manually again. |
-| 📭 Hết lượt hôm nay (Out of uses today) | The daily image quota is used up. Wait until the next day or use another account. |
-| 🚫 Bị chặn (Blocked) | Usually caused by Cloudflare. Change the proxy or sign in manually once. |
-| 🌐 Proxy lỗi (Proxy error) | Change the proxy. ChatGPT only accepts HTTP proxies. |
+| ⏳ Chưa kiểm tra (Not checked) | Click <kbd>🔄</kbd>. |
+| 🔒 Cần đăng nhập (Sign-in needed) | The ChatGPT session is gone. Click <kbd>▶</kbd> to sign in by hand, or right-click → *🔑 Dán token mới*. |
+| 📭 Hết lượt hôm nay (Out of images today) | The image quota is used up. Wait for it to reset or use another account. |
+| 🚫 Bị chặn (Blocked) | Usually Cloudflare. Change the proxy or sign in by hand once. |
+| 🌐 Proxy lỗi (Proxy error) | Right-click → *🛡 Đổi proxy…*, then *🔍 Kiểm tra ▸ Proxy* again. |
+| ❌ Lỗi (Error) | Hover to read the reason. |
+| ⏳ Đang chạy... (Running) | A job is running on the row. Wait. |
 
-<Aside type="caution">
-If an account's session ends while images are being created, the tool **turns off** that account automatically so it does not ruin the following images. After you sign in again, remember to turn the **Dùng** switch back on.
-</Aside>
+### Status bar under the table
+
+**📊 Tổng** (Total) · **✅ Dùng được** (Usable) · **✓ Đang bật** (Switched on) · **🖼️ Trần/ngày của các TK đang bật: N ảnh** (Daily ceiling of the accounts switched on: N images).
+
+### Right-click menu
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| *▶ Mở trình duyệt (đăng nhập tay)* / *■ Dừng profile* (Open browser for manual sign-in / Stop profile) | Opens Firefox to sign in by hand, or closes the open window (including one waiting for sign-in). | |
+| *🗑 Xoá tài khoản* / *🗑 Xoá N tài khoản đã chọn* (Delete account / Delete N selected) | Removes the account from the list together with its Firefox profile. | Asks first. |
+| *📂 Mở thư mục profile* (Open profile folder) | Opens the profile folder in Explorer. | Greyed out without a profile. |
+| *🔄 Nạp lại + kiểm tra* (Reload + check) | Gets a new token, then reads the quota. | |
+| *🔍 Kiểm tra ▸ Sống/chết · hạn mức · gói* (Alive · quota · plan) | One request gives all three: does it work, how many images are left, which plan (Free / Plus / Team). | Up to 3 accounts at a time. |
+| *🔍 Kiểm tra ▸ Phiên đăng nhập* (Sign-in session) | Only checks whether the session is alive and where it comes from. | Does not read the quota. |
+| *🔍 Kiểm tra ▸ Proxy* | Tests the proxy and writes the outgoing IP. | Does not open a browser. |
+| *📋 Copy ▸ Email / Mật khẩu / mail\|pass\|2fa / Tên tài khoản / Proxy / Đường dẫn profile* | Copies to the clipboard, one account per line. | *mail\|pass\|2fa* copies the saved 2FA key (not the 6-digit code). |
+| *🔐 Xem thông tin đăng nhập* (View sign-in info) | Opens the **Chi tiết** (Details) window. | Same as double-clicking the row. |
+| *✏️ Sửa thông tin đăng nhập…* (Edit sign-in info) | Opens the edit window (same layout as the add window). | One row at a time. |
+| *🔑 Dán token mới* (Paste new token) | Opens a paste box: the whole session page, a Cookie-Editor export, or a single access / refresh / session token. | |
+| *📤 Xuất cookie ra tệp…* (Export cookies) | Saves the profile's chatgpt.com cookies to a JSON file. Several accounts: one `<name>_cookies.json` each. | |
+| *📥 Nhập cookie từ tệp…* (Import cookies) | Loads cookies from a JSON / `cookies.txt` file: saves them to the account, writes them into the profile and checks. | |
+| *🛡 Đổi proxy…* (Change proxy) | A box for `ip:port` or `ip:port:user:pass`. Empty = direct. | |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* (Switch on / off) | Turns the Use column on or off. | |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* (Clean ▸ Clear cache) | Clears the profile cache, keeping cookies and session. | |
+| *☑ Tích tất cả dòng đang hiện* / *☐ Bỏ tích tất cả* (Tick all visible / Untick all) | Quick ticking. | |
+| *🗑 Xoá thư mục profile* (Delete profile folder) | Deletes only the Firefox profile folder. The account stays; cookies/tokens saved in the tool are kept. | With a saved cookie/token, use *🔄 Nạp lại + kiểm tra*; otherwise ▶ to sign in again. |
+
+### 💬 Thêm tài khoản ChatGPT (Add ChatGPT account) window
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **📧 Email / tài khoản** | The chatgpt.com sign-in email, or an account name. | |
+| **🏷 Tên gợi nhớ** (Nickname) | The name shown in the Tên column. | Empty = use the email. |
+| **🔑 Mật khẩu** (Password) | Saved encrypted, for copying when signing in by hand. | Optional. |
+| **🔢 2FA** | The 2FA key (letters A–Z, digits 2–7). | Optional. The Details window computes the 6-digit code from it. |
+| **🍪 Cookie / token** | A cookie or token. The tool detects the type. | With this the tool signs in right away, no browser needed. |
+| **🌐 Proxy** | `ip:port` or `ip:port:user:pass`. | Optional. |
+| Red line **⚠ …** | Why the account cannot be added (e.g. duplicate name or email). | |
+| <kbd>Huỷ</kbd> / <kbd>➕ Thêm</kbd> (Cancel / Add) | Cancel / add. | In edit mode the button is <kbd>💾 Lưu</kbd> (Save); empty boxes keep the saved value. |
+
+When adding several accounts (or when some fail), the tool shows a summary: **✅ Đăng nhập được ngay** (signed in right away), **🔒 Chờ đăng nhập tay** (waiting for manual sign-in), **❌ Không thêm được** (could not add).
+
+### ChatGPT bulk add window
+
+Same as the Google Flow bulk window (see [Google Flow accounts](/en/tai-khoan/google-flow/)), without a browser choice. Passwords and 2FA are encrypted; cookies, tokens and proxies are saved in that account's record.
+
+### Chi tiết · (account) window
+
+Open it by double-clicking a row or via *🔐 Xem thông tin đăng nhập*. Each line has a <kbd>📋</kbd> button: **Tên tài khoản** (Account name), **Email**, **Tài khoản** (Account), **Mật khẩu** (hidden, click 👁 to show), **Mã 2FA** (the 6-digit code, renewed every 30 seconds, with seconds left), **Mail khôi phục** (Recovery email), **Proxy**, **Cookie**, **Đường dẫn profile** (Profile path).
+
+### 🔐 Thông tin đăng nhập (Sign-in info) window
+
+Appears next to Firefox when you sign in by hand. It has Email, Tài khoản, Mật khẩu (👁 to show), Mail khôi phục, Mã mời, and a live Mã 2FA line, each with a <kbd>Chép</kbd> (Copy) button, plus <kbd>Đóng</kbd> (Close). It closes by itself once you are signed in.
+
+## Common errors
+
+| The tool says | What to do |
+| --- | --- |
+| *“Không tìm thấy token nào trong thứ bạn dán. Dán cả trang /api/auth/session cũng được.”* (No token found in what you pasted) | Copy the whole session page again and paste it. |
+| *“Access token này đã hết hạn (nó chỉ sống ~10 ngày)…”* (This access token has expired) | Paste a fresh session page to get a refresh token. |
+| *“Chưa đăng nhập xong (đóng cửa sổ hoặc hết giờ)”* (Sign-in not finished: window closed or timed out) | Click <kbd>▶</kbd> and sign in again within 5 minutes; do not close the window before ChatGPT has opened. |
+| *“Tài khoản … đang có việc chạy — chờ xong rồi thử lại.”* (Account busy) | Wait for the running job. |
+| *“Lượt thêm trước chưa xong — chờ nó xong rồi thêm tiếp.”* (Previous add not finished) | Wait for the previous add to finish. |
+| *“… hết lượt hôm nay (hồi lại …)”* (out of images today, resets at …) in the Log | Use another account, or wait for the reset time. |
+| *“'charmap' codec can't encode character …”* when checking, signing in or generating | A bug in older versions (before 1.1.66) on PCs whose **Windows user name has Vietnamese accents** (e.g. *Thảo*, *Hải*), or when the tool is installed in a folder with accents. Same cause as this error in the Muse AI tab. Update to 1.1.66 or later and try again. |

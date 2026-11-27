@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import { SUPPORT_LINK, toStarlightSidebar } from './src/data/navigation.mjs';
 
 // Tên miền chính của trang (gắn ở Worker → Settings → Domains & Routes).
-const SITE = 'https://imagedoc.lvcmedia.vn';
+const SITE = 'https://imagedocs.lvcmedia.vn';
 
 export default defineConfig({
 	site: SITE,

@@ -1,6 +1,6 @@
 ---
 title: Lỗi thường gặp
-description: Các lỗi hay gặp khi dùng LVC Image Gen và cách tự xử lý.
+description: Các lỗi hay gặp khi dùng LVC Image Gen, đúng câu tool báo, và cách tự xử lý.
 sidebar:
   order: 1
 ---
@@ -12,29 +12,73 @@ Tìm nhanh bằng <kbd>Ctrl</kbd>+<kbd>F</kbd>, hoặc bấm ô **Tìm kiếm** 
 
 <TutorialVideo id="troubleshooting" />
 
-## Cài đặt và khởi động
+## Đọc lỗi ở đâu trong tool
 
-### LVC Image Gen đang mở rồi
+| Chỗ | Hiện gì | Mẹo |
+| --- | --- | --- |
+| Cột **Trạng thái** / **Kết quả** trong bảng | Câu ngắn: *bị gì — làm gì*, ví dụ *Hỏng mã xác minh — bấm chạy lại task lỗi*. | **Rê chuột** lên ô để xem mã lỗi và câu hướng dẫn đầy đủ. |
+| Khung **Nhật ký** / **Log** của từng tab | Từng bước tool làm, lỗi có ❌ hoặc ⚠️. | Ở tab Tài Khoản, khung **Nhật ký** tự mở khi có lỗi mới và có nút <kbd>Chép toàn bộ</kbd>. |
+| Hộp thông báo bật lên | Lỗi chặn việc đang làm (thiếu file, chưa có tài khoản…). | Đọc tiêu đề hộp, tra tiêu đề đó trên trang này. |
 
-Bạn đang mở tool lần thứ hai. Hãy chuyển sang cửa sổ đang mở. Hai bản chạy cùng lúc sẽ ghi đè hàng đợi và cài đặt của nhau. Chỉ bấm **Vẫn mở** khi chắc bản kia đã treo cứng.
+## Khởi động và đăng nhập bản quyền
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| **LVC Image Gen đang mở rồi** | Bạn đang mở tool lần thứ hai. | Bấm <kbd>Close</kbd> rồi chuyển sang cửa sổ đang mở. Chỉ bấm <kbd>Ignore</kbd> (nút “Vẫn mở”) khi chắc bản kia đã treo cứng. Hai bản cùng chạy sẽ ghi đè hàng đợi và cài đặt của nhau. |
+| ❌ Đăng nhập thất bại: … | Sai tên/mật khẩu tool, hoặc lỗi mạng (lý do có chữ `HTTPSConnectionPool`, `timed out`). | Kiểm tra lại tên, mật khẩu. Lỗi mạng: kiểm tra Internet, tắt VPN. |
+| ❌ Kích hoạt thất bại: … | Key sai, hết hạn, hết số thiết bị, hoặc lỗi mạng. | Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). |
+| ⏰ License đã hết hạn vào … | Key hết hạn. | Liên hệ LVC Media gia hạn, rồi bấm <kbd>Kích Hoạt</kbd> với key mới. |
+| **Lỗi Kết Nối Server** | Không hỏi được máy chủ bản quyền. | Chọn gì cũng cần mạng mới vào được. Kiểm tra mạng rồi mở lại tool. |
+| **Lỗi Auto-Login** | Phiên đã lưu hỏng, hoặc thư mục tool vừa chép sang máy khác. | Bấm <kbd>OK</kbd>, đăng nhập lại bằng tay. |
+| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. | Máy chủ báo key không hợp lệ. | Đăng xuất, đăng nhập và kích hoạt lại. |
+| **License Hết Hạn**: Bản quyền đã hết hạn. Ứng dụng sẽ đóng. | Key hết hạn trong lúc tool đang mở (tool kiểm tra mỗi giờ). | Gia hạn rồi mở lại tool. |
+| **Lỗi mở tab**: Không mở được tab này… | Một mục trong thanh bên trái không dựng được. | Các mục khác vẫn dùng được. Tắt hẳn tool, mở lại. Vẫn lỗi thì gửi ảnh chụp cho hỗ trợ. |
+| **Lỗi không mong muốn**: Ứng dụng gặp lỗi… | Lỗi ngoài dự kiến. Chi tiết đã ghi vào `crash.log` cạnh file `.exe`. | Gửi `crash.log` và `app_debug.log` cho [bên hỗ trợ](/ho-tro/lien-he/). |
+
+## Cập nhật
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| **Lỗi kết nối**: Không thể kết nối đến server cập nhật… | Kiểm tra mạng rồi bấm <kbd>🔄 Cập nhật</kbd> lại. |
+| **Lỗi**: Không tìm thấy file cập nhật… | **Đã sửa ở bản 1.1.64.** Hay gặp khi mở tool từ biểu tượng **ghim trên thanh tác vụ**: đường dẫn trong câu báo nằm trong `AppData\Local\LVC_Image_Gen\…` thay vì thư mục cài. Tắt tool, mở bằng `LVC Image Gen.exe` **trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd>. Từ 1.1.64, mở từ biểu tượng ghim cũng tự mở đúng bản trong thư mục cài. Đường dẫn đúng là thư mục cài mà vẫn báo thì thiếu `lvc_image_update.exe`: chép đè bộ cài đầy đủ. |
+| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử… | Mạng chập. Thử lại sau ít phút, hoặc chép đè bộ cài đầy đủ. |
+| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | File tải về hỏng. Cập nhật lại. |
+| **Lỗi cập nhật**: Không thể xóa file cũ … | Tool cũ còn chạy. Tắt hẳn (kiểm tra Task Manager) rồi thử lại. |
+
+Chi tiết từng bước ở [Cập nhật tool](/bat-dau/cap-nhat/).
+
+## Thiếu file đi kèm
 
 ### Thiếu ffmpeg
 
-Tool cần `ffmpeg.exe` để tách tiếng và xuất video. Đặt `ffmpeg.exe` và `ffprobe.exe` **cạnh** `LVC Image Gen.exe` (có sẵn trong bộ cài đầy đủ), rồi mở lại tool.
+Hộp báo *“Cần ffmpeg để tách tiếng khỏi video.”* hoặc *“Cần ffmpeg để render video.”* kèm danh sách chỗ tool đã tìm. Đặt `ffmpeg.exe` và `ffprobe.exe` **cạnh** `LVC Image Gen.exe` (có sẵn trong bộ cài đầy đủ), rồi mở lại tool.
 
 ### Chưa có yt-dlp
 
-Đặt `yt-dlp.exe` cạnh `LVC Image Gen.exe`. Thiếu file này thì chỉ riêng ô tải video từ link bị khoá.
+Dòng *“⚠️ Chưa có yt-dlp — đặt yt-dlp.exe cạnh app để dùng được ô link”* hiện ở tab Phụ đề/âm thanh → Video, ô dán link và nút <kbd>Tải về</kbd> bị khoá. Cách nhanh nhất: vào **⚙️ Cài Đặt → ② Tải video từ link**, dòng **Công cụ tải (yt-dlp)** → bấm <kbd>Cập nhật</kbd> để tool tự tải (~17 MB).
+
+### YouTube báo “Sign in to confirm you're not a bot”
+
+Tải link YouTube ở tab **🎞️ Phụ đề/âm thanh → Video** báo *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Từ bản 1.1.65 tool tự lấy cookie YouTube từ tài khoản Gmail trong tool:
+
+<Steps>
+
+1. Ở trang hàng đợi tab **🎞️ Phụ đề/âm thanh → Video**, tích ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** (mặc định đã tích).
+2. Bật công tắc **Dùng** cho ít nhất một tài khoản **🦊 FF Portable** đã đăng nhập (tài khoản Chrome không lấy tự động được).
+3. Tải lại. Nhật ký ghi *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”*.
+4. Vẫn lỗi: thêm proxy vào **Kho proxy**, hoặc nạp cookie YouTube tay ở **⚙️ Cài Đặt → ② Tải video từ link**.
+
+</Steps>
+
+Chi tiết ở [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/#kho-cookie-youtube).
 
 ### Chưa tách được sub
 
-Thiếu file `transcribe_worker.exe` cạnh `LVC Image Gen.exe`. Cài lại bằng bộ cài đầy đủ theo cách [chép đè](/bat-dau/cap-nhat/).
+Hộp báo *“Bản này chưa có phần tách sub từ audio/video.”* Bản cài của bạn thiếu thành phần tách sub. Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/) mới nhất. Các bước khác (nhận sẵn file `.srt`, phân cảnh, tạo ảnh, xuất video) vẫn chạy được.
 
 ### Tách sub báo lỗi `HF_HUB_OFFLINE`
 
-Thông báo có chữ *“Cannot find an appropriate cached snapshot”*, *“HF_HUB_OFFLINE”* hoặc *“outgoing traffic has been disabled”*. Nguyên nhân là máy có phần mềm AI khác đã chặn việc tải bộ nghe chữ.
-
-Từ bản 1.1.60, tool tự xử lý. Nếu vẫn gặp:
+Thông báo có chữ *“Cannot find an appropriate cached snapshot”*, *“HF_HUB_OFFLINE”* hoặc *“outgoing traffic has been disabled”*. Nguyên nhân là máy có phần mềm AI khác đã chặn việc tải bộ nghe chữ. Tool đã tự gỡ chặn khi tách sub. Nếu vẫn gặp:
 
 <Steps>
 
@@ -50,71 +94,171 @@ Từ bản 1.1.60, tool tự xử lý. Nếu vẫn gặp:
 
 ## Trình duyệt
 
-### Bản tool này chưa có sẵn trình duyệt Firefox đi kèm
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Không tìm thấy Google Chrome trên máy. Hãy cài Google Chrome, hoặc chuyển tài khoản này sang trình duyệt Firefox đi kèm tool. | Máy chưa cài Chrome. | Cài Google Chrome, hoặc chuột phải tài khoản → **🔁 Chuyển trình duyệt ▸ → 🦊 Sang Firefox (mang cookie theo)**. |
+| ❌ Không tìm thấy ChromeDriver khớp Chrome! | Tool không tải được bộ điều khiển Chrome (~10 MB). Dòng ngay dưới ghi lý do thật. | Theo thứ tự: kiểm tra mạng; xem phần mềm diệt virus có xoá `chromedriver.exe` trong thư mục `.wdm` của người dùng không (thêm vào loại trừ); Chrome vừa tự cập nhật lên bản quá mới thì chờ vài ngày. **Cài lại Chrome không sửa được** các nguyên nhân này. |
+| Bản tool này chưa có sẵn trình duyệt Firefox đi kèm… | Thiếu thư mục `data\firefox-portable\`. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/), hoặc vào **👤 Tài Khoản → ⚙️ Cài đặt** chọn đường dẫn tới `FirefoxPortable.exe`. |
+| Không thấy trình duyệt Firefox ở đường dẫn bạn đã chọn… | Đường dẫn Firefox tự chọn đã sai (file bị dời, xoá). | Mở **Cài đặt** của tab Tài khoản, chọn lại đường dẫn. |
+| Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (AutoConfig)… | Firefox vừa tự cập nhật, hoặc phần mềm diệt virus chặn ghi vào thư mục Firefox. | Mở lại tool rồi thử lại. Vẫn lỗi: chọn lại đường dẫn Firefox trong Cài đặt của tab Tài khoản, và thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
+| Firefox không mở được trang … trong … giây. | Mạng hoặc proxy của tài khoản không vào được trang. | Kiểm tra mạng, kiểm tra proxy (xem mục Proxy bên dưới). |
 
-Thiếu thư mục `data\firefox-portable\`. Cài lại bằng bộ cài đầy đủ theo cách [chép đè](/bat-dau/cap-nhat/), hoặc vào **Tài Khoản → ⚙️ Cài đặt** chọn đường dẫn tới `FirefoxPortable.exe`.
+## Tài khoản Google: cột Trạng thái
 
-### Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt
+| Trạng thái | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| ✅ Hoạt động | Phiên còn sống, dùng được. | |
+| ❓ Chưa kiểm | Tool chưa kiểm tài khoản này. | Chuột phải → **🔍 Kiểm tra ▸ → Phiên đăng nhập**. |
+| 🔒 Cần đăng nhập | Hồ sơ chưa đăng nhập Google, hoặc phiên đã mất. | Chuột phải → **🔐 Đăng nhập tự động (mail\|pass\|2fa)** hoặc **👤 Đăng nhập thủ công**. |
+| ⚠️ Hết hạn | Một trong hai: **hết phiên** (cookie không dùng được kể cả sau khi tool tự lấy lại) hoặc **hết credit**. Tool tự **tắt công tắc Dùng**. | Rê chuột lên ô để xem lý do. Hết phiên: đăng nhập lại. Hết credit: nạp thêm hoặc chờ gói làm mới, rồi bật lại **Dùng**. |
+| 🚫 Giới hạn | Google đang giới hạn tài khoản. | Cho tài khoản nghỉ, dùng tài khoản khác. |
+| 🌐 Proxy lỗi | Proxy của tài khoản không đi được. Tool **không** mở trình duyệt bằng IP máy thay thế. | Chuột phải → **🔑 Đổi proxy…**, rồi **🔍 Kiểm tra ▸ → Proxy**. |
+| 📱 Cần quét QR · ✋ Cần xác minh · 📧 Cần OTP | Google đòi bạn xác minh bằng tay. | Làm theo yêu cầu trên cửa sổ trình duyệt đang mở, rồi chuột phải → **🔄 Reload cookie (Flow + Gemini)**. |
+| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA | Thông tin đăng nhập sai. | Chuột phải → **✏️ Sửa ▸** sửa mật khẩu hoặc khoá 2FA, rồi đăng nhập lại. |
+| ⛔ Google tạm chặn | Google tạm chặn đăng nhập tài khoản này. | Chờ một thời gian rồi thử lại, hoặc đổi proxy. |
+| ❌ Lỗi | Lỗi khác. | Rê chuột lên ô và xem khung **Nhật ký**. |
 
-Thường do Firefox vừa tự cập nhật, hoặc phần mềm diệt virus chặn ghi vào thư mục Firefox. Mở lại tool rồi thử lại. Nếu vẫn lỗi, thêm thư mục tool vào danh sách loại trừ của phần mềm diệt virus.
+Chi tiết các nút ở [Tài khoản Google Flow](/tai-khoan/google-flow/).
 
-### Không tìm thấy Google Chrome trên máy
-
-Cài Google Chrome, hoặc chuyển tài khoản sang Firefox: chuột phải tài khoản → *🔁 Chuyển trình duyệt*.
-
-## Tài khoản Google
+### Thông báo về tài khoản khi chạy
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| Tài khoản hết phiên — đăng nhập lại | Chuột phải tài khoản → *🔄 Reload cookie*. Không được thì đăng nhập lại. |
-| Google từ chối tài khoản — đăng nhập lại | Như trên. |
-| Chưa chọn tài khoản nào để xoay | Bật tài khoản ở tab **Tài Khoản**, tích chọn tài khoản trong tab đang chạy, rồi bấm **Làm mới**. |
-| Tài khoản chưa xác minh tuổi | Google coi tài khoản là người chưa đủ tuổi. Xác minh tuổi tại myaccount.google.com, hoặc dùng tài khoản khác. |
-| Hết lượt hôm nay của model | Tài khoản hết hạn mức ngày. Đổi tài khoản, đổi model, hoặc chờ sang ngày mới. Tool tự cho tài khoản nghỉ 6 tiếng. |
-| Bắn quá nhiều cùng lúc — giảm Luồng | Giảm ô Luồng, chờ vài phút. Tool tự cho tài khoản nghỉ ngắn rồi dùng lại. |
-| Hỏng mã xác minh — bấm chạy lại task lỗi | Chạy lại các dòng lỗi. Nếu cả loạt đều dính, giảm Luồng. |
-| 🌐 Proxy lỗi | Đổi proxy: chuột phải → *🔑 Đổi proxy…*. |
+| Chưa chọn tài khoản nào để xoay. | Tích chọn tài khoản ở mục tài khoản của tab đang chạy, hoặc vào tab **👤 Tài Khoản** đăng nhập rồi bấm <kbd>Làm mới</kbd>. |
+| **Chưa có tài khoản dùng được**: Không có tài khoản nào vừa được tích chọn vừa đăng nhập. | Như trên. |
+| Không còn tài khoản dùng được — hết phiên (401) hoặc hết hạn mức ngày… | Mọi tài khoản đã chọn đều hỏng. Nạp lại cookie ở tab Tài Khoản, hoặc thêm tài khoản khác. |
+| 💸 *tài khoản*: chỉ còn N credit — nạp thêm hoặc dùng tài khoản khác. | Tài khoản hết credit. |
+| 🔒 *tài khoản*: hồ sơ chưa đăng nhập Google… | Chuột phải → **🔐 Đăng nhập tự động** hoặc **👤 Đăng nhập thủ công**. |
+| ⚠️ *tài khoản*: cookie đang lưu không còn dùng được… | Chuột phải → **🔐 Đăng nhập tự động** để đăng nhập lại. |
+
+## Proxy
+
+Câu báo có dạng *“Proxy lỗi — tài khoản: lý do. Đổi proxy (chuột phải → 🔑 Đổi proxy…) rồi …”*. Proxy trong **Kho proxy** thì kiểm bằng nút <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> trong hộp kho, lý do hiện ở cột **Ghi chú** (xem [Kho proxy](/tai-khoan/kho-proxy/)). Lý do thường gặp:
+
+| Lý do trong câu báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| proxy … từ chối tên đăng nhập/mật khẩu (mã 407) | Sai user hoặc mật khẩu của proxy, hoặc proxy hết hạn. | Kiểm tra lại dạng `ip:port:user:pass`, gia hạn proxy. |
+| ô proxy sai dạng — cần ip:port hoặc ip:port:user:pass | Gõ sai định dạng. | Sửa lại ô proxy. |
+| không nối được tới … — máy proxy đang tắt hoặc sai cổng | Proxy chết hoặc sai cổng. | Đổi proxy. |
+| nối tới … quá N giây không trả lời | Proxy quá chậm hoặc đang tắt. | Đổi proxy. |
+| không tìm ra địa chỉ IP của “…” | Tên miền proxy không trỏ về máy nào (DDNS chưa cập nhật, tên miền hết hạn). | Hỏi bên bán proxy, hoặc dùng địa chỉ IP. |
+| proxy … trả lời không đúng kiểu proxy HTTP | Proxy là kiểu khác (ví dụ SOCKS) hoặc sai cổng. | Kiểm tra lại loại proxy. |
+| proxy … trả mã N khi mở đường tới Google | Proxy chặn đường tới Google. | Đổi proxy. |
+
+## Lỗi khi tạo ảnh (Google Flow)
+
+Ô **Kết quả** hiện câu ngắn, rê chuột để xem mã. Bảng dưới theo câu ngắn trong ô:
+
+| Câu trong ô (mã lỗi) | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Hỏng mã xác minh — bấm chạy lại task lỗi (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`) | Google báo **“hoạt động bất thường”**: mã xác minh (token reCAPTCHA) hỏng, hoặc IP / tài khoản đang bị Google soi vì gửi quá dồn. **Không phải lỗi prompt**. | Từ 1.1.65 tool tự xử lý trong lúc chạy: đổi IP (nếu bật Kho proxy), chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ (xem mục ngay dưới). Ảnh vẫn lỗi khi hết lượt: bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. Hay gặp: bật [Kho proxy](/tai-khoan/kho-proxy/), giảm **Luồng**, thêm tài khoản. |
+| Mã xác minh đã dùng rồi — bấm chạy lại (`ERROR_3`) | Mã xác minh chỉ dùng được một lần. | Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. |
+| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (`…TOO_MUCH_TRAFFIC`, `HTTP 429`) | Gửi quá nhiều yêu cầu một lúc. | Giảm ô **Luồng**, chờ vài phút. Sửa prompt không cứu được. |
+| Google đang quá tải — chờ vài phút (`PUBLIC_ERROR_HIGH_TRAFFIC`) | Máy chủ Google quá tải. | Chờ rồi chạy lại. |
+| Hết lượt hôm nay của model — đổi tài khoản (`…DAILY_QUOTA_REACHED`) | Tài khoản hết hạn mức ngày của model đang chọn. | Đổi tài khoản, đổi model, hoặc chờ sang ngày. Tool tự cho tài khoản nghỉ 6 tiếng. |
+| Tài khoản hết phiên — đăng nhập lại (`HTTP 401`) | Cookie hết hạn. | Tab Tài Khoản → chuột phải → **🔄 Reload cookie (Flow + Gemini)**. Không được thì đăng nhập lại. |
+| Google từ chối tài khoản — đăng nhập lại (`HTTP 403`) | Cookie sai tài khoản, hoặc dự án không thuộc tài khoản này. | Như trên. |
+| Tài khoản chưa xác minh tuổi — đổi tài khoản (`PUBLIC_ERROR_USER_MINOR`) | Google coi tài khoản là của người chưa đủ tuổi. Sửa prompt vô ích. | Xác minh tuổi tại myaccount.google.com, hoặc dùng tài khoản khác. |
+| Google lỗi chung — chạy lại task lỗi | Lỗi tạm thời phía Google. | Chạy lại sau ít phút. |
+| Máy chủ Google lỗi / quá tải — chạy lại sau ít phút (`HTTP 500/502/503`) | Lỗi phía Google. | Chờ rồi chạy lại. |
+| `ERROR_5` | Google không tìm thấy thứ được yêu cầu, hay gặp nhất là **model** đã bị bỏ. | Đổi model khác ở ô **Model**. Mọi model đều lỗi thì báo hỗ trợ. |
+| `ERROR_7` · `ERROR_16` | Tài khoản không có quyền / chưa đăng nhập. | Nạp lại cookie hoặc đăng nhập lại. |
+| `ERROR_8` | Hết hạn mức. | Đổi tài khoản hoặc chờ. |
+
+### Tài khoản tự nghỉ vì “hoạt động bất thường”
+
+Từ bản 1.1.65, tài khoản bị Google báo “hoạt động bất thường” mà đổi IP (hoặc đổi tài khoản) vẫn bị thì **cả tài khoản tự nghỉ**: 2 phút, bị lại thì 5 phút, rồi 10 phút. Hết giờ, tool gửi thử 1 ảnh; ra ảnh thì chạy lại đủ luồng. Trong lúc nghỉ, ảnh chuyển sang tài khoản khác đang rảnh. Bạn **không cần làm gì**.
+
+| Nhật ký báo | Nghĩa · cách xử lý |
+| --- | --- |
+| *😴 tài khoản: "bất thường" … — CẢ tài khoản nghỉ N phút (bậc a/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | Tài khoản đang nghỉ. Chờ, tool tự chạy tiếp. |
+| *⏳ tài khoản đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | Mọi tài khoản khác đều bận hoặc đang nghỉ. Tool không treo, chỉ đang chờ. Thêm tài khoản để đỡ phải chờ. |
+| *🛑 tài khoản: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* | Đổi IP không cứu được, tool cho tài khoản nghỉ. Hay bị: giảm **Luồng**. |
+| *⚠️ tài khoản: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* | Mọi proxy trong kho đang bị chặn hoặc tắt. Thêm proxy, hoặc mở hộp Kho proxy bấm <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd>. |
+| *✅ tài khoản: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* | Tài khoản chạy lại bình thường. |
+
+Chi tiết ở [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/).
+
+### Lỗi lấy mã xác minh (token reCAPTCHA)
+
+Mỗi ảnh Flow cần một mã xác minh do trình duyệt lấy. Cách lấy chọn ở **⚙️ Cài Đặt → ③ Lấy mã xác minh (token reCAPTCHA)**; nên để **Theo profile tài khoản** (khuyên dùng).
+
+| Tool báo | Cách xử lý |
+| --- | --- |
+| Trình duyệt lấy mã xác minh không phản hồi — bấm Dừng, chờ 30 giây rồi chạy lại. | Làm đúng như câu báo. |
+| Trình duyệt lấy mã xác minh bị đóng giữa chừng — chạy lại; nếu lặp lại thì khởi động lại tool. | Đừng tự đóng cửa sổ trình duyệt tool đang dùng. |
+| Chưa lấy được mã xác minh — kiểm tra Chrome còn chạy không, rồi chạy lại. | Kiểm tra Chrome, chạy lại. |
+| Trang Google không nạp được phần xác minh — kiểm tra mạng hoặc phần mềm diệt virus chặn HTTPS. | Tắt tính năng quét HTTPS của phần mềm diệt virus, hoặc thêm tool vào loại trừ. |
+| Máy chưa cài Chrome hoặc Chrome bị chặn — cài Chrome rồi chạy lại. | Cài Chrome, hoặc chuyển tài khoản sang Firefox. |
 
 ## Nội dung bị chặn
 
-| Thông báo | Cách xử lý |
+Các lỗi này **không hại tài khoản**, nhưng chạy lại y nguyên vẫn bị chặn: phải sửa prompt hoặc đổi ảnh.
+
+| Câu trong ô | Cách xử lý |
 | --- | --- |
-| Nội dung vi phạm chính sách — sửa lời tả | Prompt bị bộ lọc của Google chặn. Chạy lại y nguyên vẫn bị chặn: phải sửa lời tả nhẹ nhàng hơn. Lỗi này không làm hại tài khoản. |
+| Nội dung vi phạm chính sách — sửa lời tả | Viết lời tả nhẹ nhàng hơn. |
+| Nội dung tình dục / bạo lực / Ngôn từ thù ghét — sửa lời tả | Bỏ chi tiết bị chặn. |
+| Dính trẻ vị thành niên — sửa lời tả | Bỏ chi tiết tuổi, trẻ em. |
 | Dính người nổi tiếng — bỏ tên riêng | Bỏ tên người thật khỏi prompt. |
-| Ảnh tham chiếu có người nổi tiếng — đổi ảnh | Dùng ảnh tham chiếu khác. |
+| Ảnh tham chiếu có người nổi tiếng — đổi ảnh · Ảnh tham chiếu có trẻ em — đổi ảnh | Dùng ảnh tham chiếu khác. |
 | Prompt phải viết bằng tiếng Anh | Đổi **Ngôn ngữ prompt** sang English. |
+| Tiếng bị lọc, ảnh vẫn ra | Ảnh vẫn dùng được, chỉ mất phần tiếng. |
+
+## Phân cảnh bằng Gemini
+
+Bước phân cảnh ở tab **🎞️ Phụ đề/âm thanh → Video** và **Kịch Bản → Video** dùng Gemini qua tài khoản Google trong tool.
+
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… | Mọi tài khoản đã thử đều không trả về cảnh nào. Từ bản 1.1.66, phần nào hỏng trên một tài khoản thì tool **tự chuyển sang tài khoản khác**, và câu báo liệt kê đúng các tài khoản đã thử. | Đọc các dòng ❌ phía trên trong Nhật ký. Mở từng tài khoản được liệt kê ở tab **👤 Tài Khoản** (nút <kbd>▶</kbd>), vào gemini.google.com xem còn đăng nhập không. Hết phiên thì chuột phải → *🔄 Tải lại cookie Gemini* hoặc đăng nhập lại, rồi chạy lại. |
+| ❌ Gói init bị từ chối: HTTP 400 | Tài khoản Gemini **gói thường** không nhận model đã chọn. | **Đã sửa ở 1.1.66**: tool tự gửi lại bằng model mặc định của tài khoản, Nhật ký ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*. Bản cũ hơn thì cập nhật tool. |
 
 ## ChatGPT
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| Cloudflare chặn (403) | Đổi proxy hoặc IP, hoặc đăng nhập tay tài khoản một lần. |
+| *'charmap' codec can't encode character …* | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu (ví dụ “Thảo”, “Hải”). Cập nhật tool lên bản mới nhất. |
+| Cloudflare chặn (403) | Đổi proxy hoặc IP, hoặc mở tài khoản đăng nhập tay một lần. |
 | ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn | Đăng nhập lại tài khoản. |
-| phiên ChatGPT đã hết (401) | Dán trang session mới. Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). |
-| Tài khoản đã hết lượt tạo ảnh | Chờ sang ngày hoặc dùng tài khoản khác. |
-| ChatGPT đang chặn tốc độ (429) | Giảm Luồng/tài khoản, chờ rồi thử lại. |
-| ChatGPT trả lời bằng lời, không tạo ảnh | Prompt có thể bị coi là câu hỏi. Viết rõ là cần vẽ ảnh, hoặc sửa nội dung cho nhẹ hơn. |
+| phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản | Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). |
+| ⛔ Đã TẮT tài khoản ChatGPT … — không lấy được token (hết phiên) | Đăng nhập lại ở **Tài Khoản → 💬 ChatGPT**, rồi bật lại công tắc **Dùng**. |
+| Tài khoản đã hết lượt tạo ảnh · 📭 Hết lượt hôm nay | Chờ sang ngày hoặc dùng tài khoản khác. |
+| ChatGPT đang chặn tốc độ (429) — chờ rồi thử lại | Giảm Luồng, chờ rồi thử lại. |
+| ChatGPT trả lời bằng lời, không tạo ảnh | Prompt bị hiểu là câu hỏi. Viết rõ là cần vẽ ảnh, hoặc sửa nội dung nhẹ hơn. |
 
-## Bản quyền
+## Muse AI
+
+| Trạng thái | Cách xử lý |
+| --- | --- |
+| 🔒 Cần đăng nhập | Phiên Muse đã hết. Bấm 🔄 để đăng nhập lại, hoặc 🍪 dán cookie mới. |
+| ❌ Cookie không hợp lệ | Cookie đã dán không dùng được. Dán cookie khác hoặc bấm 🔄 để đăng nhập. |
+| ⚠️ Chưa đăng nhập · ⚠️ Chưa kiểm tra | Bấm 🔄. |
+| 🌐 Proxy lỗi | Chuột phải → **🛡 Đổi proxy…**, rồi **🔍 Kiểm tra ▸ Proxy** lại. |
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| License đã hết hạn | Liên hệ LVC Media để gia hạn, rồi nhập key mới. |
-| Bản quyền không hợp lệ | Đăng xuất rồi kích hoạt lại. |
-| Lỗi Kết Nối Server | Kiểm tra mạng. Tool cần mạng để xác minh bản quyền mỗi lần mở. |
+| *'charmap' codec can't encode character …* (khi kiểm tra, làm mới, đăng nhập hoặc tạo ảnh) | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu (ví dụ “Thảo”, “Hải”). Cập nhật tool, rồi bấm 🔄 ở tài khoản đó. |
+| *No module named 'websockets.asyncio'* | **Đã sửa ở 1.1.63.** Cập nhật tool, rồi bấm 🔄 ở tài khoản báo lỗi này để đăng nhập lại. |
+| **HTTP 401** ngay sau khi vừa đăng nhập tay | Hồ sơ còn phiên cũ. **Đã sửa ở 1.1.63**: cập nhật tool. Khi đăng nhập tay, đăng nhập tới khi vào hẳn trang Muse rồi **chờ tool tự đóng cửa sổ**, đừng tự đóng sớm. |
+| Nhật ký: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* | Cửa sổ bị đóng trước khi Muse kịp lưu phiên mới. Bấm 🔄 đăng nhập lại và chờ tool tự đóng cửa sổ. |
+
+Từ bản 1.1.66, đăng nhập trên cửa sổ Firefox mở bằng nút <kbd>▶</kbd> ở cột **Hành động** (Nhật ký ghi *🌐 … mở Firefox*) rồi đóng lại thì bảng **tự cập nhật** trạng thái (thành **✅ Hoạt động** nếu phiên dùng được), không phải bấm thêm 🔄.
+
+Xem [Tài khoản Muse AI](/tai-khoan/muse-ai/).
 
 ## Lỗi lạ, chưa có trong danh sách
 
-Nếu tool báo *“Tool chưa có mô tả cho mã này”* hoặc lỗi bạn không hiểu:
+Nếu tool báo *“Tool chưa có mô tả cho mã này — gửi log kèm file loi_tao_anh_da_tk.txt cho dev.”* hoặc lỗi bạn không hiểu:
 
 <Steps>
 
-1. Mở khung **Nhật ký** của tab đang lỗi, bấm *Chép toàn bộ* (nếu có).
-2. Nén thư mục `logs\` và file `app_debug.log` nằm cạnh `LVC Image Gen.exe`.
-3. Gửi kèm ảnh chụp màn hình cho [bên hỗ trợ](/ho-tro/lien-he/).
+1. Mở khung **Nhật ký** của tab đang lỗi, bấm <kbd>Chép toàn bộ</kbd> (nếu có) và dán vào tin nhắn.
+2. Nén thư mục `logs\` cùng các file `app_debug.log`, `crash.log`, `loi_tao_anh_da_tk.txt` (file nào có) nằm cạnh `LVC Image Gen.exe`.
+3. Gửi kèm ảnh chụp màn hình và số phiên bản cho [bên hỗ trợ](/ho-tro/lien-he/).
 
 </Steps>
 
 <Aside type="caution">
-Đừng gửi thư mục `data\`, `profiles\` hay file `app_data.json`. Các mục này chứa phiên đăng nhập tài khoản của bạn.
+Đừng gửi thư mục `data\`, `profiles\`, `profiles_firefox\` hay file `app_data.json`. Các mục này chứa phiên đăng nhập và mật khẩu tài khoản của bạn.
 </Aside>

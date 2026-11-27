@@ -29,6 +29,8 @@ export const videos = {
 	'accounts-google-bulk': { url: '', title: 'Thêm tài khoản Google hàng loạt', en: 'Adding Google accounts in bulk' },
 	'accounts-muse': { url: '', title: 'Thêm tài khoản Muse AI', en: 'Adding a Muse AI account' },
 	'accounts-chatgpt': { url: '', title: 'Thêm tài khoản ChatGPT', en: 'Adding a ChatGPT account' },
+	'proxy-pool': { url: '', title: 'Kho proxy: mỗi tài khoản một IP, chạy không bị chặn', en: 'Proxy pool: one IP per account, fewer blocks' },
+	'youtube-cookie-pool': { url: '', title: "Kho cookie YouTube: hết lỗi Sign in to confirm you're not a bot", en: "YouTube cookie pool: fixing Sign in to confirm you're not a bot" },
 
 	// ── Tạo ảnh ──
 	'create-image': { url: '', title: 'Tạo ảnh hàng loạt', en: 'Creating images in bulk' },
@@ -36,6 +38,7 @@ export const videos = {
 
 	// ── Làm video ──
 	'video-from-subtitle': { url: '', title: 'Làm video từ phụ đề, âm thanh hoặc link', en: 'Making a video from subtitles, audio or a link' },
+	'publish-package': { url: '', title: 'Video đóng gói sẵn để đăng: thumbnail, tiêu đề, mô tả', en: 'Ready-to-post packages: thumbnail, title, description' },
 	'video-queue': { url: '', title: 'Hàng đợi: làm nhiều video qua đêm', en: 'The queue: making many videos overnight' },
 	'video-from-script': { url: '', title: 'Làm video từ ý tưởng hoặc truyện', en: 'Making a video from an idea or a story' },
 	'cast-page': { url: '', title: 'Nhân vật & bối cảnh: giữ nhân vật nhất quán', en: 'Characters & settings: keeping characters consistent' },

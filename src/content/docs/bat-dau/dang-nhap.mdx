@@ -1,6 +1,6 @@
 ---
 title: Đăng nhập bản quyền
-description: Đăng nhập tài khoản tool, kích hoạt license và đăng xuất.
+description: Đăng nhập tài khoản tool, kích hoạt license, tự đăng nhập lần sau, theo dõi hạn dùng và đăng xuất.
 sidebar:
   order: 2
 ---
@@ -8,43 +8,121 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Lần đầu mở tool, cửa sổ **LVC Image Gen - Đăng Nhập** hiện ra. Có hai bước.
+Lần đầu mở tool, cửa sổ **LVC Image Gen - Đăng Nhập** hiện ra. Có hai bước: đăng nhập tài khoản tool, rồi kích hoạt license key.
 
 <TutorialVideo id="license-login" />
 
+## Làm nhanh
+
 <Steps>
 
-1. **Đăng Nhập Tài Khoản**: nhập **Tên đăng nhập** và **Mật khẩu** do LVC Media cấp. Tích *Ghi nhớ thông tin đăng nhập* để lần sau tự vào. Bấm <kbd>Đăng Nhập</kbd>.
+1. **Bước 1: Đăng Nhập Tài Khoản**: nhập **Tên đăng nhập** và **Mật khẩu** do LVC Media cấp. Để nguyên dấu tích *Ghi nhớ thông tin đăng nhập*. Bấm <kbd>Đăng Nhập</kbd>.
 
-2. **Kích Hoạt Bản Quyền**: dán **License Key** (dạng `XXXX-XXXX-XXXX-XXXX`) rồi bấm <kbd>Kích Hoạt</kbd>.
+2. **Bước 2: Kích Hoạt Bản Quyền**: dán **License Key** (dạng `XXXX-XXXX-XXXX-XXXX`). Để nguyên dấu tích *Ghi nhớ mã license*. Bấm <kbd>Kích Hoạt</kbd>.
 
-3. Hộp *Kích Hoạt Thành Công* hiện ngày hết hạn và số thiết bị được dùng. Bấm OK để vào tool.
+3. Hộp **Kích Hoạt Thành Công** hiện ngày hết hạn và số thiết bị được dùng. Bấm <kbd>OK</kbd> để vào tool.
 
 </Steps>
 
-Lần sau mở tool, nếu đã tích ghi nhớ, tool tự đăng nhập.
+Từ lần sau, nếu để nguyên hai dấu tích ghi nhớ, tool tự đăng nhập: bạn chỉ thấy màn hình xanh **Đang khởi động...** rồi vào thẳng cửa sổ chính.
 
 <Aside type="caution" title="Cần mạng để vào tool">
-Mỗi lần mở, tool xác minh bản quyền với máy chủ. Mất mạng thì tool báo *Lỗi Kết Nối Server* và không vào được. Kiểm tra mạng rồi mở lại.
+Mỗi lần mở, tool hỏi máy chủ bản quyền xem key còn hợp lệ không. Mất mạng, hoặc VPN, proxy, phần mềm diệt virus chặn đường tới máy chủ, thì tool không cho vào. Không có chế độ chạy offline.
 </Aside>
+
+## Giải thích từng nút
+
+### Phần đầu cửa sổ
+
+| Chữ hiện | Ý nghĩa |
+| --- | --- |
+| **LVC Image Gen** · *Công Cụ Tạo Ảnh AI Chuyên Nghiệp* | Tên tool. |
+| **Phiên bản 1.1.66** | Số phiên bản của bản đang chạy. Gửi kèm số này khi nhờ hỗ trợ. |
+
+### Bước 1: Đăng Nhập Tài Khoản
+
+Khung **Thông Tin Tài Khoản**:
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Tên đăng nhập** | Tên tài khoản tool do LVC Media cấp. | Trống, hoặc điền sẵn nếu đã ghi nhớ. | Đây **không phải** email Google. |
+| **Mật khẩu** | Mật khẩu tài khoản tool. Chữ hiện thành dấu chấm. | Trống, hoặc điền sẵn nếu đã ghi nhớ. | Nhấn <kbd>Enter</kbd> trong ô này cũng như bấm <kbd>Đăng Nhập</kbd>. |
+| **Ghi nhớ thông tin đăng nhập** | Lưu tên và mật khẩu trên máy (đã mã hoá) để lần sau tự đăng nhập. | Đã tích. | Bỏ tích thì tool **xoá** thông tin đã lưu, và mỗi lần mở bạn phải gõ lại. Máy dùng chung thì nên bỏ tích. |
+| <kbd>Đăng Nhập</kbd> | Gửi tên và mật khẩu lên máy chủ. Trong lúc chờ, các ô bị khoá, thanh chạy hiện ra với dòng *Đang xác thực tài khoản...* | | Thành công: dòng xanh *✅ Đăng nhập thành công!* rồi tự chuyển sang Bước 2. |
+| <kbd>Thoát</kbd> | Hỏi *“Bạn có chắc muốn thoát khỏi ứng dụng?”*. Bấm <kbd>Yes</kbd> để tắt tool. | | Dùng khi không muốn đăng nhập lúc này. |
+| Dòng trạng thái (dưới nút) | Báo đang làm gì, thành công (chữ xanh) hay lỗi (chữ đỏ, có ❌). | | Đọc dòng này khi bấm mà không thấy chuyển bước. |
+
+### Bước 2: Kích Hoạt Bản Quyền
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **👤 Tài khoản: …** | Tên tài khoản tool vừa đăng nhập. | | Kiểm tra đúng tài khoản trước khi kích hoạt. |
+| **License Key** (khung **Mã Bản Quyền**) | Ô dán mã bản quyền, dạng `XXXX-XXXX-XXXX-XXXX`. | Điền sẵn key đã ghi nhớ (nếu có). | Dán bằng <kbd>Ctrl</kbd>+<kbd>V</kbd>. Nhấn <kbd>Enter</kbd> trong ô này cũng như bấm <kbd>Kích Hoạt</kbd>. |
+| **Ghi nhớ mã license** | Lưu key trên máy (đã mã hoá) để lần sau không phải dán lại. | Đã tích. | Có key đã nhớ thì sau khi đăng nhập, tool **tự bấm Kích Hoạt** sau khoảng 1 giây. |
+| Khung **Thông Tin Thiết Bị** | Hiện **Hệ điều hành**, **Tên máy** và **Device ID** (32 ký tự đầu) của máy này. | | Chỉ để xem. Device ID là mã nhận dạng máy, máy chủ dùng nó để đếm số thiết bị của key. |
+| <kbd>◀ Quay lại</kbd> | Về Bước 1. | | Dùng khi muốn đổi tài khoản tool, hoặc khi Bước 2 báo *Please login first*. |
+| <kbd>Kích Hoạt</kbd> | Gửi key lên máy chủ để kiểm tra. Thanh chạy hiện với dòng *Đang kiểm tra license...* | | Thành công: dòng *✅ Kích hoạt bản quyền thành công!* và hộp **Kích Hoạt Thành Công**. |
+
+### Hộp Kích Hoạt Thành Công
+
+| Dòng | Ý nghĩa |
+| --- | --- |
+| **📋 Mã license** | 16 ký tự đầu của key, phần sau ẩn đi. |
+| **📅 Hết hạn** | Ngày hết hạn và số ngày còn lại, ví dụ `20/12/2026 (còn 29 ngày)`. Key vĩnh viễn ghi *Không giới hạn*. |
+| **💻 Giới hạn thiết bị** | Số máy được dùng chung key này. |
+| <kbd>OK</kbd> | Đóng hộp, cửa sổ chính mở ra (*“Ứng dụng sẽ khởi động ngay!”*). |
+
+## Lần sau mở tool
+
+Tool tự làm theo thứ tự:
+
+1. Hiện màn hình xanh **LVC Image Gen — Đang khởi động...**
+2. Đọc phiên đã lưu, tự đăng nhập lại bằng tên và mật khẩu đã ghi nhớ, rồi hỏi máy chủ xem key còn hợp lệ không.
+3. Hợp lệ: vào thẳng cửa sổ chính, không hỏi gì.
+4. Không được (mất mạng, key bị thu hồi, chưa ghi nhớ mật khẩu…): tool xoá phiên cũ và hiện lại cửa sổ đăng nhập sau khoảng 5 giây, ô tên và mật khẩu điền sẵn. Bấm <kbd>Đăng Nhập</kbd>, key đã nhớ sẽ tự kích hoạt.
+
+## Khi license hết hạn
+
+Mở tool lúc key đã hết hạn, tool đưa thẳng tới **Bước 2: Kích Hoạt Bản Quyền** với key cũ điền sẵn và dòng đỏ:
+
+> ⏰ License đã hết hạn vào *ngày* (*N* ngày trước). Vui lòng nhập key mới hoặc copy key hiện tại để gia hạn.
+
+<Steps>
+
+1. Chép key cũ trong ô **License Key**, gửi LVC Media để gia hạn.
+2. Gia hạn xong: dán key mới (hoặc giữ key cũ nếu được gia hạn trên chính key đó), bấm <kbd>Kích Hoạt</kbd>.
+
+</Steps>
 
 ## Theo dõi hạn dùng
 
-- Thanh dưới đáy cửa sổ luôn hiện ngày hết hạn và số ngày còn lại.
-- Còn dưới 7 ngày, tool nhắc *“Bản quyền sắp hết hạn!”*.
-- Hết hạn, tool chuyển về bước kích hoạt và điền sẵn key cũ. Liên hệ LVC Media để gia hạn rồi nhập key mới.
+| Chỗ | Hiện gì |
+| --- | --- |
+| Thanh xanh dưới đáy cửa sổ | **📋 Hết hạn: dd/mm/yyyy (còn N ngày)**, hoặc **📋 License không giới hạn**. |
+| Hộp **Cảnh Báo** lúc mở tool | Còn dưới 7 ngày: *“Bản quyền sắp hết hạn! Còn N ngày. Vui lòng gia hạn để tránh gián đoạn.”* |
+| Hộp **License Hết Hạn** | Tool tự kiểm tra lại **mỗi giờ**. Hết hạn giữa chừng: *“Bản quyền đã hết hạn. Ứng dụng sẽ đóng.”* rồi tool đóng. |
 
 ## Đăng xuất
 
-Bấm <kbd>🚪 Đăng xuất</kbd> ở thanh dưới đáy cửa sổ. Tool xoá phiên đăng nhập và license đã lưu trên máy, rồi tự mở lại màn đăng nhập.
+Bấm <kbd>🚪 Đăng xuất</kbd> ở thanh xanh dưới đáy cửa sổ. Hộp **Xác nhận đăng xuất** hỏi *“Bạn có chắc muốn đăng xuất? Ứng dụng sẽ khởi động lại để đăng nhập tài khoản khác.”*
 
-Đăng xuất **không** xoá tài khoản tạo ảnh, dự án hay video của bạn.
+- <kbd>Yes</kbd>: tool xoá **phiên đăng nhập, tên và mật khẩu đã nhớ, và license key đã nhớ** trên máy, đóng mọi trình duyệt đang chạy, rồi tự mở lại cửa sổ đăng nhập trống.
+- <kbd>No</kbd> (mặc định): không làm gì.
+
+<Aside type="caution" title="Chuẩn bị sẵn license key trước khi đăng xuất">
+Sau khi đăng xuất, bạn phải gõ lại tên, mật khẩu **và dán lại license key**. Đăng xuất **không** xoá tài khoản tạo ảnh, dự án hay video của bạn.
+</Aside>
 
 ## Lỗi hay gặp
 
-| Thông báo | Cách xử lý |
-| --- | --- |
-| Đăng nhập thất bại | Kiểm tra tên đăng nhập và mật khẩu. |
-| Kích hoạt thất bại | Key sai, đã hết hạn hoặc đã dùng hết số thiết bị. Liên hệ hỗ trợ. |
-| Lỗi Kết Nối Server | Kiểm tra mạng, tắt VPN hoặc phần mềm chặn mạng rồi thử lại. |
-| Session Không Hợp Lệ | Đăng nhập lại bằng tay. |
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| ❌ Vui lòng nhập đầy đủ thông tin đăng nhập! | Còn trống ô tên hoặc mật khẩu. | Điền đủ hai ô. |
+| ❌ Đăng nhập thất bại: *lý do* | Máy chủ từ chối tên/mật khẩu, hoặc không kết nối được. Lý do có chữ `HTTPSConnectionPool`, `Max retries`, `timed out` là lỗi **mạng**. | Kiểm tra lại tên, mật khẩu (chú ý chữ hoa, dấu cách). Lỗi mạng: kiểm tra Internet, tắt VPN/proxy, cho phép tool trong phần mềm diệt virus. |
+| ❌ Vui lòng nhập mã bản quyền! | Ô **License Key** trống. | Dán key. |
+| ❌ Kích hoạt thất bại: *lý do* | Key sai, đã hết hạn, đã dùng hết số thiết bị, hoặc lỗi mạng. | Kiểm tra key có thừa dấu cách không. Vẫn lỗi: gửi lý do cho [bên hỗ trợ](/ho-tro/lien-he/). |
+| ❌ Kích hoạt thất bại: Please login first | Phiên đăng nhập tool đã mất (hay gặp khi tool tự đưa tới Bước 2 vì key hết hạn). | Bấm <kbd>◀ Quay lại</kbd>, <kbd>Đăng Nhập</kbd> lại, rồi <kbd>Kích Hoạt</kbd>. |
+| **Lỗi Kết Nối Server** | Không hỏi được máy chủ bản quyền lúc tự đăng nhập. Hộp hỏi có chạy offline không. | Chọn gì cũng **không** vào được khi chưa có mạng. Kiểm tra mạng rồi mở lại tool. |
+| **Session Không Hợp Lệ** | Phiên đã lưu không có license key. | Đăng nhập lại bằng tay. |
+| **Lỗi Auto-Login**: Không thể tự động đăng nhập… | Phiên đã lưu bị hỏng, hoặc thư mục tool vừa được chép sang máy khác (phiên mã hoá theo máy). | Bấm <kbd>OK</kbd> rồi đăng nhập lại bằng tay. |
+| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. | Máy chủ báo key không còn hợp lệ. | Đăng xuất, đăng nhập lại và kích hoạt. Vẫn lỗi thì liên hệ hỗ trợ. |

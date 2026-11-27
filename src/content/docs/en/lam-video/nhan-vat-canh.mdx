@@ -8,17 +8,17 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-The **1. Nhân vật/cảnh** (Characters/settings) page lets you view and edit the cast and settings **before** splitting scenes. With a cast list, AI uses the right names and the tool attaches the right reference images, so characters keep the same face and shape in every scene.
+The **1. Nhân vật/cảnh** (Characters/settings) page lets you view and edit the cast and settings **before** splitting scenes. With a cast list, AI uses the right names and the tool attaches the right reference images, so characters keep the same face and shape in every scene. Settings work the same way: the same kitchen looks like the same kitchen in every scene.
 
-This page is available in both **Phụ đề/âm thanh → Video** (Subtitles/audio → Video) and **Kịch Bản → Video** (Script → Video).
+This page is available in both **Phụ đề/âm thanh → Video** (Subtitles/audio → Video) and **Kịch Bản → Video** (Script → Video), and works the same in both.
 
 <TutorialVideo id="cast-page" />
 
 Open the page in one of three ways:
 
-- Click **1. Nhân vật/cảnh** in the results panel on the right.
-- Press <kbd>Ctrl</kbd>+<kbd>1</kbd>.
-- Click the <kbd>🎭 Nhân vật && bối cảnh…</kbd> (Characters & settings) button.
+- Click the **1. Nhân vật/cảnh** page button at the top of the results panel on the right. The number in brackets is the current row count.
+- Press <kbd>Ctrl</kbd>+<kbd>1</kbd>. Press <kbd>Ctrl</kbd>+<kbd>2</kbd> to go back to the scene table.
+- In the Script → Video tab: click the <kbd>🎭 Nhân vật & bối cảnh…</kbd> (Characters & settings) button in card **2 · Nhân vật**.
 
 ## Steps
 
@@ -26,80 +26,195 @@ Open the page in one of three ways:
 
 1. **Prepare the content**:
    - Subtitles/audio → Video tab: run step *1. Tách sub* (1. Transcribe) first, or load a `.srt` file.
-   - Script → Video tab: you need narration.
+   - Script → Video tab: you need narration (written by AI or pasted into the **Lời dẫn** box).
 
 2. Click <kbd>✨ Phân tích nhân vật</kbd> (Analyze characters). AI reads the content and builds the cast and settings (up to 12 characters, 8 settings). Names you have already set are kept.
 
-3. **Check the table**. Double-click a row to edit **Tên** (Name), **Loại** (Type) and **Mô tả** (Description). The description is what AI uses to draw the image, so the clearer it is, the more accurate the result.
+3. **Check the table**. Double-click a row to edit **Tên** (Name), **Loại** (Type) and **Mô tả** (Description). The description is what AI uses to draw, so the clearer the better.
 
-4. **Attach your own images** if you have them (see the section below). For rows with your image, the tool uses it directly, **no redrawing, no turns used**.
+4. **Attach your own images** if you have them (see [Attach your own images](#attach-your-own-images)). For rows with your image, the tool uses it directly, **no redrawing, no turns used**.
 
 5. Click <kbd>🎨 Tạo ảnh</kbd> (Create images) to draw images for the rows that are missing them.
    - If rows are selected, only those rows are drawn.
    - If no rows are selected, every row without an image is drawn.
    - Each image uses 1 image generation turn.
 
-6. Click <kbd>▶ Tạo kịch bản với nhân vật</kbd> (Create script with characters) to split scenes using exactly this cast.
+6. Click <kbd>▶ Tạo kịch bản với nhân vật</kbd> (Create script with characters) to split scenes using exactly this cast. The tool switches to page **2. Phân cảnh & ảnh** (Scenes & images).
+
+7. Choose a run mode to draw the scene images and export the video, e.g. *Tạo lại từ ảnh tới video* (Redo from images through video) in the Script → Video tab.
 
 </Steps>
 
 <Aside type="tip" title="Characters that aren't people">
-A character can be an animal, an object, or anything in the story. Start the description with **what it is** (a dog, a diamond…). From version 1.1.61, the tool draws it as what it really is and does not turn it into a person.
+A character can be an animal, an object, or anything in the story. Start the description with **what it is** (a dog, a diamond…) so the tool draws it as what it really is and doesn't turn it into a person.
 </Aside>
+
+## Every button explained
+
+### Page header
+
+| On screen | Meaning |
+| --- | --- |
+| Title **🎭 Nhân vật & bối cảnh** | Page name. |
+| Summary line | E.g. *— 3 nhân vật · 2 bối cảnh · 4/5 có ảnh* (3 characters · 2 settings · 4/5 with images). When empty: *— chưa có ai. Bấm "✨ Phân tích nhân vật" hoặc "➕ Thêm".* (nobody yet. Click Analyze characters or Add). |
+
+### Button row
+
+| Button | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>✨ Phân tích nhân vật</kbd> (Analyze characters) | AI reads the dialogue / narration, builds the cast and settings and adds them to the table. Names you set are kept; AI only adds missing people or places and fills empty descriptions. | Uses the tab's script model and the **Số nhân vật** / **Số địa điểm** limits (if the tab has them). Costs no image turns. |
+| <kbd>🎨 Tạo ảnh</kbd> (Create images) | Draws reference images: a portrait or 9-angle set for characters, an empty background for settings. | Rows selected → (re)draws exactly those rows. None selected → draws every row missing an image. Each image costs 1 turn. |
+| <kbd>➕ Thêm</kbd> (Add) | Opens the add menu (table below). | You can also drag and drop images onto the table. |
+| <kbd>🗃️ Kho nhân vật</kbd> (Character library) | Opens the **Kho nhân vật & bối cảnh** (Character & setting library) box to bring in items saved from earlier projects. | Items with images are used directly, no drawing turns. |
+| <kbd>🔄 Đặt lại</kbd> (Reset) | Drops the images of the selected rows so they can be redrawn. With nothing selected, it applies to every row that has an image (asks first). | Only removes the image from the cast; the file on disk stays. Then click <kbd>🎨 Tạo ảnh</kbd>. |
+| <kbd>🗑️ Xóa</kbd> (Delete) | Deletes the selected rows from the project (asks first). | Select rows first. The library is not affected. |
+| <kbd>▶ Tạo kịch bản với nhân vật</kbd> (Create script with characters) | Runs scene splitting with exactly the cast in the table: AI must use those names, and each scene gets the images of the people in it. | If the table is empty, the tool asks *Dàn đang trống* (Cast is empty) first. In the Script → Video tab this only runs the scene step and stops. |
+
+While the tool is running a step, these buttons are locked until it finishes or you click <kbd>Dừng</kbd> (Stop).
+
+The <kbd>➕ Thêm</kbd> menu:
+
+| Item | What it does |
+| --- | --- |
+| *🧍 Thêm nhân vật…* (Add character) | Opens the box to add one character. |
+| *🏞️ Thêm bối cảnh…* (Add setting) | Opens the box to add one setting. |
+| *🖼️ Thêm nhiều ảnh nhân vật…* (Add many character images) | Pick several image files at once. Each image becomes a character named after the file. Existing names just get the new image. |
+| *🖼️ Thêm nhiều ảnh bối cảnh…* (Add many setting images) | Same, for settings. |
+
+### Cast table
+
+| Column | Meaning |
+| --- | --- |
+| **ID** | Row code: *NV01, NV02…* for characters, *BC01, BC02…* for settings. |
+| **Tên** (Name) | Name used in the script. AI will use exactly this name. |
+| **Loại** (Type) | *🧍 Nhân vật* (Character) or *🏞️ Bối cảnh* (Setting). |
+| **Mô tả (dùng để vẽ ảnh)** (Description (used to draw)) | Fixed appearance (character) or look of the space (setting). Empty shows *(chưa có mô tả — tool vẽ theo tên)* (no description — the tool draws from the name). |
+| **Ảnh** (Image) | Thumbnail. Shows *—* when there's no image. |
+| **Trạng thái** (Status) | See [What the Status column means](#what-the-status-column-means). Hover over an error to read the reason. |
+
+Mouse actions on the table:
+
+| Action | Result |
+| --- | --- |
+| Click an **Ảnh** cell | Opens the image large. Click anywhere in the viewer to close it. |
+| Double-click a row | Opens the edit box for that row. |
+| Select several rows | Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> while clicking. |
+| Drag and drop images | See [Attach your own images](#attach-your-own-images). |
+
+### Right-click menu
+
+Right-click **one row**:
+
+| Item | What it does |
+| --- | --- |
+| *✏️ Sửa…* (Edit) | Opens the edit box. |
+| *🖼️ Chọn ảnh của bạn…* (Choose your image) | Pick an image file for this row. Status changes to *📌 Ảnh của bạn* (Your image). |
+| *🔍 Xem ảnh* (View image) | View the image large. Only when the row has an image. |
+| *📂 Mở thư mục ảnh* (Open image folder) | Opens the folder containing the row's image. Only when the row has an image. |
+| *🎨 Vẽ (lại) ảnh dòng này* ((Re)draw this row's image) | Draws an image for this row only. If the row uses your own image, the tool asks *Vẽ đè ảnh của bạn?* (Draw over your image?) first. |
+| *🗃️ Lưu vào kho* (Save to library) | Saves the name, description and image to the shared library. |
+| *🧹 Bỏ ảnh (để vẽ lại)* (Remove image (to redraw)) | Removes the image from the row. Only when the row has an image. |
+| *🗑️ Xóa* (Delete) | Deletes the row from the project (asks first). |
+
+Select **several rows** and right-click: you get *🎨 Vẽ (lại) ảnh N dòng đã chọn* ((Re)draw N selected rows), *🗃️ Lưu vào kho (N dòng)*, *🧹 Bỏ ảnh (để vẽ lại)* and *🗑️ Xóa N dòng*, applied to the whole group.
+
+Right-click an **empty area** of the table: *🧍 Thêm nhân vật…* and *🏞️ Thêm bối cảnh…*.
+
+### Add / edit row box
+
+Opens from *Thêm nhân vật… / Thêm bối cảnh…*, by double-clicking a row, or right-click → *✏️ Sửa…*.
+
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| **Tên** (Name) | Name used in the script. | Required. A duplicate name of the same type shows **Trùng tên** (Duplicate name). |
+| **Loại** (Type) | *🧍 Nhân vật* or *🏞️ Bối cảnh*. | Changing the type moves the row to the other group. |
+| **Mô tả** (Description) | Fixed appearance of the character, or the look of the place. | Used to draw when the row has no image. Be specific: hair color, outfit, age, materials… |
+| Image preview | The attached image. Empty shows *Chưa có ảnh (tool sẽ vẽ)* (No image (the tool will draw)). | |
+| <kbd>🖼️ Chọn ảnh…</kbd> (Choose image) | Pick an image file for the row. | If **Tên** is empty, the file name is filled in. |
+| <kbd>Bỏ ảnh</kbd> (Remove image) | Removes the attached image. | Rows without an image will be drawn. |
+| <kbd>Lưu</kbd> (Save) | Saves the changes. | |
+| <kbd>Huỷ</kbd> (Cancel) | Closes without saving. | |
+
+### Character & setting library box
+
+The library is shared by **all projects** and both tabs. Open it with <kbd>🗃️ Kho nhân vật</kbd>.
+
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| Type filter | *Tất cả* (All), *🧍 Nhân vật*, *🏞️ Bối cảnh*. | |
+| Search box | Search by name or description. | Filters as you type. |
+| <kbd>➕ Thêm vào kho…</kbd> (Add to library) | Adds a new item straight into the library (same add/edit box as above). | |
+| Library table | Columns: tick box, **Ảnh**, **Tên**, **Loại**, **Mô tả**. | Double-click a row to edit the library item. |
+| Count line | E.g. *3 / 10 mục trong kho* (3 / 10 items in the library: shown / total). | |
+| <kbd>🗑️ Xoá khỏi kho</kbd> (Delete from library) | Deletes the **ticked** items from the library, including their saved images. | Asks first. Projects that used them are unchanged. |
+| <kbd>Đóng</kbd> (Close) | Closes without adding anything. | |
+| <kbd>✅ Đưa vào dự án</kbd> (Add to project) | Adds the ticked items to the project table. | If nothing is ticked, the selected rows are used. If the project already has a row with the same name, its description and image are updated. |
+
+The library keeps a **copy** of each image, so deleting an old project does not remove library images. To save more, right-click a row in the table → *🗃️ Lưu vào kho*.
 
 ## Attach your own images
 
 | Method | Result |
 | --- | --- |
 | Drag and drop **1 image** onto a row | That row uses the image. |
-| Drag and drop images onto an **empty area** of the table | Each image becomes a new character, named after its file. |
-| <kbd>➕ Thêm</kbd> (Add) → *Thêm nhân vật… / Thêm bối cảnh… / Thêm nhiều ảnh…* (Add character / Add setting / Add many images) | Adds a new row, with or without an image. |
-| Right-click a row → *🖼️ Chọn ảnh của bạn…* (Choose your image) | Replaces the image for that row. |
+| Drag and drop **several images** onto a row | Each image becomes a new row of the same type as that row, named after its file. |
+| Drag and drop images onto an **empty area** | Each image becomes a new character, named after its file. |
+| <kbd>➕ Thêm</kbd> → *Thêm nhân vật… / Thêm bối cảnh… / Thêm nhiều ảnh…* | Adds new rows, with or without images. |
+| Right-click a row → *🖼️ Chọn ảnh của bạn…* | Replaces the image for that row. |
 
-The tool accepts `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp` images.
+The tool accepts `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. Name files after the characters (e.g. `Mimi.png`) so the tool matches them automatically. Matching ignores upper/lower case and Vietnamese accents, so `khu vuon.png` still matches the *khu vườn* row.
 
-After you attach images, the tool automatically turns on **Giữ nhân vật cố định** (Keep characters consistent) or **Giữ bối cảnh cố định** (Keep settings consistent).
+After you attach images, the tool turns on the tab's reference boxes for you, and the log says *☑️ Đã bật … để ảnh vừa gắn được đính vào cảnh* (Turned on … so the attached images are used in scenes):
+
+- Script → Video: **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** (Create character images and use them as references) and **Giữ bối cảnh cố định** (Keep settings fixed).
+- Subtitles/audio → Video: **🧍 Giữ nhân vật cố định (bộ 9 góc)** (Keep characters fixed (9-angle set)) and **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** (Keep settings fixed (location images)).
+
+## Which tab settings this page uses
+
+The page has no settings of its own. When drawing and analyzing, it uses the settings in the tab's left column:
+
+| Tab setting | Used for |
+| --- | --- |
+| **Model ảnh**, **Tỉ lệ ảnh** (Image model, Aspect ratio) | Drawing character and setting images. The model must accept references. |
+| **Phong cách (ảnh)** (Style (images)) | Art style of character and setting images, so they match the scenes. |
+| 9-angle box | Script → Video: follows **Vẽ bộ 9 góc thay vì một ảnh chân dung**. Subtitles/audio → Video: always draws a 9-angle set. |
+| **Bối cảnh** (shared setting line) | Keeps images in the right place and era. |
+| Script model | Used by <kbd>✨ Phân tích nhân vật</kbd>. |
+| **Số nhân vật**, **Số địa điểm** | Limit how many rows AI creates. |
+| **Tài khoản xoay** (Rotating accounts) | At least one ticked, signed-in account is required. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool; Subtitles/audio → Video tab only) | Since version 1.1.65, character / setting images drawn from this page also go through the Proxy pool like scene images when this box is on, so Google no longer flags them as “unusual” for using the computer's real IP. See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
 
 ## What the Status column means
 
 | Status | Meaning |
 | --- | --- |
-| ⏳ Chưa có ảnh (No image yet) | Not drawn yet. |
+| ⏳ Chưa có ảnh (No image yet) | Not drawn yet. The tool draws from the description (or the name if there's none). |
 | ⚡ Đang tạo… (Creating) | Drawing now. |
 | ✅ Đã có ảnh (Has image) | The tool has finished drawing. |
-| 📌 Ảnh của bạn (Your image) | Using the image you attached. |
-| ❌ Lỗi (Error) | Could not draw. Right-click → *🎨 Vẽ (lại) ảnh dòng này* ((Re)draw this row's image) to try again. |
-
-## Shared character library
-
-The library stores characters and settings with their images so you can **reuse them in any project** without spending turns to redraw.
-
-- **Save to library**: right-click a row → *🗃️ Lưu vào kho* (Save to library).
-- **Take from library**: click <kbd>🗃️ Kho nhân vật</kbd> (Character library), search by name or description, tick the items you need, then click <kbd>✅ Đưa vào dự án</kbd> (Add to project).
-
-The library keeps a **copy** of each image, so deleting an old project does not remove the images in the library.
-
-## Other buttons
-
-| Button | What it does |
-| --- | --- |
-| <kbd>🔄 Đặt lại</kbd> (Reset) | Drops the image so it can be redrawn. With no rows selected, it applies to every row (asks first). Files on disk are kept. |
-| <kbd>🗑️ Xóa</kbd> (Delete) | Removes the row from the project. The library is not affected. |
-| Right-click → *🔍 Xem ảnh* (View image) | View the image large. Clicking the image in the table also works. |
-| Right-click → *📂 Mở thư mục ảnh* (Open image folder) | Opens the folder containing the character images. |
+| 📌 Ảnh của bạn (Your image) | Using an image you attached or took from the library. |
+| ❌ Lỗi (Error) | Could not draw. Hover to see why, then right-click → *🎨 Vẽ (lại) ảnh dòng này* to try again. |
 
 ## Notes
 
 <Aside type="caution" title="The image model must accept reference images">
-Character images only work with **Banana2, BananaPro, BananaLite, Muse AI** and **GPT Image**. The **ImageGen4** model does not accept reference images.
+Character images only work with **Banana 2.1, BananaPro, BananaLite, 🎭 Muse AI** and **💬 GPT Image (ChatGPT)**. The **ImageGen4** model does not accept reference images. (Banana 2.1 is the new name of Banana2 since version 1.1.66; some of the tool's message boxes still say *Banana2*.)
 </Aside>
 
-- The log says *“…có ảnh nhưng không khớp nhân vật/bối cảnh nào trong kịch bản”* (…has an image but does not match any character/setting in the script): the name you set is completely different from the name in the story. Edit the name to match.
-- If you redraw a row that uses your own image, the tool asks first: *“Vẽ đè ảnh của bạn?”* (Draw over your image?).
+- Deleting a row from the table also removes that character from the cast the tool uses to draw scenes.
+- Subtitles/audio → Video: if the log says *“…dòng bạn khai có ảnh nhưng không khớp nhân vật/bối cảnh nào trong kịch bản”* (…declared rows have images but match no character/setting in the script), the name you set is completely different from the name in the story. Edit the name to match.
+- The cast is saved with the project. It's still there after you close and reopen the tool.
+
+## Common errors
 
 | Message | How to fix |
 | --- | --- |
-| **Chưa có nội dung** (No content yet) | Run *1. Tách sub* (1. Transcribe) (or load a `.srt`), or write the narration first, then click *Phân tích nhân vật* (Analyze characters). |
-| **Model này không dùng được ảnh tham chiếu** (This model can't use reference images) | Switch the image model to Banana2, BananaPro, BananaLite, Muse or GPT Image. |
-| **Mọi dòng đã có ảnh** (Every row already has an image) | Nothing to draw. To redraw, select rows and click *Đặt lại* (Reset). |
-| **Trùng tên** (Duplicate name) | A row with the same name already exists. Use a different name. |
+| **Chưa có nội dung** (No content yet) | Run *1. Tách sub* (or load a `.srt`), or write / paste the narration first, then click <kbd>✨ Phân tích nhân vật</kbd>. You can also add rows yourself with <kbd>➕ Thêm</kbd>. |
+| **Không phân tích được nhân vật** (Could not analyze characters) | AI's reply couldn't be read after 3 tries. Click again, or switch the script model. |
+| **Chưa chọn model ảnh** (No image model chosen) | Choose an image model in the Images card first. |
+| **Model này không dùng được ảnh tham chiếu** (This model can't use reference images) | Switch the image model to Banana 2.1, BananaPro, BananaLite, Muse AI or GPT Image. |
+| **Chưa có tài khoản dùng được** (No usable account) | Tick a signed-in account in the tab's **Tài khoản xoay** list. |
+| **Mọi dòng đã có ảnh** (Every row already has an image) | Nothing to draw. To redraw, select rows and click <kbd>🎨 Tạo ảnh</kbd>, or click <kbd>🔄 Đặt lại</kbd> first. |
+| **Chưa chọn dòng nào** (No rows selected) | Select the rows to delete, then click <kbd>🗑️ Xóa</kbd> again. |
+| **Trùng tên** (Duplicate name) | A row with the same name and type already exists. Use another name. |
+| **Thiếu tên** (Name missing) | The add/edit box needs a name. |
+| *❌ Vẽ ảnh tham chiếu dừng giữa chừng…* (Reference drawing stopped midway) | Images finished before that are kept. Check the log, then click <kbd>🎨 Tạo ảnh</kbd> to draw the rest. |

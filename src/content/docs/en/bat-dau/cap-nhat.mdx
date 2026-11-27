@@ -1,6 +1,6 @@
 ---
 title: Update the tool
-description: The tool updates itself, or you can update by copying the full installer package over it.
+description: The tool announces new versions, downloads and reinstalls itself. The What's new box, the Update button, and copying the full package over when needed.
 sidebar:
   order: 3
 ---
@@ -10,50 +10,118 @@ import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <TutorialVideo id="update" />
 
-<Tabs>
-<TabItem label="Automatic update (usual way)">
+## Quick steps
 
-Every time it opens, the tool checks for a new version.
+<Tabs>
+<TabItem label="Automatic update (usual)">
+
+About 2 seconds after the main window opens, the tool asks the server whether there is a new version. If not, it stays silent.
 
 <Steps>
 
-1. When a new version is available, the **🎉 Có phiên bản mới!** (New version available!) box appears. Click **Yes**.
-2. The tool asks *“Bạn có chắc muốn đóng ứng dụng?”* (Are you sure you want to close the app?). Click **Yes** so the tool closes and updates.
-3. The **Đang cập nhật LVC Image Gen** (Updating LVC Image Gen) window downloads the new version, then reopens the tool.
-4. The **🎉 Có gì mới?** (What's new?) box lists the changes in the new version.
+1. When there is a new version, the **🎉 Có phiên bản mới!** (New version available) box appears with your current version and the new one. Click <kbd>Yes</kbd>.
+2. The **Xác nhận thoát** (Confirm exit) box asks *“Bạn có chắc muốn đóng ứng dụng?”* (Close the app?). Click <kbd>Yes</kbd>.
+3. The **🔄 Đang cập nhật LVC Image Gen** (Updating) window downloads the new version. When done it shows *✅ Cập nhật lên vX.Y.Z thành công!* (Updated successfully) and reopens the tool 2 seconds later.
+4. The tool signs in by itself, then shows the new version's **🎉 Có gì mới?** (What's new?) box. Click <kbd>👍 Bắt đầu sử dụng</kbd> (Start using).
 
 </Steps>
 
 To check right away, click <kbd>🔄 Cập nhật</kbd> (Update) at the bottom of the left sidebar.
 
 </TabItem>
-<TabItem label="Copy the full installer over it">
+<TabItem label="Copy the full package over">
 
-Use this when the automatic update fails, or when your old version is missing companion files (for example, Firefox).
+Use this when automatic updating keeps failing, or when your copy is missing bundled files (for example Firefox or `ffmpeg`). Automatic updates only replace the program files; they **do not** add missing bundled files.
 
 <Steps>
 
-1. Download the latest `LVC_Image_Gen_vX.Y.Z.rar` file and extract it.
-2. **Fully close** LVC Image Gen, including its icon in the system tray near the clock.
-3. Copy **all the contents** of the extracted folder **over** your old tool folder. When Windows asks, choose **Replace**.
+1. Download the latest `LVC_Image_Gen_vX.Y.Z.rar` and extract it to a temporary folder.
+2. **Fully close** LVC Image Gen. Open **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) and make sure no **LVC Image Gen** entry is left.
+3. Copy **everything** in the extracted folder **over** the old tool folder. When Windows asks, choose **Replace the files in the destination**.
 4. Open `LVC Image Gen.exe` again.
 
 </Steps>
 
-The installer package does not contain accounts, cookies or settings, so copying over it **does not lose your data**.
+The package contains no accounts, cookies, projects or settings, so copying over it **does not lose your data**.
 
 </TabItem>
 </Tabs>
 
+## Every button explained
+
+### Button and version labels in the main window
+
+| Button / label | Where | What it does | Notes |
+| --- | --- | --- | --- |
+| <kbd>🔄 Cập nhật</kbd> (Update) | Bottom of the left sidebar (only 🔄 when collapsed). | Asks the server now. New version: the **🎉 Có phiên bản mới!** box. Already latest: the **✅ Đã cập nhật** (Up to date) box. Cannot connect: the **Lỗi kết nối** (Connection error) box. | Unlike the silent check at start-up, clicking always gives you an answer. |
+| **v1.1.66** | Under the Update button, left sidebar. | Click to reopen the **🎉 Có gì mới?** box of the running version. | Hidden when the sidebar is collapsed. |
+| **🔖 v1.1.66** | Right end of the blue bar at the bottom. | Same as above. Hover to see *Phiên bản hiện tại* (current version) and *Bấm để xem phiên bản này có gì mới* (click to see what's new). | Always visible. |
+
+### The 🎉 Có phiên bản mới! (New version available) box
+
+| Button / line | What it does | Default · notes |
+| --- | --- | --- |
+| **Phiên bản hiện tại** / **Phiên bản mới** | Your current version and the version you will get. | |
+| <kbd>Yes</kbd> | Agree to update. The tool saves the update info, starts the updater, then closes itself (through the **Xác nhận thoát** box). | Default button. Save your work first: closing the tool **stops everything running** (image creation, transcription, video export). |
+| <kbd>No</kbd> | Later. The tool keeps running. | It asks again next time you open the tool. |
+
+### The Xác nhận thoát (Confirm exit) box
+
+Appears right after you click <kbd>Yes</kbd> above.
+
+| Button | What it does | Notes |
+| --- | --- | --- |
+| <kbd>Yes</kbd> | Saves tab state, stops running work, closes browsers and exits so the updater can replace files. | **Always click Yes** while updating. |
+| <kbd>No</kbd> | Keeps the tool open. | The updater **is already running** and keeps downloading. When it finishes it opens another copy, which hits the *LVC Image Gen đang mở rồi* (already open) box. If you clicked No by mistake, close the open tool yourself. |
+
+### The Đang cập nhật LVC Image Gen (Updating) window
+
+Window title: **LVC Image Update - Đang cập nhật...**. It always stays on top and has no X button, so it cannot be closed by accident halfway.
+
+| Part | What it shows |
+| --- | --- |
+| **Phiên bản mới: vX.Y.Z** | The version being installed. |
+| Status line | In order: *Đang chuẩn bị...* (preparing) → *[1/N] Đang tải file-name...* (downloading) with MB so far → *Đang kiểm tra file-name...* (checking) → *Đang cài đặt files mới...* (installing) → *Đang dọn dẹp...* (cleaning up) → *Hoàn thành!* (done) |
+| Progress bar | Percentage done. Green on success, turns **red** on error. |
+| <kbd>Đóng</kbd> (Close) | Only appears on **error**. Click to close the updater. |
+
+If the connection drops, the tool retries up to **4 times**, each time resuming where it stopped instead of starting over. The status line shows *Mạng chập khi tải … — thử lại sau Ns (lần k/4)* (network glitch, retrying).
+
+### The 🎉 Có gì mới? (What's new?) box
+
+Appears **every time the tool opens** (about half a second after the main window), listing what is new in the running version.
+
+| Button / line | What it does |
+| --- | --- |
+| Blue title | Version number and release name, e.g. *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini*. |
+| Bullet list | Each line is something new you can do. |
+| *💡 Bấm số phiên bản ở góc dưới để xem lại bất cứ lúc nào* | Reminder: click the version number at the bottom to see this again any time. |
+| <kbd>👍 Bắt đầu sử dụng</kbd> (Start using) | Closes the box at start-up. |
+| <kbd>👍 Đã hiểu</kbd> (Got it) | Closes the box when you reopened it by clicking the version number. |
+
+<Aside type="tip" title="Two boxes on top of each other at start-up">
+The **Có gì mới?** box and the **Có phiên bản mới!** box can appear almost together. Answer the one on top first, then close the other.
+</Aside>
+
+## After updating
+
+- The first start of the new version is slower than usual: the tool unpacks the new version (about 700 MB) onto drive C. From then on it is fast.
+- The tool deletes old versions' unpacked files by itself.
+- Check that the version number at the bottom of the left sidebar shows the new version.
+
 ## Update errors
 
-| Message | What to do |
-| --- | --- |
-| Lỗi kết nối (Connection error) | Can't reach the update server. Check your connection, then click *Cập nhật* (Update) again. |
-| Lỗi tải file … sau 4 lần thử (File download failed … after 4 attempts) | Unstable connection. Try again in a few minutes, or use the full installer copy-over method. |
-| File … bị lỗi (hash không khớp) (File … is corrupted, hash mismatch) | The downloaded file is damaged. Update again. |
-| Không thể xóa file cũ (Cannot delete old file) | The tool is still running. Fully close the tool (including the tray icon), then try again. |
+| Message | Meaning | Fix |
+| --- | --- | --- |
+| **Lỗi kết nối**: Không thể kết nối đến server cập nhật. Vui lòng kiểm tra kết nối internet. | Cannot reach the update server. | Check your connection, turn off VPN, then click <kbd>🔄 Cập nhật</kbd> again. |
+| **Lỗi**: Không tìm thấy file cập nhật: … Vui lòng tải lại ứng dụng từ website. | `lvc_image_update.exe` is missing next to the tool (often removed by antivirus). | Copy the full package over. |
+| **Lỗi**: Không tìm thấy file cập nhật: …`AppData\Local\LVC_Image_Gen\<version>\lvc_image_update.exe` | The path in the message is inside `AppData\Local`: the tool was opened from a **pinned taskbar icon**, which points to the temporary unpacked copy instead of the install folder. Happens in 1.1.63 and earlier. | Close the tool, open **`LVC Image Gen.exe` in the install folder**, then click <kbd>🔄 Cập nhật</kbd> again. Since 1.1.64, opening from the pinned icon makes the tool switch to the right file in the install folder by itself, so this error no longer appears. Unpin the old icon and pin it again after opening the tool from the install folder. |
+| **Lỗi**: Không thể khởi chạy updater: … | Windows or antivirus blocked the updater from starting. | Allow the tool folder in your antivirus and try again. |
+| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử: … Mạng tới cdn.lvcmedia.vn đang chập. | The connection kept dropping during download. | Try again in a few minutes, or copy the full package over. |
+| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | The downloaded file was damaged in transit. | Click <kbd>Đóng</kbd>, reopen the tool and update again. |
+| **Lỗi cập nhật**: Không thể xóa file cũ … / Không thể cài đặt … | The old tool is still running or the file is locked. | Fully close the tool (check Task Manager), then update again. |
+| After updating, it still says a new version is available | The program file was not replaced. | Use **Copy the full package over** above. |
 
 <Aside type="tip">
-Antivirus software sometimes blocks update files. If updates fail repeatedly, add the tool folder to your antivirus exclusion list.
+Antivirus software sometimes blocks or deletes update files. If updating fails repeatedly, add the tool folder to your antivirus exclusion list.
 </Aside>

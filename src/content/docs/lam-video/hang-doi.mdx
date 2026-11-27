@@ -8,7 +8,9 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Màn đầu tiên của **🎞️ Phụ đề/âm thanh → Video** là **Hàng đợi**. Bạn thêm nhiều kịch bản (file hoặc link), bấm chạy một lần, tool làm lần lượt từng cái. Kịch bản nào lỗi được đánh dấu đỏ kèm lý do, tool vẫn chạy tiếp cái sau.
+Màn đầu tiên của **🎞️ Phụ đề/âm thanh → Video** là **Hàng đợi**. Bạn thêm nhiều kịch bản (file hoặc link), bấm chạy một lần, tool làm **lần lượt từng cái**. Kịch bản nào lỗi được đánh dấu đỏ kèm lý do, tool vẫn chạy tiếp cái sau. Hết mẻ, tool tự chạy lại dòng lỗi một lần; tool lỡ tắt ngang thì mở lại sẽ tự chạy tiếp.
+
+Ngay dưới hàng nút đầu trang có khối **📦 Đóng gói để đăng** (mỗi video ra một thư mục sẵn để đăng, giữ tối đa N video chờ đăng) và hàng **🌐 Kho proxy / 🍪 Kho cookie YouTube**. Cả hai được giải thích ở [phần dưới](#khối-đóng-gói-để-đăng).
 
 <TutorialVideo id="video-queue" />
 
@@ -20,66 +22,255 @@ Màn đầu tiên của **🎞️ Phụ đề/âm thanh → Video** là **Hàng 
 
 2. Chọn **Nguồn**:
    - *Từ video có sẵn trên máy*: bấm <kbd>Chọn video…</kbd> hoặc <kbd>Chọn cả thư mục…</kbd>. Tool chỉ lấy file nằm thẳng trong thư mục, không vào thư mục con.
-   - *Từ link video*: dán link, **mỗi dòng một link**, rồi bấm <kbd>Thêm link</kbd>. Link chỉ được tải khi tới lượt chạy.
+   - *Từ link video*: dán link, **mỗi dòng một link**, rồi bấm <kbd>Thêm link</kbd>. Link chỉ được tải khi tới lượt chạy. Video cần đăng nhập thì nạp cookie ngay ở hàng **🍪 Cookie tải video** bên dưới. Dán lại cả danh sách cũ cũng không sao: link **đã có trong hàng đợi** (kể cả dạng khác của cùng video YouTube như `youtu.be/…`, `shorts/…`, link có `&t=`) bị bỏ qua, log ghi *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”*.
 
-3. Ở cột **Áp cho cả mẻ**, chọn cài đặt chung: mẫu cài đặt, phong cách, model kịch bản, model ảnh, tỉ lệ, khung hình, chế độ chạy…
+3. Ở cột **Áp cho cả mẻ**, chọn **Mẫu cài đặt** của kênh (nên dùng), rồi chỉnh phong cách, model kịch bản, model ảnh, tỉ lệ, khung hình, chế độ chạy… nếu cần. Mẻ trộn Shorts với video thường thì để ô **📐 Dọc/ngang tự theo video nguồn** bật. Chỉ cần một đoạn của mỗi video thì tích **✂️ Chỉ lấy một đoạn**. Muốn lấy phong cách từ một video mẫu thì bấm <kbd>🎨 Trích từ video</kbd>.
 
-4. Bấm <kbd>Thêm N kịch bản</kbd>.
+4. Đọc dòng xem trước *“Sẽ thêm N kịch bản — hàng đợi A → B…”*, rồi bấm <kbd>Thêm N kịch bản</kbd>.
 
 5. Bấm <kbd>▶ Chạy hàng đợi</kbd>.
 
 </Steps>
 
 <Aside type="note">
-Trong hộp **Thêm nhanh**, hai ô *🧍 Giữ nhân vật cố định* và *🏞️ Giữ bối cảnh cố định* **được bật sẵn**. Ở trang chi tiết thì hai ô này mặc định tắt.
+Trong hộp **Thêm nhanh**, hai ô *🧍 Giữ nhân vật cố định* và *🏞️ Giữ bối cảnh cố định* **được bật sẵn** (mỗi nhân vật / địa điểm tốn thêm một lượt vẽ). Ở trang chi tiết thì hai ô này mặc định tắt.
 </Aside>
 
 <Aside type="tip">
-Thêm xong, hàng đợi **chưa chạy** cho tới khi bạn bấm *Chạy hàng đợi*. Khi hàng đợi đang chạy, bạn vẫn thêm được kịch bản mới; kịch bản mới xếp cuối hàng.
+Thêm xong, hàng đợi **chưa chạy** cho tới khi bạn bấm *Chạy hàng đợi*. Khi hàng đợi đang chạy, bạn vẫn thêm được kịch bản mới bằng <kbd>➕ Thêm nhanh</kbd>; kịch bản mới xếp cuối hàng và tự tới lượt.
 </Aside>
 
-## Đọc màn hàng đợi
+## Để máy chạy qua đêm
 
-- **Thẻ tiến độ**: số kịch bản đã xong / tổng số, thời gian ước tính còn lại, và bốn ô đếm *Xong / Đang chạy / Lỗi / Chờ*.
-- **Trạng thái mỗi dòng**: ⏳ Chờ · ▶️ Đang chạy · ✅ Xong · ❌ Lỗi · ⏸ Đã dừng.
-- Dòng đang chạy hiện thêm bước và phần trăm, ví dụ *“▶️ Đang chạy · Tạo ảnh 62%”*. Phần trăm tính riêng từng bước, nên sang bước mới tụt về 0 là bình thường.
-- Cột **Chi tiết** có nút <kbd>📂 Dự án</kbd>, <kbd>▶ Video</kbd> (khi đã có video) và <kbd>Xem →</kbd>.
+**Chạy lần lượt, không chạy song song.** Hàng đợi làm xong kịch bản này (tách sub → phân cảnh → tạo ảnh → xuất video) mới sang kịch bản sau. Mỗi kịch bản chạy bằng **cài đặt riêng của dòng đó** (phong cách, model, khung hình, chế độ chạy…), nên short dọc và video ngang xếp chung một hàng được.
 
-Hàng đợi được lưu lại khi tắt tool. Dòng đang chạy dở sẽ về **Chờ** khi mở lại.
+**Số luồng.** Ô **Luồng** (ở trang chi tiết là **Luồng / tài khoản**) là số ảnh vẽ cùng lúc **trên mỗi tài khoản, bên trong một kịch bản**, không phải số kịch bản chạy cùng lúc. Tổng ảnh cùng lúc = số luồng × số tài khoản đang tích: 2 luồng × 3 tài khoản = 6 ảnh. Chạy qua đêm nên để 2–3 luồng và tích nhiều tài khoản ở thẻ *3 · Tạo ảnh*: hết lượt hoặc lỗi ở tài khoản này thì tài khoản khác gánh tiếp. Muốn nhanh hơn thì thêm tài khoản (mỗi tài khoản một proxy) an toàn hơn tăng luồng.
 
-## Các nút điều khiển
+**Dòng lỗi thì sao.** Tool đánh dấu dòng đó *❌ Lỗi* kèm lý do, ghi vào **Nhật ký chung**, rồi chạy tiếp dòng sau. Ảnh đã vẽ xong vẫn được giữ. **Hết mẻ, tool tự chạy lại các dòng lỗi một lần** (chỉ những dòng **chưa có ảnh nào**, để không vẽ lại tốn lượt), log ghi *“📋 Hàng đợi: tự chạy lại N dòng lỗi một lần”*. Lỗi vặt ban đêm (mạng chập chờn, Gemini siết nhịp vài phút) thường qua ở lượt này. Dòng vẫn lỗi, hoặc dòng đã có ảnh mà lỗi, thì sáng ra bấm <kbd>↻ Chạy lại dòng lỗi</kbd>: chạy lại với chế độ *Tạo lại ảnh còn thiếu ra video* chỉ vẽ bù phần thiếu (đổi chế độ qua chuột phải → *↻ Đặt lại trạng thái → Chạy lại: …*). Trong lúc hàng đợi chạy, tool **không bật hộp thoại nào** chờ bạn bấm, để một lỗi không làm đứng cả mẻ.
 
-| Nút | Làm gì |
+**Tool tắt ngang thì sao.** Máy mất điện, Windows tự khởi động lại, hay tool bị tắt khi hàng đợi **đang chạy**: mở tool lại, sau khoảng 30 giây hàng đợi **tự chạy tiếp** các dòng còn chờ. Dòng tóm tắt ghi *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây. Bấm Dừng để huỷ.”*. Mở tool chỉ để xem thì bấm <kbd>⏹ Dừng</kbd> trong 30 giây đó, log ghi *“📋 Hàng đợi: đã huỷ tự chạy tiếp”*. Hàng đợi đã chạy xong hoặc bạn đã bấm Dừng trước khi tắt thì mở lại không tự chạy.
+
+**Giữ tối đa N video chờ đăng.** Bật **📦 Đóng gói để đăng** và đặt giới hạn: thư mục xuất đủ N video thì hàng đợi **tự đứng chờ**, bạn hay tool đăng bài lấy bớt video đi là hàng đợi tự làm tiếp. Nhờ vậy nạp 100 link qua đêm cũng không đầy ổ. Xem [Đóng gói để đăng](/lam-video/phu-de-am-thanh/#đóng-gói-để-đăng).
+
+**Máy cần gì.**
+
+- Để **mở tool** suốt đêm. Thu nhỏ cửa sổ được, tắt tool là dừng.
+- Chỉnh Windows **không ngủ / không ngủ đông** (Cài đặt → Hệ thống → Nguồn điện → Màn hình và chế độ ngủ: *Không bao giờ*). Tool không tự giữ máy thức. Tắt màn hình thì không sao.
+- Mạng ổn định, đủ dung lượng ổ đĩa cho ảnh và video.
+- Tài khoản Google đã đăng nhập (dấu ✓) và được tích ở thẻ *3 · Tạo ảnh*.
+- Trong lúc chạy, tool có thể mở một cửa sổ trình duyệt để lấy mã xác minh. **Đừng tắt cửa sổ đó.** Hàng đợi xong, tool tự đóng nó.
+- Nếu chạy model kịch bản ChatGPT hoặc model ảnh Muse AI / GPT Image, tài khoản tương ứng ở tab **Tài Khoản** cũng phải còn đăng nhập.
+- Mẻ link YouTube lớn: để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**; chạy nhiều tài khoản thì nên có **Kho proxy** để mỗi tài khoản một IP.
+- Bật **📦 Đóng gói để đăng** thì phải chọn **Thư mục xuất** trước, nếu không hàng đợi dừng ngay khi bấm chạy.
+
+**Ước tính thời gian.** Sau khi xong kịch bản đầu tiên, thẻ tiến độ hiện *“còn ~…”* tính theo tốc độ thật trên máy bạn.
+
+<Aside type="caution" title="Chế độ không chạy được trong hàng đợi">
+Hai chế độ nhóm **Ảnh tham chiếu** cần bạn chọn ảnh bằng tay, nên dòng mang chế độ đó sẽ báo lỗi *Cần chọn ảnh bằng tay*. Chế độ bắt đầu bằng **“Chỉ …”** không tự lùi bước: ví dụ dòng video mới thêm mà chọn *Chỉ tạo prompt phân cảnh* sẽ báo thiếu sub. Chế độ chạy tới hết thì tự lùi về bước còn thiếu.
+</Aside>
+
+## Giải thích từng nút
+
+### Đầu trang
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>➕ Thêm nhanh</kbd> | Mở hộp chọn một loạt file / link và một bộ cài đặt chung cho cả mẻ. | Bấm được cả khi hàng đợi đang chạy; dòng mới xếp cuối. |
+| <kbd>🔄 Nạp dự án có sẵn</kbd> | Quét thư mục **Lưu tại**, đưa vào hàng đợi mọi dự án **đã phân cảnh** chưa có trong danh sách (mới nhất trước). Mỗi dòng mới nhận cài đặt đang đặt ở trang chi tiết. | Có sẵn nhiều dự án làm dở, muốn chạy tiếp hàng loạt. Bị khoá khi hàng đợi đang chạy. |
+| <kbd>Mở dự án đang làm →</kbd> | Vào trang chi tiết của dự án đang mở (bảng thoại, prompt, ảnh và toàn bộ cài đặt). | Làm một video lẻ, không qua hàng đợi. |
+
+### Khối Đóng gói để đăng
+
+Khối **📦 Đóng gói để đăng** nằm ngay dưới hàng nút đầu trang. Bật thì mỗi video xuất xong được đóng gói thành một thư mục trong **Thư mục xuất**: video có thumbnail ở đầu, `thumbnail.jpg`, `metadata.md` (tiêu đề, tiêu đề phụ, mô tả, hashtag, tag, bình luận ghim).
+
+| Nút / ô | Làm gì | Mặc định |
+| --- | --- | --- |
+| **📦 Đóng gói để đăng** | Bật / tắt bước đóng gói cho mọi video của mục này. | Tắt |
+| **Thư mục xuất:** · <kbd>Chọn…</kbd> · <kbd>Mở</kbd> | Thư mục chứa các gói chờ đăng; chọn và mở thư mục đó. | *(chưa chọn)* |
+| **Giới hạn video trong thư mục: tối đa** … **video** | Đủ số video này trong thư mục xuất thì hàng đợi tự chờ, có chỗ thì tự làm tiếp. 0 = *không giới hạn*. | 10 |
+| **Thumbnail ở đầu video** | Thumbnail đứng ở đầu video bao lâu, 0–5 giây. 0 = *không gắn*. | 1,0 giây |
+| **Xoá file trung gian sau khi đóng gói** | Đóng gói xong thì xoá ảnh, clip, video trong thư mục dự án, giữ phân cảnh và phụ đề. | Bật |
+| Chữ *Trong thư mục: x/N video* | Số video đang chờ đăng / giới hạn, tự đếm lại mỗi 15 giây. | — |
+
+Giải thích đầy đủ từng ô, thư mục ra trông thế nào và cách dùng từng phần khi đăng: xem [Đóng gói để đăng](/lam-video/phu-de-am-thanh/#đóng-gói-để-đăng).
+
+### Hàng Kho proxy và Kho cookie YouTube
+
+Ngay dưới khối Đóng gói là một khung có hai hàng. Cài đặt ở đây áp cho **mọi** kịch bản trong hàng đợi và cả trang chi tiết.
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** | Bật thì mỗi tài khoản **chưa gán proxy riêng** bốc ngẫu nhiên một proxy trong kho để vẽ ảnh (cả ảnh nhân vật / bối cảnh tham chiếu). IP bị Google báo “hoạt động bất thường” thì tạm nghỉ, tài khoản tự đổi sang proxy khác. | Tắt | Chạy nhiều tài khoản qua đêm, hay bị báo “bất thường”. Tài khoản đã gán proxy riêng ở tab Tài Khoản vẫn giữ proxy của nó. Ô này là **một** với ô cùng tên ở thẻ *3 · Tạo ảnh* trang chi tiết. |
+| Chữ xám cạnh ô proxy | *(kho trống)*, *(N proxy)*, hoặc *(a/b sẵn sàng)* khi có proxy đang nghỉ. | — | Chữ đỏ: đang bật mà không còn proxy nào dùng được. |
+| <kbd>Kho proxy…</kbd> | Mở hộp **Kho proxy** để dán, xoá, kiểm proxy. | — | Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
+| **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** | Khi tải link YouTube bị *“xác minh không phải robot”*, tool tự: 1) thử cookie YouTube đã có trong kho; 2) mở hồ sơ Firefox của các tài khoản đang bật vào YouTube, lấy cookie mới rồi tải lại; 3) vẫn bị chặn thì thử qua proxy trong Kho proxy. | **Bật** | Cứ để bật, không phải bấm gì. Tắt thì chỉ dùng cookie bạn tự nạp và cookie đã có trong kho. |
+| Chữ xám cạnh ô cookie | *(N tài khoản có cookie YouTube)* hoặc *(kho trống)*. | — | — |
+| <kbd>Kho cookie…</kbd> | Mở hộp xem / lấy / xoá cookie YouTube của từng tài khoản. | — | Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
+
+### Thẻ tiến độ
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Số lớn *“X / Y”* | Số kịch bản xong / tổng số dòng. | — |
+| Dòng dưới số lớn | *“kịch bản xong · còn ~N phút”*. | Chưa xong kịch bản nào thì chưa ước tính. Hàng đợi rỗng thì hiện hướng dẫn bấm Thêm nhanh / Nạp dự án có sẵn. Đang chờ thư mục xuất có chỗ thì hiện *“⏸ Thư mục xuất đã đủ giới hạn…”*. Vừa mở lại tool khi hàng đợi còn dở thì hiện *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây…”*. |
+| Bốn ô đếm **Xong / Đang chạy / Lỗi / Chờ** | Đếm số dòng theo trạng thái. | Dòng *⏸ Đã dừng* không nằm trong bốn ô này. |
+| <kbd>▶ Chạy hàng đợi</kbd> | Chạy lần lượt mọi dòng đang **⏳ Chờ**. | Dòng Xong, Đã dừng không được chạy lại tự động. Dòng Lỗi chưa có ảnh nào được tự chạy lại **một lần** khi hết mẻ. Mờ đi khi đang chạy. |
+| <kbd>⏹ Dừng</kbd> | Dừng **ngay** kịch bản đang chạy và cả hàng đợi, một lần bấm. | Dòng đang chạy thành *⏸ Đã dừng*; ảnh đã vẽ xong được giữ. Chạy lại dòng đó là làm tiếp. Nút <kbd>Dừng</kbd> ở trang chi tiết cũng dừng cả hàng đợi. Đang chờ thư mục xuất có chỗ thì bấm là dừng luôn. Vừa mở lại tool mà hàng đợi đang đếm 30 giây để tự chạy tiếp thì bấm là **huỷ** việc tự chạy tiếp. |
+| Thanh màu | Xanh lá = xong, xanh dương = đang chạy, đỏ = lỗi. | Liếc là biết trong mẻ có bao nhiêu dòng hỏng. |
+
+### Thẻ Kịch bản: các nút trên bảng
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>↻ Chạy lại dòng lỗi</kbd> | Đưa mọi dòng **❌ Lỗi** về **⏳ Chờ** (xoá lý do lỗi). | Chỉ đặt lại, chưa chạy: bấm tiếp *Chạy hàng đợi*. Không đụng dòng *⏸ Đã dừng*. Mờ khi không có dòng lỗi hoặc đang chạy. |
+| <kbd>🧹 Dọn dòng xong</kbd> | Bỏ các dòng **✅ Xong** khỏi danh sách. | Không xoá file hay thư mục dự án. Mờ khi không có dòng xong hoặc đang chạy. |
+| <kbd>✎ Đổi tên</kbd> | Đặt tên hiển thị mới cho dòng đang chọn. | Chỉ đổi tên trong hàng đợi, không đổi tên file. Để trống là quay về tên gốc. Mờ khi chưa chọn dòng hoặc đang chạy. |
+| <kbd>✖ Bỏ dòng</kbd> | Bỏ các dòng đang chọn khỏi hàng đợi, không hỏi lại. | Không xoá file. Không có tác dụng khi hàng đợi đang chạy. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Đưa dòng đang chọn lên trước / xuống sau. | Đổi thứ tự chạy. Không có tác dụng khi đang chạy. |
+
+### Các cột của bảng
+
+| Cột | Ý nghĩa |
 | --- | --- |
-| <kbd>▶ Chạy hàng đợi</kbd> | Chạy lần lượt mọi dòng đang chờ. |
-| <kbd>⏹ Dừng</kbd> | Dừng ngay kịch bản đang chạy và cả hàng đợi. Ảnh đã tạo vẫn được giữ. |
-| <kbd>↻ Chạy lại dòng lỗi</kbd> | Đưa các dòng lỗi về chờ để chạy lại. |
-| <kbd>🧹 Dọn dòng xong</kbd> | Bỏ các dòng đã xong khỏi danh sách (không xoá file). |
-| <kbd>✎ Đổi tên</kbd> | Đổi tên hiển thị, không đổi tên file. |
-| <kbd>↑</kbd> <kbd>↓</kbd> | Đổi thứ tự chạy. |
-| <kbd>🔄 Nạp dự án có sẵn</kbd> | Quét thư mục xuất, đưa các dự án đã phân cảnh vào hàng đợi. |
+| **#** | Thứ tự chạy. |
+| **Kịch bản** | Dòng trên: tên kịch bản. Dòng dưới: file nguồn, hoặc *🔗 link* nếu thêm từ link. Rê chuột để xem đường dẫn đầy đủ. Bật **📦 Đóng gói để đăng** thì đóng gói xong, tên dòng đổi thành tiêu đề AI viết (dòng bạn đã tự đổi tên thì giữ tên của bạn). |
+| **Phong cách** | Phong cách ảnh của dòng. Rê chuột để xem cài đặt riêng: model kịch bản, model ảnh, tỉ lệ, upscale, chế độ chạy, luồng, mỗi cảnh, khung hình. |
+| **Cảnh / Ảnh** | *“số cảnh / số ảnh đã có”*, hoặc *chưa tải* (dòng link), *chưa phân cảnh* (dòng file chưa chạy). |
+| **Trạng thái** | Trạng thái dòng (xem bảng dưới). Rê chuột lên dòng lỗi để đọc lý do đầy đủ. |
+| **Chi tiết** | Ba nút: <kbd>📂 Dự án</kbd>, <kbd>▶ Video</kbd>, <kbd>Xem →</kbd>. |
 
-## Menu chuột phải
+| Nút ở cột Chi tiết | Làm gì |
+| --- | --- |
+| <kbd>📂 Dự án</kbd> | Mở thư mục dự án (phụ đề, `scenes.json`, ảnh, video) và ghi thêm file `thong_so_du_an.txt` liệt kê đủ cài đặt của kịch bản đó. Chưa chạy thì mở chỗ chứa file nguồn; dòng link chưa tải thì hiện cài đặt riêng của nó. |
+| <kbd>▶ Video</kbd> | Xem video đã xuất. Chỉ hiện khi đã có video. Dòng đã đóng gói thì mở **bản đã đóng gói** trong thư mục xuất (vì bản trong thư mục dự án có thể đã bị xoá khi dọn file trung gian). |
+| <kbd>Xem →</kbd> | Mở dòng đó ở trang chi tiết. Nhấp đúp vào dòng cũng vậy. |
 
-Chọn một hoặc nhiều dòng rồi bấm chuột phải:
+### Trạng thái mỗi dòng
 
-- **▶ Chạy đã chọn** / **⏹ Dừng đã chọn**.
-- **↻ Đặt lại trạng thái**:
-  - *Về Chờ — giữ chế độ chạy của dòng*.
-  - *Làm lại từ đầu — bỏ dự án cũ, chạy từ file nguồn*.
-  - *Chạy lại: …* một chế độ cụ thể, ví dụ chỉ vẽ lại ảnh còn thiếu.
-- **⚙ Cài đặt / chọn mẫu…**: đổi cài đặt cho các dòng đã chọn. Prompt, bối cảnh và ghi chú riêng của từng dòng vẫn được giữ.
-- **📂 Mở thư mục dự án**, **🎬 Mở video đã xuất**, **📁 Mở thư mục chứa file nguồn**.
-- **✖ Bỏ khỏi hàng đợi** (mờ đi khi hàng đợi đang chạy).
+| Trạng thái | Nghĩa |
+| --- | --- |
+| *⏳ Chờ* | Sẽ chạy ở lượt tới. |
+| *▶️ Đang chạy · Tạo ảnh 62%* | Đang chạy, kèm bước và phần trăm **của riêng bước đó**. Sang bước mới tụt về 0 là bình thường. |
+| *✅ Xong* | Đã chạy xong. |
+| *❌ Lỗi — lý do* | Hỏng; lý do ghi ngay sau. |
+| *⏸ Đã dừng* | Bạn đã dừng dòng này. Muốn chạy lại: chuột phải → *▶ Chạy đã chọn* hoặc *↻ Đặt lại trạng thái → Về Chờ*. |
+
+Hàng đợi được lưu lại khi tắt tool. Mở lại, dòng đang chạy dở về **⏳ Chờ**; dòng có file nguồn đã bị xoá khỏi máy bị bỏ (log báo số dòng bỏ). Nếu lúc tắt hàng đợi **đang chạy**, tool tự chạy tiếp sau khoảng 30 giây (bấm <kbd>⏹ Dừng</kbd> để huỷ). Nếu lúc tắt hàng đợi đã dừng hoặc đã xong, tool **không tự chạy**: bấm *Chạy hàng đợi* khi muốn tiếp.
+
+### Menu chuột phải
+
+Chọn một hoặc nhiều dòng (giữ <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) rồi bấm chuột phải. Bấm chuột phải vào dòng nằm ngoài vùng chọn thì menu chỉ áp cho dòng đó. Chọn nhiều dòng thì mục có thêm *“(N kịch bản)”*.
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *▶ Chạy đã chọn* | Đưa các dòng về Chờ rồi chạy **chỉ** các dòng này; các dòng Chờ khác để yên. | Hàng đợi đang chạy thì các dòng này được xếp vào lượt kế tiếp. |
+| *⏹ Dừng đã chọn* | Dòng đang chạy: dừng ngay, hàng đợi chạy tiếp dòng sau. Dòng đang chờ: chuyển sang *⏸ Đã dừng*, không chạy tới. | Khác nút <kbd>⏹ Dừng</kbd> to (dừng cả mẻ). |
+| *↻ Đặt lại trạng thái* → *Về Chờ — giữ chế độ chạy của dòng* | Đưa dòng về Chờ với chế độ chạy cũ. | Không đụng dòng đang chạy. Làm được cả khi hàng đợi đang chạy. |
+| *↻ Đặt lại trạng thái* → *Làm lại từ đầu — bỏ dự án cũ, chạy từ file nguồn* | Tháo dòng khỏi thư mục dự án cũ, đặt chế độ chạy cả 4 bước, về Chờ. | Chỉ cho dòng thêm từ file hoặc link. Dự án cũ vẫn còn trên đĩa. |
+| *↻ Đặt lại trạng thái* → *Chạy lại: …* | Về Chờ và đổi chế độ chạy của dòng sang chế độ đã chọn (đủ 13 chế độ như ô Chế độ chạy). | Ví dụ *Chạy lại: Tạo lại ảnh còn thiếu ra video* để chỉ vẽ bù rồi xuất video. |
+| *👁 Xem chi tiết (dòng đang trỏ)* | Như nút <kbd>Xem →</kbd>. | — |
+| *📂 Mở thư mục dự án (dòng đang trỏ)* | Mở thư mục dự án. | Mờ khi dòng chưa có thư mục dự án. |
+| *🎬 Mở video đã xuất (dòng đang trỏ)* | Mở bản đã đóng gói (nếu dòng đã đóng gói), không thì mở video mới nhất trong thư mục dự án. | Mờ khi chưa có video. |
+| *📁 Mở thư mục chứa file nguồn* | Mở thư mục chứa file gốc. | — |
+| *📋 Chép đường dẫn nguồn* | Chép đường dẫn file (hoặc link gốc) của các dòng đã chọn, mỗi dòng một đường dẫn. | — |
+| *✎ Đổi tên (dòng đang trỏ)* | Như nút <kbd>✎ Đổi tên</kbd>. | Mờ khi đang chạy. |
+| *⚙ Cài đặt / chọn mẫu…* | Mở hộp **Cài đặt cho kịch bản đã chọn** để đổi nhanh cài đặt hoặc áp một mẫu cho các dòng. | Bỏ qua dòng đang chạy. |
+| *☑ Chọn tất cả* | Chọn mọi dòng. | Rồi chuột phải lần nữa để làm cho cả bảng. |
+| *↑ Đưa lên trước* / *↓ Đưa xuống sau* | Như nút <kbd>↑</kbd> / <kbd>↓</kbd>. | Mờ khi đang chạy. |
+| *✖ Bỏ khỏi hàng đợi* | Như nút <kbd>✖ Bỏ dòng</kbd>. | Mờ khi đang chạy. |
+
+### Nhật ký chung
+
+Khung **NHẬT KÝ CHUNG** dưới bảng ghi mọi việc của cả mẻ: dòng nào bắt đầu (*“📋 [2/5] tên”*), xong hay lỗi kèm lý do, và log chi tiết của từng bước. Link **Xóa** làm trống khung. Sáng ra đọc khung này để biết đêm qua chuyện gì xảy ra.
+
+## Hộp “Thêm nhanh vào hàng đợi”
+
+### Cột trái: nguồn
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Nguồn:** | Chọn cách nhập: *Từ video có sẵn trên máy* hoặc *Từ link video*. | Đổi cách nhập không xoá danh sách đã thêm; trộn file và link trong một mẻ được. |
+| <kbd>Bỏ dòng chọn</kbd> | Bỏ các dòng đang chọn trong danh sách bên dưới. | — |
+| <kbd>Bỏ hết</kbd> | Xoá sạch danh sách. | — |
+| <kbd>Chọn video…</kbd> | Chọn nhiều file video, âm thanh hoặc phụ đề. Mỗi file là một kịch bản. | File trùng bị bỏ qua; file sai đuôi bị bỏ và tool báo số file bỏ. |
+| <kbd>Chọn cả thư mục…</kbd> | Lấy mọi video / âm thanh / phụ đề nằm thẳng trong một thư mục. | Không vào thư mục con. |
+| Ô dán link | Dán link, **mỗi dòng một link**. | — |
+| <kbd>Thêm link</kbd> | Đưa các link trong ô vào danh sách (dòng có *🔗 … link · tải lúc chạy*). | Dòng không phải link (không bắt đầu bằng `http://` / `https://`) và link trùng bị bỏ, tool báo gộp một lần. Link trùng với dòng **đã có trong hàng đợi** (kể cả link đã tải xong, hay dạng khác của cùng video YouTube) cũng bị bỏ lúc đẩy vào hàng đợi. Chất lượng tải theo ô **Tải về** ở trang chi tiết. |
+| Hàng **🍪 Cookie tải video** | Trạng thái cookie theo nền tảng (ví dụ *“✓ đã nạp: YouTube 23 · TikTok 12”*). | Chưa nạp thì hiện *“chưa nạp — YouTube hay đòi cookie…”*. |
+| <kbd>Nạp file…</kbd> | Nạp một hay nhiều file `cookies.txt` / JSON xuất từ extension (Cookie-Editor, EditThisCookie…). | Mỗi file một nền tảng cũng được. |
+| <kbd>Dán cookie…</kbd> | Dán cookie theo từng nền tảng. | Nạp nền tảng mới không làm mất nền tảng khác. |
+| <kbd>Xoá…</kbd> | Bỏ cookie của một nền tảng, hoặc *Bỏ hết cookie*. | Tool hỏi lại trước khi bỏ. |
+| Danh sách | Các file / link sẽ thêm, kèm đuôi file và dung lượng. | — |
+
+### Cột phải: Áp cho cả mẻ
+
+| Ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Mẫu cài đặt** | Chọn một mẫu là mọi ô bên dưới đổi theo, **kể cả các ô không có trong hộp này** (prompt, bối cảnh, ghi chú, zoom, nhạc nền, phụ đề, xuất ra…). | Mở hộp luôn ở *“— Không dùng mẫu —”*. Hộp này chỉ chọn mẫu, không sửa mẫu (sửa ở trang chi tiết). |
+| **Phong cách** | Phong cách ảnh. | Lấy sẵn theo trang chi tiết. |
+| <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu, rồi hỏi có lưu không. Đang chọn một **file video** trong danh sách bên trái thì dùng file đó; không chọn thì mở hộp chọn file. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn cho cả mẻ, <kbd>Bỏ</kbd> là thôi. | Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. Dòng link chưa tải không dùng được (chưa có file). Trùng tên với phong cách có sẵn thì tool thêm số. Phong cách đã lưu dùng lại được ở mọi lần sau. |
+| **Model kịch bản** | AI chia cảnh và viết prompt (bước 2). | Kịch bản dài nên dùng Gemini 3.1 Pro hoặc ChatGPT. |
+| **Model ảnh** | Model vẽ ảnh (bước 3). | ImageGen4 làm hai ô Giữ nhân vật / bối cảnh bị khoá kèm cảnh báo. Model mặc định nay tên **Banana 2.1** (trước là Banana2). |
+| **Tỉ lệ ảnh** | Ngang 16:9 hoặc Dọc 9:16. | Luôn cùng hướng với **Khung hình**: đổi ô này thì ô kia đổi theo, và ngược lại. |
+| **Upscale** | Không / 2K / 4K. | Chỉ Banana 2.1, BananaPro, BananaLite. |
+| **Khung hình** | Hướng và độ phân giải video xuất ra. | Mỗi dòng giữ khung riêng. |
+| **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** | Bật thì **mỗi dòng** tự đo video nguồn của chính nó trước khi vẽ ảnh: video đứng ra ảnh 9:16 + video dọc, video nằm ra ảnh 16:9 + video ngang. Hai ô Tỉ lệ ảnh / Khung hình ở trên chỉ còn dùng cho nguồn phụ đề / âm thanh. | **Bật sẵn.** Mẻ trộn Shorts với video thường thì cứ để bật. Tắt khi muốn cố ý đổi hướng (ví dụ làm TikTok dọc từ video ngang). |
+| **FPS** | 24 / 25 / 30 / 60. | — |
+| **Mỗi cảnh** | Độ dài một cảnh, 2–30 giây. | — |
+| **Chế độ chạy** | Chạy tới đâu cho mỗi kịch bản. | Để *Từ phụ đề ra video · chạy cả 4 bước* thì mỗi file đi hết từ tách sub tới video. |
+| **Luồng** | Số ảnh vẽ cùng lúc **trên mỗi tài khoản** trong một kịch bản, 1–10 (giống ô **Luồng / tài khoản** ở trang chi tiết). Tổng = số này × số tài khoản đang tích. | Mặc định lấy theo trang chi tiết. |
+| **✂️ Chỉ lấy một đoạn** · **Từ** · **đến** | Mỗi file trong mẻ chỉ làm từ mốc **Từ** tới mốc **đến** (giờ:phút:giây). **đến** = `00:00:00` là tới hết. | Tắt. Áp cùng một đoạn cho **mọi** file trong mẻ. Mốc sai thì bấm Thêm tool báo **Đoạn cắt sai**. Xem mục *1 · Nguồn đầu vào* ở trang [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/). |
+| **🧍 Giữ nhân vật cố định (bộ 9 góc)** | Vẽ bộ 9 góc cho mỗi nhân vật rồi dùng làm tham chiếu. | **Bật sẵn.** Mỗi nhân vật thêm một lượt (tối đa 12). |
+| **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** | Vẽ ảnh nền cho mỗi địa điểm rồi dùng làm tham chiếu. | **Bật sẵn.** Mỗi địa điểm thêm một lượt (tối đa 8). |
+| <kbd>🎭 Nhân vật & bối cảnh…</kbd> | Khai sẵn nhân vật / bối cảnh dùng chung cho cả mẻ: <kbd>+ Thêm nhân vật</kbd>, <kbd>+ Thêm bối cảnh</kbd>, <kbd>📂 Thêm một loạt ảnh…</kbd>, rồi <kbd>💾 Lưu</kbd>. | Mỗi kịch bản nhận một bản riêng; sửa riêng từng kịch bản ở trang chi tiết. Dải ảnh nhỏ bên dưới có nút ✕ để bỏ một ảnh. |
+
+### Dưới cùng
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| Dòng xem trước | *“Sẽ thêm N kịch bản (k từ link, tải lúc chạy) — hàng đợi A → B. Mỗi cảnh X giây.”* |
+| <kbd>Thêm N kịch bản</kbd> | Đẩy cả mẻ vào cuối hàng đợi. Mờ khi chưa chọn gì. File đã bị xoá khỏi máy thì tool báo và bỏ ra. |
+| <kbd>Huỷ</kbd> | Đóng, không thêm gì. |
+
+<Aside type="caution" title="Không chọn mẫu thì các ô còn lại lấy theo trang chi tiết">
+Hộp Thêm nhanh chỉ có một phần số ô. Nếu không chọn **Mẫu cài đặt**, các ô không có trong hộp (Prompt, Bối cảnh, Ghi chú cho AI, zoom, nhạc nền, phụ đề, Xuất ra, cài đặt nhận dạng…) sẽ dùng giá trị **đang hiện ở trang chi tiết lúc dòng đó chạy**. Muốn cả mẻ chạy đúng một bộ cài đặt, hãy lưu mẫu cho kênh rồi chọn mẫu trong hộp này.
+</Aside>
+
+## Hộp “Cài đặt cho kịch bản đã chọn”
+
+Mở bằng chuột phải → *⚙ Cài đặt / chọn mẫu…*. Hộp hiện sẵn cài đặt của dòng **đầu tiên** đã chọn.
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Mẫu cài đặt** | Áp cả bộ của một mẫu cho các dòng. | — |
+| Các ô Phong cách … Luồng, ô **📐 Dọc/ngang tự theo video nguồn**, hàng **✂️ Chỉ lấy một đoạn**, hai ô Giữ nhân vật / bối cảnh | Giống hộp Thêm nhanh. Giá trị trong hộp đè lên cài đặt của từng dòng. | Prompt, bối cảnh, ghi chú riêng của mỗi dòng **giữ nguyên**. Dàn nhân vật đã khai của từng dòng cũng giữ nguyên: sửa dàn ở trang chi tiết của dòng đó. |
+| <kbd>Áp cho N kịch bản</kbd> (<kbd>Áp</kbd> khi chỉ một dòng) | Ghi cài đặt vào các dòng đã chọn. | Dòng đang chạy không bị đổi. |
+| <kbd>Huỷ</kbd> | Đóng, không đổi gì. | — |
 
 ## Xem chi tiết một kịch bản
 
-Bấm <kbd>Xem →</kbd> để mở trang chi tiết của dòng đó. Bạn sửa cài đặt ở đây; khi bấm <kbd>← Hàng đợi</kbd>, tool tự lưu vào dòng.
+Bấm <kbd>Xem →</kbd> (hoặc nhấp đúp dòng) để mở trang chi tiết của dòng đó. Bạn sửa cài đặt ở đây; khi bấm <kbd>← Hàng đợi</kbd>, tool tự ghi vào dòng (log báo *“📋 Đã ghi cài đặt vừa sửa vào kịch bản …”*).
 
-Nút <kbd>‹ Trước</kbd> và <kbd>Sau ›</kbd> để chuyển nhanh giữa các kịch bản.
+- <kbd>‹ Trước</kbd> và <kbd>Sau ›</kbd> chuyển nhanh giữa các kịch bản trong hàng đợi. Dòng chữ giữa dải báo *“Kịch bản 2 / 5 · tên”*.
+- Khung kết quả bên phải chia hai trang theo bước: <kbd>1. Nhân vật/cảnh</kbd> (<kbd>Ctrl</kbd>+<kbd>1</kbd>) để xem / sửa dàn nhân vật, <kbd>2. Phân cảnh & ảnh</kbd> (<kbd>Ctrl</kbd>+<kbd>2</kbd>) để xem bảng cảnh. Khi dòng đang chạy tới bước phân cảnh, tạo ảnh hay render, tool tự chuyển sang trang 2. Xem [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/) và [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/).
+- Bấm <kbd>Bắt đầu</kbd> ngay ở trang chi tiết cũng được: chạy hết chuỗi xong, dòng ngoài hàng đợi tự đổi sang *✅ Xong* (hoặc *❌ Lỗi*). Chỉ bấm lẻ một bước thì dòng không bị đánh *Xong*.
+- Dòng link chưa tải: mở ra chỉ thấy link điền sẵn vào ô link. Hàng đợi tự tải khi tới lượt; tải lỗi thì bấm <kbd>Cookie</kbd> nạp cookie rồi <kbd>↻ Chạy lại dòng lỗi</kbd>.
 
 <Aside type="caution">
-Khi hàng đợi **đang chạy**, bấm *Xem* một dòng khác sẽ mở thư mục dự án của dòng đó thay vì trang chi tiết, để không làm gián đoạn lượt đang chạy.
+Khi hàng đợi **đang chạy**, bấm *Xem →* một dòng **khác** dòng đang chạy sẽ mở thư mục dự án của dòng đó thay vì trang chi tiết, để không làm hỏng lượt đang chạy. Bấm *Xem →* chính dòng đang chạy thì mở trang chi tiết để theo dõi trực tiếp.
 </Aside>
 
 Khi bấm <kbd>📂 Dự án</kbd>, tool ghi thêm file `thong_so_du_an.txt` vào thư mục dự án. File này liệt kê cài đặt đã dùng cho kịch bản đó.
+
+## Lỗi hay gặp
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| Hộp **Chưa chọn thư mục xuất** khi bấm chạy, log *“❌ Đã bật "Đóng gói để đăng" nhưng chưa chọn thư mục xuất. Hàng đợi đã dừng.”* | Bấm <kbd>Chọn…</kbd> ở khối **📦 Đóng gói để đăng**, rồi bấm <kbd>▶ Chạy hàng đợi</kbd> lại. Hoặc bỏ tích ô Đóng gói. |
+| Hàng đợi đứng yên, dòng tóm tắt *“⏸ Thư mục xuất đã đủ giới hạn N/N video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”* | Không phải lỗi. Lấy bớt video khỏi thư mục xuất, hoặc tăng ô **Giới hạn video trong thư mục** (0 = không giới hạn). Tool tự kiểm lại mỗi 30 giây. |
+| Dòng link *❌ Lỗi — không tải được video từ link* | Để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, bấm <kbd>Kho cookie…</kbd> xem đã có tài khoản nào lấy được cookie chưa. Vẫn lỗi thì nạp cookie ở hộp Thêm nhanh hoặc nút <kbd>Cookie</kbd> ở trang chi tiết, rồi <kbd>↻ Chạy lại dòng lỗi</kbd>. |
+| Log *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* | Không phải lỗi: các link / file đó đã có trong hàng đợi nên tool không thêm lần hai. |
+| Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* | Tool tự sửa một dòng bị gắn nhầm thư mục dự án (lỗi của bản cũ). Không cần làm gì; dòng đó chạy lại từ file của chính nó. |
+| Mở tool lên thấy hàng đợi tự chạy | Lần trước tool tắt khi hàng đợi đang chạy. Không muốn chạy thì bấm <kbd>⏹ Dừng</kbd> trong 30 giây đầu. |
+
+Lỗi trong từng bước (tách sub, phân cảnh, tạo ảnh, xuất video): xem [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/#lỗi-hay-gặp).

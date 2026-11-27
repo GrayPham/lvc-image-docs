@@ -5,55 +5,219 @@ sidebar:
   order: 3
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-Muse AI accounts are used for the **🎭 Muse AI** model in the image creation tabs. Go to **👤 Tài Khoản → 🎭 Muse AI** (Accounts → Muse AI).
+Muse AI accounts are used by the **🎭 Muse AI** model in the image tabs. Go to **👤 Tài Khoản → 🎭 Muse AI** (Accounts → Muse AI).
+
+Each Muse account has its own Firefox profile. The muse.ai sign-in lives in a cookie named `hatch_sess` inside that profile.
 
 <TutorialVideo id="accounts-muse" />
 
 ## Add accounts
 
+<Tabs>
+<TabItem label="🌐 Manual sign-in">
+
 <Steps>
 
-1. Click <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd> (Add Account (Manual Sign-in)), <kbd>🍪 Thêm Bằng Cookie</kbd> (Add by Cookie) or <kbd>📄 Thêm Hàng Loạt</kbd> (Add in Bulk).
-
-2. Fill in the **Email**. Password, invite code and proxy are optional.
-
-3. Choose the **Cách thêm** (Add method):
-   - *🌐 Đăng nhập thủ công* (Manual sign-in): the tool opens Firefox and you sign in within 5 minutes.
-   - *🍪 Dán cookie* (Paste cookie): paste the muse.ai sign-in cookie (the cookie named `hatch_sess`).
-   - *📄 Thêm hàng loạt từ file cookie…* (Add in bulk from cookie file…): choose a cookie file.
-
-4. Click the confirm button. Its text changes with the method you chose, for example *🌐 Thêm & Mở Firefox* (Add & Open Firefox).
-
-5. Turn on the switch in the **Dùng** (Use) column.
+1. Click <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd> (Add account, manual sign-in).
+2. Fill in **📧 Email**. **🔑 Mật khẩu** (Password), **🎟 Mã mời** (Invite code) and **🌐 Proxy** are optional.
+3. **Cách thêm** (How to add) is already set to *🌐 Đăng nhập thủ công (mở trình duyệt)* (manual sign-in). Click <kbd>🌐 Thêm & Mở Firefox</kbd> (Add & open Firefox).
+4. The tool opens Firefox. Sign in to muse.ai yourself (including the OTP code) **within 5 minutes**. If you saved an email and password, a small window appears next to Firefox so you can click *Chép* (Copy) and paste.
+5. Sign in until you are **fully inside the Muse site**, then **wait** for the tool to notice and close the window itself. Do not close it too early. The Status column shows **✅ Hoạt động** (Active).
 
 </Steps>
 
-## Management
+</TabItem>
+<TabItem label="🍪 Paste cookie">
 
-| Button | What it does |
-| --- | --- |
-| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> (Check Selected) | Checks the signed-in session, up to 3 accounts at a time. |
-| <kbd>🔌 Bật Đã Chọn</kbd> / <kbd>⛔ Tắt Đã Chọn</kbd> (Enable Selected / Disable Selected) | Turns many accounts on or off. |
-| <kbd>🗑 Xoá Đã Chọn</kbd> (Delete Selected) | Removes the accounts from the table. The Firefox profile folders are kept. |
-| <kbd>🚫 Đóng Trình Duyệt</kbd> (Close Browsers) | Closes the Firefox windows the tool opened. |
+<Steps>
 
-Right-click an account to *🔐 Đăng nhập lại / làm mới* (Sign in again / refresh), *🍪 Dán cookie mới* (Paste new cookie), *🛡 Đổi proxy…* (Change proxy…) or export and import cookies.
+1. Click <kbd>🍪 Thêm Bằng Cookie</kbd> (Add by cookie).
+2. Fill in **📧 Email** and paste the muse.ai cookie into the large box: a `name=value; …` string, JSON exported from Cookie-Editor, or the contents of a `cookies.txt` file.
+3. Click <kbd>🍪 Thêm & Nạp Cookie</kbd> (Add & load cookie). The tool loads the cookie into the profile and checks it.
 
-## Status
+</Steps>
+
+The pasted cookie must contain `hatch_sess`. Without it the tool asks *“Thiếu cookie đăng nhập … Vẫn nạp?”* (Sign-in cookie missing… load anyway?) because sign-in will most likely fail.
+
+</TabItem>
+<TabItem label="📄 Bulk">
+
+<Steps>
+
+1. Click <kbd>📄 Thêm Hàng Loạt</kbd> (Add in bulk).
+2. Paste the list, one account per line, columns separated by `|`, e.g. `email|password|invite code|cookie`. Email, cookie and proxy can be in any column. **The password must come before the invite code** (see the note below).
+3. Check the preview table and re-pick a column type if the tool guessed wrong.
+4. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
+
+</Steps>
+
+How the tool reads columns: a column with `@` is the email, a column with `hatch_sess=` is the cookie, an `ip:port` column is the proxy. The remaining text columns are assigned **left to right**: the first is **Mật khẩu** (Password), the next is **Mã mời** (Invite code), any extra one is **Ghi chú** (Note). Muse passwords and invite codes look alike, so the tool does not guess by their shape. If your file has the invite code before the password, fix the column types in the preview table.
+
+Lines with a `hatch_sess` cookie: the tool loads the cookie and checks the accounts **one after another**. Lines without a cookie: the account is still created and marked **⚠️ Chưa đăng nhập** (Not signed in); click <kbd>🔄</kbd> on that row to sign in by hand.
+
+</TabItem>
+</Tabs>
+
+After adding, switch the **Dùng** (Use) column to **● Bật** (On).
+
+<Aside>
+- The Muse model cannot upscale.
+- Each image request sends at most 6 reference images.
+- Each Firefox profile does one job at a time, so the number of Muse images running at once never exceeds the number of Muse accounts switched on. If you see *“Tài khoản đang bận”* (Account busy), wait for the previous job to finish.
+</Aside>
+
+## Every button explained
+
+### ⚡ Thao Tác Nhanh (Quick actions) row
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **🔌 Đang dùng — a / b** (right side) | Accounts switched on in the Use column out of all accounts. | Red: none on. Orange: some on. Green: all on. |
+| <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd> | Opens the add window with *manual sign-in* preselected. | When you have the muse.ai email and password. |
+| <kbd>🍪 Thêm Bằng Cookie</kbd> | Opens the add window with *paste cookie* preselected. | When you already have a signed-in muse.ai cookie. |
+| <kbd>📄 Thêm Hàng Loạt</kbd> | Opens the bulk paste window with a preview table. | For long lists (for example a purchased account file). |
+
+### ⚙️ Quản Lý (Manage) row
+
+| Button | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> (Check selected) | Opens a hidden Firefox for each selected account, gets fresh cookies, and asks Muse whether the account still works. | Up to 3 accounts at a time. The progress bar shows **Đang kiểm tra a / b** (Checking a / b). Accounts without a profile are skipped. |
+| <kbd>🔌 Bật Đã Chọn</kbd> (Switch on selected) | Turns the Use column on for the selected rows. | Saved immediately. With nothing selected the tool asks whether to switch on the whole table. |
+| <kbd>⛔ Tắt Đã Chọn</kbd> (Switch off selected) | Turns the Use column off for the selected rows. | The image tabs will skip these accounts. |
+| <kbd>🗑 Xoá Đã Chọn</kbd> (Delete selected) | Removes the selected rows from the list. | Asks first. **The Firefox profile folder is kept** on disk. Refuses when nothing is selected. Busy rows are skipped. |
+| <kbd>🚫 Đóng Trình Duyệt</kbd> (Close browsers) | Closes Firefox for every Muse profile, freeing locked profiles. | If a job is running the tool asks again, since closing now makes that job fail. Does not touch the Google Flow accounts' browsers. |
+
+### Filter bar
+
+| Field | What it does | Notes |
+| --- | --- | --- |
+| **🔍 Tìm theo email / proxy** (Search by email / proxy) | Filters by email or proxy. Paste several lines to filter exactly those emails. | |
+| **Tất cả trạng thái** (All statuses) | Filters by the statuses present in the table. | |
+| **Đang dùng & đã tắt** (In use & switched off) | **🔌 Chỉ tài khoản đang dùng** / **⛔ Chỉ tài khoản đã tắt**. | |
+| **Có & không proxy** (With & without proxy) | **🌐 Chỉ tài khoản có proxy** (with proxy) / **Chỉ tài khoản không proxy** (without proxy). | |
+| Counter | **N tài khoản** (N accounts), or **Hiện a / b — đang lọc** while filtering. | |
+
+### Account table
+
+| Column | Meaning | Notes |
+| --- | --- | --- |
+| **✓** | Tick box to select the row. | Does not switch the account on or off. |
+| **Email** | The account email. Orange when the account is not active. | Hover for a hint. |
+| **Hành động** (Actions) | Three buttons ▶, 🔄, 🔍. | |
+| **Dùng** (Use) | The **● Bật** / **● Tắt** switch, saved immediately. | |
+| **Profile** | **📁 folder name** when the profile exists, **(chưa có)** (none yet) otherwise. | |
+| **Proxy** | **🌐 host:port** or **(không có)** (none). Red when the proxy is malformed. | The user/pass is never shown. |
+| **Thêm lúc** (Added at) | When the account was added. | |
+| **Kiểm tra lúc** (Checked at) | Time of the last check. | |
+| **Trạng thái** (Status) | See the table below. | Hover to read the error reason. |
+
+### Hành động (Actions) column
+
+| Button | What it does | Notes |
+| --- | --- | --- |
+| <kbd>▶</kbd> | Opens Firefox (through the account's proxy) for manual work. Close the window when done. **Once you close it, the tool checks the Muse session and updates the Status column** (see the table below); no need to click 🔄. | The account stays busy until you close the window and the check finishes. If the profile folder was deleted, Firefox builds a new one. Use this button to sign in again by hand: sign in in the window, then close it. |
+| <kbd>🔄</kbd> | Opens a hidden Firefox to get fresh cookies, then checks the account. | Needs a profile. Without one, the tool tells you to sign in or paste a cookie. |
+| <kbd>🔍</kbd> | Same as 🔄. | Greyed out when the account has no profile. |
+
+#### After you close the ▶ window
+
+The Log says `🔄 Kiểm tra phiên Muse sau khi đóng cửa sổ…` (checking the Muse session after the window closed), then:
+
+| Check result | Status column | Log |
+| --- | --- | --- |
+| Session works | Changes to **✅ Hoạt động** (Active). | `✅ '…': đã đăng nhập Muse — cập nhật Hoạt động.` |
+| Session does not work, row was ✅ Hoạt động | Changes to **🔒 Cần đăng nhập** (Needs sign-in). | `🔒 '…': phiên Muse không dùng được (reason).` |
+| Session does not work, row had another status | **Unchanged** (you may only have been looking). | `🔒 '…': đóng Firefox nhưng phiên Muse vẫn chưa dùng được — đăng nhập trên cửa sổ rồi đóng lại, hoặc bấm 🔄.` (sign in in the window and close it again, or click 🔄) |
+| Could not check (profile busy) | Unchanged. | `🦊 Đã đóng Firefox của '…' — bấm 🔄 để cập nhật trạng thái.` (click 🔄 to update) |
+
+### Status column meanings
 
 | Status | What to do |
 | --- | --- |
 | ✅ Hoạt động (Active) | Ready to use. |
-| 🔒 Cần đăng nhập · ⚠️ Chưa đăng nhập (Sign-in needed · Not signed in) | Right-click → *🔐 Đăng nhập lại / làm mới*. |
-| ❌ Cookie không hợp lệ (Invalid cookie) | Paste a new cookie. |
-| 🌐 Proxy lỗi (Proxy error) | Change the proxy. |
+| 🔒 Cần đăng nhập (Sign-in needed) | The Muse session ended. Right-click → *🔐 Đăng nhập lại / làm mới* (Sign in again / refresh), or *🍪 Dán cookie mới* (Paste new cookie). |
+| ⚠️ Chưa đăng nhập (Not signed in) | Right-click → *🔐 Đăng nhập lại / làm mới*. |
+| ⚠️ Chưa kiểm tra (Not checked) | Click <kbd>🔄</kbd>. |
+| ❌ Cookie không hợp lệ (Invalid cookie) | The pasted cookie does not work. Paste another one or sign in again. |
+| 🌐 Proxy lỗi (Proxy error) | Right-click → *🛡 Đổi proxy…*, then *🔍 Kiểm tra ▸ Proxy* again. |
+| ⏳ Đang nạp cookie… · ⏳ Đang xử lý… (Loading cookie / Working) | A job is running on the account. Wait. |
 
-<Aside>
-- The Muse model is slower than Google Flow and cannot upscale.
-- The number of images running at once equals the number of Muse accounts turned on.
-- Muse accepts up to 6 reference images.
-- Each Firefox profile does one job at a time. If you see *“Tài khoản đang bận”* (Account is busy), wait for the previous job to finish.
-</Aside>
+### Status bar under the table
+
+**📊 Tổng** (Total) · **✅ Hoạt động** (Active) · **🔑 Đang dùng** (In use: switched on in the Use column) · **📁 Profiles** (accounts with a profile).
+
+### Right-click menu
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| *▶ Mở trình duyệt* / *■ Dừng profile* (Open browser / Stop profile) | Opens the account's Firefox, or closes the open window. | Like the ▶ button: the status updates by itself after the window closes. Stop works even while the row is busy. |
+| *🗑 Xoá tài khoản* / *🗑 Xoá N tài khoản đã chọn* (Delete account / Delete N selected) | Removes the account from the list. | Asks first. The profile folder is kept. |
+| *📂 Mở thư mục profile* (Open profile folder) | Opens the profile folder in Explorer. | Greyed out without a profile. |
+| *🔄 Nạp lại + kiểm tra* (Reload + check) | Reads fresh cookies from the profile and asks Muse, one row after another. | |
+| *🔍 Kiểm tra ▸ Sống/chết* (Check ▸ Alive/dead) | Asks Muse whether the account still works, using the profile's cookie. | Up to 3 accounts at a time. |
+| *🔍 Kiểm tra ▸ Proxy* | Tests the proxy and writes the outgoing IP. If it fails, Status shows **🌐 Proxy lỗi**. | No browser, no profile needed. |
+| *📋 Copy ▸ Email / Mật khẩu / Mã mời / mail\|pass / Cookie / Proxy / Đường dẫn profile* | Copies to the clipboard, one account per line. | Greyed out if nothing is saved. Cookie is copied as `name=value; …`. |
+| *🔐 Xem thông tin đăng nhập* (View sign-in info) | Opens the **Chi tiết** (Details) window. | Same as double-clicking the row. |
+| *✏️ Sửa thông tin đăng nhập…* (Edit sign-in info) | Opens the window to edit email, password, invite code and note. | One row at a time. |
+| *🔐 Đăng nhập lại / làm mới* (Sign in again / refresh) | Checks the session: if alive, only updates the status; if expired, opens Firefox so you can sign in again. | |
+| *🍪 Dán cookie mới* (Paste new cookie) | Opens the **🍪 Dán Cookie Mới** window for this account. | |
+| *📤 Xuất cookie ra tệp…* (Export cookies) | Saves the profile's muse.ai cookies to a JSON file (Cookie-Editor format). One account: pick a file name. Several: pick a folder, one `<name>_cookies.json` per account. | A cookie file is a sign-in key. |
+| *📥 Nhập cookie từ tệp…* (Import cookies) | Loads cookies from a `.json` / `.txt` file into the profile and checks right away. | |
+| *🛡 Đổi proxy…* (Change proxy) | Opens the account's **🛡 Proxy** window. | Afterwards click 🔄 to check again through the new IP. |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* (Switch on / off) | Turns the Use column on or off. | Saved immediately. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* (Clean ▸ Clear cache) | Clears the profile's cache, keeping cookies and session. | The profile must be closed. |
+| *☑ Tích tất cả dòng đang hiện* / *☐ Bỏ tích tất cả* (Tick all visible / Untick all) | Quick ticking. | Hidden (filtered) rows are not ticked. |
+| *🗑 Xoá thư mục profile* (Delete profile folder) | Deletes only the profile folder (cookies, cache). The account stays with its email, password, invite code and proxy. | Click 🔄 to build a new profile and sign in again. Cannot be undone. |
+
+### 🎭 Thêm Tài Khoản Muse AI (Add Muse AI account) window
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **📧 Email** | The muse.ai sign-in email, also used as the account name in the table. | Required (except in bulk mode). |
+| **🔑 Mật khẩu** (Password) | Saved encrypted, to copy when signing in by hand again. | Optional. The tool never types it in for you. |
+| **🎟 Mã mời** (Invite code) | The account's invite code. | Optional. |
+| **🌐 Proxy** | `ip:port` or `ip:port:user:pass`. Firefox (sign-in, cookies) and the image API both go through it. | Empty = direct. A bad format shows *“⚠️ Proxy sai dạng”*. |
+| **Cách thêm ▸ 🌐 Đăng nhập thủ công (mở trình duyệt)** (Manual sign-in) | Opens Firefox for you to sign in; the tool notices when you are done. | Waits up to 5 minutes. |
+| **Cách thêm ▸ 🍪 Dán cookie** (Paste cookie) | Loads the pasted cookie into the profile and checks it. | |
+| **Cách thêm ▸ 📄 Thêm hàng loạt từ file cookie (mỗi dòng 1 tài khoản)** (Bulk from cookie file) | One line each: a cookie, or `email\|cookie`, or `email\|cookie\|proxy`. Empty lines and lines starting with `#` are skipped. | The Email box is locked. The Proxy box applies to lines without their own proxy. |
+| Cookie box | Where you paste the cookie. | Disabled in manual sign-in mode. |
+| <kbd>📂 Chọn file cookie…</kbd> (Pick cookie file) | Loads a `.txt` / `.csv` / `.json` file into the cookie box. | Only shown in bulk mode. |
+| <kbd>❌ Hủy</kbd> (Cancel) | Closes the window. | |
+| Confirm button | Label follows the mode: <kbd>🌐 Thêm & Mở Firefox</kbd>, <kbd>🍪 Thêm & Nạp Cookie</kbd>, <kbd>📄 Thêm Hàng Loạt</kbd>. | |
+
+### Muse bulk add window
+
+Same as the Google Flow bulk window (see [Google Flow accounts](/en/tai-khoan/google-flow/)), with three differences: the column types are **Email, Mật khẩu, Mã mời, Cookie, Proxy, Ghi chú, Bỏ qua cột này**; text columns that are not email, cookie or proxy are assigned in the order **Mật khẩu → Mã mời → Ghi chú** (Password → Invite code → Note); and there is no browser choice. Passwords are encrypted; cookies live in the account's Firefox profile.
+
+### Chi tiết · (account) window
+
+Open it by double-clicking a row or via *🔐 Xem thông tin đăng nhập*. Each line has a <kbd>📋</kbd> button: **Email**, **Tên tài khoản** (Account name), **Mật khẩu** (hidden, click 👁 to show), **Mã mời**, **Proxy**, **Cookie** (shows the count, copies JSON you can paste back), **Đường dẫn profile** (profile path), **Ghi chú** (note).
+
+### ✏️ Thông tin đăng nhập (Sign-in info) window
+
+| Field / button | What it does | Notes |
+| --- | --- | --- |
+| **📧 Email**, **🎟 Mã mời**, **📝 Ghi chú** | Edit the saved information. | |
+| **🔑 Mật khẩu** (Password) | Enter a new password. | Leave empty to **keep** the saved one. |
+| <kbd>Huỷ</kbd> / <kbd>💾 Lưu</kbd> | Cancel / save. | |
+
+### 🛡 Proxy window
+
+A **🌐 Proxy** box and two buttons, <kbd>❌ Hủy</kbd> / <kbd>💾 Lưu Proxy</kbd> (Save proxy). It only closes when the proxy is valid or empty. A busy account cannot be changed.
+
+## Common errors
+
+| The tool says | What to do |
+| --- | --- |
+| *“Tài khoản '…' đang bận … Firefox chỉ cho 1 thao tác trên 1 profile cùng lúc.”* (Account busy… one job per profile) | Wait for the job, or close that account's Firefox window and try again. |
+| *“Tài khoản '…' chưa có profile Firefox.”* (No Firefox profile yet) | Click 🔄 to open Firefox and sign in to muse.ai, or paste a cookie. |
+| *“Không nhận ra cookie trong nội dung đã dán.”* (No cookie recognised) | Paste the right format: `name=value; …`, Cookie-Editor JSON or `cookies.txt` contents. |
+| *“Thiếu cookie đăng nhập … Vẫn nạp?”* (Sign-in cookie missing… load anyway?) | The cookie lacks `hatch_sess`. Copy it again while signed in to muse.ai. |
+| *“Đang kiểm tra — đợi lượt hiện tại xong.”* (Already checking) in the Log | Wait for the running check or bulk add to finish. |
+| *“'charmap' codec can't encode character …”* when checking, refreshing or generating | A bug in older versions (before 1.1.66) on PCs whose **Windows user name has Vietnamese accents** (e.g. *Thảo*, *Hải*), or when the tool is installed in a folder with accents. Update to 1.1.66 or later and click 🔄 again. |
+| *“No module named 'websockets.asyncio'”* after signing in | A bug in 1.1.62 and earlier. Update, then click <kbd>🔄</kbd> on that row to sign in again. |
+| *“HTTP 401”* right after a manual sign-in | Common before 1.1.63 when the profile still held an old session. Since 1.1.63 the tool only accepts a **new** session. |
+| *“⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới…”* (Profile only has an OLD Muse session) in the Log | The window closed before Muse saved the session. Sign in again until you are fully inside Muse, then **wait** for the tool to close the window. |

@@ -1,6 +1,6 @@
 ---
 title: Create Images
-description: Paste many prompts at once and the tool creates images in bulk with Google Flow, Muse AI or ChatGPT.
+description: Paste many prompts at once and the tool creates images in bulk with Google Flow, Muse AI or ChatGPT. Every button of the Tạo Image tab explained.
 sidebar:
   order: 1
 ---
@@ -20,13 +20,13 @@ You paste many prompts (image descriptions) at once. The tool splits the work ac
 
 2. Click <kbd>➕ Thêm Prompts</kbd> (Add Prompts), paste your prompts into the box (by default **one prompt per line**), then click **OK**.
 
-3. In the **⚙️ Cài đặt** (Settings) panel, choose the **Tỷ lệ** (Aspect ratio), **Ảnh/prompt** (Images per prompt) and **Model**.
+3. In the **⚙️ Cài đặt** (Settings) panel, choose **📐 Tỷ lệ** (Aspect ratio), **🎨 Ảnh/prompt** (Images per prompt) and **🖼️ Model**.
 
 4. In the **💾 Tải xuống** (Download) panel, check the folder where images are saved. Click <kbd>📁</kbd> to change it.
 
 5. Click <kbd>▶ Bắt đầu</kbd> (Start).
 
-6. When it finishes, click <kbd>📁 Mở</kbd> (Open) to open the image folder.
+6. When it finishes, click <kbd>📁 Mở</kbd> (Open, below the table) to open the image folder.
 
 </Steps>
 
@@ -34,160 +34,381 @@ You paste many prompts (image descriptions) at once. The tool splits the work ac
 Before running, make sure you have at least one account **turned on** in the **Tài Khoản** (Accounts) tab. See [Google Flow accounts](/en/tai-khoan/google-flow/).
 </Aside>
 
-## Add prompts
+## Tab layout
 
-The **📝 Quản lý Prompts** (Manage Prompts) dialog has 4 modes:
+From top to bottom:
 
-| Mode | Use it when |
-| --- | --- |
-| ➕ Thêm hàng loạt — mỗi dòng một prompt (Add in bulk — one prompt per line) | Each prompt fits on a single line. |
-| 📑 Tách theo mốc (Split by marker) | Prompts are long and span several lines, separated by markers such as `SHOT 1`, `Cảnh 1`, `P1`, `1.`, the `|` sign… Leave the **Mốc** (Marker) field on *Tự nhận* (Auto-detect). |
-| 📝 Thêm 1 prompt (Add 1 prompt) | The whole block of text is one prompt. |
-| 🧩 Dán JSON (Paste JSON) | Paste a JSON file, for example the `scenes.json` file from the Phụ đề/âm thanh → Video (Subtitles/audio → Video) tab. |
+1. **Task strip**: a row of tabs like in a web browser. Each task is a separate batch of images.
+2. **Task button bar**: the image counter, <kbd>➕ Thêm Prompts</kbd>, <kbd>▶ Bắt đầu</kbd>, <kbd>⏹️ Dừng</kbd> (Stop), <kbd>🗑️</kbd>.
+3. **Left column**: the **🖼️ Ảnh tham chiếu** (Reference images), **⚙️ Cài đặt** (Settings) and **💾 Tải xuống** (Download) panels.
+4. **Right column**: the **📋 Bảng Xem Trước & Chỉnh Sửa** (Preview & Edit table) and the **📋 Log** panel.
 
-Other helpers in the dialog:
+Drag the divider between the two columns to make either one wider.
 
-- <kbd>📂 Import từ file</kbd> (Import from file): loads prompts from a `.txt` or `.json` file.
-- The **Sẽ tạo ra** (Will create) column shows a preview. Click an item to edit it on its own, or click *🚫 Bỏ mục này* (Skip this item).
-- **Prompt cố định** (Fixed prompt): text added to **every** prompt, at the start or the end. Usually used to add a shared style, such as a drawing style or lighting.
+## Every button explained
 
-New prompts are **appended** to the table; they do not replace the old ones.
+### 1. Task strip
 
-## Settings
+Each task keeps its own prompts, reference images, settings and results. You can prepare several batches and let them run one after another.
 
-| Field | Meaning | Default |
+| Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| 📐 Tỷ lệ (Aspect ratio) | Portrait 9:16, landscape 16:9 or square 1:1. | Dọc 9:16 (Portrait 9:16) |
-| 🎨 Ảnh/prompt (Images per prompt) | Number of images for each prompt (1–4). | 2 |
-| ⚡ Luồng (Threads) | **Total** number of images drawn at once (1–10), not multiplied by the number of accounts. | 3 |
-| 🖼️ Model | Banana 2, Banana Pro, Banana Lite, ImageGen4, 🎭 Muse AI, 💬 GPT Image. | Banana 2 |
-| 🌐 Sử dụng Proxy (Use Proxy) | Uses the proxy list in the **Cài Đặt** (Settings) tab. | Off |
-| 🔍 Tự động Upscale (Auto Upscale) | Enlarges images to 2K or 4K as soon as they are created. If upscaling fails, the original image is kept. | Off |
-| 🧽 Gỡ logo Gemini (Remove Gemini logo) | Removes the small logo in the corner of the image. | Off |
-| 🖼️ Định dạng (Format) | Tự động (Auto), PNG, JPG or WEBP. | Tự động |
+| Task tab (e.g. *Tác vụ 1*, "Task 1") | Click to open that task. The ring on the left shows progress (blue: running, green with a tick: all done). The number `3/10` is prompts that have images out of all prompts. | You can switch tasks while one is running: the old batch keeps going in the background and its images go to the right task. |
+| Double-click a task tab | Opens the **Đổi tên tác vụ** (Rename task) box. | Give it a memorable name, e.g. *Cats and dogs*, *Episode 3*. |
+| <kbd>✕</kbd> on a task tab | Closes the task. If the task has prompts, the tool asks first. | The task's prompts and results are removed from the tool, **created images stay in the save folder**. Closing a running task: the tool asks, stops the batch, then closes it. The last task does not disappear, it becomes empty. |
+| `🕒 2` on a task tab | The task is queued, position 2. | It runs automatically when its turn comes. |
+| `⏳ dừng…` on a task tab | The task is stopping so it can close. | Wait up to 30 seconds. |
+| <kbd>＋</kbd> | Adds a new, empty task. | Up to **30** tasks. |
+| <kbd>⏸</kbd> / <kbd>▶</kbd> | Pauses / resumes the **queue**. | Not the same as Stop: the running task finishes, the queue just does not move on to the next task. Use it when you want to edit later tasks. This state is remembered next time you open the app. |
+| <kbd>⚙  Cài đặt</kbd> (Settings) | Opens the **⚙️ Cài đặt hàng đợi** (Queue settings) box (table below). | |
 
-### Choose a model
+#### Right-click menu on a task
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| 🖼️ Xem ảnh (View images) | Opens the task's first image in the image viewer. | Only shown when the task is fully done. |
+| 📂 Mở thư mục (Open folder) | Opens the task's save folder. | Only shown when the task is fully done. |
+| ✏️ Đổi tên (Rename) | Renames the task. | Same as double-clicking. |
+| 📄 Nhân bản (Duplicate) | Creates a new task named *(bản sao)* ("copy") with the same **prompts, reference images and settings**, but no results. | Use it to rerun the same prompts with another model or aspect ratio. |
+| 🗑️ Đóng tác vụ (Close task) | Same as the ✕ button. | When only one task is left, this item becomes **🗑️ Dọn trống tác vụ** (Empty task). |
+
+#### ⚙️ Cài đặt hàng đợi (Queue settings) box
+
+| Field | What it does | Default |
+| --- | --- | --- |
+| **Số luồng tối đa mỗi tài khoản** (Max threads per account, 1–12) | One account never gets more images at once than this, even if **⚡ Luồng** is set higher. Piling too many on one account gets it rate-limited. | 3 |
+| **Nghỉ giữa hai tác vụ (giây)** (Rest between tasks, seconds, 0–3600) | The queue waits this long before starting the next task. | 30 |
+| **Tự chuyển sang tác vụ tiếp theo khi tác vụ hiện tại xong** (Move on to the next task automatically) | Off: the queue pauses after each task (same as clicking ⏸). | On |
+| **Khi một dòng lỗi** (When a row fails) | Thử lại 1 lần rồi chạy tiếp (retry once, then continue) / Bỏ qua dòng đó, chạy tiếp (skip that row) / Tạm dừng hàng đợi và báo cho tôi (pause the queue and tell me). | Retry once, then continue |
+| **Khi mọi tài khoản hết credit** (When every account runs out of credit) | Tạm dừng hàng đợi và báo cho tôi (pause and tell me) / Dừng hẳn hàng đợi (stop the queue completely). | Pause and tell me |
+| **Thông báo khi cả hàng đợi chạy xong** (Notify when the whole queue is done) | Turns the notification on or off. | On |
+| **Mở lại app thì chạy tiếp hàng đợi còn dở** (Resume the unfinished queue when the app reopens) | Turns resuming on open on or off. Turning it on means the tool spends credit as soon as you open it. | Off |
+| **Tác vụ đang có** (Current tasks) list | Lists every task: prompts done / total, and *xong* (done), *trống* (empty) or *còn việc* (work left). | The queue runs in exactly this order, top to bottom, skipping finished tasks. |
+| <kbd>↑ Lên</kbd> / <kbd>↓ Xuống</kbd> (Up / Down) | Select a task and move it in the list. | The new order applies immediately, even if you click Cancel. |
+| <kbd>Lưu cài đặt</kbd> / <kbd>Huỷ</kbd> (Save / Cancel) | Saves or discards your changes. | |
+
+<Aside type="note">
+Up to version 1.1.66, the four fields **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** and **Mở lại app thì chạy tiếp hàng đợi còn dở** are only saved; the tool does not apply them yet while running. Failed rows still keep their ❌ so you can rerun them yourself (see [Run, stop and rerun failed images](#run-stop-and-rerun-failed-images)).
+</Aside>
+
+### 2. Task button bar
+
+These four buttons only act on the **task that is open**.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| Counter `10 prompts × 2 = 20 ảnh` | Prompts × images per prompt = total images. With 2 or more tasks it also shows the open task's name. | Check how many images you are about to create. |
+| <kbd>➕ Thêm Prompts</kbd> (Add Prompts) | Opens the **📝 Quản lý Prompts** (Manage Prompts) dialog. New prompts are **appended** to the end of the table; they do not replace old ones. | Locked while this task is running. |
+| <kbd>▶ Bắt đầu</kbd> (Start) | Runs the rows that are **⏳ Chờ...** (Waiting). Skips ✅, ❌ and 🚫 rows. | If another task is running, the button becomes <kbd>🕒 Xếp hàng</kbd> (Queue). Once queued it shows <kbd>🕒 Xếp hàng thứ N</kbd> (Queued, position N). While running: <kbd>⏳ Đang xử lý...</kbd> (Processing); while stopping: <kbd>⏳ Đang dừng…</kbd> (Stopping). |
+| <kbd>⏹️ Dừng</kbd> (Stop) | Stops the running batch (the tool asks first). If other tasks are queued: **Yes** stops only this batch, **No** stops everything and clears the queue, **Cancel** does nothing. | When the open task is only queued, the button becomes <kbd>✖ Bỏ xếp hàng</kbd> (Remove from queue). Images already in progress may still arrive a few seconds late. |
+| <kbd>🗑️</kbd> | **Wipes** every prompt, result and the Log of this task (asks first). | Image files on your computer are not deleted. To keep the prompts and only rerun, use <kbd>♻️ Đặt lại trạng thái</kbd> (Reset status). |
+
+While the task is running, **🎨 Ảnh/prompt**, **📐 Tỷ lệ** and **⚡ Luồng** are locked.
+
+### 3. 📝 Quản lý Prompts (Manage Prompts) dialog
+
+Open it with <kbd>➕ Thêm Prompts</kbd>. On the left is the **Nhập prompt** (Enter prompts) box, on the right the **Sẽ tạo ra** (Will create) list.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **Chế độ thêm prompt** (Add mode) | How the tool cuts your pasted text into prompts (4 modes, table below). | Default: *➕ Thêm hàng loạt* (Add in bulk). |
+| **Mốc** (Marker) | The kind of marker line used to cut scenes. Only shown in *📑 Tách theo mốc* (Split by marker) mode. | Leave it on **Tự nhận (khuyên dùng)** (Auto-detect, recommended). |
+| Custom marker box | Type the word that starts each scene, without the number, e.g. `Phân cảnh`. Separate several words with commas. | Only shown when you pick **✏️ Tự đặt mốc…** (Custom marker). A **number** must follow the word (`Phân cảnh 1`). |
+| **Bỏ dòng mốc** (Drop marker line) | Tick to remove the marker line (e.g. `SHOT 1`) from the prompt. | Kept by default because it often carries useful info (`SHOT 1 — WIDE SHOT`). Tick it when the marker line is only a number. |
+| **Nhập prompt** (Enter prompts) | The box you paste into. The hint text changes with the mode. | |
+| **Sẽ tạo ra** (Will create) | The prompts the tool cut out. Click an item to edit just that item. | Shows up to 200 items; the counter still shows the true total. |
+| <kbd>◀</kbd> / <kbd>▶</kbd> | Previous / next item. | |
+| <kbd>🚫 Bỏ mục này</kbd> (Skip this item) | No prompt is created for the selected item. Click again to bring it back. | Use it when the tool cut out a junk piece. |
+| Item editor | Edit the selected item's text on its own. | |
+| <kbd>💾 Lưu mục này</kbd> (Save this item) | Saves your edit. Saving an empty box restores the item as the tool cut it. | Clicking OK also saves what you are typing. |
+| <kbd>↩️ Hoàn tác mục này</kbd> (Undo this item) | Discards your manual edit of the item. | |
+| **Prompt cố định** (Fixed prompt) | Text joined to **every** prompt, in all 4 modes. | Usually the style, setting or colour palette shared by the whole batch. |
+| **Ghép vào** (Join at) | **Đầu mỗi prompt** (Start of each prompt) or **Cuối mỗi prompt** (End of each prompt). | Default *Start*: the batch looks more consistent. *End*: each scene's action is clearer but the style may drift. |
+| Info line (small text) | Says how many prompts were cut, JSON errors, marker not found… | Read it before clicking OK. |
+| `N prompts` label | Number of prompts that will be added to the table. | |
+| <kbd>📂 Import từ file</kbd> (Import from file) | Loads text from a `.txt` or `.json` file into **Nhập prompt**. A `.json` file switches to *🧩 Dán JSON* mode automatically. | The file must be saved as UTF-8. |
+| <kbd>🗑️ Xóa tất cả</kbd> (Clear all) | Clears the **Nhập prompt** box of this dialog (asks first). | Does not touch the table. |
+| <kbd>OK</kbd> / <kbd>Cancel</kbd> | Adds the prompts to the table / closes without adding. | Changing the mode or the pasted text discards your per-item edits. |
+
+**The 4 modes:**
+
+| Mode | How it cuts | Use it when |
+| --- | --- | --- |
+| ➕ Thêm hàng loạt — mỗi dòng một prompt (Add in bulk — one prompt per line) | Every non-empty line is one prompt. | Short prompts that fit on one line. |
+| 📑 Tách theo mốc — SHOT 1, P1, Cảnh 1, \| … (Split by marker) | Cuts at marker lines; each scene can be any number of lines. | You paste a whole multi-scene script. |
+| 📝 Thêm 1 prompt — cả khối là một prompt (Add 1 prompt — the whole block is one prompt) | The whole block of text is one prompt. | One detailed, multi-line prompt. |
+| 🧩 Dán JSON — mỗi đối tượng một prompt (Paste JSON — one object per prompt) | Each object in the JSON array becomes one prompt. | Pasting the `scenes.json` file from the Phụ đề/âm thanh → Video (Subtitles/audio → Video) tab, or JSON from a chatbot. |
+
+**Marker options:** Tự nhận (khuyên dùng) (auto-detect) · Mỗi dòng một prompt (one per line) · Dòng trống ngăn cách (blank line between) · Ký tự gạch đứng (the vertical bar character) · SHOT 1, SHOT 2… · SCENE 1 / Cảnh 1… · P1, P2, P3… · `1.` / `2)` / `3 -`… · ✏️ Tự đặt mốc… (custom).
+
+**Accepted JSON shapes:** an array of objects `[{"prompt": "..."}]`, an array of strings `["...", "..."]`, a whole file with a `scenes` / `prompts` / `items` / `data` key, one object per line, and text pasted from a chatbot that still has code fences. The tool looks for the prompt under the keys `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`…
+
+### 4. 🖼️ Ảnh tham chiếu — Reference (Tối đa 10) panel
+
+Reference images help the created images keep the right character face, product or style. This panel holds the **shared images** for the whole task.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **🔄 Tự động áp dụng** (Auto apply) | When you click Start, the shared images are assigned to every prompt that **does not yet have** its own reference images. | **On** by default. Prompts that already have their own images keep them. |
+| Image slots **#1, #2, #3…** | Show the chosen image, with a green border when filled. | 3 slots at first. |
+| <kbd>📁</kbd> under a slot | Choose an image (`.png`, `.jpg`, `.jpeg`, `.webp`). | |
+| <kbd>❌</kbd> under a slot | Removes the image from the slot. | |
+| <kbd>➕ Thêm</kbd> (Add) | Adds one more slot. The label becomes *➕ Thêm nhân vật (còn N)* (N left). | Up to 10 slots; when full the button reads *✅ Đã đạt tối đa (10)* (maximum reached). |
+| <kbd>✨ Áp dụng tất cả</kbd> (Apply to all) | Immediately assigns the shared images to **every** prompt. | **Overwrites** any images already assigned to single rows. Only clickable when there are shared images and prompts. |
+| <kbd>👥 Thêm nhân vật hàng loạt</kbd> (Add characters in bulk) | Choose several character images → confirm names → the tool assigns each image to the prompts containing that name. | Add your prompts first. The images are **not** saved to the library. |
+| <kbd>📚 Gán từ kho</kbd> (Assign from library) | Opens the **Kho nhân vật** (Character library, shared with the Câu chuyện / Story tab), pick characters and assign by name. | The library opens even with no prompts, so you can build it first. |
+
+<Aside type="caution" title="Give characters long, distinct names">
+The tool finds names in prompts by **substring search**, not whole words, and ignores upper/lower case. A character named `An` will match every prompt containing *bàn*, *sang*, *an toàn*… Use names of 3 characters or more that are distinct, e.g. `Mimi`, `Bao_cat`. Underscores and spaces count as the same. Each prompt takes up to 10 images.
+</Aside>
+
+#### 👥 Xác nhận tên nhân vật (Confirm character names) box
+
+Shown after you choose images with <kbd>👥 Thêm nhân vật hàng loạt</kbd>.
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| Name box next to each image | Pre-filled from the file name (no extension, no `character_` prefix). Editable. | Clearing a name skips that image. |
+| <kbd>Hủy</kbd> (Cancel) | Closes without assigning. | |
+| <kbd>✅ Áp dụng</kbd> (Apply) | Scans every prompt and assigns the image to prompts containing the name. Shows a result box *Đã gán cho X/Y prompts* (assigned to X of Y prompts). | Images are **added** to existing row images; old ones are not removed. |
+
+#### 📚 Kho nhân vật — Chọn để gán vào Prompt (Character library) box
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| Header `👥 Tổng · ☑️ Đang chọn · 🖼️ Có ảnh` | Counts characters: total, ticked, with image. | |
+| <kbd>➕ Thêm nhân vật</kbd> (Add character) | Choose one image, type a name, the tool copies the image into the library. | A duplicate name is refused. |
+| <kbd>📦 Thêm hàng loạt</kbd> (Add in bulk) | Choose many images → the **📦 Thêm nhân vật hàng loạt vào kho** table (below). | |
+| <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> (Select all / Deselect) | Ticks / unticks every character. | Ticks are remembered next time. |
+| Tick box on a card | Selects this character for assigning. | A card marked *⚠️ Thiếu ảnh* (missing image) cannot be assigned. |
+| <kbd>✏️</kbd> on a card | Opens **✏️ Sửa nhân vật** (Edit character): edit **Tên nhân vật** (Name) and **Mô tả** (Description), click <kbd>💾 Lưu</kbd> (Save). | The description is only a note for you, it is **not sent to the AI**. |
+| <kbd>🗑️</kbd> on a card | Deletes the character from the library (asks first). | |
+| <kbd>Hủy</kbd> (Cancel) | Closes without assigning. | Library changes (add, delete, ticks) are still saved. |
+| <kbd>✅ Áp dụng gán nhân vật</kbd> (Apply character assignment) | Assigns characters that are **ticked** and **have an image** to prompts containing their name. | Locked when there are no prompts. If nobody is ticked, the tool asks whether to tick all and assign. |
+
+**The 📦 Thêm nhân vật hàng loạt vào kho table:** one row per image with a tick box, a **Tên nhân vật** (Name) box and a **Mô tả nhân vật** (Description) box, both pre-filled from the file name. <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> tick or untick them all. Duplicate names turn **red** (the tool adds a number, e.g. `Mimi 2`); names shorter than 3 characters turn **orange** (easy to mismatch). Unreadable images show ❌ and are unticked. Click <kbd>📦 Thêm vào kho</kbd> (Add to library) to save.
+
+#### Assign images by character name
+
+<Steps>
+
+1. Add your prompts first. Each prompt must contain the character name, e.g. *Mimi is drinking coffee*.
+2. Click <kbd>👥 Thêm nhân vật hàng loạt</kbd> and choose several images, e.g. `Mimi.png`, `Bao.png`.
+3. Check the names in the **👥 Xác nhận tên nhân vật** box and fix them if needed.
+4. Click <kbd>✅ Áp dụng</kbd>. The **Ảnh Reference** column of the table shows the assigned images.
+
+</Steps>
+
+### 5. ⚙️ Cài đặt (Settings) panel
+
+| Field | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **📐 Tỷ lệ** (Aspect ratio) | `Portrait (9:16)`, `Landscape (16:9)`, `Square (1:1)`. | Portrait (9:16) | Locked while running. |
+| **🎨 Ảnh/prompt** (Images per prompt) | Number of images for each prompt, 1–4. | 2 | Rows in a group (📦) always make 1 image. |
+| **⚡ Luồng** (Threads) | **Total** number of images drawn at once, 1–10. Not multiplied by the number of accounts. | 3 | Never more than *accounts × Max threads per account* (⚙ Queue settings). If you see *Bắn quá nhiều cùng lúc* (too many at once), lower it. The **Luồng / tài khoản** (threads per account) box that multiplies by the number of accounts (2 threads × 3 accounts = 6 images) belongs to the **Phụ đề → Video** tab, not this one. |
+| **🖼️ Model** | Banana 2.1 · Banana Pro · Banana Lite · ImageGen4 (không ref) · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 2.1 | See *Choose a model* below. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool) | Off: each account uses the proxy assigned to it in the **Tài Khoản** (Accounts) tab, or your own IP if none is assigned. On: accounts **without their own proxy** get a random proxy from the **proxy pool** (one IP per account if the pool is big enough). If Google flags an IP for *unusual activity*, that IP rests and the account switches to another proxy and retries. | Off | Accounts with their own proxy keep it. Each task remembers this choice. Replaces the old *🌐 Sử dụng Proxy* box. See [Proxy pool](/en/tai-khoan/kho-proxy/). |
+| Text next to the box (e.g. `(5 proxy)`) | How many proxies are in the pool: `(N proxy)`, `(a/b sẵn sàng)` (a of b ready) when some are resting, `(kho trống)` (pool empty) when there are none. | | Turns **red** when the box is ticked but no proxy in the pool is usable. Accounts without their own proxy then run on your own IP. |
+| <kbd>Kho proxy…</kbd> (Proxy pool) | Opens the **🌐 Kho proxy** box to paste, delete and check shared proxies. | | The pool is shared with the Phụ đề → Video tab and the Cài Đặt (Settings) tab. |
+| **🔍 Tự động Upscale** (Auto Upscale) | Enlarges images to **2K** or **4K** right after they are created. If upscaling fails, the original is kept. | Off | Works with Banana 2.1 / Pro / Lite. Images take longer to finish. |
+| **2K** / **4K** | Upscale resolution. | 4K | Only clickable when *Tự động Upscale* is ticked. |
+| **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the corner) | After download, checks **each image**: images with the Gemini star in the corner are cleaned, images without it are left alone. | Off | See [Remove the Gemini logo](#remove-the-gemini-logo). |
+| **🖼️ Định dạng** (Format) | `Tự động (như bản gốc)` (Auto, as original) · `PNG` · `JPG` · `WEBP`. | Auto | *Auto* keeps the file exactly as the server sent it, no quality loss. *PNG* is much bigger if the original was JPG. *JPG* is light and good for video editing. *WEBP* is the lightest; some old software cannot open it. |
+
+When you choose **🎭 Muse AI** or **💬 GPT Image**, the *Gỡ logo* and *Tự động Upscale* boxes are greyed out (hover to see why). Your choice is kept and comes back when you switch to Banana.
+
+#### Choose a model
 
 <Tabs>
 <TabItem label="Banana (Google Flow)">
 
 Uses the Google accounts in **Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
 
-- **Banana 2 / Banana Pro / Banana Lite**: accept reference images and can upscale.
-- **ImageGen4**: does not accept reference images.
+- **Banana 2.1**: the default, accepts reference images, upscales to 2K/4K.
+- **Banana Pro**: high quality, accepts reference images, upscales to 2K/4K.
+- **Banana Lite**: light and fast, accepts reference images, upscales to 2K/4K.
+- **ImageGen4 (không ref)** (no reference): does **not** accept reference images.
 
 </TabItem>
 <TabItem label="🎭 Muse AI">
 
-- Uses the accounts in **Tài Khoản → 🎭 Muse AI** (Accounts → Muse AI).
-- Slower than Google Flow, no upscaling.
-- The number of images running at once equals the number of Muse accounts turned on.
+- Uses the accounts in **Tài Khoản → 🎭 Muse AI** (Accounts → Muse AI), not Google Flow accounts.
+- Slower than Google Flow (each image is one chat turn), no upscaling, no logo removal.
+- Images running at once = the smaller of **⚡ Luồng** and the number of Muse accounts turned on.
+- Sends up to 6 reference images per prompt.
+- With no Muse account turned on, the tool shows *Chưa có tài khoản Muse* (No Muse account) when you start.
 
 </TabItem>
 <TabItem label="💬 GPT Image">
 
 - Uses the accounts in **Tài Khoản → 💬 ChatGPT** (Accounts → ChatGPT).
-- About 70 seconds per image, no upscaling.
+- About 70 seconds per image, no upscaling, no logo removal.
 - Images running at once = number of accounts × **Luồng/tài khoản** (Threads per account, set in the ChatGPT tab), not the Luồng field of this tab.
-- If an image is blocked by the filter, the tool draws it again automatically.
+- The row's reference images are uploaded with the prompt.
+- If a finished image is blocked by the filter, the tool redraws it a few times (the Status cell shows *🔁 Bị chặn, vẽ lại*).
+- If every account has used up today's quota, the tool shows *Hết lượt ChatGPT hôm nay* (ChatGPT quota used up today) before running.
 
 </TabItem>
 </Tabs>
 
-When you choose Muse AI or GPT Image, the *Gỡ logo* (Remove logo) and *Tự động Upscale* (Auto Upscale) boxes are greyed out because they cannot be used.
+### 6. 💾 Tải xuống (Download) panel
 
-## Reference images
+| Button / field | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **Tự động tải về** (Auto download) | Downloads images to your computer as soon as results arrive. | On | Off: images stay on the server until you click <kbd>⬇️ Tải tất cả</kbd> (Download all). Logo removal needs this on. |
+| Path box | The save folder. Read-only; hover to see the full path. | Your `Downloads\GeminiImages` folder | Each task remembers its own folder. |
+| <kbd>📁</kbd> | Choose another save folder. | | |
 
-Reference images help the created images keep the right character face, product or style you want. The **🖼️ Ảnh tham chiếu** (Reference images) panel accepts up to 10 images.
+### 7. Bảng Xem Trước & Chỉnh Sửa (Preview & Edit table)
 
-- Click <kbd>📁</kbd> in each slot to choose an image, and <kbd>➕ Thêm</kbd> (Add) to add a slot.
-- **🔄 Tự động áp dụng** (Auto apply, on by default): when you start a run, the shared images are assigned to every prompt that **does not yet have** its own reference images.
-- <kbd>✨ Áp dụng tất cả</kbd> (Apply to all): immediately assigns the shared images to every prompt.
+The progress bar above the table counts `images done / total images (%)` of the running batch.
 
-### Assign images by character name
+**Columns:**
 
-<Steps>
+| Column | Content |
+| --- | --- |
+| **#** | Row number. Rows in a group show `📦1-3` (group 1, row 3) and have their own background colour. |
+| **Prompt** | First 60 characters of the prompt. Exports still contain the full prompt. |
+| **Số lượng** (Quantity) | Images to create, e.g. `2 ảnh`. Rows in a group: `1 ảnh (📦)`. |
+| **Model** | The selected model. |
+| **Ảnh Reference** (Reference images) | The row's reference images, or *Không có* (None). |
+| **Trạng thái** (Status) | `⏳ Chờ...` (Waiting), `⏳ Đang xử lý...` (Processing), `⏳ Đổi tài khoản...` (Switching account), `Upscale 4K...`, `✅ Hoàn thành` (Done), or `❌` with a short reason. Hover to see the full reason and how to fix it. |
+| **Tiến độ** (Progress) | The row's progress bar. A row that failed for good shows a full red bar. |
+| **Kết quả** (Result) | Thumbnails (*Chưa tải*, "not downloaded", if none yet). **Click a thumbnail to view it large.** Failed rows show the reason here. |
 
-1. Add your prompts first.
-2. Click <kbd>👥 Thêm nhân vật hàng loạt</kbd> (Add characters in bulk) and choose several images.
-3. The tool takes each name from the file name (you can edit it). For example, the image `Bao.png` gets the name *Bao*.
-4. The tool automatically assigns each image to the prompts that contain that name.
+Drag the edge of the **Trạng thái** and **Kết quả** headers to widen them. Hold Ctrl or Shift while clicking to select several rows.
 
-</Steps>
+**Bar below the table:**
 
-Click <kbd>📚 Gán từ kho</kbd> (Assign from library) to use characters saved in the library.
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **🔍 Lọc trạng thái** (Filter by status) | Tất cả (All) · ✅ Thành công (Success) · ❌ Lỗi (Error) · ⏳ Đang xử lý (Processing) · ⏳ Chờ... (Waiting). | Once filtered, Export prompts only exports the visible rows. |
+| <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks) | Puts every ❌ row back to **⏳ Chờ...** and clears their old results. The label becomes *🔄 Chạy lại N task lỗi*. | **Does not run right away**: click <kbd>▶ Bắt đầu</kbd> next. N also counts rows that are Waiting. |
+| <kbd>⬇️ Tải tất cả</kbd> (Download all) | Downloads created images that are not yet on your computer. | Clickable after a batch finishes. Use it when *Tự động tải về* is off. |
+| <kbd>💾 JSON</kbd> | Exports all technical results (paths, image IDs, errors…) to a `.json` file. | The file includes account emails and session data. **Do not send it to strangers.** |
+| <kbd>📤 Xuất prompt</kbd> (Export prompts) | Exports the prompts of the **visible** rows to `.txt` (one prompt per line), `.json` (with status and images) or `.csv` (opens in Excel). | The label becomes *📤 Xuất N prompt* or *📤 Xuất N prompt (đang lọc)* (filtered). |
+| <kbd>📁 Mở</kbd> (Open) | Opens the save folder, creating it if needed. | |
+| <kbd>♻️ Đặt lại trạng thái</kbd> (Reset status) | Drops all results and puts **every** row back to Waiting. **Keeps the prompts.** | To rerun the whole set. Old image files stay on your computer. |
+
+#### Right-click menu in the table
+
+Select one or more rows, then right-click. Items appear depending on the selected rows.
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| ✏️ Sửa prompt đã chọn / ✏️ Sửa N prompts đã chọn (Edit selected prompts) | Opens **📝 Quản lý Prompts** with those rows' prompts so you can edit the text. | More prompts than rows: the extra ones are dropped. Fewer: the last rows keep their old prompts. The tool asks first in both cases. |
+| 🖼️ Sửa Prompt + Reference (Edit prompt + reference) | Opens the editor for the prompt and up to 10 reference images of the **row under the mouse**. | |
+| 📋 Copy prompt đã chọn (Copy selected prompts) | Copies the full prompts to the clipboard, one per line. | Paste elsewhere with Ctrl+V. |
+| 📤 Xuất prompt đã chọn ra file (Export selected prompts to file) | Like Export prompts, but only the selected rows. | |
+| 🖼️ Sửa Prompt + Reference hàng loạt (N dòng) (Bulk edit) | Sets the **same** prompt and/or the **same** reference images on several rows. | Only shown with 2 or more rows selected. |
+| 🖼️ Áp dụng N ảnh Reference cho dòng này / cho N dòng (Apply N reference images) | Assigns the shared images (left panel) to the selected rows, overwriting their own images. | Only shown when the Reference panel has images. |
+| 🗑️ Xóa Reference của các dòng đã chọn (Remove references from selected rows) | Removes all reference images from those rows. | Those rows are then made from text only. Shown together with the item above. |
+| 📷 Gán ảnh lần lượt cho N dòng đã chọn (Assign images in order to selected rows) | Choose several images: image 1 goes to the first selected row, image 2 to the next… | Replaces the row's own images. |
+| 📷 Gán ảnh lần lượt cho tất cả prompts (Assign images in order to all prompts) | Same for the whole table, starting at prompt 1. | Shown when you right-click with no row selected. The tool reports extra images or prompts left without one. |
+| 📦 Gom nhóm N dòng (Group N rows) | Groups **adjacent** rows into a chain (see [Grouping](#grouping-a-continuous-image-chain)). | 2 rows or more. |
+| 📦 Bỏ gom nhóm (Ungroup) | Takes the selected rows out of their group. | |
+| 🔄 Chạy lại dòng đã chọn / 🔄 Chạy lại N dòng đã chọn (Rerun selected rows) | Puts **every** selected row back to Waiting (even ✅ ones) and clears old results. | Then click <kbd>▶ Bắt đầu</kbd>. |
+| 🔄 Chạy lại N dòng lỗi đã chọn (Rerun N selected failed rows) | Puts only the ❌ rows in the selection back to Waiting. | Only shown when the selection mixes failed and non-failed rows. |
+| 🔍 Upscale (N ảnh) → 🔍 Upscale 1K / 2K / 4K | Enlarges the created images of the selected rows. New files go to the image folder with a suffix like `_upscale_2K`. | Only shown when the row has images created successfully with Google Flow. **1K** just downloads the original again from the server, it does not enlarge. |
+| 🗑️ Xóa dòng đã chọn / 🗑️ Xóa N dòng đã chọn (Delete selected rows) | Removes the rows from the table (asks first). | Image files are not deleted. |
+| ♻️ Đặt lại trạng thái (giữ prompt) (Reset status, keep prompts) | Same as the ♻️ button below the table. | |
+| 🗑️ Xóa tất cả (cả prompt) (Delete all, including prompts) | Same as the 🗑️ button on the button bar. | |
+| 🔍 Xem chi tiết (View details) | Opens **🔍 Chi tiết tác vụ** (Task details) for the row: full prompt, reference images, status, server results. The <kbd>📋 Copy to Clipboard</kbd> button copies it all. | Use it when contacting support. It contains the account email, so blur it before posting publicly. |
+
+#### Edit dialogs opened from the menu
+
+| Dialog | Button / field | What it does |
+| --- | --- | --- |
+| 🖼️ Chỉnh sửa Prompt + Ảnh Reference Riêng (Edit prompt + own reference images) | **📝 Prompt** | Edit the prompt text. Leaving it empty shows an error. |
+| | <kbd>📁 Chọn hàng loạt</kbd> (Choose in bulk) | Choose several images at once; they fill the slots in order (up to 10). |
+| | <kbd>📁</kbd> / <kbd>❌</kbd> on slots #1–#10 | Choose / remove that slot's image. |
+| | <kbd>OK</kbd> | Saves the prompt and the row's own images. |
+| 🖼️ Sửa hàng loạt (N prompts) (Bulk edit) | **Áp dụng prompt mới cho tất cả dòng đã chọn** (Apply a new prompt to all selected rows) | Tick, then type the new prompt. Unticked: old prompts are kept. |
+| | **Thay đổi ảnh reference** (Change reference images) | Tick to enable the two buttons below. |
+| | <kbd>📁 Chọn ảnh reference...</kbd> (Choose reference images) | Choose one set of images for all those rows. |
+| | <kbd>🗑️ Xóa tất cả ảnh</kbd> (Remove all images) | Removes all reference images from those rows. |
+| | <kbd>✅ Áp dụng</kbd> / <kbd>❌ Hủy</kbd> (Apply / Cancel) | Applies / discards the change. |
+
+### 8. 📋 Log panel
+
+Records every step: prompts added, start, which images finished or failed, downloads, logo removal, upscaling.
+
+| Button | What it does |
+| --- | --- |
+| <kbd>▼ Mở rộng</kbd> / <kbd>▲ Thu nhỏ</kbd> (Expand / Collapse) | Makes the Log taller for reading, or shrinks it back. Collapsed by default. |
+
+When you need support, send a screenshot of the Log.
 
 ## Run, stop and rerun failed images
 
-- Click <kbd>▶ Bắt đầu</kbd> (Start). If another task is already running, the button becomes <kbd>🕒 Xếp hàng</kbd> (Queue): it runs automatically when its turn comes.
+- Click <kbd>▶ Bắt đầu</kbd> (Start). If another task is already running, the button becomes <kbd>🕒 Xếp hàng</kbd> (Queue): it runs automatically when its turn comes (first in, first out).
 - Click <kbd>⏹️ Dừng</kbd> (Stop) to stop. If other tasks are still queued, the tool asks whether to stop this batch or stop everything.
 
 <Aside type="caution" title="The tool does not rerun failed rows by itself">
 When you click Bắt đầu, the tool skips rows that are ✅ done, ❌ failed or 🚫 skipped. To rerun failed rows:
 
-- Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks), then click <kbd>▶ Bắt đầu</kbd>.
-- Or right-click the failed rows → *🔄 Chạy lại N dòng lỗi đã chọn* (Rerun N selected failed rows).
+- Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks) → **Yes**, then click <kbd>▶ Bắt đầu</kbd>.
+- Or select the rows, right-click → *🔄 Chạy lại N dòng đã chọn* (Rerun N selected rows), then click <kbd>▶ Bắt đầu</kbd>.
+
+For content errors (policy violation, famous people…) you must **edit the prompt** first; rerunning it unchanged gets blocked again.
 </Aside>
 
-## Results table
+## Grouping (a continuous image chain)
 
-- The **🔍 Lọc trạng thái** (Filter by status) field filters by success, error, processing or waiting.
-- Hover over a **Trạng thái** (Status) cell to see the full error reason.
-- Buttons below the table:
+Select 2 or more **adjacent** rows → right-click → *📦 Gom nhóm N dòng* (Group N rows) → **OK**. Inside a group:
 
-| Button | What it does |
-| --- | --- |
-| <kbd>⬇️ Tải tất cả</kbd> (Download all) | Downloads the images not yet on your computer. |
-| <kbd>📤 Xuất prompt</kbd> (Export prompts) | Exports the rows currently shown to `.txt`, `.json` or `.csv`. |
-| <kbd>♻️ Đặt lại trạng thái</kbd> (Reset status) | Keeps the prompts and sets every row back to Chờ (Waiting) so they can run again. |
-| <kbd>🗑️</kbd> on the button bar | **Deletes all** prompts. |
+- Prompts run **one after another**, not in parallel.
+- The image of the previous prompt is the reference for the next one, which keeps the story continuous.
+- Each prompt in the group creates only **1 image**.
+- If one prompt fails, **the whole group stops**.
 
-### Right-click menu
-
-- **Edit**: *✏️ Sửa prompt đã chọn* (Edit selected prompt), *🖼️ Sửa Prompt + Reference* (Edit Prompt + Reference).
-- **Reference images**: apply the shared images, remove a row's images, *📷 Gán ảnh lần lượt* (Assign images one by one).
-- **📦 Gom nhóm N dòng** (Group N rows): only adjacent rows can be grouped. Inside a group, the image from one prompt is used as the reference for the next, which helps tell a continuous story.
-- **🔍 Upscale (N ảnh)** (Upscale (N images)) → 1K / 2K / 4K for existing images.
-- **🔄 Chạy lại** (Rerun), **🗑️ Xóa dòng đã chọn** (Delete selected rows), **🔍 Xem chi tiết** (View details).
-
-## Task bar
-
-At the very top there is a task bar that works like browser tabs. Each task keeps its own prompts, settings and results, so you can prepare many batches of images and let them run one after another.
-
-- <kbd>＋</kbd> adds a new task (up to 30).
-- Right-click a task: *✏️ Đổi tên* (Rename), *📄 Nhân bản* (Duplicate, copies prompts and settings), *🗑️ Đóng tác vụ* (Close task).
-- <kbd>⏸</kbd> pauses the queue; the task that is running still finishes.
-- <kbd>⚙ Cài đặt</kbd> (Settings) opens **Cài đặt hàng đợi** (Queue settings):
-
-| Field | Default |
-| --- | --- |
-| Nghỉ giữa hai tác vụ (Pause between tasks) | 30 seconds |
-| Tự chuyển sang tác vụ tiếp theo (Move to the next task automatically) | On |
-| Khi một dòng lỗi (When a row fails) | Thử lại 1 lần rồi chạy tiếp (Retry once, then continue) |
-| Khi mọi tài khoản hết credit (When all accounts are out of credits) | Tạm dừng hàng đợi và báo (Pause the queue and notify) |
-| Mở lại app thì chạy tiếp hàng đợi còn dở (Resume the unfinished queue when the app reopens) | Off (turning it on spends credits as soon as the app opens) |
+If the rows are not adjacent, the tool shows *Chỉ gom nhóm các dòng LIÊN TIẾP nhau!* (Only adjacent rows can be grouped).
 
 ## Remove the Gemini logo
 
-Tick **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the image corner). Note:
+Tick **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the corner). Since version 1.1.66 the tool **checks every image on its own**, by looking for the outline of the star in the bottom-right corner:
 
-- **Tự động tải về** (Auto download) must be on, with a save folder set.
-- You need **at least 4 images of the same size** in one run so the tool can find where the logo is.
-- The tool **overwrites the original files**. If you need to keep the versions with the logo, back them up first.
+- Images **with** the Gemini star are cleaned, even if the run has only 1 image (for example when you rerun 1–2 failed rows).
+- Images **without** a logo are left untouched. Images made through Google Flow today (e.g. **Banana 2.1**) usually carry no logo, so leaving the box ticked is harmless.
+- A run that mixes images with and without the logo (several different accounts) is still handled image by image.
+
+Notes:
+
+- Only applies to Google Flow images (Banana, ImageGen4).
+- **Tự động tải về** (Auto download) must be on, with a save folder. Cleaning starts once the images of the batch have finished downloading.
+- The tool **overwrites the original file**. Back it up first if you need the version with the logo.
 - It only removes the visible logo, not the hidden SynthID watermark.
+- Images that got a dark star stamped in the corner by an older version (before 1.1.66) cannot be repaired. Generate them again.
 
-## Error messages in the table
+The **📋 Log** panel shows:
+
+| Log line | Meaning |
+| --- | --- |
+| `🧽 Đang gỡ logo Gemini trên N ảnh...` | Starting to check the N images just downloaded. |
+| `🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh)` | N images had the logo and were cleaned. Followed by `· K ảnh không gỡ được` if some files could not be processed (damaged, open in another program…). |
+| `✅ Không thấy logo trên N ảnh — không đụng vào ảnh nào` | Every image in the run was clean; nothing was changed. This is normal. |
+
+## What the errors in the table mean
 
 | Message | What to do |
 | --- | --- |
-| Nội dung vi phạm chính sách — sửa lời tả (Content violates policy — edit the description) | Make the prompt milder. Running it again unchanged will be blocked again. |
-| Dính người nổi tiếng — bỏ tên riêng (Involves a celebrity — remove proper names) | Remove real people's names from the prompt. |
-| Ảnh tham chiếu có người nổi tiếng — đổi ảnh (Reference image has a celebrity — change the image) | Use a different reference image. |
-| Tài khoản chưa xác minh tuổi — đổi tài khoản (Account age not verified — change account) | Verify the age on the Google account, or use another account. |
-| Hỏng mã xác minh — bấm chạy lại task lỗi (Verification code failed — rerun failed tasks) | Run it again. If the whole batch hits this, lower Luồng (Threads). |
-| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (Too many requests at once — lower Threads, wait 5 minutes) | Lower Luồng and wait a few minutes. |
-| Hết lượt hôm nay của model — đổi tài khoản (Model's daily limit reached — change account) | Change the account, change the model or wait until the next day. |
-| Tài khoản hết phiên — đăng nhập lại (Account session expired — sign in again) | Go to the **Tài Khoản** (Accounts) tab, right-click the account → *🔄 Reload cookie*. |
-| Máy chủ Google lỗi / quá tải (Google server error / overloaded) | Wait a few minutes and run it again. |
+| Nội dung vi phạm chính sách — sửa lời tả (Policy violation — edit the description) | Make the prompt milder. Rerunning it unchanged gets blocked again. |
+| Nội dung tình dục / Nội dung bạo lực / Ngôn từ thù ghét — sửa lời tả (Sexual / violent / hateful content) | Remove those details from the prompt. |
+| Dính trẻ vị thành niên — sửa lời tả (Involves minors) | Remove details about children from the prompt. |
+| Dính người nổi tiếng — bỏ tên riêng (Famous person — remove the name) | Remove real people's names from the prompt. |
+| Ảnh tham chiếu có người nổi tiếng — đổi ảnh (Reference image shows a famous person) | Use another reference image. |
+| Ảnh tham chiếu có trẻ em — đổi ảnh (Reference image shows a child) | Use another reference image. |
+| Prompt phải viết bằng tiếng Anh (Prompt must be in English) | Rewrite the prompt in English. |
+| Tài khoản chưa xác minh tuổi — đổi tài khoản (Account age not verified) | Verify the Google account's age, or use another account. |
+| Hỏng mã xác minh — bấm chạy lại task lỗi (Verification code failed) | Rerun. If the whole batch hits it, lower Luồng. When Google keeps flagging one account for *unusual activity*, the tool rests that account (2 → 5 → 10 minutes), then sends 1 test image before continuing. Turn on the [proxy pool](/en/tai-khoan/kho-proxy/) so the tool can switch IPs. |
+| Mã xác minh đã dùng rồi — bấm chạy lại (Verification code already used) | Rerun. |
+| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (Too many at once) | Lower **⚡ Luồng** and wait a few minutes. |
+| Hết lượt hôm nay của model — đổi tài khoản (Model's daily quota used up) | Switch account, switch model, or wait for the next day. |
+| Hết lượt của tài khoản / Tài khoản chạm giới hạn — đổi tài khoản (Account quota / limit reached) | Turn that account off in the Tài Khoản tab and use another. |
+| Tài khoản hết phiên — đăng nhập lại (Account session expired — log in again) | In the **Tài Khoản** tab, right-click the account → *🔄 Reload cookie (Flow + Gemini)*. |
+| Google từ chối tài khoản — đăng nhập lại (Google rejected the account) | Same as above. |
+| Google đang quá tải / Máy chủ Google lỗi — chạy lại sau ít phút (Google overloaded / server error) | Wait a few minutes, then rerun. |
+| Google lỗi chung — chạy lại task lỗi (Generic Google error) | Rerun. |
+| ❌ không rõ lý do — xem khung Log (unknown reason — see the Log) | Expand the Log to read it, or right-click the row → *🔍 Xem chi tiết*. |
 
 See also: [Common errors](/en/ho-tro/loi-thuong-gap/).

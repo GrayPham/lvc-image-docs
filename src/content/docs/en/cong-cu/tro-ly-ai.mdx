@@ -8,9 +8,9 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-The **🧩 Trợ lý AI** (AI Assistant) section lets AI assistants such as **Claude, Cursor, Antigravity** control the tool right from the chat window. For example: add prompts, change settings, start a run, ask about progress.
+The **🧩 Trợ lý AI** (AI Assistant) section lets AI assistants such as **Claude, Cursor, Antigravity** control the tool right from the chat window. For example: add prompts, change settings, start a run, ask about progress. The technology is called **MCP**, which is why the in-tool title reads *Trợ lý AI điều khiển tool (MCP)* (AI assistant controls the tool).
 
-Unlike the [API Server](/en/cong-cu/api-server/) (request in, images out), the AI Assistant controls the tool's actual **tabs**. The two features use different ports and keys.
+Unlike the [API Server](/en/cong-cu/api-server/) (request in, images out), the AI Assistant controls the tool's actual **tabs**: it adds prompts to the very table you're looking at and clicks the same buttons you would. The two features start and stop independently and use different ports and keys.
 
 <TutorialVideo id="ai-assistant" />
 
@@ -22,11 +22,11 @@ Unlike the [API Server](/en/cong-cu/api-server/) (request in, images out), the A
 
 2. Click <kbd>Tạo khoá mới</kbd> (Create new key) in the **2 · KHOÁ KẾT NỐI** (Connection key) section.
 
-3. Click <kbd>▶ Bật máy chủ</kbd> (Start server). The status shows **🟢 Đang chạy** (Running).
+3. Click <kbd>▶  Bật máy chủ</kbd> (Start server). The status shows **🟢 Đang chạy** (Running).
 
 4. In the **3 · CÀI VÀO TRỢ LÝ** (Install into assistant) section, click <kbd>Cài</kbd> (Install) next to the assistant you use. The tool writes the configuration for you, no commands to type.
 
-5. Restart the assistant as instructed on that row.
+5. Restart the assistant as shown in the table below.
 
 </Steps>
 
@@ -44,26 +44,119 @@ Before writing, the tool backs up the assistant's old configuration file. Click 
 - If you change the key or the port, click **Cài lại** (Reinstall) for every assistant you've installed.
 </Aside>
 
+## Every button explained
+
+The tab has two columns. The **left column** holds the settings, the start/stop button and the install section. The **right column** holds the configuration to paste by hand, the tool list and the log.
+
+### 1 · MÁY CHỦ (Server)
+
+| Button / field | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Nghe ở** (Listen on) | Who may connect. Two choices: *Chỉ máy này (127.0.0.1)* (This machine only) and *Mọi máy trong mạng (0.0.0.0)* (Every machine on the network). | This machine only | If Claude or Cursor runs on the same PC, keep *This machine only*. Choosing *Every machine on the network* shows the **Mở ra mạng ngoài** (Open to external network) warning: anyone with the key can control the tool and spend your credits. Only enable it when you really need it. |
+| **Cổng** (Port) | The port the server listens on, 1024–65535. | 5200 | Different from the [API Server](/en/cong-cu/api-server/)'s 5199 so both can run together. Only change it if the port is taken. After changing it, click <kbd>▶  Bật máy chủ</kbd> once so the tool remembers it, then click **Cài lại** for your assistants. |
+
+### 2 · KHOÁ KẾT NỐI (Connection key)
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **Khoá** (Key) | Holds the connection key, masked with dots by default. When empty it shows *Bấm "Tạo khoá mới"* (Click "Create new key"). | A key you paste by hand is only saved when you click <kbd>▶  Bật máy chủ</kbd>. With *Every machine on the network*, the key must be at least 32 characters. |
+| <kbd>👁</kbd> | Show / hide the key. | After <kbd>Tạo khoá mới</kbd> the key is revealed automatically. Click <kbd>👁</kbd> to mask it before sharing your screen. |
+| <kbd>📋</kbd> | Copies the key. The log shows *📋 Đã chép khoá kết nối* (Connection key copied). | Does nothing if the field is empty. |
+| <kbd>Tạo khoá mới</kbd> (Create new key) | Generates a new random key (starting with `lvcmcp_`), saves it and updates the sample configuration. The log shows *🔑 Đã tạo khoá mới — bấm Cài lại ở các trợ lý đã cài* (New key created — click Reinstall for installed assistants). | The tool **does not ask for confirmation**: the old key is replaced at once. Installed assistants switch to **cần cài lại** (needs reinstall). The button is greyed out while the server runs; stop it first. |
+| Orange note | Reminds you that anyone with the key can control your tool, add prompts, start runs and spend credits. | Read-only. |
+
+### Start / stop and status
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>▶  Bật máy chủ</kbd> (Start server) | Saves settings and opens the server at `http://127.0.0.1:<port>/mcp`. The log shows *✅ MCP bật: http://127.0.0.1:5200/mcp · 14 tool*. | While running, the button becomes <kbd>■  Tắt máy chủ</kbd> (Stop server). On error a **Không bật được** (Could not start) box appears. |
+| <kbd>■  Tắt máy chủ</kbd> (Stop server) | Stops the server; assistants lose the connection immediately. The log shows *🛑 MCP đã tắt*. | Stop before changing the port, key or **Nghe ở**. |
+| Fields greyed out while running | **Nghe ở**, **Cổng**, **Khoá**, <kbd>Tạo khoá mới</kbd> can't be edited while the server runs. | Stop the server first. |
+| Status line | **Đang tắt** (Stopped), or **🟢 Đang chạy — http://127.0.0.1:5200/mcp** with a line *14 tool · đã gọi … · hỏng …* (14 tools · called … · failed …). Refreshes about every 1.5 seconds. | **đã gọi** (called) goes up each time the assistant uses a tool. **hỏng** (failed) goes up when a tool reports an error; see the **Nhật ký** for the reason. |
+| **Tự bật khi mở tool** (Start when the tool opens) | The server starts automatically when the tool opens, even if you never open this tab. | Recommended if you use an assistant daily. With no key, the tool skips and logs *⚠️ "Tự bật" bỏ qua: chưa có khoá kết nối.* (Auto-start skipped: no connection key.) |
+
+### 3 · CÀI VÀO TRỢ LÝ (Install into assistant)
+
+One row per assistant: **Claude Desktop**, **Claude Code**, **Cursor**, **Antigravity**. Hover over a row to see the config file path and what to do after installing.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| Assistant name | The assistant this row installs into. | Read-only. |
+| Status word | **đã cài** (installed, green): config matches the current port and key. **cần cài lại** (needs reinstall, orange): installed, but the port or key changed. **chưa cài** (not installed, grey). **không đọc được** (unreadable, red): the assistant's config file is broken or can't be read. | On **cần cài lại**, click <kbd>Cài lại</kbd>. |
+| <kbd>Cài</kbd> / <kbd>Cài lại</kbd> (Install / Reinstall) | Writes the `lvc-image-gen` entry (address and key) into the assistant's config file. Only this entry is touched; your other MCP servers stay. The old file is backed up first (name contains `.lvc-backup-`). | With no key, the tool shows **Chưa có khoá** (No key yet). On success an **Đã cài** (Installed) box shows the file path and backup. If the server isn't running, it reminds you *Máy chủ MCP phải ĐANG BẬT thì trợ lý mới nối vào được.* (The MCP server must be RUNNING for the assistant to connect.) |
+| <kbd>Gỡ</kbd> (Remove) | Removes the `lvc-image-gen` entry from the config file, keeping everything else. Also backs up first. | Only enabled when the row is **đã cài** or **cần cài lại**. No confirmation. The log shows *🗑️ Đã gỡ khỏi …*. |
+
+| Assistant | Config file the tool writes |
+| --- | --- |
+| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Claude Code | `.claude.json` in your user folder |
+| Cursor | `.cursor\mcp.json` in your user folder |
+| Antigravity | `.gemini\config\mcp_config.json` in your user folder. This path differs between Antigravity versions; check inside the app after installing. |
+
+### Right column · Cách nối vào trợ lý (How to connect)
+
+Use this when you'd rather paste the configuration yourself, or your assistant isn't in the list.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>Chép lệnh Claude Code</kbd> (Copy Claude Code command) | Copies `claude mcp add --transport http lvc-image-gen http://127.0.0.1:5200/mcp --header "Authorization: Bearer <key>"` with your real address and key. | Paste it into a terminal and press Enter. |
+| <kbd>Chép JSON (Cursor · Antigravity)</kbd> (Copy JSON) | Copies an `mcpServers` block with the address and key header. | Paste into `.cursor/mcp.json` or the MCP section in Cursor / Antigravity settings. Works for other assistants that support MCP over HTTP. |
+| Help panel | Shows the Claude Code command, the JSON block, a **14 tool trợ lý dùng được** (14 tools the assistant can use) table, and a **Cần biết** (Good to know) section. | This panel shows the **full key**, unmasked. Don't screenshot it for others. |
+
+### Right column · Nhật ký (Log)
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| **Nhật ký** (Log) | Time-stamped: start/stop, install/remove, each tool the assistant calls (`🔌 <name> ✓`), tool errors (`⚠️ <name>: reason`). Keeps up to 600 lines. | See exactly what the assistant did to your tool. |
+| <kbd>Xóa</kbd> (Clear) | Clears the log panel. | Doesn't affect the server. |
+
+### Dialogs
+
+| Dialog | Appears when | What to do |
+| --- | --- | --- |
+| **Mở ra mạng ngoài** (Open to external network) | You choose *Mọi máy trong mạng (0.0.0.0)*. | Read the warning, click OK. Only use it when needed. |
+| **Không bật được** (Could not start) | Starting the server fails. | See [Common errors](#common-errors). |
+| **Chưa có khoá** (No key yet) | You click <kbd>Cài</kbd> with an empty key. | Click <kbd>Tạo khoá mới</kbd> first. |
+| **Đã cài** (Installed) | Install succeeded. | Restart the assistant as in the Setup table. |
+| **Không cài được** / **Không gỡ được** (Couldn't install / remove) | Writing the config file failed. | Read the reason. Usually a broken config file or no write permission. |
+
 ## What the assistant can do
 
-Talk to the assistant normally, for example *“add these 20 prompts to the Tạo Image tab, aspect ratio 16:9, then run”*. The assistant uses the following tools:
+Talk to the assistant normally, for example *“add these 20 prompts to the Tạo Image tab, aspect ratio 16:9, then run”*. The assistant uses these 14 tools. Tools marked **spends credits** cost real money.
 
-| Group | Actions |
-| --- | --- |
-| View | Tool status, model list, current prompt list. |
-| Tạo Image (Create Image) | Add prompts, change settings (model, aspect ratio, number of images, threads), delete prompts, run, stop. |
-| Phụ đề/âm thanh → Video (Subtitles/audio → Video) | Set the video link, run, stop. |
-| Kịch Bản → Video (Script → Video) | Set an idea or story, run from any step, stop. |
+| Tool | What it does | Spends credits |
+| --- | --- | --- |
+| `lvc_status` | Version, enabled Google accounts, which tabs are running. Only reports tabs already opened. | No |
+| `lvc_list_models` | Lists models, providers, which accept reference images and which can upscale. | No |
+| `image_add_prompts` | Adds prompts to the [Tạo Image](/en/tao-anh/tao-image/) table. Takes a ready list, or a whole block of text the tool splits itself (by SHOT 1, P1, Cảnh 1, “1.”, the `\|` character, blank lines). Can add a shared block to the start or end of every prompt, or clear the table first. | No |
+| `image_list_prompts` | Reads the prompt table with status and finished image paths (50 rows by default). | No |
+| `image_clear_prompts` | Deletes **all** prompts and results in the Tạo Image table. Cannot be undone. | No |
+| `image_set_settings` | Changes model, aspect ratio, images per prompt, threads, retries. Values outside a field's range are clamped and the assistant is told. | No |
+| `image_start` | Starts generating for every prompt in the table. If the tab is busy with another task, this one is queued. | **Yes** |
+| `image_stop` | Stops the current image run. | No |
+| `sub_to_slide_set_url` | Fills a video link or file path into the [Phụ đề/âm thanh → Video](/en/lam-video/phu-de-am-thanh/) tab. Fills only, doesn't run. | No |
+| `sub_to_slide_start` | Runs the pipeline: download the source (if only a link was given), transcribe, split scenes, generate images. | **Yes** |
+| `sub_to_slide_stop` | Stops the current step. | No |
+| `script_to_video_set_story` | Fills an idea or a full story into the [Kịch Bản → Video](/en/lam-video/kich-ban/) tab. Fills only, doesn't run. | No |
+| `script_to_video_start` | Runs the pipeline from a chosen step: story, characters, scenes, images, or render. Default: from the start. | **Yes** |
+| `script_to_video_stop` | Stops the current step. | No |
+
+The assistant can control tabs you have **never opened**: the tool builds them when needed.
 
 <Aside type="note" title="The assistant asks before spending credits">
-Commands that start a run spend real credits. The assistant is instructed to ask you before calling them.
+Commands that start a run spend real credits. The assistant is instructed to ask you before calling them. You should still keep tool-call confirmation turned on in your assistant to be safe.
 </Aside>
 
 ## Common errors
 
 | Message | What to do |
 | --- | --- |
-| Chưa có khoá MCP (No MCP key yet) | Click *Tạo khoá mới* first. |
-| Cổng … đang bị chương trình khác dùng (Port … is in use by another program) | Choose a different port. |
-| Tệp cấu hình đang KHÔNG phải JSON hợp lệ (Config file is NOT valid JSON) | The assistant's configuration file is corrupted. Fix or delete that file, then click Cài lại. |
-| Assistant says it can't connect | Check that the server shows **🟢 Đang chạy** and that you've restarted the assistant. |
+| Chưa có khoá MCP. Bấm "Tạo khoá mới" trước. (No MCP key yet.) | Click <kbd>Tạo khoá mới</kbd> and start again. |
+| Mở ra mạng ngoài thì khoá phải dài ít nhất 32 ký tự. (External access needs a key of at least 32 characters.) | Your pasted key is too short. Create a new one. |
+| Cổng … đang bị chương trình khác dùng. Đổi cổng khác. (Port … is in use.) | Change the **Cổng**, start again, then click **Cài lại** for your assistants. |
+| Tệp cấu hình đang KHÔNG phải JSON hợp lệ (…). (Config file is NOT valid JSON.) | The assistant's configuration file is corrupted. Fix or delete that file, then click Cài lại. |
+| Không sao lưu được cấu hình cũ (…) nên tool KHÔNG ghi đè. (Couldn't back up the old config, so nothing was written.) | The config folder isn't writable. Check permissions, or use a copy button and paste by hand. |
+| Assistant reports *Thiếu hoặc sai khoá MCP.* (Missing or wrong MCP key.) | The key in the assistant differs from the tool. Click **Cài lại**. |
+| Assistant reports *Bảng chưa có prompt nào — gọi image_add_prompts trước.* (The table has no prompts.) | The Tạo Image table is empty. Ask the assistant to add prompts first. |
+| Assistant reports *Tác vụ đang mở ở tab Tạo Image đang chạy rồi.* (The open task is already running.) | Wait for the current run, or ask the assistant to stop it first. |
+| Assistant says it can't connect | Check the server shows **🟢 Đang chạy**, the assistant's row says **đã cài**, and you restarted the assistant. |

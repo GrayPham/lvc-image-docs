@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-**API Server** biến tool thành máy chủ tạo ảnh. Chương trình khác (script Python, website, n8n, Make…) gửi lệnh HTTP vào, nhận ảnh về. Ảnh được tạo bằng chính các tài khoản trong tool.
+**API Server** biến tool thành máy chủ tạo ảnh. Chương trình khác (script Python, website, n8n, Make…) gửi lệnh HTTP vào, nhận ảnh về. Ảnh được tạo bằng chính các tài khoản trong tool, nên mỗi ảnh tiêu credit thật của bạn.
 
 <TutorialVideo id="api-server" />
 
@@ -22,21 +22,113 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 3. **2 · KHOÁ API**: bấm <kbd>Tạo khoá mới</kbd>. Bấm <kbd>📋</kbd> để chép khoá.
 
-4. **3 · MẶC ĐỊNH**: chọn model, tỉ lệ và thư mục lưu ảnh dùng khi lệnh không ghi rõ.
+4. **3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ**: chọn **Model**, **Tỉ lệ** và thư mục **Lưu ảnh** dùng khi lệnh không ghi rõ.
 
-5. Bấm <kbd>▶ Bật máy chủ</kbd>. Chờ trạng thái báo **🟢 Đang chạy — sẵn sàng nhận lệnh**.
+5. Bấm <kbd>▶  Bật máy chủ</kbd>. Chờ dòng trạng thái báo **🟢 Đang chạy — sẵn sàng nhận lệnh**.
+
+6. Bên phải, bấm <kbd>Chép mã Python</kbd> hoặc <kbd>Chép lệnh curl</kbd>. Mã đã điền sẵn địa chỉ và khoá của bạn, dán vào là chạy.
 
 </Steps>
 
-Tích **Tự bật khi mở tool** nếu máy này là máy chủ tạo ảnh cố định của bạn. Từ bản 1.1.61, tool nhớ khoá và mọi cài đặt sau khi tắt mở lại.
-
-Bên phải tab có sẵn nút <kbd>Chép lệnh curl</kbd> và <kbd>Chép mã Python</kbd>, đã điền đúng địa chỉ và khoá của bạn.
+Tích **Tự bật khi mở tool** nếu máy này là máy chủ tạo ảnh cố định của bạn. Tool nhớ khoá và mọi cài đặt sau khi tắt mở lại.
 
 <Aside type="danger" title="Giữ kín khoá API">
-Ai có khoá là tạo được ảnh bằng tài khoản của bạn, tức tiêu credit của bạn. Đừng đưa khoá lên mã nguồn công khai.
+Ai có khoá là tạo được ảnh bằng tài khoản của bạn, tức tiêu credit của bạn. Đừng đưa khoá lên mã nguồn công khai, đừng gửi ảnh chụp màn hình có khoá.
 
 Chọn *Mở ra mạng ngoài (0.0.0.0)* thì máy khác trong mạng, và cả Internet nếu router mở cổng, gọi được vào. Lúc đó khoá phải dài ít nhất 24 ký tự. Hãy dùng khoá do tool tạo.
 </Aside>
+
+## Giải thích từng nút
+
+Tab chia hai cột. **Cột trái** là phần cấu hình và nút bật/tắt. **Cột phải** là hướng dẫn cách gọi và nhật ký.
+
+### 1 · MÁY CHỦ
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Nghe ở** | Chọn ai được gọi vào máy chủ. Có hai lựa chọn: *Chỉ máy này (127.0.0.1)* và *Mở ra mạng ngoài (0.0.0.0)*. | Chỉ máy này (127.0.0.1) | *Chỉ máy này* là an toàn: chỉ chương trình chạy trên chính máy bạn gọi được. Chọn *Mở ra mạng ngoài* khi máy khác (máy chạy n8n, máy đồng nghiệp) cần gọi vào. Chọn xong tool hiện cảnh báo **Mở ra mạng ngoài**. Máy khác gọi bằng địa chỉ IP nội bộ của máy này, không dùng `127.0.0.1`. |
+| **Cổng** | Số cổng máy chủ lắng nghe. Nhận từ 1024 đến 65535. | 5199 | Chỉ đổi khi cổng 5199 đang bị chương trình khác dùng. **Tránh cổng 5124**: đó là cầu nối của extension trong tool. Không dùng cổng 5200 nếu bạn cũng bật [Trợ lý AI](/cong-cu/tro-ly-ai/). Lăn chuột trên ô không đổi số, để tránh đổi nhầm. |
+| **Luồng** | Số lệnh máy chủ xử lý cùng lúc, từ 1 đến 6. | 2 | Cao quá thì Google siết (lỗi 429) và tài khoản bị cho nghỉ. Các lệnh dùng cùng một nhà cung cấp (ví dụ cùng Google Flow) vẫn được làm lần lượt, để model và tỉ lệ của lệnh này không lẫn sang lệnh kia. Luồng giúp lệnh của các nhà cung cấp khác nhau chạy song song. |
+
+### 2 · KHOÁ API
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Khoá** | Ô chứa khoá API. Mặc định hiện dấu chấm để che. Khi trống, ô hiện chữ mờ *Bấm "Tạo khoá mới"*. | Có thể dán khoá cũ của hệ thống mình vào đây. Tool lưu ngay khi bạn sửa ô. Khoá tự đặt phải dài ít nhất 24 ký tự nếu chọn *Mở ra mạng ngoài*. |
+| <kbd>👁</kbd> | Hiện / ẩn khoá. Bấm một lần để hiện chữ, bấm lần nữa để che lại. | Dùng khi cần đọc khoá. Nhớ che lại trước khi chia sẻ màn hình hoặc quay video. |
+| <kbd>📋</kbd> | Chép khoá vào bộ nhớ tạm. Nhật ký ghi *📋 Đã chép khoá API*. | Ô khoá đang trống thì bấm không có tác dụng. |
+| <kbd>Tạo khoá mới</kbd> | Sinh khoá ngẫu nhiên mới (bắt đầu bằng `lvc_`), điền vào ô và lưu. Nhật ký ghi *🔑 Đã tạo khoá mới*. | Nếu ô đã có khoá, tool hỏi lại: khoá cũ ngừng dùng được ngay, mọi hệ thống đang gọi bằng khoá cũ sẽ nhận lỗi `401`. Bấm **Yes** để đổi, **No** để giữ khoá cũ. Dùng khi mới cài lần đầu hoặc khi khoá bị lộ. |
+| Dòng cảnh báo bên dưới | Nhắc: ai có khoá là tạo được ảnh bằng tài khoản Google của bạn. | Chỉ để đọc. |
+
+### 3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ
+
+Lệnh gửi vào có thể tự ghi model và tỉ lệ. Phần này chỉ dùng khi lệnh **bỏ trống** các trường đó.
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Model** | Model dùng khi lệnh không có trường `model`. Có 6 lựa chọn: `banana2`, `bananapro`, `bananalite`, `imagen4` (chạy trên Google Flow), `muse` (Muse AI), `chatgpt` (ChatGPT). | `banana2` | Model này cũng quyết định tool chuẩn bị tài khoản của nhà cung cấp nào **ngay lúc bật**. Nhà cung cấp khác chỉ được chuẩn bị khi có lệnh đầu tiên gọi tới, nên lệnh đó chậm hơn hẳn. Xem bảng năng lực ở mục [Tạo ảnh](#tạo-ảnh-post-v1images). |
+| **Tỉ lệ** | Tỉ lệ khung ảnh khi lệnh không có trường `ty_le`: `1:1`, `9:16`, `16:9`. | `1:1` | Chọn theo nơi đăng ảnh: `9:16` cho video dọc, `16:9` cho YouTube. |
+| **Lưu ảnh** | Thư mục lưu ảnh máy chủ tạo ra. Ô chỉ để xem, không gõ được. | Thư mục `api_output` cạnh tool | Ảnh lưu tên `<id>_<số>.png`. Ảnh tham chiếu khách gửi lên cũng lưu ở đây (tên `ref_…png`) và không tự xoá, nên thỉnh thoảng hãy dọn. |
+| <kbd>📁</kbd> | Mở hộp chọn thư mục **Thư mục lưu ảnh của API**. Chọn xong tool lưu ngay. | — | Đổi thư mục khi máy chủ đang chạy thì phải tắt rồi bật lại mới áp dụng. |
+
+### Bật / tắt và trạng thái
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>▶  Bật máy chủ</kbd> | Lưu cài đặt rồi mở máy chủ ở địa chỉ và cổng đã chọn. Tool bắt đầu chuẩn bị tài khoản cho model mặc định (có thể mở trình duyệt lấy cookie, mất vài chục giây). | Khi đang chạy, nút đổi thành <kbd>■  Tắt máy chủ</kbd>. Không bật được thì tool hiện hộp **Không bật được** kèm lý do (xem [Lỗi khi bật máy chủ](#lỗi-khi-bật-máy-chủ)). |
+| <kbd>■  Tắt máy chủ</kbd> | Dừng máy chủ. Mọi lệnh đang chờ hoặc đang chạy bị huỷ, bên gọi nhận lỗi *Máy chủ đã tắt*. Danh sách việc bị xoá khỏi bộ nhớ, ảnh trên đĩa vẫn còn. | Tắt rồi bật lại để áp khoá mới, thư mục mới, hoặc sau khi tích thêm tài khoản ở tab **Tài Khoản**. |
+| Ô bị mờ khi đang chạy | **Nghe ở**, **Cổng**, **Luồng**, **Khoá**, <kbd>Tạo khoá mới</kbd>, **Model**, **Tỉ lệ** không sửa được khi máy chủ đang chạy. | Muốn đổi thì tắt máy chủ trước. |
+| Dòng trạng thái | Cập nhật khoảng 1,5 giây một lần. Xem bảng dưới. | Dòng thứ hai ghi địa chỉ `http://…/v1`, số lệnh **đang chờ**, số lệnh **xong**, số lệnh **hỏng**. |
+| **Tự bật khi mở tool** | Mở tool là máy chủ tự bật, kể cả khi bạn không bấm vào tab này. | Chỉ tích khi máy này đúng là máy chủ tạo ảnh của bạn. Chưa có khoá thì tool bỏ qua và ghi *⚠️ "Tự bật" bỏ qua: chưa có khoá API.* |
+
+| Trạng thái | Nghĩa |
+| --- | --- |
+| **Đang tắt** | Máy chủ chưa bật. |
+| **🟡 Đang chạy — chuẩn bị tài khoản (mở trình duyệt lấy cookie)…** | Máy chủ đã nhận lệnh, nhưng tài khoản của model mặc định chưa sẵn sàng. Lệnh gửi vào lúc này sẽ đợi. |
+| **🟢 Đang chạy — sẵn sàng nhận lệnh** | Mọi thứ sẵn sàng. |
+| **🔴 Đang chạy nhưng KHÔNG tạo được ảnh: …** | Tài khoản của model mặc định không chuẩn bị được. Đọc lý do phía sau, thường là chưa tích tài khoản nào ở tab **Tài Khoản**. Sửa xong, lệnh kế tiếp sẽ tự thử lại (cách lần hỏng trước ít nhất 60 giây). |
+
+### Cột phải · Cách gọi
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>Chép lệnh curl</kbd> | Chép một lệnh `curl` tạo ảnh, đã điền địa chỉ, khoá, model và tỉ lệ mặc định. Nhật ký ghi *📋 Đã chép lệnh curl*. | Lệnh viết cho **cmd của Windows** (xuống dòng bằng `^`). Dán vào PowerShell sẽ lỗi. Chưa có khoá thì lệnh để chữ `<khoá>`. |
+| <kbd>Chép mã Python</kbd> | Chép đoạn mã Python mẫu: tạo ảnh từ chữ, tải ảnh về, và tạo ảnh từ ảnh tham chiếu `mau.png`. Nhật ký ghi *📋 Đã chép mã Python*. | Cần cài thư viện `requests` (`pip install requests`). Phần ảnh → ảnh cần file `mau.png` nằm cùng thư mục chạy script. |
+| Khung hướng dẫn | Bảng tra nhanh ngay trong tool: header khoá (khoá bị che, chỉ hiện 10 ký tự đầu), danh sách đường dẫn, các trường của lệnh tạo ảnh, model nào upscale / nhận ảnh tham chiếu, và mục **Cần biết**. | Khung cập nhật khi bạn tạo khoá, đổi **Nghe ở** hoặc bật máy chủ. |
+
+<Aside type="caution" title="Mã mẫu luôn có upscale 4K">
+Mã mẫu của cả hai nút luôn có `"upscale": "4K"`. Nếu **Model** mặc định là `imagen4`, `muse` hoặc `chatgpt`, lệnh mẫu bị từ chối với lỗi *Model "…" không upscale được.* Xoá phần `upscale` trong mã, hoặc đổi model sang `banana2`, `bananapro`, `bananalite`.
+</Aside>
+
+### Cột phải · Nhật ký
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Nhật ký** | Ghi từng việc kèm giờ: bật/tắt, chuẩn bị tài khoản, mỗi lệnh xong hay hỏng, upscale hỏng. Giữ tối đa 600 dòng gần nhất. | Đọc ở đây khi bên gọi báo lỗi. |
+| <kbd>Xóa</kbd> | Xoá chữ trong khung nhật ký. | Chỉ xoá phần hiển thị, không ảnh hưởng máy chủ. |
+
+Một số dòng hay gặp:
+
+| Dòng nhật ký | Nghĩa |
+| --- | --- |
+| `✅ API bật: http://127.0.0.1:5199/v1  (2 luồng)` | Máy chủ đã mở. |
+| `🚀 Đang chuẩn bị 3 tài khoản Google Flow cho API…` | Đang chuẩn bị tài khoản. |
+| `✅ Google Flow sẵn sàng nhận lệnh — 3 tài khoản` | Nhà cung cấp đó đã sẵn sàng. |
+| `✅ <id> · 1/1 ảnh · 32.4s` | Một lệnh xong. Số đầu là ảnh tạo được, số sau là ảnh xin. |
+| `❌ <id> · 0/1 ảnh · …` | Lệnh hỏng, lý do ghi ở cuối dòng. |
+| `⚠️ <id>: upscale 4K hỏng (…) — giữ ảnh gốc` | Upscale lỗi, ảnh gốc vẫn được trả. |
+| `⚠️ Đang mở ra MẠNG NGOÀI — ai có khoá là tiêu được credit của bạn. Giữ khoá kín.` | Bạn đang dùng *Mở ra mạng ngoài*. |
+| `🛑 API đã tắt` | Máy chủ đã tắt. |
+| `❌ Không lưu được cài đặt API: …` | Tool không ghi được cài đặt. Mở lại tool sẽ mất thay đổi vừa rồi. |
+
+### Hộp thoại
+
+| Hộp thoại | Hiện khi | Nên làm |
+| --- | --- | --- |
+| **Tạo khoá mới** | Bấm <kbd>Tạo khoá mới</kbd> khi ô đã có khoá. | **Yes** để đổi khoá (nhớ cập nhật khoá ở mọi hệ thống đang gọi), **No** để giữ. |
+| **Mở ra mạng ngoài** | Chọn *Mở ra mạng ngoài (0.0.0.0)*. | Đọc cảnh báo rồi bấm OK. Dùng khoá do tool tạo, đừng tự đặt khoá ngắn. |
+| **Không bật được** | Bấm <kbd>▶  Bật máy chủ</kbd> mà có lỗi. | Đọc lý do, xem bảng [Lỗi khi bật máy chủ](#lỗi-khi-bật-máy-chủ). |
+| **Thư mục lưu ảnh của API** | Bấm <kbd>📁</kbd>. | Chọn thư mục rồi bấm **Select Folder**. |
 
 ## Xác thực
 
@@ -47,6 +139,8 @@ Authorization: Bearer <khoá>
 X-API-Key: <khoá>
 ```
 
+Máy chủ cho phép gọi từ trang web khác (CORS mở), nên code JavaScript trên website cũng gọi được.
+
 ## Danh sách lệnh
 
 | Lệnh | Đường dẫn | Làm gì |
@@ -55,8 +149,8 @@ X-API-Key: <khoá>
 | `GET` | `/v1/models` | Danh sách model, tỉ lệ, upscale. |
 | `POST` | `/v1/images` | Tạo ảnh (chữ → ảnh, hoặc ảnh → ảnh). |
 | `GET` | `/v1/images/<id>` | Hỏi tiến độ và kết quả. |
-| `GET` | `/v1/images/<id>/file/<n>` | Tải file ảnh thứ n. |
-| `DELETE` | `/v1/images/<id>` | Xoá việc và ảnh. |
+| `GET` | `/v1/images/<id>/file/<n>` | Tải file ảnh thứ n (đếm từ 0), dạng PNG. |
+| `DELETE` | `/v1/images/<id>` | Xoá việc và các ảnh của nó. |
 
 Địa chỉ gốc mặc định: `http://127.0.0.1:5199`.
 
@@ -66,14 +160,25 @@ X-API-Key: <khoá>
 | --- | --- | --- |
 | `prompt` | chuỗi | **Bắt buộc.** Lời tả ảnh. |
 | `so_luong` | số | Số ảnh, 1–8. Mặc định 1. |
-| `model` | chuỗi | `banana2`, `bananapro`, `bananalite`, `imagen4`, `muse`, `chatgpt`. Mặc định theo tab. |
-| `ty_le` | chuỗi | `1:1`, `9:16`, `16:9`. Mặc định theo tab. |
+| `model` | chuỗi | `banana2`, `bananapro`, `bananalite`, `imagen4`, `muse`, `chatgpt`. Bỏ trống thì lấy **Model** ở tab. |
+| `ty_le` | chuỗi | `1:1`, `9:16`, `16:9`. Bỏ trống thì lấy **Tỉ lệ** ở tab. |
 | `upscale` | chuỗi | Bỏ trống là không upscale; `2K` hoặc `4K`. Chỉ `banana2`, `bananapro`, `bananalite`. |
-| `anh_tham_chieu` | mảng | Ảnh tham chiếu dạng base64 hoặc data URI, tối đa 3. Mọi model trừ `imagen4`. |
+| `anh_tham_chieu` | mảng | Ảnh tham chiếu dạng base64 hoặc data URI, tối đa 3. Gửi một chuỗi đơn cũng được. Viết `images` thay cho `anh_tham_chieu` cũng được. |
 | `cho` | true/false | `true`: đợi xong mới trả kết quả. `false` (mặc định): trả `id` ngay, hỏi tiến độ sau. |
 | `han_giay` | số | Thời gian đợi tối đa khi `cho: true`. Mặc định 300, trong khoảng 10–900 giây. |
 
-Model `banana2`, `bananapro`, `bananalite`, `imagen4` dùng tài khoản Google Flow đang bật. `muse` dùng tài khoản Muse AI, `chatgpt` dùng tài khoản ChatGPT.
+Model nào làm được gì:
+
+| Model | Nhà cung cấp · tài khoản dùng | Ảnh tham chiếu | Upscale 2K/4K |
+| --- | --- | --- | --- |
+| `banana2` | Google Flow · tài khoản Google đang tích ở tab [Tài Khoản](/tai-khoan/google-flow/) | Có | Có |
+| `bananapro` | Google Flow | Có | Có |
+| `bananalite` | Google Flow | Có | Có |
+| `imagen4` | Google Flow | Không | Không |
+| `muse` | Muse AI · tab Tài Khoản → [🎭 Muse AI](/tai-khoan/muse-ai/) | Có | Không |
+| `chatgpt` | ChatGPT · tab Tài Khoản → [💬 ChatGPT](/tai-khoan/chatgpt/) | Có | Không |
+
+Gửi ảnh tham chiếu cho `imagen4`, hoặc xin upscale cho `imagen4` / `muse` / `chatgpt`, lệnh bị từ chối ngay (mã `400`) chứ không âm thầm bỏ qua.
 
 ### Ví dụ
 
@@ -87,7 +192,7 @@ GOC  = "http://127.0.0.1:5199"
 KHOA = "<khoá>"
 H    = {"Authorization": "Bearer " + KHOA}
 
-# Chữ -> ảnh, đợi xong rồi trả về
+# TEXT -> ẢNH (đợi xong rồi trả về)
 r = requests.post(GOC + "/v1/images", headers=H, json={
     "prompt": "a golden retriever astronaut on Mars",
     "so_luong": 1, "model": "banana2", "ty_le": "1:1",
@@ -97,10 +202,10 @@ print(r["trang_thai"], r.get("loi", ""))
 
 # Tải ảnh về
 for a in r["anh"]:
-    with open("anh_%d.png" % a["chi_so"], "wb") as f:
-        f.write(requests.get(a["url"], headers=H).content)
+    open("anh_%d.png" % a["chi_so"], "wb").write(
+        requests.get(a["url"], headers=H).content)
 
-# Ảnh -> ảnh: gửi kèm ảnh tham chiếu (tối đa 3)
+# ẢNH -> ẢNH: gửi kèm ảnh tham chiếu (tối đa 3)
 ref = base64.b64encode(open("mau.png", "rb").read()).decode()
 r2 = requests.post(GOC + "/v1/images", headers=H, json={
     "prompt": "same character, snowy forest",
@@ -115,7 +220,28 @@ r2 = requests.post(GOC + "/v1/images", headers=H, json={
 curl -X POST http://127.0.0.1:5199/v1/images ^
   -H "Authorization: Bearer <khoá>" ^
   -H "Content-Type: application/json" ^
-  -d "{\"prompt\": \"a golden retriever astronaut on Mars\", \"so_luong\": 1, \"model\": \"banana2\", \"ty_le\": \"1:1\", \"cho\": true}"
+  -d "{\"prompt\": \"a golden retriever astronaut on Mars, cinematic\", \"so_luong\": 1, \"model\": \"banana2\", \"ty_le\": \"1:1\", \"upscale\": \"4K\", \"cho\": true}"
+```
+
+</TabItem>
+<TabItem label="Không đợi (hỏi lại sau)">
+
+```python
+import time, requests
+
+GOC = "http://127.0.0.1:5199"
+H   = {"Authorization": "Bearer <khoá>"}
+
+viec = requests.post(GOC + "/v1/images", headers=H, json={
+    "prompt": "a red fox in the snow", "so_luong": 2,
+}).json()                      # trả ngay, mã 202, có "id"
+
+while True:
+    r = requests.get(GOC + "/v1/images/" + viec["id"], headers=H).json()
+    if r["trang_thai"] in ("xong", "hong", "huy"):
+        break
+    time.sleep(5)
+print(r["trang_thai"], [a["url"] for a in r["anh"]])
 ```
 
 </TabItem>
@@ -133,6 +259,8 @@ curl -X POST http://127.0.0.1:5199/v1/images ^
   "model": "banana2",
   "ty_le": "1:1",
   "upscale": "4K",
+  "so_anh_tham_chieu": 0,
+  "tao_luc": 1763700000.123,
   "giay": 32.1,
   "anh": [
     {
@@ -147,31 +275,60 @@ curl -X POST http://127.0.0.1:5199/v1/images ^
 }
 ```
 
-`trang_thai` có thể là `cho` (đang chờ), `dang_chay`, `xong`, `hong` (lỗi) hoặc `huy`. Khi lỗi, kết quả có thêm trường `loi` nói lý do.
+- `trang_thai` có thể là `cho` (đang chờ), `dang_chay`, `xong`, `hong` (lỗi) hoặc `huy` (máy chủ tắt giữa chừng). Khi lỗi, kết quả có thêm trường `loi` nói lý do.
+- Xin nhiều ảnh mà chỉ tạo được một phần: `trang_thai` vẫn là `xong`, mảng `anh` có ít ảnh hơn, và `loi` ghi lý do của ảnh hỏng.
+- Upscale lỗi thì tool vẫn trả ảnh gốc. Trường `upscale` của ảnh đó để trống, lý do ghi trong **Nhật ký** của tab.
+- Tải ảnh qua `url` cũng cần khoá, nhớ gửi kèm header.
 
 <Aside type="tip">
 - Mỗi ảnh mất khoảng 20–40 giây. Khi dùng `cho: true`, đặt timeout bên gọi **ít nhất 600 giây**.
-- Lệnh đầu tiên của một model khác model mặc định sẽ chậm hơn, vì tool phải chuẩn bị tài khoản cho model đó.
-- Upscale lỗi thì tool vẫn trả ảnh gốc.
+- Lệnh đầu tiên của một model khác nhà cung cấp với model mặc định sẽ chậm hơn, vì tool phải chuẩn bị tài khoản cho nhà cung cấp đó (Muse phải mở trình duyệt cho từng tài khoản).
+- Máy chủ nhớ 500 việc gần nhất. Tắt máy chủ là danh sách việc mất, nhưng file ảnh vẫn nằm trong thư mục **Lưu ảnh**.
 - Máy khác trong mạng gọi vào thì thay `127.0.0.1` bằng địa chỉ IP nội bộ của máy chạy tool.
 </Aside>
 
+## Tình trạng: `GET /v1/health`
+
+Không cần khoá. Chỉ trả số đếm, không có prompt hay ảnh. Dùng để giám sát máy chủ còn sống không.
+
+| Trường | Nghĩa |
+| --- | --- |
+| `dang_chay` | Máy chủ đang bật. |
+| `san_sang` | Tài khoản của model mặc định đã sẵn sàng. |
+| `loi_chuan_bi` | Lý do chuẩn bị tài khoản hỏng (nếu có). |
+| `nha_cung_cap` | Tình trạng từng nhà cung cấp `flow`, `muse`, `chatgpt`: `san_sang`, `dang_chuan_bi`, `loi`, danh sách `model`. |
+| `dia_chi`, `cong`, `so_luong` | Địa chỉ, cổng, số luồng. |
+| `dang_cho` | Số lệnh đang chờ hoặc đang chạy. |
+| `tong_nhan`, `tong_xong`, `tong_hong` | Tổng lệnh đã nhận, đã xong, đã hỏng từ lúc bật. |
+
+## Danh sách model: `GET /v1/models`
+
+Trả `model` (mỗi mục có `ten`, `ma`, `nha_cung_cap`, `anh_tham_chieu`, `upscale`), cùng `ty_le` và `upscale` dùng được. Trường `model` khi tạo ảnh nhận cả `ten` lẫn `ma`.
+
 ## Mã lỗi HTTP
+
+Lỗi trả JSON dạng `{"ok": false, "loi": "…", "goi_y": "…"}` (`goi_y` có khi tool có gợi ý).
 
 | Mã | Nghĩa |
 | --- | --- |
 | `200` | Thành công. |
 | `202` | Đã nhận việc. Hoặc `cho: true` nhưng quá hạn chờ: hỏi lại bằng `GET /v1/images/<id>`. |
-| `400` | Thân lệnh sai: thiếu `prompt`, model không có, quá 3 ảnh tham chiếu… Đọc trường `loi`. |
-| `401` | Thiếu hoặc sai khoá API. |
-| `404` | Không có đường dẫn, việc hoặc ảnh đó. |
+| `400` | Thân lệnh sai: thiếu `prompt`, `so_luong` ngoài 1–8, model hoặc tỉ lệ không có, model không upscale được, model không nhận ảnh tham chiếu, quá 3 ảnh tham chiếu, ảnh không phải base64 hợp lệ, thân không phải JSON… Đọc trường `loi`. |
+| `401` | *Thiếu hoặc sai khoá API.* |
+| `403` | *Tệp nằm ngoài thư mục ảnh.* |
+| `404` | Không có đường dẫn, việc hoặc ảnh đó; hoặc *Tệp ảnh đã bị xoá khỏi đĩa.* |
 | `413` | Thân lệnh quá lớn (tối đa 24 MB). |
-| `502` | `cho: true` nhưng việc bị lỗi, ví dụ prompt bị Google chặn. |
+| `500` | *Không ghi được ảnh tham chiếu* (thư mục **Lưu ảnh** không ghi được). |
+| `502` | `cho: true` nhưng việc bị lỗi hoặc bị huỷ, ví dụ prompt bị Google chặn. |
 
 ## Lỗi khi bật máy chủ
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| Chưa có khoá API | Bấm *Tạo khoá mới* trước. |
-| Cổng … đang bị chương trình khác dùng | Đổi cổng khác. Thường do đang mở hai bản tool. |
-| 🔴 Đang chạy nhưng KHÔNG tạo được ảnh | Đọc lý do bên cạnh. Thường là chưa bật tài khoản nào ở tab **Tài Khoản**. |
+| Chưa có khoá API. Bấm "Tạo khoá mới" trước khi bật. | Bấm <kbd>Tạo khoá mới</kbd> trước. |
+| Mở ra mạng ngoài thì khoá phải dài ít nhất 24 ký tự. Bấm "Tạo khoá mới". | Khoá tự đặt quá ngắn. Tạo khoá mới. |
+| Cổng … đang bị chương trình khác dùng. Đổi cổng khác. | Đổi **Cổng**. Thường do đang mở hai bản tool. |
+| Không tạo được thư mục ảnh: … | Chọn thư mục **Lưu ảnh** khác bằng <kbd>📁</kbd>. |
+| 🔴 … Chưa tích tài khoản nào ở tab Tài Khoản — API không có tài khoản Google Flow để tạo ảnh. | Tích tài khoản ở tab **Tài Khoản**, rồi tắt và bật lại máy chủ. |
+| 🔴 … Không tài khoản Google nào sẵn sàng. Đăng nhập lại ở tab Tài Khoản rồi gọi lại. | Đăng nhập lại tài khoản ở tab **Tài Khoản**. |
+| Chưa có tài khoản Muse AI nào bật. Thêm ở tab Tài Khoản → 🎭 Muse AI rồi gọi lại. | Thêm và bật tài khoản Muse AI. Câu tương tự cho ChatGPT: thêm ở Tài Khoản → 💬 ChatGPT. |

@@ -10,6 +10,8 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 Tài khoản ChatGPT dùng cho model ảnh **💬 GPT Image** và cho **ChatGPT viết kịch bản**. Vào **👤 Tài Khoản → 💬 ChatGPT**.
 
+Tab này chạy chủ yếu bằng **token** (không cần mở trình duyệt mỗi lần tạo ảnh). Trình duyệt Firefox chỉ mở khi bạn đăng nhập tay.
+
 <TutorialVideo id="accounts-chatgpt" />
 
 ## Thêm tài khoản
@@ -24,12 +26,17 @@ Cách nhanh và dùng được lâu nhất.
 1. Trên trình duyệt đang đăng nhập ChatGPT, mở trang `https://chatgpt.com/api/auth/session`.
 2. Nhấn <kbd>Ctrl</kbd>+<kbd>A</kbd> rồi <kbd>Ctrl</kbd>+<kbd>C</kbd> để chép cả trang.
 3. Trong tool, bấm <kbd>🔑 Thêm 1 Tài Khoản</kbd>.
-4. Dán vào ô **🍪 Cookie / token**, điền **Email** (tên gợi nhớ không bắt buộc).
-5. Bấm <kbd>➕ Thêm</kbd>, rồi bật công tắc cột **Dùng**.
+4. Điền **📧 Email / tài khoản**, dán vào ô **🍪 Cookie / token**. **🏷 Tên gợi nhớ** để trống thì tool lấy email làm tên.
+5. Bấm <kbd>➕ Thêm</kbd>. Tool đăng nhập bằng token và đọc hạn mức ngay.
+6. Bật công tắc cột **Dùng**.
 
 </Steps>
 
-Ô Cookie / token cũng nhận bản xuất từ extension Cookie-Editor, hoặc riêng từng token.
+Ô **🍪 Cookie / token** cũng nhận cookie chatgpt.com (chuỗi `tên=giá trị; …` hoặc JSON xuất từ Cookie-Editor), hoặc riêng từng access / refresh / session token. Tool tự nhận loại.
+
+<Aside type="caution">
+Trang session hiện email và token đăng nhập của bạn. Không chụp màn hình, không gửi nội dung trang này cho ai.
+</Aside>
 
 </TabItem>
 <TabItem label="🌐 Đăng nhập tay">
@@ -37,51 +44,167 @@ Cách nhanh và dùng được lâu nhất.
 <Steps>
 
 1. Bấm <kbd>🌐 Đăng Nhập Tay</kbd>.
-2. Tool mở Firefox kèm một khung nhỏ có nút *Chép* để bạn chép email, mật khẩu rồi dán (<kbd>Ctrl</kbd>+<kbd>V</kbd>) vào trang đăng nhập.
-3. Đăng nhập xong trong vòng 5 phút. Tool tự lưu phiên.
+2. Điền email, mật khẩu, 2FA nếu có (được lưu, mật khẩu và 2FA mã hoá). Để trống ô Cookie / token. Bấm <kbd>➕ Thêm</kbd>.
+3. Tool mở Firefox với hồ sơ riêng của tài khoản, kèm khung **🔐 Thông tin đăng nhập** có nút *Chép* để bạn chép email, mật khẩu, mã 2FA rồi dán (<kbd>Ctrl</kbd>+<kbd>V</kbd>) vào trang đăng nhập.
+4. Đăng nhập xong trong vòng 5 phút. Tool tự nhận, tự đóng cửa sổ và đọc hạn mức.
 
 </Steps>
 
-Tool không tự điền mật khẩu. Bạn tự dán vào trang.
+Tool không bao giờ tự điền mật khẩu. Nút này **thêm một tài khoản mới**; đăng nhập lại cho tài khoản đã có thì bấm <kbd>▶</kbd> ở dòng đó.
 
 </TabItem>
 <TabItem label="📋 Hàng loạt">
 
-Bấm <kbd>📋 Thêm Hàng Loạt</kbd> và dán danh sách, mỗi dòng một tài khoản.
+<Steps>
+
+1. Bấm <kbd>📋 Thêm Hàng Loạt</kbd>.
+2. Dán danh sách, mỗi dòng một tài khoản: email/tài khoản, mật khẩu, 2FA, cookie, token, proxy… theo thứ tự nào cũng được.
+3. Xem bảng xem trước, chọn lại loại cột nếu tool đoán sai.
+4. Bấm <kbd>Thêm N tài khoản</kbd>.
+
+</Steps>
+
+Mỗi dòng cần ít nhất một trong: email, tài khoản, cookie, token. Dòng có cookie/token thì tool đăng nhập bằng nó trước. Không có hoặc hỏng thì cột Trạng thái báo **🔒 Cần đăng nhập**: bấm <kbd>▶</kbd> ở dòng đó để đăng nhập tay.
 
 </TabItem>
 </Tabs>
 
 <Aside type="tip" title="Phiên tự gia hạn">
-Khi bạn dán trang session, tool giữ được **refresh token**: không bao giờ phải dán lại. Nếu chỉ dán access token, token đó sống khoảng 10 ngày rồi phải dán mới (chuột phải → *🔑 Dán token mới*).
+Có **refresh token** (cột Nguồn hiện **♾️ refresh**) thì không bao giờ phải dán lại. Chỉ có access token (**⏳ token**) thì token sống khoảng 10 ngày rồi phải dán mới: chuột phải → *🔑 Dán token mới*.
 </Aside>
-
-## Số luồng
-
-Ô **🧵 Luồng/tài khoản** (mặc định 1, tối đa 4) quyết định mỗi tài khoản vẽ mấy ảnh cùng lúc. Tool hiện luôn tổng *“= N ảnh cùng lúc”*.
-
-Con số này áp dụng cho cả tab Tạo Image, Phụ đề/âm thanh → Video và Kịch Bản → Video.
-
-## Quản lý
-
-| Nút | Làm gì |
-| --- | --- |
-| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> | Đọc hạn mức còn lại. **Không** tốn lượt tạo ảnh. |
-| <kbd>🗑 Xóa Đã Chọn</kbd> | Xoá tài khoản và cả hồ sơ Firefox của nó. |
-| <kbd>☑ Tích Tất Cả</kbd> / <kbd>☐ Bỏ Tích</kbd> | Chọn nhanh. |
-
-Cột **Nguồn** cho biết tài khoản đăng nhập bằng gì: ♾️ refresh token (lâu dài), 🍪 session, 🍪 cookie, ⏳ token (có hạn), 🌐 profile.
-
-## Trạng thái
-
-| Trạng thái | Cách xử lý |
-| --- | --- |
-| ✅ Hoạt động | Dùng được. |
-| 🔒 Cần đăng nhập | Phiên hết. Dán trang session mới hoặc đăng nhập tay lại. |
-| 📭 Hết lượt hôm nay | Hết hạn mức ảnh trong ngày. Chờ sang ngày hoặc dùng tài khoản khác. |
-| 🚫 Bị chặn | Thường do Cloudflare. Đổi proxy hoặc đăng nhập tay một lần. |
-| 🌐 Proxy lỗi | Đổi proxy. ChatGPT chỉ nhận proxy HTTP. |
 
 <Aside type="caution">
 Khi một tài khoản hết phiên giữa lúc tạo ảnh, tool tự **tắt** tài khoản đó để không làm hỏng các ảnh sau. Đăng nhập lại xong, nhớ bật lại công tắc **Dùng**.
 </Aside>
+
+## Giải thích từng nút
+
+### Hàng ⚡ Thao Tác Nhanh
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **🔌 Đang dùng — a / b** (bên phải) | Số tài khoản đang bật ở cột Dùng trên tổng số. | Xanh khi có tài khoản bật, đỏ khi không có. |
+| <kbd>🔑 Thêm 1 Tài Khoản</kbd> | Mở hộp thêm tài khoản, con trỏ đặt sẵn ở ô Cookie / token. | Khi có trang session, cookie hoặc token. |
+| <kbd>🌐 Đăng Nhập Tay</kbd> | Mở cùng hộp thêm tài khoản. Không có cookie/token thì sau khi thêm, tool mở Firefox để bạn đăng nhập. | Khi chỉ có email, mật khẩu. |
+| <kbd>📋 Thêm Hàng Loạt</kbd> | Mở hộp dán nhiều tài khoản. | Khi có danh sách. |
+
+### Hàng ⚙️ Quản Lý
+
+| Nút / ô | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> | Lấy token mới rồi đọc hạn mức ảnh của các dòng đã chọn. | **Không** tốn lượt tạo ảnh. Tối đa 3 tài khoản một lúc. |
+| <kbd>🗑 Xóa Đã Chọn</kbd> | Xoá các dòng đã chọn **và** hồ sơ Firefox của chúng. | Hỏi xác nhận. Chưa chọn gì thì tool từ chối. Dòng đang bận không bị xoá. |
+| <kbd>☑ Tích Tất Cả</kbd> | Tích mọi dòng đang hiện. | Đang lọc thì không tích dòng bị ẩn. |
+| <kbd>☐ Bỏ Tích</kbd> | Bỏ tích mọi dòng đang hiện. | |
+| **🧵 Luồng/tài khoản** | Mỗi tài khoản ChatGPT vẽ bao nhiêu ảnh cùng lúc. Bên cạnh hiện **= N ảnh cùng lúc** (số tài khoản đang bật × số luồng). | Mặc định 1, tối đa 4. Áp cho tab Tạo Image, Phụ đề → Video và Kịch Bản → Video. Đặt cao dễ bị ChatGPT siết nhịp. |
+
+### Thanh lọc
+
+| Ô | Làm gì |
+| --- | --- |
+| **🔍 Tìm theo tên / proxy / gói** | Lọc theo tên, proxy hoặc gói (Free / Plus…). Dán nhiều dòng để lọc đúng các tên đó. |
+| **Tất cả trạng thái** | Lọc theo trạng thái đang có trong bảng. |
+| **Tất cả nguồn** | Lọc theo cột Nguồn (refresh, session, cookie, token, profile). |
+| **Đang dùng & đã tắt** | **🔌 Chỉ tài khoản đang dùng** / **⛔ Chỉ tài khoản đã tắt**. |
+| Chữ đếm | **N tài khoản**, hoặc **Hiện a / b — đang lọc** khi có lọc. |
+
+### Bảng tài khoản
+
+| Cột | Ý nghĩa | Lưu ý |
+| --- | --- | --- |
+| **✓** | Ô tích chọn dòng. | |
+| **Tên** | Tên tài khoản. Rê chuột để xem email, các thứ đã lưu và lỗi gần nhất. | |
+| **Hành động** | Ba nút ▶, 🔄, 🔍. | |
+| **Dùng** | Công tắc **● Bật** / **● Tắt**, lưu ngay. | |
+| **Nguồn** | Tài khoản đăng nhập bằng gì: **♾️ refresh** (bền lâu), **🍪 session**, **🍪 cookie**, **⏳ token** (khoảng 10 ngày), **🌐 profile**, **—** (chưa có gì). | |
+| **Hạn mức** | Số ảnh: đỏ khi 0, cam khi dưới 15, xanh khi còn nhiều. **?** là chưa đọc. | Đây là **mức trần trong 24 giờ** ChatGPT công bố, không phải đồng hồ đếm ngược. Nó chỉ tụt khi bạn dùng sát trần. |
+| **Proxy** | Proxy riêng, hoặc **(không có)**. | |
+| **Thêm lúc** · **Kiểm tra lúc** | Thời điểm thêm và lần kiểm gần nhất. | |
+| **Trạng thái** | Xem bảng bên dưới. | Rê chuột để đọc việc cần làm và lý do. |
+
+### Cột Hành động
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>▶</kbd> | Mở Firefox bằng hồ sơ riêng để bạn tự đăng nhập chatgpt.com (kể cả OTP). Khung **🔐 Thông tin đăng nhập** hiện kèm để chép. | Tool không tự điền mật khẩu. |
+| <kbd>🔄</kbd> | Lấy token mới rồi đọc hạn mức ảnh. | Không tốn lượt tạo ảnh. |
+| <kbd>🔍</kbd> | Giống nút 🔄. | |
+
+### Ý nghĩa cột Trạng thái
+
+| Trạng thái | Cách xử lý |
+| --- | --- |
+| ✅ Hoạt động | Dùng được. |
+| ⏳ Chưa kiểm tra | Bấm <kbd>🔄</kbd>. |
+| 🔒 Cần đăng nhập | Phiên ChatGPT đã mất. Bấm <kbd>▶</kbd> để đăng nhập tay, hoặc chuột phải → *🔑 Dán token mới*. |
+| 📭 Hết lượt hôm nay | Hết hạn mức ảnh. Đợi hồi lượt hoặc dùng tài khoản khác. |
+| 🚫 Bị chặn | Thường do Cloudflare. Đổi proxy hoặc đăng nhập tay một lần. |
+| 🌐 Proxy lỗi | Chuột phải → *🛡 Đổi proxy…* rồi *🔍 Kiểm tra ▸ Proxy* lại. |
+| ❌ Lỗi | Rê chuột để đọc lý do. |
+| ⏳ Đang chạy... | Dòng đang có việc. Đợi xong. |
+
+### Thanh trạng thái dưới bảng
+
+**📊 Tổng** · **✅ Dùng được** · **✓ Đang bật** · **🖼️ Trần/ngày của các TK đang bật: N ảnh** (cộng hạn mức của các tài khoản đang bật).
+
+### Menu chuột phải
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *▶ Mở trình duyệt (đăng nhập tay)* / *■ Dừng profile* | Mở Firefox để đăng nhập tay, hoặc đóng cửa sổ đang mở (kể cả cửa sổ đang chờ đăng nhập). | |
+| *🗑 Xoá tài khoản* / *🗑 Xoá N tài khoản đã chọn* | Bỏ tài khoản khỏi danh sách, kèm hồ sơ Firefox. | Hỏi xác nhận. |
+| *📂 Mở thư mục profile* | Mở thư mục hồ sơ bằng Explorer. | Mờ khi chưa có hồ sơ. |
+| *🔄 Nạp lại + kiểm tra* | Lấy token mới rồi đọc hạn mức. | |
+| *🔍 Kiểm tra ▸ Sống/chết · hạn mức · gói* | Một lượt hỏi ra cả ba: còn dùng được không, còn bao nhiêu ảnh, gói gì (Free / Plus / Team). | Tối đa 3 tài khoản một lúc. |
+| *🔍 Kiểm tra ▸ Phiên đăng nhập* | Chỉ hỏi phiên còn sống không và đang lấy từ đâu. | Không đọc hạn mức. |
+| *🔍 Kiểm tra ▸ Proxy* | Thử proxy, ghi IP ra ngoài. | Không mở trình duyệt. |
+| *📋 Copy ▸ Email / Mật khẩu / mail\|pass\|2fa / Tên tài khoản / Proxy / Đường dẫn profile* | Chép ra bộ nhớ tạm, mỗi tài khoản một dòng. | *mail\|pass\|2fa* chép khoá 2FA đã lưu (không phải mã 6 số). |
+| *🔐 Xem thông tin đăng nhập* | Mở hộp **Chi tiết**. | Giống nhấp đúp vào dòng. |
+| *✏️ Sửa thông tin đăng nhập…* | Mở hộp sửa (cùng mẫu hộp thêm). | Một dòng mỗi lần. |
+| *🔑 Dán token mới* | Mở ô dán: cả trang session, bản xuất Cookie-Editor, hoặc riêng access / refresh / session token. | |
+| *📤 Xuất cookie ra tệp…* | Lưu cookie chatgpt.com trong hồ sơ ra tệp JSON. Nhiều tài khoản: mỗi tài khoản một tệp `<tên>_cookies.json`. | |
+| *📥 Nhập cookie từ tệp…* | Nạp cookie từ tệp JSON / `cookies.txt`: lưu vào tài khoản, ghi vào hồ sơ rồi kiểm luôn. | |
+| *🛡 Đổi proxy…* | Ô nhập proxy dạng `ip:port` hoặc `ip:port:user:pass`. Để trống là đi thẳng. | |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* | Bật / tắt cột Dùng. | |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* | Xoá cache của hồ sơ, giữ cookie và phiên. | |
+| *☑ Tích tất cả dòng đang hiện* / *☐ Bỏ tích tất cả* | Tích nhanh. | |
+| *🗑 Xoá thư mục profile* | Chỉ xoá thư mục hồ sơ Firefox. Tài khoản ở lại, cookie/token đã lưu trong tool vẫn còn. | Có cookie/token thì bấm *🔄 Nạp lại + kiểm tra*; không có thì ▶ đăng nhập lại. |
+
+### Hộp 💬 Thêm tài khoản ChatGPT
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **📧 Email / tài khoản** | Email đăng nhập chatgpt.com, hoặc tên tài khoản. | |
+| **🏷 Tên gợi nhớ** | Tên hiện trong cột Tên. | Để trống là dùng email làm tên. |
+| **🔑 Mật khẩu** | Lưu mã hoá để chép khi đăng nhập tay. | Không bắt buộc. |
+| **🔢 2FA** | Khoá 2FA (chuỗi A–Z, 2–7). | Không bắt buộc. Hộp Chi tiết tính mã 6 số từ khoá này. |
+| **🍪 Cookie / token** | Cookie hoặc token. Tool tự nhận loại. | Có cái này thì tool đăng nhập ngay, khỏi mở trình duyệt. |
+| **🌐 Proxy** | `ip:port` hoặc `ip:port:user:pass`. | Không bắt buộc. |
+| Dòng báo đỏ **⚠ …** | Lý do không thêm được (ví dụ trùng tên, trùng email). | |
+| <kbd>Huỷ</kbd> / <kbd>➕ Thêm</kbd> | Huỷ / thêm. | Ở chế độ sửa, nút là <kbd>💾 Lưu</kbd>; ô trống nghĩa là giữ giá trị đã lưu. |
+
+Thêm nhiều tài khoản (hoặc có tài khoản lỗi), tool hiện bảng tổng kết: **✅ Đăng nhập được ngay**, **🔒 Chờ đăng nhập tay**, **❌ Không thêm được**.
+
+### Hộp Thêm hàng loạt tài khoản ChatGPT
+
+Giống hộp hàng loạt của tab Google Flow (xem [Tài khoản Google Flow](/tai-khoan/google-flow/)), không có ô chọn trình duyệt. Mật khẩu và 2FA được mã hoá; cookie, token, proxy lưu vào bản ghi của đúng tài khoản.
+
+### Hộp Chi tiết · (tài khoản)
+
+Mở bằng nhấp đúp vào dòng hoặc *🔐 Xem thông tin đăng nhập*. Mỗi dòng có nút <kbd>📋</kbd>: **Tên tài khoản**, **Email**, **Tài khoản**, **Mật khẩu** (che sẵn, bấm 👁 để hiện), **Mã 2FA** (mã 6 số, tự đổi mỗi 30 giây, kèm số giây còn lại), **Mail khôi phục**, **Proxy**, **Cookie**, **Đường dẫn profile**.
+
+### Khung 🔐 Thông tin đăng nhập
+
+Hiện cạnh Firefox khi bạn đăng nhập tay. Có các dòng Email, Tài khoản, Mật khẩu (nút 👁 để hiện), Mail khôi phục, Mã mời, Mã 2FA (tự đổi), mỗi dòng một nút <kbd>Chép</kbd>, và nút <kbd>Đóng</kbd>. Đăng nhập xong, khung tự đóng.
+
+## Lỗi hay gặp
+
+| Tool báo | Cách xử lý |
+| --- | --- |
+| *“Không tìm thấy token nào trong thứ bạn dán. Dán cả trang /api/auth/session cũng được.”* | Chép lại cả trang session rồi dán. |
+| *“Access token này đã hết hạn (nó chỉ sống ~10 ngày)…”* | Dán trang session mới để có refresh token. |
+| *“Chưa đăng nhập xong (đóng cửa sổ hoặc hết giờ)”* | Bấm <kbd>▶</kbd> và đăng nhập lại trong vòng 5 phút, đừng đóng cửa sổ trước khi vào được ChatGPT. |
+| *“Tài khoản … đang có việc chạy — chờ xong rồi thử lại.”* | Đợi việc đang chạy xong. |
+| *“Lượt thêm trước chưa xong — chờ nó xong rồi thêm tiếp.”* | Đợi lượt thêm tài khoản trước xong. |
+| *“… hết lượt hôm nay (hồi lại …)”* (Nhật ký) | Dùng tài khoản khác, hoặc đợi tới giờ hồi. |
+| *“'charmap' codec can't encode character …”* khi kiểm tra, đăng nhập hoặc tạo ảnh | Lỗi của bản cũ (trước 1.1.66) trên máy có **tên người dùng Windows có dấu** (vd. *Thảo*, *Hải*) hoặc cài tool vào thư mục có dấu. Cùng nguyên nhân với lỗi này ở tab Muse AI. Cập nhật lên 1.1.66 trở lên rồi thử lại. |

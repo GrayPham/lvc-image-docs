@@ -5,55 +5,219 @@ sidebar:
   order: 3
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 Tài khoản Muse AI dùng cho model **🎭 Muse AI** ở các tab tạo ảnh. Vào **👤 Tài Khoản → 🎭 Muse AI**.
+
+Mỗi tài khoản Muse có một hồ sơ Firefox riêng. Phiên đăng nhập muse.ai nằm trong cookie tên `hatch_sess` của hồ sơ đó.
 
 <TutorialVideo id="accounts-muse" />
 
 ## Thêm tài khoản
 
+<Tabs>
+<TabItem label="🌐 Đăng nhập tay">
+
 <Steps>
 
-1. Bấm <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd>, <kbd>🍪 Thêm Bằng Cookie</kbd> hoặc <kbd>📄 Thêm Hàng Loạt</kbd>.
-
-2. Điền **Email**. Mật khẩu, mã mời và proxy không bắt buộc.
-
-3. Chọn **Cách thêm**:
-   - *🌐 Đăng nhập thủ công*: tool mở Firefox, bạn đăng nhập trong vòng 5 phút.
-   - *🍪 Dán cookie*: dán cookie đăng nhập của muse.ai (cookie tên `hatch_sess`).
-   - *📄 Thêm hàng loạt từ file cookie…*: chọn file cookie.
-
-4. Bấm nút xác nhận. Nút đổi chữ theo cách bạn chọn, ví dụ *🌐 Thêm & Mở Firefox*.
-
-5. Bật công tắc ở cột **Dùng**.
+1. Bấm <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd>.
+2. Điền **📧 Email**. **🔑 Mật khẩu**, **🎟 Mã mời** và **🌐 Proxy** không bắt buộc.
+3. Ô **Cách thêm** đã chọn sẵn *🌐 Đăng nhập thủ công (mở trình duyệt)*. Bấm <kbd>🌐 Thêm & Mở Firefox</kbd>.
+4. Tool mở Firefox. Bạn tự đăng nhập muse.ai (kể cả mã OTP) **trong vòng 5 phút**. Nếu đã lưu email, mật khẩu, một khung nhỏ hiện cạnh Firefox để bạn bấm *Chép* rồi dán.
+5. Đăng nhập tới khi **vào hẳn trang Muse**, rồi **chờ** tool tự nhận và tự đóng cửa sổ. Đừng tự đóng cửa sổ quá sớm. Cột Trạng thái báo **✅ Hoạt động**.
 
 </Steps>
 
-## Quản lý
+</TabItem>
+<TabItem label="🍪 Dán cookie">
 
-| Nút | Làm gì |
-| --- | --- |
-| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> | Kiểm tra phiên đăng nhập, tối đa 3 tài khoản một lúc. |
-| <kbd>🔌 Bật Đã Chọn</kbd> / <kbd>⛔ Tắt Đã Chọn</kbd> | Bật, tắt nhiều tài khoản. |
-| <kbd>🗑 Xoá Đã Chọn</kbd> | Xoá tài khoản khỏi bảng. Thư mục hồ sơ Firefox được giữ lại. |
-| <kbd>🚫 Đóng Trình Duyệt</kbd> | Đóng các cửa sổ Firefox do tool mở. |
+<Steps>
 
-Chuột phải một tài khoản để *🔐 Đăng nhập lại / làm mới*, *🍪 Dán cookie mới*, *🛡 Đổi proxy…* hoặc xuất, nhập cookie.
+1. Bấm <kbd>🍪 Thêm Bằng Cookie</kbd>.
+2. Điền **📧 Email**, dán cookie muse.ai vào ô lớn: chuỗi `tên=giá trị; …`, JSON xuất từ Cookie-Editor hoặc nội dung tệp `cookies.txt`.
+3. Bấm <kbd>🍪 Thêm & Nạp Cookie</kbd>. Tool nạp cookie vào hồ sơ rồi tự kiểm tra.
 
-## Trạng thái
+</Steps>
+
+Cookie dán vào phải có `hatch_sess`. Thiếu nó, tool hỏi *“Thiếu cookie đăng nhập … Vẫn nạp?”* vì nhiều khả năng sẽ không đăng nhập được.
+
+</TabItem>
+<TabItem label="📄 Hàng loạt">
+
+<Steps>
+
+1. Bấm <kbd>📄 Thêm Hàng Loạt</kbd>.
+2. Dán danh sách, mỗi dòng một tài khoản, các cột ngăn bằng dấu `|`, vd. `email|mật khẩu|mã mời|cookie`. Email, cookie và proxy để ở cột nào cũng được. **Mật khẩu phải đứng trước mã mời** (xem lưu ý bên dưới).
+3. Xem bảng xem trước, chọn lại loại cột nếu tool đoán sai.
+4. Bấm <kbd>Thêm N tài khoản</kbd>.
+
+</Steps>
+
+Tool nhận cột như sau: cột có `@` là email, cột có `hatch_sess=` là cookie, cột dạng `ip:port` là proxy. Các cột chữ còn lại gán **theo thứ tự từ trái sang**: cột đầu là **Mật khẩu**, cột sau là **Mã mời**, dư nữa là **Ghi chú**. Mật khẩu và mã mời của Muse trông giống nhau nên tool không đoán theo hình dạng. File của bạn để mã mời trước mật khẩu thì sửa lại loại cột ở bảng xem trước.
+
+Dòng có cookie `hatch_sess`: tool nạp cookie và kiểm tra **lần lượt**. Dòng không có cookie: tài khoản vẫn được tạo, ghi **⚠️ Chưa đăng nhập**; bấm <kbd>🔄</kbd> ở dòng đó để đăng nhập tay.
+
+</TabItem>
+</Tabs>
+
+Thêm xong, bật công tắc cột **Dùng** cho hiện **● Bật**.
+
+<Aside>
+- Model Muse không upscale được.
+- Mỗi lượt tạo ảnh, tool gửi kèm tối đa 6 ảnh tham chiếu.
+- Mỗi hồ sơ Firefox chỉ làm một việc một lúc, nên số ảnh Muse chạy cùng lúc không vượt quá số tài khoản Muse đang bật. Gặp *“Tài khoản đang bận”* thì đợi việc trước xong.
+</Aside>
+
+## Giải thích từng nút
+
+### Hàng ⚡ Thao Tác Nhanh
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **🔌 Đang dùng — a / b** (bên phải) | Số tài khoản đang bật ở cột Dùng trên tổng số. | Đỏ: không bật tài khoản nào. Cam: bật một phần. Xanh: bật hết. |
+| <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd> | Mở hộp thêm tài khoản, chọn sẵn cách *Đăng nhập thủ công*. | Khi bạn có email, mật khẩu muse.ai. |
+| <kbd>🍪 Thêm Bằng Cookie</kbd> | Mở hộp thêm tài khoản, chọn sẵn cách *Dán cookie*. | Khi đã có cookie muse.ai đăng nhập sẵn. |
+| <kbd>📄 Thêm Hàng Loạt</kbd> | Mở hộp dán nhiều tài khoản có bảng xem trước. | Khi có danh sách dài (ví dụ tệp tài khoản mua về). |
+
+### Hàng ⚙️ Quản Lý
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>🔄 Kiểm Tra Đã Chọn</kbd> | Mở Firefox ẩn từng tài khoản đã chọn, lấy cookie mới, hỏi Muse tài khoản còn dùng được không. | Tối đa 3 tài khoản một lúc. Thanh tiến độ hiện **Đang kiểm tra a / b**. Tài khoản chưa có hồ sơ bị bỏ qua. |
+| <kbd>🔌 Bật Đã Chọn</kbd> | Bật cột Dùng cho các dòng đã chọn. | Lưu ngay. Chưa chọn dòng nào thì tool hỏi có bật cả bảng không. |
+| <kbd>⛔ Tắt Đã Chọn</kbd> | Tắt cột Dùng cho các dòng đã chọn. | Tab tạo ảnh sẽ bỏ qua các tài khoản này. |
+| <kbd>🗑 Xoá Đã Chọn</kbd> | Xoá các dòng đã chọn khỏi danh sách. | Hỏi xác nhận. **Thư mục hồ sơ Firefox được giữ lại** trên đĩa. Chưa chọn gì thì tool từ chối. Dòng đang bận bị bỏ qua. |
+| <kbd>🚫 Đóng Trình Duyệt</kbd> | Tắt Firefox của mọi hồ sơ Muse, giải phóng hồ sơ đang bị khoá. | Đang có việc chạy thì tool hỏi lại, vì tắt lúc này làm việc đó thất bại. Không đụng trình duyệt của tài khoản Google Flow. |
+
+### Thanh lọc
+
+| Ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **🔍 Tìm theo email / proxy** | Lọc theo email hoặc proxy. Dán nhiều dòng để lọc đúng các email đó. | |
+| **Tất cả trạng thái** | Lọc theo trạng thái đang có trong bảng. | |
+| **Đang dùng & đã tắt** | **🔌 Chỉ tài khoản đang dùng** / **⛔ Chỉ tài khoản đã tắt**. | |
+| **Có & không proxy** | **🌐 Chỉ tài khoản có proxy** / **Chỉ tài khoản không proxy**. | |
+| Chữ đếm | **N tài khoản**, hoặc **Hiện a / b — đang lọc** khi có lọc. | |
+
+### Bảng tài khoản
+
+| Cột | Ý nghĩa | Lưu ý |
+| --- | --- | --- |
+| **✓** | Ô tích chọn dòng. | Không bật/tắt tài khoản. |
+| **Email** | Email tài khoản. Chữ cam khi tài khoản chưa hoạt động. | Rê chuột để đọc gợi ý. |
+| **Hành động** | Ba nút ▶, 🔄, 🔍. | |
+| **Dùng** | Công tắc **● Bật** / **● Tắt**, lưu ngay. | |
+| **Profile** | **📁 tên thư mục** nếu đã có hồ sơ, **(chưa có)** nếu chưa. | |
+| **Proxy** | **🌐 host:port** hoặc **(không có)**. Chữ đỏ khi proxy sai dạng. | Không hiện user/pass. |
+| **Thêm lúc** | Thời điểm thêm tài khoản. | |
+| **Kiểm tra lúc** | Lần kiểm tra gần nhất. | |
+| **Trạng thái** | Xem bảng bên dưới. | Rê chuột để đọc lý do lỗi. |
+
+### Cột Hành động
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>▶</kbd> | Mở Firefox (qua proxy của tài khoản) để bạn thao tác tay. Đóng cửa sổ khi xong. **Đóng cửa sổ xong, tool tự kiểm phiên Muse và cập nhật cột Trạng thái** (xem bảng dưới), không cần bấm thêm 🔄. | Tài khoản giữ trạng thái bận tới khi bạn đóng cửa sổ và tool kiểm xong. Hồ sơ đã xoá thì Firefox dựng hồ sơ mới. Dùng nút này để đăng nhập lại bằng tay: đăng nhập trên cửa sổ rồi đóng lại. |
+| <kbd>🔄</kbd> | Mở Firefox ẩn lấy cookie mới, rồi kiểm tra tài khoản. | Cần hồ sơ. Chưa có hồ sơ thì tool nhắc đăng nhập hoặc dán cookie. |
+| <kbd>🔍</kbd> | Giống nút 🔄. | Mờ khi tài khoản chưa có hồ sơ. |
+
+#### Sau khi đóng cửa sổ ▶
+
+Nhật ký ghi `🔄 Kiểm tra phiên Muse sau khi đóng cửa sổ…`, rồi:
+
+| Kết quả kiểm | Cột Trạng thái | Nhật ký |
+| --- | --- | --- |
+| Phiên dùng được | Chuyển sang **✅ Hoạt động**. | `✅ '…': đã đăng nhập Muse — cập nhật Hoạt động.` |
+| Phiên không dùng được, dòng đang ghi ✅ Hoạt động | Chuyển sang **🔒 Cần đăng nhập**. | `🔒 '…': phiên Muse không dùng được (lý do).` |
+| Phiên không dùng được, dòng đang ghi trạng thái khác | **Giữ nguyên** (bạn có thể chỉ mở ra xem). | `🔒 '…': đóng Firefox nhưng phiên Muse vẫn chưa dùng được — đăng nhập trên cửa sổ rồi đóng lại, hoặc bấm 🔄.` |
+| Không kiểm được (hồ sơ đang bận) | Giữ nguyên. | `🦊 Đã đóng Firefox của '…' — bấm 🔄 để cập nhật trạng thái.` |
+
+### Ý nghĩa cột Trạng thái
 
 | Trạng thái | Cách xử lý |
 | --- | --- |
 | ✅ Hoạt động | Dùng được. |
-| 🔒 Cần đăng nhập · ⚠️ Chưa đăng nhập | Chuột phải → *🔐 Đăng nhập lại / làm mới*. |
-| ❌ Cookie không hợp lệ | Dán cookie mới. |
-| 🌐 Proxy lỗi | Đổi proxy. |
+| 🔒 Cần đăng nhập | Phiên Muse đã hết. Chuột phải → *🔐 Đăng nhập lại / làm mới*, hoặc *🍪 Dán cookie mới*. |
+| ⚠️ Chưa đăng nhập | Chuột phải → *🔐 Đăng nhập lại / làm mới*. |
+| ⚠️ Chưa kiểm tra | Bấm <kbd>🔄</kbd>. |
+| ❌ Cookie không hợp lệ | Cookie đã dán không dùng được. Dán cookie khác hoặc đăng nhập lại. |
+| 🌐 Proxy lỗi | Chuột phải → *🛡 Đổi proxy…* rồi *🔍 Kiểm tra ▸ Proxy* lại. |
+| ⏳ Đang nạp cookie… · ⏳ Đang xử lý… | Tài khoản đang có việc chạy. Đợi xong. |
 
-<Aside>
-- Model Muse chậm hơn Google Flow và không upscale được.
-- Số ảnh chạy cùng lúc bằng số tài khoản Muse đang bật.
-- Muse nhận tối đa 6 ảnh tham chiếu.
-- Mỗi hồ sơ Firefox chỉ làm một việc một lúc. Gặp *“Tài khoản đang bận”* thì đợi việc trước xong.
-</Aside>
+### Thanh trạng thái dưới bảng
+
+**📊 Tổng** · **✅ Hoạt động** · **🔑 Đang dùng** (số đang bật ở cột Dùng) · **📁 Profiles** (số tài khoản đã có hồ sơ).
+
+### Menu chuột phải
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *▶ Mở trình duyệt* / *■ Dừng profile* | Mở Firefox của tài khoản, hoặc đóng cửa sổ đang mở. | Giống nút ▶: đóng cửa sổ xong tool tự cập nhật trạng thái. Mục Dừng dùng được cả khi dòng đang bận. |
+| *🗑 Xoá tài khoản* / *🗑 Xoá N tài khoản đã chọn* | Bỏ tài khoản khỏi danh sách. | Hỏi xác nhận. Thư mục hồ sơ được giữ lại. |
+| *📂 Mở thư mục profile* | Mở thư mục hồ sơ bằng Explorer. | Mờ khi chưa có hồ sơ. |
+| *🔄 Nạp lại + kiểm tra* | Đọc cookie mới trong hồ sơ rồi hỏi Muse, lần lượt từng dòng. | |
+| *🔍 Kiểm tra ▸ Sống/chết* | Hỏi Muse tài khoản còn dùng được không bằng cookie trong hồ sơ. | Tối đa 3 tài khoản một lúc. |
+| *🔍 Kiểm tra ▸ Proxy* | Thử proxy, ghi IP ra ngoài. Hỏng thì Trạng thái báo **🌐 Proxy lỗi**. | Không mở trình duyệt, không cần hồ sơ. |
+| *📋 Copy ▸ Email / Mật khẩu / Mã mời / mail\|pass / Cookie / Proxy / Đường dẫn profile* | Chép ra bộ nhớ tạm, mỗi tài khoản một dòng. | Mục mờ nếu chưa lưu thứ đó. Cookie chép dạng `tên=giá trị; …`. |
+| *🔐 Xem thông tin đăng nhập* | Mở hộp **Chi tiết** của tài khoản. | Giống nhấp đúp vào dòng. |
+| *✏️ Sửa thông tin đăng nhập…* | Mở hộp sửa email, mật khẩu, mã mời, ghi chú. | Một dòng mỗi lần. |
+| *🔐 Đăng nhập lại / làm mới* | Kiểm phiên: còn sống thì chỉ cập nhật trạng thái; hết phiên thì mở Firefox cho bạn đăng nhập lại. | |
+| *🍪 Dán cookie mới* | Mở hộp **🍪 Dán Cookie Mới** cho đúng tài khoản này. | |
+| *📤 Xuất cookie ra tệp…* | Lưu cookie muse.ai trong hồ sơ ra tệp JSON (dạng Cookie-Editor). Một tài khoản: chọn tên tệp. Nhiều tài khoản: chọn thư mục, mỗi tài khoản một tệp `<tên>_cookies.json`. | Tệp cookie là chìa khoá đăng nhập. |
+| *📥 Nhập cookie từ tệp…* | Nạp cookie từ tệp `.json` / `.txt` vào hồ sơ rồi kiểm tra luôn. | |
+| *🛡 Đổi proxy…* | Mở hộp **🛡 Proxy** của tài khoản. | Đổi xong bấm 🔄 để kiểm tra lại qua IP mới. |
+| *🔌 Bật dùng tài khoản* / *⛔ Tắt tài khoản* | Bật / tắt cột Dùng. | Lưu ngay. |
+| *🧹 Dọn dẹp trình duyệt ▸ 🧹 Xoá cache trình duyệt* | Xoá cache của hồ sơ, giữ cookie và phiên. | Hồ sơ phải đang đóng. |
+| *☑ Tích tất cả dòng đang hiện* / *☐ Bỏ tích tất cả* | Tích nhanh. | Không tích dòng đang bị lọc ẩn. |
+| *🗑 Xoá thư mục profile* | Chỉ xoá thư mục hồ sơ (cookie, cache). Tài khoản ở lại với email, mật khẩu, mã mời, proxy. | Bấm 🔄 là tạo hồ sơ mới, đăng nhập lại. Không hoàn tác được. |
+
+### Hộp 🎭 Thêm Tài Khoản Muse AI
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **📧 Email** | Email đăng nhập muse.ai, cũng là tên tài khoản trong bảng. | Bắt buộc (trừ chế độ hàng loạt). |
+| **🔑 Mật khẩu** | Lưu mã hoá để chép khi đăng nhập tay lại. | Không bắt buộc. Tool không tự điền. |
+| **🎟 Mã mời** | Mã mời của tài khoản. | Không bắt buộc. |
+| **🌐 Proxy** | `ip:port` hoặc `ip:port:user:pass`. Firefox (đăng nhập, lấy cookie) và API tạo ảnh đều đi qua proxy này. | Để trống là đi thẳng. Sai dạng thì tool báo *“⚠️ Proxy sai dạng”*. |
+| **Cách thêm ▸ 🌐 Đăng nhập thủ công (mở trình duyệt)** | Mở Firefox để bạn tự đăng nhập, tool tự nhận khi xong. | Chờ tối đa 5 phút. |
+| **Cách thêm ▸ 🍪 Dán cookie** | Nạp cookie bạn dán vào hồ sơ rồi kiểm tra. | |
+| **Cách thêm ▸ 📄 Thêm hàng loạt từ file cookie (mỗi dòng 1 tài khoản)** | Mỗi dòng: cookie, hoặc `email\|cookie`, hoặc `email\|cookie\|proxy`. Dòng trống, dòng bắt đầu bằng `#` bị bỏ qua. | Ô Email bị khoá. Proxy trong ô Proxy dùng cho dòng không ghi proxy riêng. |
+| Ô cookie | Nơi dán cookie. | Mờ ở chế độ đăng nhập thủ công. |
+| <kbd>📂 Chọn file cookie…</kbd> | Nạp nội dung tệp `.txt` / `.csv` / `.json` vào ô cookie. | Chỉ hiện ở chế độ hàng loạt. |
+| <kbd>❌ Hủy</kbd> | Đóng hộp. | |
+| Nút xác nhận | Chữ đổi theo cách thêm: <kbd>🌐 Thêm & Mở Firefox</kbd>, <kbd>🍪 Thêm & Nạp Cookie</kbd>, <kbd>📄 Thêm Hàng Loạt</kbd>. | |
+
+### Hộp Thêm hàng loạt tài khoản Muse
+
+Giống hộp hàng loạt của tab Google Flow (xem [Tài khoản Google Flow](/tai-khoan/google-flow/)), khác ở ba chỗ: loại cột gồm **Email, Mật khẩu, Mã mời, Cookie, Proxy, Ghi chú, Bỏ qua cột này**; cột chữ không phải email, cookie, proxy được gán theo thứ tự **Mật khẩu → Mã mời → Ghi chú**; và không có ô chọn trình duyệt. Mật khẩu được mã hoá; cookie nằm trong hồ sơ Firefox của tài khoản.
+
+### Hộp Chi tiết · (tài khoản)
+
+Mở bằng nhấp đúp vào dòng hoặc *🔐 Xem thông tin đăng nhập*. Mỗi dòng có nút <kbd>📋</kbd> để chép: **Email**, **Tên tài khoản**, **Mật khẩu** (che sẵn, bấm 👁 để hiện), **Mã mời**, **Proxy**, **Cookie** (hiện số cookie, chép ra JSON dán lại được), **Đường dẫn profile**, **Ghi chú**.
+
+### Hộp ✏️ Thông tin đăng nhập
+
+| Ô / nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **📧 Email**, **🎟 Mã mời**, **📝 Ghi chú** | Sửa thông tin đã lưu. | |
+| **🔑 Mật khẩu** | Nhập mật khẩu mới. | Để trống là **giữ** mật khẩu đã lưu. |
+| <kbd>Huỷ</kbd> / <kbd>💾 Lưu</kbd> | Huỷ / lưu. | |
+
+### Hộp 🛡 Proxy
+
+Ô **🌐 Proxy** và hai nút <kbd>❌ Hủy</kbd> / <kbd>💾 Lưu Proxy</kbd>. Chỉ đóng khi proxy hợp lệ hoặc để trống. Tài khoản đang bận thì tool không đổi.
+
+## Lỗi hay gặp
+
+| Tool báo | Cách xử lý |
+| --- | --- |
+| *“Tài khoản '…' đang bận … Firefox chỉ cho 1 thao tác trên 1 profile cùng lúc.”* | Đợi việc trước xong, hoặc đóng cửa sổ Firefox của tài khoản đó rồi thử lại. |
+| *“Tài khoản '…' chưa có profile Firefox.”* | Bấm 🔄 để mở Firefox đăng nhập muse.ai, hoặc dán cookie. |
+| *“Không nhận ra cookie trong nội dung đã dán.”* | Dán lại đúng dạng: `tên=giá trị; …`, JSON Cookie-Editor hoặc nội dung `cookies.txt`. |
+| *“Thiếu cookie đăng nhập … Vẫn nạp?”* | Cookie thiếu `hatch_sess`. Chép lại cookie khi đang đăng nhập muse.ai. |
+| *“Đang kiểm tra — đợi lượt hiện tại xong.”* (Nhật ký) | Đợi lượt kiểm tra hoặc thêm hàng loạt đang chạy xong. |
+| *“'charmap' codec can't encode character …”* khi kiểm tra, làm mới hoặc tạo ảnh | Lỗi của bản cũ (trước 1.1.66) trên máy có **tên người dùng Windows có dấu** (vd. *Thảo*, *Hải*) hoặc cài tool vào thư mục có dấu. Cập nhật lên 1.1.66 trở lên rồi bấm 🔄 lại. |
+| *“No module named 'websockets.asyncio'”* sau khi đăng nhập | Lỗi của bản 1.1.62 trở về trước. Cập nhật lên bản mới, rồi bấm <kbd>🔄</kbd> ở dòng đó để đăng nhập lại. |
+| *“HTTP 401”* ngay sau khi vừa đăng nhập tay xong | Bản trước 1.1.63 hay dính khi hồ sơ còn phiên cũ. Từ 1.1.63 tool chỉ nhận phiên **mới**. |
+| *“⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới…”* (Nhật ký) | Cửa sổ đã đóng trước khi Muse kịp lưu phiên. Đăng nhập lại, tới khi vào hẳn trang Muse rồi **chờ** tool tự đóng cửa sổ. |

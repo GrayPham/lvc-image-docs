@@ -1,6 +1,6 @@
 ---
 title: Cài đặt tool
-description: Yêu cầu máy, cách giải nén và chạy LVC Image Gen lần đầu.
+description: Yêu cầu máy, cách giải nén, các file trong bộ cài và chạy LVC Image Gen lần đầu.
 sidebar:
   order: 1
 ---
@@ -10,71 +10,128 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 <TutorialVideo id="install" />
 
-## Máy cần có
-
-- **Windows 10 trở lên, bản 64-bit.**
-- **Google Chrome** nếu bạn dùng tài khoản Google bằng Chrome. Tool tự tải ChromeDriver khớp với Chrome trên máy.
-- **Card NVIDIA**: không bắt buộc. Chỉ giúp bước *Tách sub* chạy nhanh hơn.
-
-## Cài lần đầu
+## Làm nhanh
 
 <Steps>
 
-1. Tải file `LVC_Image_Gen_vX.Y.Z.rar` (bộ cài đầy đủ).
+1. Tải file `LVC_Image_Gen_vX.Y.Z.rar` (bộ cài đầy đủ). Bản hiện tại là `LVC_Image_Gen_v1.1.66.rar`.
 
-2. Giải nén **cả thư mục** ra một chỗ cố định, ví dụ `D:\LVC_Image_Gen`.
+2. Chuột phải file `.rar` → giải nén **cả thư mục** ra một chỗ cố định, ví dụ `D:\LVC_Image_Gen`. Nếu WinRAR hỏi mật khẩu, nhập mật khẩu LVC Media gửi kèm file.
 
-3. Mở thư mục vừa giải nén, chạy **`LVC Image Gen.exe`**.
+3. Mở thư mục vừa giải nén, nhấp đúp **`LVC Image Gen.exe`**.
 
-4. Đăng nhập tài khoản tool và kích hoạt bản quyền. Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+4. Màn hình xanh **LVC Image Gen — Đang khởi động...** hiện ra. Lần đầu có thể mất vài chục giây.
 
-5. Thêm tài khoản tạo ảnh ở mục **Tài Khoản**. Xem [Tổng quan tài khoản](/tai-khoan/tong-quan/).
+5. Cửa sổ **LVC Image Gen - Đăng Nhập** hiện ra là cài xong. Đăng nhập theo [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
+
+6. Thêm tài khoản tạo ảnh ở mục **👤 Tài Khoản**. Xem [Tổng quan tài khoản](/tai-khoan/tong-quan/).
 
 </Steps>
 
 <Aside type="caution" title="Đừng chạy thẳng trong file nén">
-Không mở `LVC Image Gen.exe` từ bên trong file `.rar`, và không tách riêng file `.exe` ra chỗ khác. Tool cần các file đi kèm nằm **cạnh** nó.
+Không mở `LVC Image Gen.exe` từ bên trong cửa sổ WinRAR, và không tách riêng file `.exe` ra chỗ khác. Tool tìm `ffmpeg`, Firefox, extension… **cạnh** file `.exe`. Chạy từ chỗ khác là thiếu hết.
 </Aside>
+
+## Máy cần có
+
+| Yêu cầu | Vì sao cần | Lưu ý |
+| --- | --- | --- |
+| **Windows 10 trở lên, bản 64-bit** | Tool chỉ có bản cho Windows 64-bit. | Xem ở Cài đặt Windows → Hệ thống → Giới thiệu. |
+| **Mạng Internet** | Mỗi lần mở, tool xác minh bản quyền với máy chủ. Tạo ảnh, tải video, cập nhật đều cần mạng. | Mất mạng thì không vào được tool. |
+| **Ổ C còn trống vài GB** | Mỗi phiên bản tool tự bung khoảng **700 MB** vào `%LOCALAPPDATA%\LVC_Image_Gen\<số phiên bản>` để mở nhanh. | Tool tự xoá thư mục của bản cũ sau khi cập nhật. |
+| **Google Chrome** | Cần nếu tài khoản Google của bạn chạy bằng Chrome. Tool tự tải ChromeDriver (~10 MB) khớp với Chrome trên máy. | Không có Chrome thì chuyển tài khoản sang Firefox đi kèm tool. |
+| **Card NVIDIA** | Không bắt buộc. Chỉ giúp bước *Tách sub* chạy nhanh hơn. | Không có card thì tool tách sub bằng CPU. |
 
 ## Trong thư mục có gì
 
 <FileTree>
-- LVC_Image_Gen
+- LVC_Image_Gen_vX.Y.Z
   - LVC Image Gen.exe chương trình chính
   - lvc_image_update.exe trình cập nhật
-  - ffmpeg.exe **bắt buộc**, để tách tiếng và xuất video
-  - ffprobe.exe **bắt buộc**, để đo thời lượng file
-  - transcribe_worker.exe dùng cho bước Tách sub
-  - yt-dlp.exe dùng để tải video từ link
-  - cuda/ tuỳ chọn (~560 MB), cho Tách sub chạy bằng card NVIDIA
+  - ffmpeg.exe **bắt buộc**: tách tiếng, xuất video
+  - ffprobe.exe **bắt buộc**: đo thời lượng file
+  - yt-dlp.exe tải video từ link
+  - transcribe_worker.exe **bắt buộc** cho bước Tách sub
+  - logo.ico
+  - logo.png
+  - HUONG_DAN.txt hướng dẫn ngắn kèm bộ cài
+  - cuda/ tuỳ chọn (~560 MB), tách sub bằng card NVIDIA
   - data/
-    - firefox-portable/ trình duyệt Firefox cho tài khoản
-  - browser133/
+    - certifi/
+      - cacert.pem **bắt buộc** cho nút Cập nhật
+    - firefox-portable/ trình duyệt Firefox cho tài khoản Firefox
+  - .camoufox_runtime/ trình duyệt riêng cho tài khoản Muse AI
   - extension/
+    - Lvc_image_helper.xpi tiện ích cho Firefox
+    - chrome/ tiện ích cho Chrome
+    - CACH_CAI.txt cách cài tiện ích bằng tay
+  - browser133/ đi kèm bộ cài, để nguyên
 </FileTree>
 
-<Aside type="tip" title="Máy không có card NVIDIA?">
-Bạn có thể **xoá thư mục `cuda`** cho nhẹ. Tool tự nhận ra và tách sub bằng CPU (chậm hơn).
-</Aside>
+### Giải thích từng file
+
+| File / thư mục | Làm gì | Xoá được không · lưu ý |
+| --- | --- | --- |
+| `LVC Image Gen.exe` | Chương trình chính. Nhấp đúp để mở tool. | Không. Muốn tạo lối tắt ra màn hình: chuột phải → *Send to → Desktop (create shortcut)*. Đừng **chép** file `.exe` ra ngoài. Ghim lên thanh tác vụ được; từ bản 1.1.64, mở từ biểu tượng ghim thì tool tự chuyển sang đúng file trong thư mục này. |
+| `lvc_image_update.exe` | Cửa sổ tải và cài bản mới khi bạn đồng ý cập nhật. | Không. Thiếu file này thì nút Cập nhật báo *“Không tìm thấy file cập nhật”*. |
+| `ffmpeg.exe`, `ffprobe.exe` | Tách tiếng khỏi video, đo thời lượng, ghép ảnh thành video. | Không. Thiếu thì tool báo *Thiếu ffmpeg*. |
+| `yt-dlp.exe` | Tải video từ link YouTube, TikTok… cho tab Phụ đề/âm thanh → Video. | Không nên. Thiếu thì ô dán link bị khoá. Cập nhật bản mới ở [Cài Đặt](/cong-cu/cai-dat/) → **② Tải video từ link** → <kbd>Cập nhật</kbd>. |
+| `transcribe_worker.exe` | Chạy bước **Tách sub** (nghe tiếng ra phụ đề) trong một tiến trình riêng, để tool chính không bị văng. | Không. Thiếu thì tool báo *“Bản này chưa có phần tách sub từ audio/video”*. Các bước khác (nhận sẵn file `.srt`, phân cảnh, tạo ảnh, xuất video) vẫn chạy. |
+| `cuda\` | Thư viện cho card NVIDIA, giúp tách sub nhanh. | **Xoá được** nếu máy không có card NVIDIA. Tool tự chuyển sang CPU. |
+| `data\certifi\cacert.pem` | Bộ chứng chỉ bảo mật để tool và trình cập nhật kết nối an toàn. | Không. Thiếu thì cập nhật lỗi chứng chỉ. |
+| `data\firefox-portable\` | Firefox đi kèm, dùng cho tài khoản chạy bằng Firefox. | Không, nếu bạn dùng tài khoản Firefox. Thiếu thì tool báo *“Bản tool này chưa có sẵn trình duyệt Firefox đi kèm”*. |
+| `.camoufox_runtime\` | Trình duyệt riêng cho tài khoản Muse AI. | Không nên. Thiếu thì lần đầu dùng Muse AI tool phải tải về khoảng 470 MB. |
+| `extension\` | Tiện ích **LVC Image Helper** cho Chrome và Firefox. Bình thường tool tự cài; file `CACH_CAI.txt` hướng dẫn cài bằng tay. | Không. |
+| `browser133\` | Thành phần đi kèm bộ cài. | Để nguyên, không cần đụng tới. |
 
 ## Thư mục tool tự tạo
 
-Lần đầu chạy, tool tạo thêm các thư mục cạnh file `.exe`:
+Lần đầu chạy, tool tạo thêm các mục sau **cạnh** file `.exe`:
 
-| Thư mục / file | Chứa gì |
-| --- | --- |
-| `data\` | Đăng nhập, bản quyền, cài đặt. |
-| `profiles\` | Hồ sơ trình duyệt của các tài khoản. |
-| `app_data.json` | Danh sách tài khoản và cài đặt. |
-| `output\` | Dự án và video đã làm. |
-| `logs\` | Nhật ký, dùng khi cần gửi bên hỗ trợ. |
+| Thư mục / file | Chứa gì | Lưu ý |
+| --- | --- | --- |
+| `data\` | Phiên đăng nhập tool, license key đã lưu, tài khoản ChatGPT, kho nhân vật… | Mã hoá theo **máy** và theo **tài khoản Windows**. Chép sang máy khác là phải đăng nhập lại. |
+| `profiles\` | Hồ sơ Chrome của từng tài khoản Google. | Chứa phiên đăng nhập Google. |
+| `profiles_firefox\` | Hồ sơ Firefox của từng tài khoản. | Chứa phiên đăng nhập Google. |
+| `app_data.json` | Danh sách tài khoản và cài đặt. | Chứa email, mật khẩu, cookie. |
+| `proxy_pool.json` | [Kho proxy](/tai-khoan/kho-proxy/) dùng chung. Có khi bạn thêm proxy vào kho. | Chứa mật khẩu proxy. |
+| `ytdlp_cookie_pool\` | Kho cookie YouTube, mỗi tài khoản một tệp. Có khi bạn dùng Kho cookie YouTube. | Chứa cookie đăng nhập Google. |
+| `output\` | Dự án, ảnh, video đã làm. | Sao lưu thư mục này nếu cần giữ sản phẩm. |
+| `logs\`, `app_debug.log`, `crash.log` | Nhật ký chạy. | Gửi cho [bên hỗ trợ](/ho-tro/lien-he/) khi gặp lỗi. |
+| `.dang_chay.lock` | Dấu “tool đang mở”, chặn mở hai bản cùng lúc. | Tool tự dọn. Không cần xoá tay. |
 
-<Aside type="danger" title="Không chia sẻ các thư mục này">
-`data\`, `profiles\` và `app_data.json` chứa phiên đăng nhập tài khoản của bạn. Khi gửi tool cho người khác, **xoá** các mục này trước.
+<Aside type="danger" title="Không chia sẻ các mục này">
+`data\`, `profiles\`, `profiles_firefox\`, `app_data.json`, `proxy_pool.json` và `ytdlp_cookie_pool\` chứa phiên đăng nhập và mật khẩu tài khoản của bạn. Khi gửi tool cho người khác, **xoá** các mục này trước.
 </Aside>
 
 ## Mở hai bản tool cùng lúc
 
-Tool chỉ nên mở **một cửa sổ**. Nếu mở thêm, tool báo *“LVC Image Gen đang mở rồi”*. Hãy chuyển sang cửa sổ đang mở. Hai bản chạy cùng lúc sẽ ghi đè hàng đợi và cài đặt của nhau.
+Tool chỉ cho mở **một cửa sổ** trên một thư mục. Mở thêm lần nữa, hộp **LVC Image Gen đang mở rồi** hiện ra:
 
-Chỉ bấm **Vẫn mở** khi bạn chắc bản kia đã treo cứng.
+| Nút | Làm gì | Khi nào dùng |
+| --- | --- | --- |
+| <kbd>Close</kbd> (mặc định) | Không mở thêm. Bản đang chạy giữ nguyên. | Gần như luôn chọn nút này, rồi chuyển sang cửa sổ tool đang mở trên thanh tác vụ. |
+| <kbd>Ignore</kbd> | Vẫn mở bản thứ hai. Đây là nút mà câu trong hộp gọi là *“Vẫn mở”*. | Chỉ khi bản kia đã **treo cứng**, không bấm được gì. Hai bản chạy cùng lúc sẽ ghi đè hàng đợi, việc đang làm dở và cài đặt của nhau. |
+
+<Aside type="tip" title="Không thấy cửa sổ nào mà vẫn bị báo đang mở?">
+Mở **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>), tìm **LVC Image Gen**, chọn **End task**, rồi mở lại tool.
+</Aside>
+
+## Chuyển tool sang máy khác
+
+<Steps>
+
+1. Chép **cả thư mục** tool sang máy mới (cả `output\` nếu muốn mang dự án theo).
+2. Mở tool. Phiên đăng nhập cũ mã hoá theo máy nên không dùng được: tool có thể báo **Lỗi Auto-Login**. Bấm <kbd>OK</kbd>, cửa sổ đăng nhập hiện ra.
+3. Đăng nhập và nhập lại license key. Key tính theo số thiết bị, nên máy mới có thể chiếm một lượt thiết bị.
+4. Mở **👤 Tài Khoản** kiểm tra lại từng tài khoản. Tài khoản chạy bằng Chrome thường phải đăng nhập lại, vì Chrome khoá phiên đăng nhập theo máy. Tài khoản Firefox thường giữ được phiên.
+
+</Steps>
+
+## Gỡ tool khỏi máy
+
+Tool không cài vào Windows, nên không có mục gỡ trong Control Panel:
+
+1. Tắt hẳn tool.
+2. Xoá thư mục tool (sao lưu `output\` trước nếu cần).
+3. Xoá thêm thư mục `%LOCALAPPDATA%\LVC_Image_Gen` cho nhẹ ổ C (dán đường dẫn này vào thanh địa chỉ của File Explorer).

@@ -8,7 +8,11 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Bạn chỉ cần **một câu ý tưởng**, AI sẽ viết lời dẫn. Hoặc bạn **dán truyện có sẵn**. Tool lập nhân vật, chia cảnh, vẽ ảnh rồi xuất video slideshow kèm file phụ đề `.srt`.
+Bạn chỉ cần **một câu ý tưởng**, AI sẽ viết lời dẫn. Hoặc bạn **dán truyện có sẵn**. Tool lập nhân vật, chia cảnh, vẽ ảnh rồi xuất video slideshow có hiệu ứng zoom, kèm file phụ đề `.srt`.
+
+Tool chạy 5 bước nối nhau: **1. Lời dẫn › 2. Nhân vật › 3. Phân cảnh › 4. Tạo ảnh › 5. Video**. Bạn có thể chạy cả 5 bước một lần, hoặc chạy từng bước để xem kết quả trước khi đi tiếp.
+
+Khác tab [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/): ở đây không có phụ đề hay âm thanh gốc làm mốc thời gian, nên độ dài từng cảnh do tool tự chia theo lời dẫn và tổng thời lượng bạn chọn.
 
 <TutorialVideo id="video-from-script" />
 
@@ -19,100 +23,292 @@ Bạn chỉ cần **một câu ý tưởng**, AI sẽ viết lời dẫn. Hoặc
 1. Ở thanh bên trái, bấm **📖 Kịch Bản → Video**.
 
 2. **Thẻ 1 · Kịch bản**:
-   - **Chế độ**: chọn *Từ ý tưởng (AI viết)* rồi gõ ý tưởng, ví dụ một câu tóm tắt câu chuyện.
+   - **Chế độ**: chọn *Từ ý tưởng (AI viết)* rồi gõ ý tưởng vào ô ngay dưới, ví dụ một câu tóm tắt câu chuyện.
    - Hoặc chọn *Đã có sẵn truyện* rồi dán truyện vào ô **Lời dẫn**.
-   - Chọn **Thời lượng** (giây), **ngôn ngữ lời dẫn** và **Lĩnh vực (giọng kể)**.
+   - Chọn **Thời lượng** (giây), ngôn ngữ lời dẫn (ô bên cạnh) và **Lĩnh vực (giọng kể)**.
 
-3. **Thẻ 2 · Nhân vật**: để mặc định là tool tự vẽ ảnh cho từng nhân vật và dùng làm tham chiếu, giúp nhân vật giống nhau ở mọi cảnh.
+3. **Thẻ 2 · Nhân vật**: để mặc định. Tool tự vẽ ảnh từng nhân vật rồi dùng làm ảnh tham chiếu, nhờ đó nhân vật giống nhau ở mọi cảnh.
 
-4. **Thẻ 3 · Phân cảnh**: chọn **Mỗi cảnh** dài bao nhiêu giây, model kịch bản và **Phong cách (ảnh)**.
+4. **Thẻ 3 · Phân cảnh (Gemini web)**: chọn **Mỗi cảnh** dài bao nhiêu giây, model viết kịch bản (ô bên cạnh) và **Phong cách (ảnh)**.
 
-5. **Thẻ 4 · Tạo ảnh**: chọn model ảnh, tỉ lệ ảnh và tích tài khoản.
+5. **Thẻ 4 · Tạo ảnh**: chọn **Model ảnh**, **Tỉ lệ ảnh** và tích tài khoản ở danh sách **Tài khoản xoay**.
 
-6. **Thẻ 5 · Video**: chọn khung hình. Ô **Âm thanh** dùng cho nhạc nền hoặc file lời đọc của bạn.
+6. **Thẻ 5 · Video**: chọn **Khung hình**. Có nhạc nền hoặc file lời đọc thì bấm <kbd>Chọn nhạc…</kbd>.
 
-7. Ở **Chế độ chạy**, để *“Từ ý tưởng ra video · chạy cả 5 bước”* rồi bấm <kbd>Bắt đầu</kbd>.
+7. Ở **Chế độ chạy**, chọn *Từ ý tưởng ra video · chạy cả 5 bước* rồi bấm <kbd>Bắt đầu</kbd>.
 
-8. Xong, tool báo đường dẫn video. Bấm **Mở dự án** để mở thư mục.
+8. Xong, tool hiện hộp **Xong** kèm đường dẫn video. Bấm <kbd>Mở dự án</kbd> để mở thư mục.
 
 </Steps>
 
-<Aside type="tip" title="Ước tính độ dài">
-Tool hiện dòng *“Cần ~N từ cho Xs → khoảng K cảnh”*. Nhịp đọc khoảng 2,5 từ mỗi giây.
+<Aside type="tip" title="Cách làm chắc tay nhất">
+1. Chọn chế độ chạy **Chỉ tạo lời dẫn** rồi bấm <kbd>Bắt đầu</kbd>. Đọc lại, sửa trong ô **Lời dẫn** cho ưng.
+2. Đổi **Chế độ** ở thẻ 1 sang *Đã có sẵn truyện*.
+3. Chọn lại *Từ ý tưởng ra video · chạy cả 5 bước* rồi bấm <kbd>Bắt đầu</kbd>. Lúc này bước lời dẫn chỉ lấy chữ trong ô, không gọi AI viết lại.
 </Aside>
 
-## Các ô quan trọng
+<Aside type="caution" title="Sửa lời dẫn xong, nhớ đổi sang “Đã có sẵn truyện”">
+Sau khi AI đã viết lời dẫn, các chế độ chạy từ bước Nhân vật trở đi vẫn dùng **bản AI viết**, không đọc lại ô **Lời dẫn**. Muốn tool dùng bản bạn đã sửa, hãy làm đúng bước 2 và 3 ở khung trên.
+</Aside>
+
+## Giải thích từng nút
+
+Màn hình chia hai cột. **Cột trái** là 5 thẻ cài đặt, đánh số theo đúng 5 bước, và thanh chạy ở dưới cùng. **Cột phải** là khung kết quả: thanh bước, thanh tiến độ, hai trang **1. Nhân vật/cảnh** và **2. Phân cảnh & ảnh**, và khung **Log**.
+
+<Aside type="note">
+Các ô cài đặt trở về mặc định mỗi lần mở tool. Tool chỉ nhớ **nơi lưu** và ô **Gỡ logo Gemini ở góc ảnh**. Còn việc đang làm dở (lời dẫn, nhân vật, phân cảnh, ảnh) thì được nhớ, xem [Tool tự lưu việc đang làm](#tool-tự-lưu-việc-đang-làm).
+</Aside>
 
 ### Thẻ 1 · Kịch bản
 
-| Ô | Ý nghĩa | Mặc định |
-| --- | --- | --- |
-| Chế độ | *Từ ý tưởng (AI viết)* hoặc *Đã có sẵn truyện*. | Từ ý tưởng |
-| Thời lượng | Độ dài video mong muốn, tính bằng giây. | 60 |
-| Ngôn ngữ lời dẫn | Tiếng Việt, English, Español, 日本語. | Tiếng Việt |
-| Lĩnh vực (giọng kể) | Cổ tích, đời thường, tin tức, kiến thức, lịch sử, kinh dị, tình cảm, review… | — |
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Chế độ** | *Từ ý tưởng (AI viết)*: AI viết lời dẫn từ ý tưởng của bạn. *Đã có sẵn truyện*: dùng nguyên văn truyện bạn dán, bỏ qua bước AI viết. | Từ ý tưởng (AI viết) | Chọn *Đã có sẵn truyện* thì ô ý tưởng ẩn đi, nhãn đổi thành *Lời dẫn — dán truyện của bạn vào đây*. |
+| Ô ý tưởng | Gõ ý tưởng, ví dụ “Chú chó Bao cứu khu vườn trong đêm trăng”. | Trống | Chỉ hiện ở chế độ *Từ ý tưởng*. Để trống mà chạy, tool báo **Chưa có ý tưởng**. |
+| **Lời dẫn** | Lời dẫn của video. AI viết xong sẽ điền vào đây. Ở chế độ *Đã có sẵn truyện* thì bạn dán truyện vào. | Trống | Lời dẫn của từng cảnh cũng chính là phụ đề `.srt`. |
+| **Thời lượng** (ô số) | Tổng thời lượng video mong muốn. Tool dùng con số này để tính cần bao nhiêu chữ và bao nhiêu cảnh. | 60 giây | Gõ được từ 10 tới 99999 giây. Từ 12 phút trở lên, AI viết lời dẫn theo từng chương để đủ độ dài. Có file lời đọc sẵn thì đặt bằng độ dài file đó. |
+| Ô ngôn ngữ (cạnh Thời lượng) | Ngôn ngữ của **lời dẫn**: Tiếng Việt, English, Español, 日本語. | Tiếng Việt | Khác ô **Ngôn ngữ prompt** ở thẻ 3. Tiếng Nhật được đếm theo ký tự thay vì theo từ. |
+| **Lĩnh vực (giọng kể)** | Đổi **giọng kể** của lời dẫn: Cổ tích / Thiếu nhi, Kể chuyện đời thường, Tin tức / Thời sự, Kiến thức / Giáo dục, Lịch sử, Kinh doanh / Khởi nghiệp, Sức khỏe / Đời sống, Kinh dị / Bí ẩn, Hành động / Phiêu lưu, Tình cảm, Review sản phẩm, Động lực / Truyền cảm hứng. | Cổ tích / Thiếu nhi | Chỉ đổi giọng kể, **không** đổi kiểu ảnh. |
+| Dòng *Phong cách ảnh đang dùng* | Nhắc phong cách ảnh đang chọn ở thẻ 3. | — | Đổi thành chữ cảnh báo khi lĩnh vực cần ảnh thật (Tin tức / Thời sự, Lịch sử, Review sản phẩm) mà phong cách lại là hoạt hình, tranh vẽ. |
+| Dòng ước tính | Ví dụ *“Cần ~150 từ cho 60s → khoảng 12 cảnh · lời dẫn hiện có 140 từ (≈56s khi đọc)”*. | — | Tự tính lại khi đổi thời lượng, ngôn ngữ, **Mỗi cảnh** hoặc khi sửa lời dẫn. Nhịp đọc khoảng 2,5 từ mỗi giây. |
 
 <Aside type="caution">
-**Lĩnh vực** chỉ đổi **giọng kể**, không đổi kiểu ảnh. Kiểu ảnh do ô **Phong cách (ảnh)** ở thẻ 3 quyết định. Ví dụ muốn video tin tức dùng ảnh thật, hãy chọn phong cách *Tài liệu - Ảnh thực tế* hoặc *Tin tức - Đồ họa tin*.
+**Lĩnh vực** chỉ đổi **giọng kể**. Kiểu ảnh do ô **Phong cách (ảnh)** ở thẻ 3 quyết định. Ví dụ muốn video tin tức dùng ảnh thật, hãy chọn phong cách *Tài liệu - Ảnh thực tế* hoặc *Tin tức - Đồ họa tin*.
 </Aside>
 
 ### Thẻ 2 · Nhân vật
 
-| Ô | Ý nghĩa | Mặc định |
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** | Bật thì có bước **2. Nhân vật**: AI tìm nhân vật trong lời dẫn, vẽ ảnh từng người, rồi đính ảnh đó vào mỗi cảnh có người ấy. | Bật | Tắt thì bỏ qua bước 2, mỗi cảnh vẽ độc lập, nhân vật dễ đổi mặt giữa các cảnh. Tắt ô này thì ô **Số nhân vật** cũng mờ đi. |
+| **Vẽ bộ 9 góc thay vì một ảnh chân dung** | Mỗi nhân vật được vẽ thành **một** ảnh lưới 3×3 gồm 9 góc nhìn (trước, nghiêng, sau lưng, cận mặt, toàn thân…). | Tắt | Giúp nhân vật đúng mặt, đúng dáng ở cảnh quay nghiêng hay sau lưng. Vẫn chỉ tốn 1 lượt mỗi nhân vật. Đổi lại mỗi ô nhỏ, khoảng 341×341 px. |
+| **Giữ bối cảnh cố định (vẽ ảnh nền cho từng địa điểm)** | Lúc chia cảnh, AI liệt kê các địa điểm của truyện. Mỗi nơi được vẽ **một** ảnh nền (không người), rồi đính vào mọi cảnh diễn ra ở đó. | Tắt | Mỗi địa điểm tốn thêm 1 lượt tạo ảnh. Ảnh nền được vẽ ngay trước bước tạo ảnh cảnh. Không vẽ được ảnh nền thì tool vẫn tạo ảnh cảnh bình thường. |
+| **Số địa điểm** | Số địa điểm tối đa được vẽ ảnh nền. | Tự động | Chỉ hiện khi bật ô **Giữ bối cảnh cố định**. *Tự động* = AI tự đếm, tối đa 8. |
+| <kbd>🎭 Nhân vật & bối cảnh…</kbd> | Mở trang **1. Nhân vật/cảnh** ở cột phải (giống nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>). | — | Chữ trên nút cho biết bạn đã khai bao nhiêu, ví dụ *(chưa khai — tool tự lo)* hoặc *(2 nhân vật, 1 bối cảnh · 1 có ảnh)*. Xem trang [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/). |
+| **Số nhân vật** | Giới hạn số nhân vật AI lập ra, từ 1 tới 12. | Tự động | *Tự động*: AI đọc truyện rồi tự chốt, không cắt bớt ai (tối đa 12). Đặt một con số thì nhân vật thừa bị bỏ, log ghi rõ bỏ ai. |
+| Dòng tóm tắt | *Chưa có nhân vật*, hoặc *“2/3 nhân vật có ảnh tham chiếu — sẽ đính kèm khi tạo ảnh phân cảnh”*. | — | Chỉ để xem. |
+
+Nhân vật bạn khai sẵn ở trang **1. Nhân vật/cảnh** luôn được ưu tiên: tool dùng đúng tên, mô tả và ảnh của bạn. Dòng nào đã có ảnh thì tool không vẽ lại, không tốn lượt.
+
+### Thẻ 3 · Phân cảnh (Gemini web)
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Mỗi cảnh** (ô số) | Độ dài mong muốn của một cảnh, từ 2 tới 30 giây. | 5 giây | Tool chia thời lượng thật theo độ dài lời dẫn của từng cảnh, rồi khớp về tổng thời lượng bạn chọn. |
+| Ô model (cạnh Mỗi cảnh) | Chọn AI viết kịch bản. Ô này dùng cho **cả** bước viết lời dẫn, tìm nhân vật, phân tích nhân vật và chia cảnh. | Gemini 3.8 Flash | Xem bảng các model ngay dưới. |
+| **Phong cách (ảnh)** | Quyết định **kiểu ảnh** của mọi cảnh và ảnh nhân vật (3D Pixar, ảnh thật, anime, màu nước, người que…). Từ bản 1.1.65 có thêm *Người que - Explainer nền màu* và *Hoạt hình đầu tròn - Truyện tranh lịch sử*. | Mục đầu tiên trong kho | Rê chuột lên từng dòng để xem mô tả. Dòng cuối *⚙ Tùy chỉnh…* mở kho và tạo phong cách mới. Phong cách mới tự có trong kho sau khi cập nhật. |
+| <kbd>Quản lý</kbd> (cạnh Phong cách) | Mở hộp **Kho phong cách**: thêm, sửa, xoá, hoặc trích xuất phong cách từ ảnh/video mẫu. | — | Xem [hộp Kho phong cách và Kho prompt](#hộp-kho-phong-cách-và-kho-prompt-tùy-chỉnh). |
+| **Prompt** | Thêm hướng dẫn riêng cho AI khi chia cảnh và viết prompt ảnh. *Mặc định hệ thống* = không thêm gì. | Mặc định hệ thống | Có sẵn mẫu *Kể chuyện cổ tích cho trẻ em* và *Video kiến thức / giảng bài*. |
+| <kbd>Quản lý</kbd> (cạnh Prompt) | Mở hộp **Kho prompt tùy chỉnh**. | — | Prompt gốc của hệ thống luôn giữ nguyên, nội dung trong kho chỉ là phần thêm. |
+| **Ngôn ngữ prompt** | Ngôn ngữ của câu tả ảnh gửi cho model vẽ: English, Vietnamese, Chinese, Japanese. | English | Nên để English, model vẽ hiểu tốt nhất. |
+| **Bối cảnh** | Câu bối cảnh chung cho cả video, ví dụ “làng quê Bắc Bộ những năm 1990”. Câu này đi vào mọi prompt ảnh. | Trống (AI tự quyết) | Dùng khi ảnh hay ra sai nơi chốn, sai thời kỳ. Bạn gõ thì câu của bạn thắng câu AI tự chốt. |
+| **Ghi chú cho AI** | Lời dặn thêm cho AI, dùng ở bước viết lời dẫn và bước chia cảnh. | Trống | Không bắt buộc. Ví dụ “kết thúc có hậu”, “ưu tiên cảnh cận mặt”. |
+
+Các lựa chọn của ô model:
+
+| Lựa chọn | Dùng tài khoản nào | Ghi chú |
 | --- | --- | --- |
-| Tạo ảnh nhân vật và dùng làm ảnh tham chiếu | Vẽ ảnh cho từng nhân vật trước, rồi dùng ảnh đó khi vẽ các cảnh. | Bật |
-| Vẽ bộ 9 góc thay vì một ảnh chân dung | Mỗi nhân vật một bảng 9 góc nhìn. Vẫn chỉ tốn 1 lượt mỗi nhân vật. | Tắt |
-| Giữ bối cảnh cố định | Vẽ ảnh nền cho từng địa điểm. Chọn **Số địa điểm** hoặc để *Tự động* (tối đa 8). | Tắt |
-| Số nhân vật | 0–12, hoặc để *Tự động*. | Tự động |
+| Gemini 3.8 Flash | Tài khoản Google ở tab **Tài Khoản** | Nhanh, dùng cho hầu hết video. |
+| Gemini 3.5 Flash-Lite (nhanh nhất, hay hỏng ở kịch bản dài) | Tài khoản Google | Hợp truyện ngắn. |
+| Gemini 3.1 Pro (chậm hơn, ít hỏng hơn) | Tài khoản Google | Nên dùng cho kịch bản dài. |
+| Gemini 4 Argon (mạnh nhất, cần tài khoản Pro/Ultra) | Tài khoản Google gói Pro/Ultra | |
+| ChatGPT · Tự động theo gói tài khoản (dùng tài khoản ChatGPT), ChatGPT · GPT-6 Instant (nhanh), ChatGPT · GPT-6 Thinking (kỹ hơn, chậm hơn) | Tài khoản ở **Tài Khoản → 💬 ChatGPT** | *Tự động* an toàn nhất: tài khoản không có model đã chọn thì tự hạ về model của gói. Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). |
+| OpenRouter · … (free) | API key OpenRouter ở tab **Cài Đặt** | Chỉ bước chia cảnh đi qua OpenRouter. Bước viết lời dẫn và tìm nhân vật vẫn chạy bằng Gemini, nên vẫn cần tài khoản Google. |
 
-Bấm <kbd>🎭 Nhân vật && bối cảnh…</kbd> để xem, sửa dàn nhân vật hoặc gắn ảnh của bạn. Xem trang [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/).
+Với Gemini, tool dùng các tài khoản **đang tích** ở danh sách **Tài khoản xoay** (thẻ 4). Một tài khoản bị Google chặn tạm thì tool tự thử tài khoản kế tiếp. Ở bước chia cảnh, từ bản 1.1.66:
 
-### Thẻ 3, 4, 5
+- Một phần kịch bản hỏng trên tài khoản này thì **tự chuyển sang tài khoản khác** chưa thử phần đó (cả phần đầu tiên), log ghi *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác…”*.
+- Tài khoản Gemini **gói thường không nhận model đã chọn** thì tool tự gửi lại bằng model mặc định của tài khoản, log ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*.
+- Hết cách vẫn không ra cảnh, câu báo lỗi liệt kê **các tài khoản đã thử** (xem [Lỗi hay gặp](#lỗi-hay-gặp)).
 
-Các ô ở thẻ Phân cảnh, Tạo ảnh và Video giống tab Phụ đề/âm thanh → Video. Xem giải thích chi tiết ở [trang đó](/lam-video/phu-de-am-thanh/#2--phân-cảnh).
+### Hộp Kho phong cách và Kho prompt tùy chỉnh
 
-Khác biệt duy nhất: ở thẻ **5 · Video**, ô **Âm thanh** có âm lượng mặc định **60%**. Không chọn âm thanh thì video im lặng, kèm file `.srt`.
+Mở bằng nút <kbd>Quản lý</kbd> hoặc dòng *⚙ Tùy chỉnh…* ở cuối ô chọn.
 
-## Chế độ chạy
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Danh sách bên trái | Các mục đang có trong kho. Bấm một mục để xem, sửa. | Rê chuột thấy *Mục mặc định của hệ thống* là mục có sẵn. |
+| <kbd>Thêm mới</kbd> | Xoá trắng form bên phải để tạo mục mới. | |
+| <kbd>Xóa</kbd> | Xoá mục đang chọn. | |
+| <kbd>Khôi phục mục mặc định</kbd> | Thêm lại các mục mặc định đã xoá. | Không đụng tới mục bạn tự tạo. |
+| <kbd>Trích xuất từ ảnh / video</kbd> | Chọn một ảnh hoặc video mẫu, Gemini đọc phong cách rồi tự điền tên và mô tả. | Chỉ có ở Kho phong cách. Video được cắt 4 khung ghép thành một ảnh để gửi đi. |
+| **Tên phong cách** / **Tên prompt** | Tên hiện trong ô chọn. | |
+| **Mô tả chi tiết** / **Nội dung hướng dẫn** | Phong cách: đoạn mô tả ghép thẳng vào prompt vẽ, nên viết tiếng Anh. Prompt: mỗi dòng một yêu cầu thêm cho AI. | Có sửa mà chưa lưu thì hiện chữ *Có thay đổi chưa lưu*. |
+| <kbd>Lưu mục này</kbd> | Lưu mục đang sửa. | |
+| <kbd>Xong</kbd> | Đóng hộp. Ô chọn ở thẻ 3 tự chọn mục bạn vừa làm. | |
+
+### Thẻ 4 · Tạo ảnh
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Model ảnh** | Chọn model vẽ: Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** là tên mới của *Banana2* từ bản 1.1.66 (cùng model). **ImageGen4 không nhận ảnh tham chiếu**, nên nhân vật không giữ được mặt. Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản. |
+| **Tỉ lệ ảnh** | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang 16:9 | Nên khớp với **Khung hình** ở thẻ 5. |
+| **Luồng** | Tổng số ảnh vẽ cùng lúc, từ 1 tới 10. | 3 | Ở tab này vẫn là tổng chung, không nhân theo số tài khoản (khác ô **Luồng / tài khoản** của tab Phụ đề/âm thanh → Video). Để cao quá dễ bị Google siết. |
+| **Upscale** | Nâng độ phân giải ảnh sau khi vẽ: Không, 2K, 4K. | Không | Chỉ Banana 2.1, BananaPro, BananaLite làm được. |
+| Dòng cảnh báo model | Báo khi model đang chọn không upscale được hoặc không nhận ảnh tham chiếu nhân vật, kèm gợi ý đổi model. | Trống | Chữ trong cảnh báo vẫn ghi *Banana2*: đó chính là **Banana 2.1** trong ô Model ảnh. |
+| **Gỡ logo Gemini ở góc ảnh** | Gỡ ngôi sao Gemini ở góc phải dưới sau khi vẽ. Từ bản 1.1.66 tool **kiểm từng ảnh**: ảnh có ngôi sao thì gỡ (kể cả khi chỉ vẽ lại 1–2 ảnh), ảnh không có logo (ảnh Flow / Banana 2.1) giữ nguyên. | Tắt (tool nhớ lựa chọn của bạn) | Không còn cần đủ 4 ảnh một lượt, không còn in hằn ngôi sao tối lên ảnh sạch. Không gỡ dấu ẩn SynthID. Chữ gợi ý khi rê chuột vẫn ghi *“Cần ít nhất 4 ảnh…”*: chữ cũ, bỏ qua. |
+| **Tài khoản xoay** | Danh sách tài khoản Google. Tích tài khoản nào thì tool dùng tài khoản đó, chia ảnh cho các tài khoản đang tích. | Theo tích ở tab Tài Khoản | Dòng ✓ là đã đăng nhập, dòng ✗ chữ đỏ là chưa đăng nhập. Tích ở đây cũng đổi tích ở tab Tài Khoản (dùng chung). |
+| <kbd>Chọn hết</kbd> | Tích mọi tài khoản. | — | |
+| <kbd>Bỏ hết</kbd> | Bỏ tích mọi tài khoản. | — | |
+| <kbd>Làm mới</kbd> | Đọc lại danh sách tài khoản. | — | Bấm sau khi vừa đăng nhập thêm ở tab Tài Khoản. |
+| Dòng tóm tắt tài khoản | *“2/3 tài khoản sẵn sàng đang được xoay.”*, hoặc cảnh báo *Chưa có tài khoản. Vào tab Tài Khoản để đăng nhập.* / *Không tài khoản nào đang chọn đã đăng nhập → tạo ảnh sẽ lỗi.* | — | Thấy chữ cảnh báo thì sửa trước khi chạy. |
+
+Ảnh bị model vẽ thành **nhiều ô truyện tranh xếp chồng** (hay gặp ở khổ dọc 9:16 với phong cách truyện tranh) thì tool tự nhận ra, xoá và vẽ lại cảnh đó, tối đa 2 lần. Log ghi *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh xếp chồng — vẽ lại (1/2)”*. Vẫn chia ô thì tool giữ ảnh cuối và báo *“⚠️ … nên xem lại cảnh”*.
+
+Tab này **không có** ô Kho proxy, ô tự theo video nguồn hay khối Đóng gói để đăng: các ô đó chỉ có ở tab [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/).
+
+### Thẻ 5 · Video
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Khung hình** | Hướng khung và độ nét: Ngang · YouTube 720p (nhanh nhất), 1080p, 2K, 4K; Dọc · TikTok 720p (nhanh nhất), 1080p, 2K. | Ngang · YouTube 720p | Càng nét render càng lâu, file càng nặng. Rê chuột lên từng dòng để xem số pixel. |
+| Ô fps | Số khung hình mỗi giây: 24, 25, 30, 60. | 30 fps | 30 là đủ cho slideshow. |
+| **Zoom mở cảnh** | Mức zoom lúc cảnh bắt đầu, rồi phóng dần tới 100%. Từ 50 tới 99%. | 80 % | Số càng nhỏ, hiệu ứng zoom càng mạnh. |
+| **trôi** | Mức khung hình lia sang trái hoặc sang phải (chọn ngẫu nhiên) trong lúc zoom. Từ 0 tới 100%. | 85 % | 0% = zoom thẳng vào giữa ảnh, không lia. Từ bản 1.1.65 ảnh chỉ lia ngang, không lia dọc / chéo nữa, và chuyển động mượt hơn, hết giật. |
+| <kbd>Chọn nhạc…</kbd> | Chọn file nhạc nền hoặc file lời đọc. Chọn xong, nút hiện tên file. | Chưa chọn | Nhạc tự lặp cho đủ độ dài video và nhỏ dần ở cuối. Log báo độ dài file để bạn đặt **Thời lượng** cho khớp. Không chọn thì video im lặng. |
+| <kbd>Bỏ</kbd> | Bỏ file âm thanh đã chọn. | Ẩn | Chỉ hiện khi đã chọn file. |
+| Ô âm lượng | Âm lượng của file âm thanh, từ 0 tới 200%. | 60 % | Chỉ chỉnh được khi đã chọn file. |
+| **Gắn phụ đề vào video** | Bật: chữ phụ đề vẽ thẳng vào hình, người xem không tắt được. Tắt: chỉ có file `.srt` riêng bên cạnh video. | Tắt | Phụ đề lấy từ lời dẫn của từng cảnh. File `.srt` luôn được xuất, dù bật hay tắt. |
+| Ô cỡ chữ (px) | Cỡ chữ phụ đề gắn vào video, từ 12 tới 72 px. | 24 px | Chỉ chỉnh được khi bật **Gắn phụ đề vào video**. |
+| Dòng **Lưu tại** | Thư mục gốc chứa mọi dự án. | Thư mục `output\script_to_video` cạnh tool | Rê chuột để xem đường dẫn đầy đủ. |
+| <kbd>Đổi</kbd> | Chọn thư mục gốc mới. Tool nhớ lựa chọn này. | — | Dự án đang mở vẫn nằm chỗ cũ. Chỉ lượt chạy mới mới vào thư mục mới. |
+| Dòng **Dự án đang mở** | Thư mục của dự án hiện tại. | Ẩn | Chỉ hiện khi đã có dự án. |
+
+### Thanh chạy (dưới cùng cột trái)
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Chế độ chạy** | Chọn chạy từ bước nào và chạy tới đâu. Xem bảng [Chế độ chạy](#chế-độ-chạy). | Mẹo đọc: có chữ “ra video” / “tới video” thì chạy tới hết; mở đầu bằng “Chỉ” thì làm đúng một bước rồi dừng. |
+| <kbd>Bắt đầu</kbd> | Chạy theo chế độ đang chọn. Rê chuột lên nút để xem tool sẽ chạy những bước nào. | Lúc chạy, nút đổi thành *Đang chạy…* và khoá lại. Chế độ bắt đầu từ bước Lời dẫn luôn tạo **thư mục dự án mới**, không ghi đè video cũ. |
+| <kbd>Dừng</kbd> | Dừng bước đang chạy ngay lập tức. | Nút đổi thành *Đang dừng…* cho tới khi dừng hẳn. Ảnh đã vẽ xong vẫn được giữ, sau đó chọn *Tạo lại ảnh còn thiếu* để làm tiếp. |
+| <kbd>Dùng folder ảnh có sẵn</kbd> | Chọn một thư mục ảnh, tool gán ảnh vào các cảnh theo thứ tự tên file (ảnh thứ nhất cho cảnh 1…). | Cần chia cảnh trước. Thừa ảnh thì bỏ qua, thiếu ảnh thì cảnh đó báo *Thiếu ảnh*. Gán xong chọn *Chỉ xuất video*. Nhận `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. |
+| <kbd>Mở dự án</kbd> | Mở thư mục dự án đang làm. Chưa có dự án thì mở thư mục **Lưu tại**. | |
+| <kbd>Xóa dự án</kbd> | Xoá cả thư mục dự án hiện tại (ảnh, kịch bản, video). | Có hỏi lại. **Không hoàn tác được.** |
+| <kbd>Xuất dự án</kbd> | Đóng gói cả dự án (kịch bản, nhân vật, ảnh, phân cảnh) thành **một** file `.lvcproj`. | Dùng để chuyển sang máy khác. Cần chạy ít nhất bước phân cảnh trước. |
+| <kbd>Nhập dự án</kbd> | Mở một file `.lvcproj` đã xuất. Đường dẫn bên trong được đổi cho khớp máy này. | Việc đang làm trên màn hình bị thay (có hỏi trước). Dự án cũ không bị xoá khỏi ổ đĩa. |
+
+### Chế độ chạy
 
 <Tabs>
 <TabItem label="Chạy tới hết">
 
-| Chế độ | Khi nào dùng |
-| --- | --- |
-| Từ ý tưởng ra video · chạy cả 5 bước | Lần đầu làm video. |
-| Tạo lại nhân vật ra video | Muốn vẽ lại nhân vật rồi làm tiếp. |
-| Tạo lại phân cảnh ra video | Muốn AI chia cảnh lại. |
-| Tạo lại từ ảnh tới video | Giữ phân cảnh, vẽ lại toàn bộ ảnh. |
-| Tạo lại ảnh còn thiếu ra video | Chỉ vẽ bù các cảnh lỗi rồi xuất video. |
+| Chế độ | Chạy những bước | Khi nào dùng |
+| --- | --- | --- |
+| Từ ý tưởng ra video · chạy cả 5 bước | 1 → 5 | Làm video mới. Tạo thư mục dự án mới. |
+| Tạo lại nhân vật ra video | 2 → 5 | Muốn AI lập lại nhân vật, vẽ lại ảnh nhân vật rồi làm tiếp. |
+| Tạo lại phân cảnh ra video | 3 → 5 | Muốn AI chia cảnh lại, giữ lời dẫn và nhân vật. |
+| Tạo lại từ ảnh tới video | 4 → 5 | Giữ phân cảnh, vẽ lại toàn bộ ảnh rồi xuất video. |
+| Tạo lại ảnh còn thiếu ra video | 4 (chỉ cảnh thiếu ảnh) → 5 | Chỉ vẽ bù các cảnh lỗi rồi xuất video. |
 
 </TabItem>
 <TabItem label="Chỉ một bước">
 
 | Chế độ | Làm gì |
 | --- | --- |
-| Chỉ tạo lời dẫn | Chỉ viết lời dẫn, để bạn đọc và sửa trước. |
+| Chỉ tạo lời dẫn | Chỉ viết lời dẫn, để bạn đọc và sửa trước. Tạo thư mục dự án mới. |
 | Chỉ tạo nhân vật | Chỉ lập và vẽ nhân vật. |
-| Chỉ tạo prompt phân cảnh | Chỉ chia cảnh. |
-| Chỉ tạo lại ảnh | Vẽ lại mọi ảnh. |
-| Tạo lại ảnh còn thiếu | Chỉ vẽ bù cảnh thiếu ảnh. |
-| Chỉ xuất video | Ghép video từ ảnh đang có. |
+| Chỉ tạo prompt phân cảnh | Chỉ chia cảnh và viết prompt ảnh, chưa vẽ. |
+| Chỉ tạo lại ảnh | Vẽ lại ảnh mọi cảnh. |
+| Tạo lại ảnh còn thiếu | Chỉ vẽ bù cảnh chưa có ảnh. |
+| Chỉ xuất video | Ghép video từ ảnh đang có. Cảnh chưa có ảnh bị bỏ qua. |
 
 </TabItem>
 </Tabs>
 
-<Aside type="tip" title="Cách làm chắc tay nhất">
-Chạy **Chỉ tạo lời dẫn** trước. Đọc lại, sửa trong ô Lời dẫn cho ưng. Sau đó đổi chế độ sang **Đã có sẵn truyện** và chạy tới hết.
-</Aside>
+Tắt ô **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** thì các chế độ chạy tới hết tự bỏ qua bước 2.
 
-Tab này **không có hàng đợi**. Tool tự lưu phiên sau mỗi bước, tắt tool mở lại vẫn làm tiếp được.
+### Cột phải: thanh bước và hai trang
+
+| Thứ trên màn hình | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Thanh bước *1. Lời dẫn › 2. Nhân vật › 3. Phân cảnh › 4. Tạo ảnh › 5. Video* | Bước đang chạy được tô sáng, bước đã xong đổi màu. | Chỉ để xem. |
+| Nhãn trạng thái (góc phải) | Câu ngắn về việc đang làm: *Sẵn sàng*, *Lời dẫn 150 từ*, *12 cảnh — sẵn sàng tạo ảnh*, *Ảnh: 12/12*, *Hoàn thành*… | |
+| Thanh tiến độ | Phần trăm của bước đang chạy. | Sang bước mới thì về 0 là bình thường. |
+| Nút trang **1. Nhân vật/cảnh** | Mở trang dàn nhân vật và bối cảnh. Số trong ngoặc là số dòng. Phím tắt <kbd>Ctrl</kbd>+<kbd>1</kbd>. | Xem trang [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/). Nút <kbd>▶ Tạo kịch bản với nhân vật</kbd> ở trang này chỉ chạy bước chia cảnh. |
+| Nút trang **2. Phân cảnh & ảnh** | Mở bảng phân cảnh. Số trong ngoặc là số cảnh. Phím tắt <kbd>Ctrl</kbd>+<kbd>2</kbd>. | Tool tự chuyển trang: bước Nhân vật mở trang 1, bước Phân cảnh trở đi mở trang 2. |
+
+### Bảng phân cảnh (trang 2)
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **#** | Số thứ tự cảnh. |
+| **Thời gian** | Cảnh chạy từ đâu tới đâu, kèm độ dài, ví dụ *00:00:05 → 00:00:10 (5.0s)*. |
+| **Lời dẫn** | Câu đọc của cảnh này, cũng là phụ đề. Rê chuột để xem đủ. |
+| **Prompt tạo ảnh** | Câu tả ảnh gửi cho model vẽ. Cột duy nhất sửa được. |
+| **Ảnh** | Ảnh nhỏ của cảnh khi đã vẽ xong. |
+| **Trạng thái** | *Chờ tạo ảnh* (xám), *Xong* (xanh), chữ đỏ là lỗi. Rê chuột để đọc lỗi đầy đủ. |
+| 🔍 | Bấm để mở hộp chi tiết cảnh. |
+
+Cách sửa prompt:
+
+- **Nhấp đúp** vào bất kỳ ô nào của dòng: mở hộp chi tiết, có khung sửa prompt rộng.
+- Chọn ô prompt rồi nhấn <kbd>F2</kbd>: sửa nhanh ngay trên dòng.
+- Để trống prompt thì tool tự hoàn tác.
+
+Sửa prompt xong, ảnh cũ chưa đổi. Chuột phải dòng đó → *Đặt lại trạng thái*, rồi chạy *Tạo lại ảnh còn thiếu*.
+
+### Menu chuột phải bảng phân cảnh
+
+Chọn nhiều dòng bằng <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd>.
+
+| Mục | Làm gì |
+| --- | --- |
+| *Xem chi tiết cảnh N* | Mở hộp chi tiết của cảnh đầu tiên đang chọn. |
+| *Sửa prompt tại chỗ* | Mở ô sửa prompt ngay trên dòng (giống <kbd>F2</kbd>). |
+| *Đặt lại trạng thái (N cảnh)* | Bỏ ảnh của các cảnh đang chọn, đưa về *Chờ tạo ảnh*. Tool tự chuyển **Chế độ chạy** sang *Tạo lại ảnh còn thiếu*. |
+| *Đặt lại trạng thái TẤT CẢ cảnh* | Như trên, cho mọi cảnh. |
+
+File ảnh cũ trên ổ đĩa không bị xoá khi đặt lại trạng thái.
+
+### Hộp chi tiết cảnh
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| Dòng đầu | Số cảnh, thời gian, độ dài, nhân vật có trong cảnh, trạng thái. |
+| **ẢNH ĐÃ TẠO** | Ảnh của cảnh, to theo cửa sổ. Chưa có thì ghi *Cảnh này chưa có ảnh*. |
+| <kbd>Mở file ảnh</kbd> | Mở ảnh bằng trình xem ảnh của Windows. |
+| <kbd>Mở thư mục</kbd> | Mở thư mục chứa ảnh. |
+| **THOẠI** | Lời dẫn của cảnh (chỉ đọc). |
+| **PROMPT TẠO ẢNH (sửa được)** | Khung sửa prompt rộng. |
+| <kbd>Copy prompt</kbd> | Chép prompt vào bộ nhớ tạm. |
+| <kbd>Lưu prompt</kbd> | Lưu prompt đã sửa. Lần vẽ sau dùng prompt mới. |
+| <kbd>Đóng</kbd> | Đóng hộp, không lưu. |
+
+### Khung Log
+
+Ghi lại mọi việc tool làm, kèm giờ. Dòng ❌ là lỗi, đọc kỹ để biết lý do. Nút <kbd>Xóa</kbd> ở đầu khung chỉ xoá chữ trong khung log, không ảnh hưởng dự án.
+
+## Tool tự lưu việc đang làm
+
+- Sau **mỗi bước**, tool lưu lại lời dẫn, nhân vật, phân cảnh và ảnh. Tắt tool, mở lại vẫn thấy đúng việc dở, log báo *Đã mở lại việc dở*.
+- Tab này **không có hàng đợi**: mỗi lúc làm một video.
+- Mỗi dự án là một thư mục đặt tên theo ngày giờ, nằm trong **Lưu tại**. Bên trong có:
+  - video `…_slideshow.mp4` (đặt theo tiêu đề truyện),
+  - phụ đề `.srt` cùng tên,
+  - thư mục `images` (ảnh cảnh) và `characters` (ảnh nhân vật),
+  - file `scenes.json` chứa phân cảnh và prompt.
 
 ## Lỗi hay gặp
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| **Chưa có ý tưởng** | Gõ ý tưởng vào ô ở thẻ 1. |
-| **Chưa có lời dẫn** | Chế độ *Đã có sẵn truyện* cần bạn dán truyện vào ô Lời dẫn. |
-| **Chưa có tài khoản dùng được** | Tích tài khoản ở thẻ *4 · Tạo ảnh*, hoặc đăng nhập lại ở tab **Tài Khoản** rồi bấm **Làm mới**. |
-| **Không tạo được ảnh** | Tất cả cảnh đều lỗi. Xem log để biết lý do, thường là tài khoản hết phiên hoặc hết lượt. |
-| *Không tạo được ảnh nhân vật nào* | Các cảnh vẫn được vẽ nhưng không có ảnh tham chiếu. Kiểm tra model ảnh có hỗ trợ tham chiếu không. |
+| **Chưa có ý tưởng** | Gõ ý tưởng vào ô ở thẻ 1, hoặc đổi sang *Đã có sẵn truyện*. |
+| **Chưa có lời dẫn** | Chế độ *Đã có sẵn truyện* cần bạn dán truyện vào ô Lời dẫn. Chạy từ bước 2 trở đi cũng cần có lời dẫn trước. |
+| *Không tìm thấy tài khoản Gemini nào đã đăng nhập…* | Vào tab **Tài Khoản** đăng nhập tài khoản Google rồi thử lại. |
+| *Gemini không trả về nội dung sau khi thử N tài khoản…* | Tài khoản có thể đang bị Google siết. Chờ ít phút, tích thêm tài khoản, hoặc đổi model sang Gemini 3.1 Pro. |
+| **Không đọc được cảnh nào hợp lệ từ Gemini** *(đã thử N/M tài khoản: …)* | Bước chia cảnh đã thử hết các tài khoản trong ngoặc mà không ra cảnh nào. Đọc các dòng ❌ phía trên trong log để biết lý do từng tài khoản. Thường là tài khoản chưa đăng nhập Gemini: mở tài khoản đó ở tab **Tài Khoản**, vào gemini.google.com kiểm tra rồi chạy lại *Chỉ tạo prompt phân cảnh*. |
+| Log *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác…”* | Không phải lỗi: tool đang tự chuyển phần đó sang tài khoản khác. |
+| Log *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* | Tài khoản gói thường không có model bạn chọn; tool tự dùng model mặc định. Muốn đúng model thì dùng tài khoản gói cao hơn. |
+| *ChatGPT không trả lời sau khi thử N tài khoản…* | Kiểm tra tài khoản ở **Tài Khoản → 💬 ChatGPT**. |
+| **Chưa có tài khoản dùng được** | Tích tài khoản ở thẻ *4 · Tạo ảnh*. Chưa đăng nhập thì vào tab **Tài Khoản**, rồi bấm <kbd>Làm mới</kbd>. |
+| **Chưa phân cảnh** | Chạy bước phân cảnh trước khi tạo ảnh hoặc dùng folder ảnh. |
+| **Không có cảnh nào thiếu ảnh** | Mọi cảnh đã có ảnh. Muốn vẽ lại cảnh nào, chuột phải → *Đặt lại trạng thái*. |
+| **Không tạo được ảnh** | Tất cả cảnh đều lỗi. Xem log, thường do tài khoản hết phiên, hết lượt hoặc prompt bị chặn. |
+| *Không tạo được ảnh nhân vật nào…* | Các cảnh vẫn được vẽ nhưng không có ảnh tham chiếu. Kiểm tra model ảnh có nhận ảnh tham chiếu không (ImageGen4 thì không). |
+| Log *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh…”* | Không phải lỗi: tool tự vẽ lại. Nếu báo *“vẽ lại 2 lần vẫn chia ô”* thì sửa prompt cảnh đó, đặt lại trạng thái rồi vẽ lại. |
+| *Không vẽ được ảnh nền… vẫn tạo ảnh cảnh bình thường* | Chỉ thiếu ảnh bối cảnh, video vẫn làm tiếp. |
+| **Chưa có ảnh** | Cần ít nhất một cảnh có ảnh để xuất video. |
+| **Thiếu ffmpeg** | Đặt `ffmpeg.exe` cạnh tool hoặc trong thư mục `ffmpeg` rồi mở lại tool. |
+| *Đang chạy bước … — bấm Dừng trước rồi hãy chạy lại* | Đang có bước chạy dở. Chờ xong hoặc bấm <kbd>Dừng</kbd>. |
+
+Gặp lỗi khác, xem trang [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).

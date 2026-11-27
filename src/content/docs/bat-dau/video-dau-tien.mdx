@@ -8,9 +8,11 @@ sidebar:
 import { Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới video đầu tiên.
+Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới video đầu tiên. Mỗi bước chỉ dùng đúng những nút cần thiết. Giải thích đầy đủ từng nút nằm ở trang riêng của từng mục.
 
 <TutorialVideo id="quick-start" />
+
+## Làm nhanh
 
 <Steps>
 
@@ -18,17 +20,17 @@ Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới
    Xem [Cài đặt tool](/bat-dau/cai-dat/) và [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
 
 2. **Thêm ít nhất một tài khoản Google**.
-   Vào **👤 Tài Khoản → 🎬 Google Flow** → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd>. Chờ cột Trạng thái báo **✅ Hoạt động** và công tắc **Dùng** đang bật.
+   Vào **👤 Tài Khoản → 🎬 Google Flow** → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd>. Chờ cột **Trạng thái** báo **✅ Hoạt động** và công tắc **Dùng** đang bật.
 
 3. **Chuẩn bị nguồn**: một file phụ đề `.srt`, file âm thanh, video ngắn, hoặc một link YouTube/TikTok.
 
 4. **Mở 🎞️ Phụ đề/âm thanh → Video** → <kbd>Mở dự án đang làm →</kbd>.
 
-5. Bấm <kbd>Chọn file…</kbd> hoặc dán link rồi bấm <kbd>Tải về</kbd>.
+5. Ở mục **1 · Nguồn đầu vào**: bấm <kbd>Chọn file…</kbd> để chọn file trên máy, hoặc dán link vào ô *…hoặc dán link video vào đây* rồi bấm <kbd>Tải về</kbd>.
 
-6. Chọn **Phong cách** ảnh và **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok). Các ô khác để mặc định.
+6. Ở mục **2 · Phân cảnh**, chọn **Phong cách** ảnh. Ở mục **3 · Tạo ảnh**, chọn **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok) và xem tài khoản Google đã được tích trong danh sách. Nguồn là video thì không cần chọn tỉ lệ: ô **📐 Dọc/ngang tự theo video nguồn** bật sẵn, Shorts tự ra video dọc, video thường ra video ngang. Các ô khác để mặc định.
 
-7. Bấm <kbd>Bắt đầu</kbd>. Tool lần lượt: tách sub → phân cảnh → tạo ảnh → xuất video.
+7. Ô **Chế độ chạy** chọn *Từ phụ đề ra video · chạy cả 4 bước*, rồi bấm <kbd>Bắt đầu</kbd>. Tool lần lượt: tách sub → phân cảnh → tạo ảnh → xuất video.
 
 8. Bấm <kbd>▶ Xem video</kbd> để xem thành quả.
 
@@ -38,8 +40,46 @@ Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới
 Lần đầu dùng, tool phải tải bộ nghe chữ (~485 MB). Từ lần sau sẽ nhanh hơn nhiều.
 </Aside>
 
+## Giải thích từng nút trong lộ trình này
+
+### Ở mục 👤 Tài Khoản
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Thẻ **🎬 Google Flow** | Danh sách tài khoản Google dùng để tạo ảnh. | Mở sẵn khi vào tool. |
+| <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> | Mở hộp thêm tài khoản: nhập email, mật khẩu (và khoá 2FA nếu có), tool tự đăng nhập. | Gặp captcha, mã xác minh, quét QR thì tool **chờ** bạn làm trên cửa sổ trình duyệt đang mở. Xem [Tài khoản Google Flow](/tai-khoan/google-flow/). |
+| Cột **Trạng thái** | Tình trạng tài khoản. Cần **✅ Hoạt động**. | Thấy **🔒 Cần đăng nhập**, **⚠️ Hết hạn**… thì xem [Lỗi thường gặp](/ho-tro/loi-thuong-gap/). |
+| Công tắc **Dùng** | Bật thì tài khoản được đem đi tạo ảnh. | Tool tự tắt công tắc khi tài khoản hết phiên hoặc hết credit. |
+
+### Ở mục 🎞️ Phụ đề/âm thanh → Video
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>Mở dự án đang làm →</kbd> | Từ màn **Hàng đợi** mở trang chi tiết của dự án đang làm. | Quay lại hàng đợi bằng <kbd>←  Hàng đợi</kbd>. |
+| <kbd>Chọn file…</kbd> | Chọn file nguồn trên máy: `.srt`, `.vtt`, âm thanh hoặc video. | Dòng bên cạnh hiện tên file đã chọn. |
+| Ô *…hoặc dán link video vào đây* | Dán link YouTube, TikTok… | Ô bị khoá nếu thiếu `yt-dlp.exe`. |
+| <kbd>Tải về</kbd> | Tải video từ link về làm nguồn. | Cần mạng. |
+| **Phong cách** | Kiểu vẽ của ảnh (hoạt hình, ảnh thực…). | Đổi phong cách sau khi đã vẽ thì phải tạo lại ảnh. |
+| **Tỉ lệ ảnh** | Khung ảnh và khung video: ngang cho YouTube, dọc cho TikTok/Shorts. | Ô **Khung hình** ở mục 4 tự đổi theo cùng hướng. |
+| **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** | Nguồn là video thì tool tự đo: video đứng ra ảnh và video dọc, video nằm ra ngang. | Bật sẵn. Nguồn là phụ đề / âm thanh thì dùng **Tỉ lệ ảnh** bạn chọn. Tắt khi muốn cố ý đổi hướng. |
+| Danh sách tài khoản (mục **3 · Tạo ảnh**) | Tài khoản được tích sẽ được dùng để vẽ. Tài khoản đang bật **Dùng** được tích sẵn. | Không thấy tài khoản: bấm <kbd>Làm mới</kbd> ở danh sách. |
+| **Chế độ chạy** | Chạy cả bốn bước hay chỉ một bước. | Lần đầu chọn *Từ phụ đề ra video · chạy cả 4 bước*. |
+| <kbd>Bắt đầu</kbd> | Chạy theo chế độ đã chọn. Dải bước phía trên sáng lần lượt từng bước. | Bấm <kbd>Dừng</kbd> nếu muốn ngừng. |
+| <kbd>▶ Xem video</kbd> | Mở video vừa xuất bằng trình phát mặc định của máy. | Chưa có video thì tool báo *Chưa render xong video nào trong lượt này.* |
+
+Giải thích đầy đủ mọi nút của tab này ở [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/).
+
+## Hay vướng ở đâu
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| **Chưa có tài khoản dùng được** | Tích chọn tài khoản ở mục **3 · Tạo ảnh**. Chưa đăng nhập thì vào **👤 Tài Khoản** đăng nhập, rồi bấm <kbd>Làm mới</kbd> ở danh sách tài khoản. |
+| **Thiếu ffmpeg** | Thiếu `ffmpeg.exe` cạnh tool. Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/). |
+| **Không tạo được ảnh** (0 ảnh) | Xem khung **Log** để biết lỗi cụ thể, rồi tra ở [Lỗi thường gặp](/ho-tro/loi-thuong-gap/). |
+
 ## Làm tiếp gì?
 
 <LinkCard title="Giữ nhân vật giống nhau ở mọi cảnh" href="/lam-video/nhan-vat-canh/" />
 <LinkCard title="Làm nhiều video qua đêm bằng hàng đợi" href="/lam-video/hang-doi/" />
 <LinkCard title="Làm video từ một câu ý tưởng" href="/lam-video/kich-ban/" />
+<LinkCard title="Đóng gói video sẵn để đăng: thumbnail, tiêu đề, mô tả" href="/lam-video/phu-de-am-thanh/#đóng-gói-để-đăng" />

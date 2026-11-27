@@ -1,6 +1,6 @@
 ---
 title: License sign-in
-description: Sign in to your tool account, activate your license and sign out.
+description: Sign in to your tool account, activate your license, automatic sign-in, tracking expiry and signing out.
 sidebar:
   order: 2
 ---
@@ -8,43 +8,121 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-The first time you open the tool, the **LVC Image Gen - Đăng Nhập** (Sign in) window appears. There are two steps.
+The first time you open the tool, the **LVC Image Gen - Đăng Nhập** (Sign in) window appears. There are two steps: sign in to your tool account, then activate your license key.
 
 <TutorialVideo id="license-login" />
 
+## Quick steps
+
 <Steps>
 
-1. **Đăng Nhập Tài Khoản** (Account sign-in): enter the **Tên đăng nhập** (Username) and **Mật khẩu** (Password) provided by LVC Media. Tick *Ghi nhớ thông tin đăng nhập* (Remember sign-in details) to sign in automatically next time. Click <kbd>Đăng Nhập</kbd> (Sign in).
+1. **Bước 1: Đăng Nhập Tài Khoản** (Step 1: Account sign-in): enter the **Tên đăng nhập** (Username) and **Mật khẩu** (Password) provided by LVC Media. Leave *Ghi nhớ thông tin đăng nhập* (Remember sign-in details) ticked. Click <kbd>Đăng Nhập</kbd> (Sign in).
 
-2. **Kích Hoạt Bản Quyền** (License activation): paste your **License Key** (format `XXXX-XXXX-XXXX-XXXX`) and click <kbd>Kích Hoạt</kbd> (Activate).
+2. **Bước 2: Kích Hoạt Bản Quyền** (Step 2: License activation): paste your **License Key** (format `XXXX-XXXX-XXXX-XXXX`). Leave *Ghi nhớ mã license* (Remember license key) ticked. Click <kbd>Kích Hoạt</kbd> (Activate).
 
-3. The *Kích Hoạt Thành Công* (Activation successful) box shows the expiry date and the number of devices allowed. Click OK to enter the tool.
+3. The **Kích Hoạt Thành Công** (Activation successful) box shows the expiry date and how many devices you may use. Click <kbd>OK</kbd> to enter the tool.
 
 </Steps>
 
-Next time you open the tool, it signs you in automatically if you ticked the remember option.
+From then on, if both remember boxes stay ticked, the tool signs in by itself: you only see the blue **Đang khởi động...** (Starting...) screen and then the main window.
 
-<Aside type="caution" title="An internet connection is required">
-Every time it opens, the tool verifies your license with the server. Without internet, the tool shows *Lỗi Kết Nối Server* (Server connection error) and won't open. Check your connection and open it again.
+<Aside type="caution" title="You need the Internet to get in">
+Every time it opens, the tool asks the license server whether your key is still valid. No connection, or a VPN, proxy or antivirus blocking the server, means the tool will not let you in. There is no offline mode.
 </Aside>
 
-## Keeping track of your license
+## Every button explained
 
-- The bar at the bottom of the window always shows the expiry date and the number of days left.
-- With fewer than 7 days left, the tool reminds you: *“Bản quyền sắp hết hạn!”* (License expiring soon!).
-- When it expires, the tool returns to the activation step with your old key filled in. Contact LVC Media to renew, then enter the new key.
+### Top of the window
+
+| Text | Meaning |
+| --- | --- |
+| **LVC Image Gen** · *Công Cụ Tạo Ảnh AI Chuyên Nghiệp* | Tool name (“Professional AI image tool”). |
+| **Phiên bản 1.1.66** | Version of the running copy. Include it when asking for support. |
+
+### Step 1: Đăng Nhập Tài Khoản (Account sign-in)
+
+The **Thông Tin Tài Khoản** (Account details) box:
+
+| Button / field | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Tên đăng nhập** (Username) | Your tool account name from LVC Media. | Empty, or pre-filled if remembered. | This is **not** your Google email. |
+| **Mật khẩu** (Password) | Your tool account password, shown as dots. | Empty, or pre-filled if remembered. | Pressing <kbd>Enter</kbd> here is the same as clicking <kbd>Đăng Nhập</kbd>. |
+| **Ghi nhớ thông tin đăng nhập** (Remember sign-in details) | Saves the username and password on this computer (encrypted) for automatic sign-in next time. | Ticked. | Untick it and the tool **deletes** the saved details; you type them every time. Untick on shared computers. |
+| <kbd>Đăng Nhập</kbd> (Sign in) | Sends the username and password to the server. While waiting, fields are locked and a progress bar shows *Đang xác thực tài khoản...* (Verifying account...). | | Success: green line *✅ Đăng nhập thành công!* then it moves to Step 2. |
+| <kbd>Thoát</kbd> (Exit) | Asks *“Bạn có chắc muốn thoát khỏi ứng dụng?”* (Exit the app?). Click <kbd>Yes</kbd> to close the tool. | | When you do not want to sign in now. |
+| Status line (under the buttons) | Shows what is happening, success (green) or error (red, with ❌). | | Read it when clicking does not move you on. |
+
+### Step 2: Kích Hoạt Bản Quyền (License activation)
+
+| Button / field | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **👤 Tài khoản: …** (Account) | The tool account you just signed in with. | | Check it is the right account before activating. |
+| **License Key** (in the **Mã Bản Quyền** box) | Field for your license key, format `XXXX-XXXX-XXXX-XXXX`. | Pre-filled with the remembered key (if any). | Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>. Pressing <kbd>Enter</kbd> here is the same as clicking <kbd>Kích Hoạt</kbd>. |
+| **Ghi nhớ mã license** (Remember license key) | Saves the key on this computer (encrypted) so you do not paste it again. | Ticked. | With a remembered key, the tool **clicks Activate by itself** about 1 second after sign-in. |
+| **Thông Tin Thiết Bị** (Device information) box | Shows the **Hệ điều hành** (OS), **Tên máy** (computer name) and **Device ID** (first 32 characters). | | View only. The Device ID identifies this computer; the server uses it to count the key's devices. |
+| <kbd>◀ Quay lại</kbd> (Back) | Back to Step 1. | | To switch tool accounts, or when Step 2 says *Please login first*. |
+| <kbd>Kích Hoạt</kbd> (Activate) | Sends the key to the server. A progress bar shows *Đang kiểm tra license...* (Checking license...). | | Success: *✅ Kích hoạt bản quyền thành công!* and the **Kích Hoạt Thành Công** box. |
+
+### The Kích Hoạt Thành Công (Activation successful) box
+
+| Line | Meaning |
+| --- | --- |
+| **📋 Mã license** | First 16 characters of the key; the rest is hidden. |
+| **📅 Hết hạn** (Expires) | Expiry date and days left, e.g. `20/12/2026 (còn 29 ngày)`. Lifetime keys show *Không giới hạn* (unlimited). |
+| **💻 Giới hạn thiết bị** (Device limit) | How many computers may share this key. |
+| <kbd>OK</kbd> | Closes the box and opens the main window (*“Ứng dụng sẽ khởi động ngay!”*, the app starts now). |
+
+## Next time you open the tool
+
+The tool does this in order:
+
+1. Shows the blue **LVC Image Gen — Đang khởi động...** screen.
+2. Reads the saved session, signs in again with the remembered username and password, and asks the server whether the key is still valid.
+3. Valid: straight into the main window, no questions.
+4. Not valid (no Internet, key revoked, password not remembered…): the tool deletes the old session and shows the sign-in window after about 5 seconds, with username and password pre-filled. Click <kbd>Đăng Nhập</kbd>; a remembered key activates by itself.
+
+## When your license expires
+
+If the key has expired when you open the tool, it goes straight to **Bước 2: Kích Hoạt Bản Quyền** with the old key pre-filled and a red line:
+
+> ⏰ License đã hết hạn vào *date* (*N* ngày trước). Vui lòng nhập key mới hoặc copy key hiện tại để gia hạn. (License expired on *date*. Enter a new key or copy the current key to renew.)
+
+<Steps>
+
+1. Copy the old key from the **License Key** field and send it to LVC Media to renew.
+2. Once renewed: paste the new key (or keep the old one if it was extended), click <kbd>Kích Hoạt</kbd>.
+
+</Steps>
+
+## Tracking your expiry date
+
+| Where | What it shows |
+| --- | --- |
+| Blue bar at the bottom of the window | **📋 Hết hạn: dd/mm/yyyy (còn N ngày)** (expires, N days left), or **📋 License không giới hạn** (unlimited). |
+| **Cảnh Báo** (Warning) box when the tool opens | Fewer than 7 days left: *“Bản quyền sắp hết hạn! Còn N ngày. Vui lòng gia hạn để tránh gián đoạn.”* (License expiring soon, please renew.) |
+| **License Hết Hạn** (License expired) box | The tool re-checks **every hour**. If it expires while open: *“Bản quyền đã hết hạn. Ứng dụng sẽ đóng.”* (License expired. The app will close.) and the tool closes. |
 
 ## Signing out
 
-Click <kbd>🚪 Đăng xuất</kbd> (Sign out) in the bar at the bottom of the window. The tool deletes the sign-in session and license saved on your computer, then reopens the sign-in screen.
+Click <kbd>🚪 Đăng xuất</kbd> (Sign out) on the blue bar at the bottom. The **Xác nhận đăng xuất** (Confirm sign-out) box asks *“Bạn có chắc muốn đăng xuất? Ứng dụng sẽ khởi động lại để đăng nhập tài khoản khác.”* (Sign out? The app will restart so you can sign in with another account.)
 
-Signing out does **not** delete your image accounts, projects or videos.
+- <kbd>Yes</kbd>: the tool deletes **the session, the remembered username and password, and the remembered license key** from this computer, closes all running browsers, then reopens an empty sign-in window.
+- <kbd>No</kbd> (default): nothing happens.
+
+<Aside type="caution" title="Have your license key ready before signing out">
+After signing out you must type the username and password **and paste the license key again**. Signing out does **not** delete your image accounts, projects or videos.
+</Aside>
 
 ## Common errors
 
-| Message | What to do |
-| --- | --- |
-| Đăng nhập thất bại (Sign-in failed) | Check your username and password. |
-| Kích hoạt thất bại (Activation failed) | The key is wrong, expired, or has used up its device limit. Contact support. |
-| Lỗi Kết Nối Server (Server connection error) | Check your connection, turn off VPN or any network-blocking software, then try again. |
-| Session Không Hợp Lệ (Invalid session) | Sign in again manually. |
+| Message | Meaning | Fix |
+| --- | --- | --- |
+| ❌ Vui lòng nhập đầy đủ thông tin đăng nhập! | Username or password is empty. | Fill in both. |
+| ❌ Đăng nhập thất bại: *reason* (Sign-in failed) | The server rejected the username/password, or could not be reached. A reason containing `HTTPSConnectionPool`, `Max retries` or `timed out` is a **network** error. | Re-check the username and password (capital letters, spaces). Network error: check the Internet, turn off VPN/proxy, allow the tool in your antivirus. |
+| ❌ Vui lòng nhập mã bản quyền! | The **License Key** field is empty. | Paste the key. |
+| ❌ Kích hoạt thất bại: *reason* (Activation failed) | Wrong key, expired, device limit reached, or a network error. | Check for extra spaces in the key. Still failing: send the reason to [support](/en/ho-tro/lien-he/). |
+| ❌ Kích hoạt thất bại: Please login first | The tool sign-in session was lost (common when the tool jumps to Step 2 because the key expired). | Click <kbd>◀ Quay lại</kbd>, <kbd>Đăng Nhập</kbd> again, then <kbd>Kích Hoạt</kbd>. |
+| **Lỗi Kết Nối Server** (Server connection error) | The license server could not be reached during automatic sign-in. The box asks whether to continue offline. | Whatever you choose, you **cannot** get in without the Internet. Check your connection and reopen the tool. |
+| **Session Không Hợp Lệ** (Invalid session) | The saved session has no license key. | Sign in again by hand. |
+| **Lỗi Auto-Login**: Không thể tự động đăng nhập… | The saved session is broken, or the tool folder was just copied to another computer (sessions are encrypted per computer). | Click <kbd>OK</kbd> and sign in again by hand. |
+| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. | The server says the key is no longer valid. | Sign out, sign in and activate again. Still failing: contact support. |

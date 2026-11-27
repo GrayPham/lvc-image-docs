@@ -8,70 +8,239 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Bạn có sẵn một loạt ảnh và muốn đổi nhân vật trong đó thành một nhân vật khác. Tool dùng AI (Google Flow) sửa từng ảnh theo **một ảnh mẫu** và **một câu mô tả**.
+Bạn có sẵn một loạt ảnh và muốn đổi nhân vật trong đó thành một nhân vật khác. Tool dùng AI (Google Flow) sửa từng ảnh theo **một ảnh mẫu** và **một câu mô tả**. Bối cảnh, ánh sáng, góc máy của ảnh gốc được giữ lại, chỉ nhân vật được thay.
+
+Tab này cũng **xoá** được một vật hay một người khỏi ảnh: bỏ tích cột **Dùng ảnh thay thế** ở dòng đó (xem [bảng kết quả](#bảng-kết-quả-cột-phải)).
 
 <TutorialVideo id="replace-character" />
 
-## Các bước
+## Làm nhanh
 
 <Steps>
 
 1. Ở thanh bên trái, bấm **🔄 Thay Thế**.
 
-2. **Bước 1: Import ảnh**: bấm <kbd>📁 Chọn ảnh (File)</kbd> hoặc <kbd>📂 Chọn ảnh (Thư mục)</kbd>. Nhận `.png`, `.jpg`, `.jpeg`, `.webp`. Ảnh trùng sẽ bị bỏ qua.
+2. **Bước 1: Import ảnh**: bấm <kbd>📁 Chọn ảnh (File)</kbd> hoặc <kbd>📂 Chọn ảnh (Thư mục)</kbd>. Nhận `.png`, `.jpg`, `.jpeg`, `.webp`. Mỗi ảnh thành một dòng trong bảng bên phải.
 
-3. **Bước 2: Chọn ảnh thay thế**: bấm <kbd>🖼️ Chọn ảnh thay thế</kbd>.
-   - Thẻ **📚 Kho**: chọn nhân vật đã lưu. Nhấp đúp để chọn nhanh.
-   - Thẻ **📤 Upload**: chọn ảnh từ máy.
-   - Bấm <kbd>✅ Chọn</kbd>.
+3. **Bước 2: Chọn ảnh thay thế**: bấm <kbd>🖼️ Chọn ảnh thay thế</kbd>, chọn ảnh nhân vật mới ở thẻ **📚 Kho** hoặc **📤 Upload**, rồi bấm <kbd>✅ Chọn</kbd>. Tool tự điền một câu mẫu vào ô Bước 3 và vào cột **Prompt** của mọi dòng.
 
-4. **Bước 3: Yêu cầu thay thế**: gõ mô tả việc cần làm vào ô *Mô tả yêu cầu thay thế*. Tool gợi ý sẵn câu *“Thay thế nhân vật trong ảnh bằng …”*.
+4. **Bước 3: Yêu cầu thay thế**: sửa câu trong ô **Mô tả yêu cầu thay thế** cho đúng ý, ví dụ nói rõ thay ai trong ảnh. Sửa xong, bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> → **Yes**.
 
-5. Chỉnh **⚙️ Cài đặt** nếu cần.
+5. Ở khung **⚙️ Cài đặt**, chọn **📐 Tỷ lệ** giống khổ ảnh gốc và **🖼️ Model Ảnh** (để *Banana 2.1* là được).
 
-6. Bấm <kbd>🚀 Bắt đầu thay thế</kbd>.
+6. Bấm <kbd>🚀 Bắt đầu thay thế</kbd>. Xong, bấm <kbd>📁 Mở thư mục</kbd> để xem ảnh.
 
 </Steps>
 
-## Cài đặt
+<Aside type="tip">
+Trước khi chạy, phải có tài khoản Google Flow đang **bật** ở tab **Tài Khoản**. Tool chia ảnh lần lượt cho các tài khoản. Xem [Tài khoản Google Flow](/tai-khoan/google-flow/).
+</Aside>
 
-| Ô | Ý nghĩa | Mặc định |
+<Aside type="caution">
+Sửa ô Bước 3 **sau khi** đã chọn ảnh mẫu thì các dòng trong bảng **không tự đổi theo**. Luôn bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> rồi nhìn cột **Prompt** cho chắc trước khi chạy.
+</Aside>
+
+## Giải thích từng nút
+
+Màn hình chia hai cột: **cột trái** là các bước và cài đặt, **cột phải** là bảng kết quả. Dưới cùng là khung **📋 Log tác vụ**.
+
+### Bước 1: Import ảnh
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
-| 📐 Tỷ lệ | 16:9 (YouTube), 9:16 (TikTok/Shorts), 1:1 (Instagram). | 16:9 |
-| 🖼️ Model Ảnh | Banana 2, Banana Pro, Banana Lite, ImageGen4. | Banana 2 |
-| ⚙️ Số luồng | Số ảnh xử lý cùng lúc (1–10). | 3 |
-| 🔄 Số lần retry | Số lần thử lại khi lỗi. **Đừng đặt 0.** | 30 |
-| 🌐 Proxy | Dùng proxy trong danh sách ở tab Cài Đặt. | Tắt |
+| <kbd>📁 Chọn ảnh (File)</kbd> | Mở hộp chọn file, chọn được nhiều ảnh cùng lúc (giữ <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd>). | Khi chỉ cần vài ảnh lẻ. Ảnh mới được **thêm nối** vào bảng, không xoá ảnh cũ. |
+| <kbd>📂 Chọn ảnh (Thư mục)</kbd> | Lấy mọi ảnh `.png`, `.jpg`, `.jpeg`, `.webp` nằm ngay trong thư mục đã chọn. | Khi có cả thư mục ảnh. **Không** lấy ảnh trong thư mục con. Ảnh đã có trong bảng thì bỏ qua. |
+| Dòng chữ dưới hai nút | Báo số ảnh đang có: *Chưa có ảnh nào* hoặc *Đã chọn N ảnh* (chữ xanh). | Nạp xong, tool báo *Đã thêm N ảnh vào danh sách!*. Nếu tất cả đều trùng, tool báo *Tất cả các ảnh đã được thêm vào danh sách!*. |
 
-## Sửa riêng từng ảnh
+### Bước 2: Chọn ảnh thay thế
 
-- Chữ gõ ở Bước 3 tự điền vào các dòng **chưa có** prompt riêng.
-- <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> ghi đè prompt riêng của mọi dòng (có hỏi trước).
-- Chuột phải → *✏️ Sửa prompt…* để đặt prompt riêng cho một hay nhiều dòng.
-- Bỏ tích cột **Dùng ảnh thay thế** ở một dòng: dòng đó chỉ sửa ảnh theo prompt, không dùng ảnh mẫu.
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>🖼️ Chọn ảnh thay thế</kbd> | Mở hộp thoại chọn ảnh nhân vật mới (ảnh mẫu). | Một lần chạy chỉ dùng **một** ảnh mẫu cho mọi dòng. Muốn đổi nhân vật, bấm lại và chọn ảnh khác. |
+| Khung xem trước | Hiện ảnh mẫu đã chọn, viền xanh. Chưa chọn thì ghi *Chưa chọn*. | Ảnh mẫu rõ mặt, rõ trang phục, nền đơn giản thì AI chép giống hơn. |
+| Tên file dưới khung | Tên file ảnh mẫu. | Nếu ô Bước 3 đang trống, tool tự điền câu *Thay thế nhân vật trong ảnh bằng &lt;tên file&gt;*. Tên file ngắn hơn 3 ký tự thì câu là *…bằng nhân vật có trong ảnh được upload*. Đặt tên file có nghĩa để câu tự điền dễ dùng. |
+
+#### Hộp thoại 🖼️ Chọn ảnh thay thế
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Thẻ **📚 Kho** | Hiện các nhân vật trong **Kho nhân vật** (dùng chung với tab Tạo Image). Bấm một lần để chọn, **nhấp đúp** để chọn và đóng hộp luôn. | Khi nhân vật đã lưu sẵn trong kho. Kho trống thì thẻ này trống. Nhân vật vừa thêm ở tab Tạo Image sẽ hiện ngay khi mở lại hộp này. |
+| Thẻ **📤 Upload** → <kbd>📤 Chọn ảnh</kbd> | Chọn một ảnh từ máy. Ảnh hiện trong khung xem trước (viền xanh). | Khi ảnh mẫu chưa có trong kho. |
+| Thẻ **🤖 AI** → <kbd>🎨 Tạo ảnh bằng AI</kbd> | Gõ mô tả vào ô **Mô tả ảnh cần tạo**, tool vẽ một ảnh dọc làm ảnh mẫu. | Thẻ này **chỉ hiện khi tool đã có mã truy cập của tài khoản**, nhiều máy sẽ không thấy. Không thấy thì dùng Kho hoặc Upload. |
+| <kbd>✅ Chọn</kbd> | Lấy ảnh đang chọn (ở thẻ bạn thao tác **sau cùng**) làm ảnh mẫu, đóng hộp. | Chưa chọn gì mà bấm thì tool báo *Vui lòng chọn ảnh thay thế!*. |
+| <kbd>❌ Hủy</kbd> | Đóng hộp, giữ nguyên ảnh mẫu cũ. | |
+
+### Bước 3: Yêu cầu thay thế
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Ô **Mô tả yêu cầu thay thế** | Câu nói cho AI biết cần thay gì. Viết tiếng Việt hay tiếng Anh đều được. | Nói rõ **ai** trong ảnh gốc cần thay, ví dụ *Thay cô gái áo đỏ bằng nhân vật trong ảnh mẫu*. Tool tự thêm lời dặn giữ nguyên nền, ánh sáng, góc máy, nên bạn không cần viết phần đó. |
+| <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> | Chép câu trong ô vào cột **Prompt** của **mọi** dòng, ghi đè cả prompt riêng. Có hỏi xác nhận trước. | Bấm mỗi lần bạn sửa ô này. Ô trống mà bấm thì tool báo *Vui lòng nhập prompt trước!*. Muốn giữ prompt riêng của vài dòng thì đừng bấm, sửa từng dòng bằng chuột phải. |
+
+<Aside>
+Câu trong ô Bước 3 chỉ **tự** chép vào những dòng chưa có prompt: lúc bạn nạp thêm ảnh mới, hoặc lúc tool tự điền câu mẫu khi chọn ảnh mẫu. Ngoài hai lúc đó, hãy bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd>.
+</Aside>
+
+### ⚙️ Cài đặt
+
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **📐 Tỷ lệ** | Khổ ảnh kết quả: *16:9 (Ngang - Youtube)*, *9:16 (Dọc - Tiktok/Shorts)*, *1:1 (Vuông - Instagram)*. | 16:9 | Chọn **giống khổ ảnh gốc**. Chọn khác thì AI phải dựng lại khung hình, bố cục dễ lệch. |
+| **🖼️ Model Ảnh** | Model vẽ: *Banana 2.1*, *Banana Pro*, *Banana Lite*, *ImageGen4 (Imagen 3.5)*. | Banana 2.1 | *Banana Pro* đẹp hơn nhưng chậm hơn. *Banana Lite* nhanh, nhẹ. **Đừng chọn ImageGen4** ở tab này: model đó không nhận ảnh đầu vào nên vẽ ra ảnh mới hoàn toàn, không dựa trên ảnh gốc hay ảnh mẫu. |
+| **⚙️ Số luồng** | Số ảnh xử lý cùng lúc (1–10), chữ *concurrent* bên cạnh. | 3 | Tăng khi có nhiều tài khoản. Để cao mà ít tài khoản thì dễ bị Google chặn tạm (lỗi 429). |
+| **🔄 Số lần retry** | Số lần tự thử lại mỗi bước (tải ảnh lên, vẽ ảnh) khi lỗi (0–50). Mỗi lần thử cách nhau 15 giây. | 30 | **Đừng đặt 0**: đặt 0 thì tool không thử lần nào, dòng báo lỗi ngay. Lỗi do tài khoản (hết lượt, hết phiên) thì tool tự đổi sang tài khoản khác. |
+| **🌐 Proxy** → ô **Sử dụng Proxy** | Gửi yêu cầu qua các proxy **đang bật** trong [Kho proxy](/tai-khoan/kho-proxy/) (mở ở [tab Cài Đặt](/cong-cu/cai-dat/) → *Mở kho proxy…*, hoặc nút *Kho proxy…* ở tab Tạo Image). Bên cạnh hiện *(N proxy)* màu xanh, hoặc *(Chưa cấu hình)* màu đỏ khi kho không có proxy nào đang bật. | Tắt | Chỉ bật khi mạng của bạn bị chặn hoặc bị giới hạn. Tích mà kho không có proxy đang bật thì không có tác dụng. Từ bản 1.1.65 ô dán danh sách proxy ở tab Cài Đặt đã chuyển thành Kho proxy; proxy cũ được tự chuyển sang kho. |
+
+### Thanh tiến độ và dòng thông báo
+
+Các mục này nằm dưới khung Cài đặt, chỉ hiện khi có việc.
+
+| Mục | Hiện gì | Lưu ý |
+| --- | --- | --- |
+| Thanh tiến độ nhập ảnh | *Đang import: x/y ảnh* kèm vòng xoay. | Hiện lúc nạp nhiều ảnh, tự tắt khi xong. |
+| Thanh tiến độ chung | Số ảnh đã xong trên tổng số ảnh của lượt chạy. | Hiện khi bấm Bắt đầu. |
+| Dòng thông báo (khung xanh) | Ví dụ *🚀 Bắt đầu xử lý N ảnh (bỏ qua M)...*, *📊 Tiến độ: x/y hoàn thành*, *⏸️ Đã dừng N tác vụ*, *✅ Hoàn thành tất cả!*. | *bỏ qua M* là số dòng không ở trạng thái chờ (đã xong, đã lỗi, đã huỷ) nên lượt này không chạy. |
+
+### Nút chạy (dưới cùng cột trái)
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>🚀 Bắt đầu thay thế</kbd> | Chạy **mọi dòng đang ⏳ Chờ**. Mỗi lần bấm tạo một thư mục kết quả mới. | Sáng lên khi bảng có ảnh và không có lượt nào đang chạy. Dòng đã ✅, ❌ hay ⏸️ thì **không** chạy lại; muốn chạy lại phải đặt lại trạng thái trước. |
+| <kbd>⏹️ Dừng tác vụ</kbd> | Dừng lượt đang chạy. Dòng đang làm và đang đợi chuyển *⏸️ Đang dừng...* rồi *⏸️ Đã hủy*. | Chỉ sáng khi đang chạy. Dừng có thể mất vài giây. Ảnh đã xong vẫn giữ. |
+
+Chạy xong, tool hiện hộp **✅ Hoàn thành** báo số ảnh thành công, số lỗi và đường dẫn thư mục ảnh.
+
+### Bảng kết quả (cột phải)
+
+Mỗi ảnh gốc là một dòng. Chọn nhiều dòng bằng <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> + bấm chuột.
+
+| Cột | Hiện gì | Lưu ý |
+| --- | --- | --- |
+| **Ảnh gốc** | Ảnh thu nhỏ của ảnh gốc. | Nạp nhiều ảnh thì vài ô hiện *⏳ Đang tải...* một lúc. |
+| **Ảnh sau thay thế** | Ảnh kết quả thu nhỏ. Chưa có thì ghi *Chưa xử lý*. | |
+| **Prompt** | Câu yêu cầu riêng của dòng này. Rê chuột để xem đủ câu. | Đổi prompt bằng chuột phải → *✏️ Sửa prompt…* hoặc nút 📋 ở Bước 3. **Đừng nhấp đúp sửa thẳng trong ô**: chữ trong ô đổi nhưng tool vẫn chạy câu cũ. |
+| **Dùng ảnh thay thế** | Ô tích. **Có tích**: thay nhân vật bằng ảnh mẫu. **Bỏ tích**: **xoá** người/vật được nói trong prompt và lấp nền cho liền. | Mặc định tích khi đã có ảnh mẫu. Bỏ tích để xoá, ví dụ prompt *Xoá người đứng bên trái*. Tích mà chưa có ảnh mẫu thì dòng báo *❌ Không có ảnh thay thế*. |
+| **Trạng thái** | Tình trạng của dòng, xem bảng ngay dưới. | |
+| **Tiến độ** | Thanh phần trăm: 10% tải ảnh gốc lên, 40% tải ảnh mẫu lên, 60% đang vẽ, 90% đang tải ảnh về, ✅ là xong. | Hiện **số đỏ** (ví dụ `429`, `401`) là mã lỗi Google trả về; tool vẫn đang tự thử lại. |
+| **Hành động** → <kbd>👁️ Xem</kbd> | Mở ảnh kết quả cỡ lớn trong cửa sổ riêng, có nút <kbd>✅ Đóng</kbd>. | Chỉ sáng khi dòng đã có ảnh. |
+
+#### Trạng thái một dòng
+
+| Trạng thái | Nghĩa |
+| --- | --- |
+| ⏳ Chờ / ⏳ Chờ xử lý | Sẵn sàng, sẽ chạy khi bấm Bắt đầu. |
+| ❌ Không có ảnh thay thế | Dòng có tích **Dùng ảnh thay thế** nhưng chưa chọn ảnh mẫu. Chọn ảnh mẫu là dòng tự về ⏳ Chờ. |
+| ❌ Không có prompt | Dòng chưa có câu yêu cầu. Gõ ô Bước 3 rồi bấm 📋, dòng tự về ⏳ Chờ. |
+| ⏳ Đang xử lý... | Đang chạy hoặc đang đợi tới lượt. |
+| ✅ Thành công | Đã có ảnh kết quả. |
+| ❌ + nội dung lỗi | Hết số lần thử mà vẫn lỗi. Xem mục [Lỗi hay gặp](#lỗi-hay-gặp). |
+| ⏸️ Đang dừng... / ⏸️ Đã hủy | Bị dừng bằng nút ⏹️. Muốn chạy lại phải đặt lại trạng thái. |
+| 🔍 Upscale 2K... / ✅ Upscale 2K OK / ❌ Upscale lỗi | Đang phóng to, phóng to xong, hoặc phóng to lỗi (xem menu chuột phải). |
+
+### Dưới bảng: thống kê, lọc và các nút
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Dòng **📊 Thống kê** | Đếm: Tổng, ✅ Thành công, ⏳ Đang xử lý, ⏳ Chờ, ❌ Lỗi. | Luôn đếm cả bảng, kể cả dòng đang bị lọc ẩn. |
+| Ô **🔍 Lọc trạng thái** | Chỉ hiện các dòng theo trạng thái: *Tất cả*, *✅ Thành công*, *❌ Lỗi*, *⏳ Đang xử lý*, *⏳ Chờ...*. | Bảng dài thì lọc *❌ Lỗi* để xem nhanh dòng hỏng. Lọc chỉ ẩn dòng, không xoá. Nhớ chọn lại *Tất cả*. |
+| <kbd>🔄 Chạy lại tất cả task lỗi</kbd> | Đặt mọi dòng ❌ về *⏳ Chờ xử lý*, xoá ảnh kết quả cũ trên bảng. Có hỏi xác nhận. Khi có lỗi, chữ trên nút đổi thành *🔄 Chạy lại N task lỗi*. | Nút **chưa chạy ngay**: bấm xong phải bấm <kbd>🚀 Bắt đầu thay thế</kbd>. Chỉ sáng khi có dòng lỗi. Dòng *❌ Upscale lỗi* cũng bị tính là lỗi và sẽ bị vẽ lại. |
+| <kbd>📁 Mở thư mục</kbd> | Mở thư mục ảnh của **lượt chạy gần nhất**. Chưa chạy lượt nào thì mở thư mục mới nhất tìm thấy, hoặc cho bạn tự chọn. | Rê chuột lên nút để xem đường dẫn. |
+| <kbd>🗑️ Xóa tất cả</kbd> | Xoá mọi dòng khỏi bảng. Có hỏi xác nhận. | Chỉ xoá khỏi bảng, **không** xoá file ảnh trên máy. Không hoàn tác được. |
+
+### Menu chuột phải
+
+Bấm chuột phải vào một dòng (hoặc vào nhóm dòng đã chọn). Menu chỉ hiện những mục hợp với các dòng đó.
+
+| Mục | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| *✏️ Sửa prompt cho dòng đã chọn* (hoặc *…cho N dòng đã chọn*) | Mở hộp **✏️ Chỉnh sửa Prompt** (bảng dưới). | Đặt prompt riêng cho một hay nhiều dòng. |
+| *🔲 Tắt dùng ảnh thay thế* | Bỏ tích cột **Dùng ảnh thay thế** cho các dòng đã chọn. | Chuyển các dòng đó sang chế độ **xoá** vật thể. |
+| *☑️ Bật dùng ảnh thay thế* | Tích lại cột **Dùng ảnh thay thế**. | Chọn lẫn dòng tích và không tích thì menu hiện cả hai mục. |
+| *👁️ Xem ảnh gốc* | Mở ảnh gốc cỡ lớn. | |
+| *👁️ Xem ảnh sau thay thế* | Mở ảnh kết quả cỡ lớn, giống nút 👁️ Xem. | Chỉ tìm trong thư mục của lượt chạy gần nhất (xem [Kết quả lưu ở đâu](#kết-quả-lưu-ở-đâu)). |
+| *🔄 Đặt lại trạng thái* | Đưa dòng về ⏳ Chờ, xoá ảnh kết quả trên bảng. Có hỏi xác nhận. | Dùng để vẽ lại dòng đã ✅, ❌ hay ⏸️. Sau đó bấm <kbd>🚀 Bắt đầu thay thế</kbd>. |
+| *🔄 Đặt lại trạng thái N dòng đã chọn* / *🔄 Đặt lại trạng thái dòng này* | Như trên, khi đang chọn nhiều dòng: đặt lại cả nhóm hoặc chỉ dòng vừa bấm chuột phải. | |
+| *🔍 Upscale (N ảnh)* → *🔍 Upscale 1K* / *2K* / *4K* | Phóng to ảnh kết quả lên 1K, 2K hoặc 4K. File mới tên `<tên ảnh gốc>_upscale_2K.jpg`, lưu cạnh ảnh kết quả. | Chỉ hiện với dòng **vừa tạo thành công trong lần mở tool này**; tắt tool mở lại thì mất mục này. Model *Banana 2.1*, *Banana Pro*, *Banana Lite* phóng được 2K/4K. |
+| *🗑️ Xóa dòng đã chọn* (hoặc *🗑️ Xóa N dòng đã chọn*) | Gỡ các dòng đã chọn khỏi bảng. Có hỏi xác nhận. | Không xoá file trên máy. |
+| *🗑️ Xóa tất cả* | Giống nút 🗑️ Xóa tất cả dưới bảng. | |
+
+#### Hộp thoại ✏️ Chỉnh sửa Prompt
+
+Ô nhập đã điền sẵn prompt hiện tại của các dòng đã chọn, mỗi dòng một câu.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Đặt lần lượt (mỗi dòng một prompt)** | Câu thứ nhất cho dòng chọn thứ nhất (từ trên xuống), câu thứ hai cho dòng thứ hai… | Mặc định. Gõ ít câu hơn số dòng thì tool hỏi lại; các dòng cuối giữ prompt cũ. Dòng trống trong ô bị bỏ qua. |
+| **Đặt cho tất cả (cùng một prompt)** | Cả ô là **một** prompt, gán cho mọi dòng đã chọn. | Khi một nhóm ảnh cần cùng một yêu cầu. Nhớ xoá các câu điền sẵn trước khi gõ. |
+| Ô **Nhập prompt** | Nơi gõ prompt. Dòng chữ nhỏ bên dưới báo đã gõ mấy prompt. | |
+| <kbd>OK</kbd> / <kbd>Cancel</kbd> | Lưu / bỏ thay đổi. | Ô trống mà bấm OK thì tool báo *Vui lòng nhập ít nhất một prompt!*. |
+
+### Khung 📋 Log tác vụ
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>📋 Log tác vụ ▼</kbd> | Mở/đóng khung nhật ký ở đáy màn hình (mở thì mũi tên thành ▲). | Ghi từng bước của từng dòng: tài khoản đang dùng, lần thử lại, đổi tài khoản, lỗi. Chữ đỏ là lỗi, cam là cảnh báo, xanh lá là xong. |
+| <kbd>🗑️ Xóa log</kbd> | Xoá chữ trong khung log. | Chỉ hiện khi khung đang mở. Không ảnh hưởng ảnh hay bảng. |
 
 ## Kết quả lưu ở đâu
 
-Mỗi lần chạy, tool tạo một thư mục mới trong `data\character_replacement\` của thư mục tool, kèm file `log.txt`. Bấm <kbd>📁 Mở thư mục</kbd> để mở.
+Mỗi lần bấm <kbd>🚀 Bắt đầu thay thế</kbd>, tool tạo **một thư mục mới** `data\character_replacement\session_<ngày>_<giờ>\` trong thư mục tool, kèm file `log.txt`.
 
-Tên ảnh kết quả có đuôi `_replaced`, ví dụ `001_anh-goc_replaced.jpg`.
-
-## Chạy lại ảnh lỗi
+- Tên ảnh kết quả có số thứ tự dòng và đuôi `_replaced`, ví dụ `001_anh-goc_replaced.jpg`.
+- Ảnh phóng to lưu cùng thư mục, ví dụ `anh-goc_upscale_2K.jpg`.
 
 <Aside type="caution">
-Tool chỉ chạy các dòng đang **⏳ Chờ**. Muốn chạy lại:
-
-- Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>.
-- Hoặc chuột phải → *🔄 Đặt lại trạng thái*, rồi bấm lại *Bắt đầu thay thế*.
+Chạy lại ảnh lỗi là một lượt mới, nên ảnh nằm ở **thư mục session mới**. Ảnh của lượt trước vẫn ở thư mục cũ. Khi đó nút 👁️ Xem của dòng cũ có thể báo *Không tìm thấy ảnh*; hãy bấm <kbd>📁 Mở thư mục</kbd> rồi lùi lên `character_replacement` để xem các thư mục cũ.
 </Aside>
 
-Chuột phải một dòng còn có *👁️ Xem ảnh gốc*, *👁️ Xem ảnh sau thay thế* và *🔍 Upscale* lên 1K, 2K, 4K.
+## Chạy lại ảnh lỗi và ảnh đã dừng
+
+Tool chỉ chạy các dòng đang **⏳ Chờ**. Muốn chạy lại:
+
+<Steps>
+
+1. Đặt lại trạng thái:
+   - Dòng lỗi: bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>.
+   - Dòng ⏸️ Đã hủy, hoặc dòng ✅ muốn vẽ lại: chọn dòng, chuột phải → *🔄 Đặt lại trạng thái*.
+
+2. Nếu muốn, đổi prompt của dòng đó (chuột phải → *✏️ Sửa prompt cho dòng đã chọn*).
+
+3. Bấm <kbd>🚀 Bắt đầu thay thế</kbd>.
+
+</Steps>
+
+<Aside type="tip">
+Sau khi bấm ⏹️ Dừng, hãy đặt lại trạng thái các dòng *⏸️ Đã hủy* trước khi chạy tiếp, để lượt sau chạy trọn và báo **✅ Hoàn thành** đúng.
+</Aside>
+
+## Tool nhớ gì khi tắt mở lại
+
+Mở lại tool, tab Thay Thế tự nạp lại:
+
+- danh sách ảnh gốc (ảnh nào đã bị xoá khỏi máy thì bỏ),
+- ảnh mẫu, câu ở ô Bước 3, prompt riêng và ô tích **Dùng ảnh thay thế** của từng dòng,
+- **Số luồng**,
+- kết quả ✅ / ❌ và ảnh kết quả của lượt gần nhất.
+
+**Tỷ lệ**, **Model Ảnh**, **Số lần retry** và **Proxy** trở về mặc định, nhớ kiểm tra lại trước khi chạy.
 
 ## Lỗi hay gặp
 
-| Thông báo | Cách xử lý |
+| Thông báo | Nghĩa · cách xử lý |
 | --- | --- |
-| **Thiếu ảnh thay thế** | Làm Bước 2 trước. |
-| **Không có tác vụ nào đang chờ xử lý** | Đặt lại trạng thái các dòng cần chạy lại. |
-| ❌ Không có prompt | Gõ yêu cầu ở Bước 3 hoặc đặt prompt riêng cho dòng đó. |
-| Có N task đang chạy | Đợi lượt hiện tại xong. |
+| **Không có tác vụ nào đang chờ xử lý.** Đặt lại trạng thái các dòng cần chạy lại trước. | Không còn dòng ⏳ Chờ. Đặt lại trạng thái dòng cần chạy (xem trên). |
+| **Có N task đang chạy. Vui lòng đợi hoàn thành!** | Lượt trước chưa xong. Đợi, hoặc bấm ⏹️ Dừng tác vụ. |
+| ❌ Không có ảnh thay thế | Làm Bước 2, hoặc bỏ tích **Dùng ảnh thay thế** nếu muốn xoá vật thể. |
+| ❌ Không có prompt | Gõ ô Bước 3 rồi bấm 📋, hoặc chuột phải → ✏️ Sửa prompt. |
+| ❌ Failed to generate replacement after 30 attempts | Thử hết 30 lần vẫn không vẽ được. Thường do tài khoản hết lượt/hết phiên hoặc prompt bị Google chặn. Kiểm tra tài khoản ở tab **Tài Khoản**, viết prompt nhẹ nhàng hơn, rồi chạy lại. |
+| ❌ Failed to upload original image after N attempts | Không tải được ảnh gốc lên. Kiểm tra mạng, tài khoản; ảnh quá nặng thì giảm dung lượng. |
+| ❌ File không tồn tại: … | Ảnh gốc đã bị xoá hoặc chuyển chỗ. Xoá dòng đó và nạp lại ảnh. |
+| ❌ File ảnh thay thế không tồn tại: … | Ảnh mẫu đã bị xoá hoặc chuyển chỗ. Chọn lại ảnh mẫu. |
+| Số đỏ `429` ở cột **Tiến độ** | Google tạm chặn vì gửi quá nhanh. Tool tự thử lại và đổi tài khoản. Hay gặp thì giảm **Số luồng** hoặc thêm tài khoản. |
+| Số đỏ `401` / `403` | Phiên tài khoản có vấn đề. Tool tự đổi tài khoản; vào tab **Tài Khoản** kiểm tra lại. |
+| Log báo *⚠️ Không còn tài khoản nào khác để đổi* | Chỉ còn một tài khoản chạy được. Bật thêm tài khoản ở tab **Tài Khoản**. |
+| **Không tìm thấy ảnh** (khi bấm 👁️ Xem) | Ảnh thuộc lượt chạy cũ hoặc đã bị xoá. Mở thư mục session cũ bằng 📁 Mở thư mục. |
+| **Thư mục output chưa được tạo!** | Bạn xem ảnh kết quả khi chưa chạy lượt nào. Bấm Bắt đầu trước. |
+| **Browser đang bận** | Một tab khác đang giữ trình duyệt (chỉ gặp ở vài chế độ lấy mã). Đợi tác vụ kia xong rồi bấm lại. |
+
+Gặp lỗi khác, xem thêm [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).

@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-You provide a **subtitle file, audio file, video or video link**. The tool extracts the dialogue, splits it into scenes that match each line, has AI draw an image for each scene, then joins them into a video with a zoom effect. You can also export a **CapCut draft** to keep editing.
+You provide a **subtitle file, audio file, video or video link**. The tool extracts the dialogue, splits it into scenes that match each line, has AI draw an image for each scene, then joins them into a video with a zoom and sideways pan effect. You can also export a **CapCut draft** to keep editing, or turn on [📦 Đóng gói để đăng](#packaging-for-upload) (Package for upload) so each video comes out as a folder with a ready thumbnail, title, description and tags.
 
 <TutorialVideo id="video-from-subtitle" />
 
@@ -16,6 +16,8 @@ This section has two screens:
 
 - **Queue**: the list of scripts that will run one after another. See the [Script queue](/en/lam-video/hang-doi/) page.
 - **Detail page**: settings and progress for one script. This page covers that part.
+
+Everything goes through **4 steps**: *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* (1. Transcribe › 2. Scene splitting › 3. Image generation › 4. Render video).
 
 ## Make a video from start to finish
 
@@ -25,16 +27,20 @@ This section has two screens:
 
 2. **Card 1 · Nguồn đầu vào** (Input source): click <kbd>Chọn file…</kbd> (Choose file) to pick a subtitle, audio or video file.
    Or paste a link into the *“…hoặc dán link video vào đây”* (…or paste a video link here) box and click <kbd>Tải về</kbd> (Download).
+   If the video is long and you only need part of it, tick **✂️ Chỉ lấy một đoạn** (Only use one part) and type the **Từ** (From) … **đến** (to) … times.
 
-3. **Card 2 · Phân cảnh** (Scene splitting): choose how many seconds **Mỗi cảnh** (Each scene) lasts (default 5), the **script model** and the image **Phong cách** (Style).
+3. If you saved a preset for your channel, pick it in the **Mẫu cài đặt** (Settings preset) box: the boxes below are filled in from the preset.
 
-4. **Card 3 · Tạo ảnh** (Image generation): choose the **Model ảnh** (Image model), the **Tỉ lệ ảnh** (Aspect ratio) (landscape for YouTube, portrait for TikTok) and tick the **accounts** used for drawing.
+4. **Card 2 · Phân cảnh** (Scene splitting): choose how many seconds **Mỗi cảnh** (Each scene) lasts (default 5), the script model (the box right next to it) and the image **Phong cách** (Style).
 
-5. **Card 4 · Video**: choose the **Khung hình** (Frame size), background music and save location.
+5. **Card 3 · Tạo ảnh** (Image generation): choose the **Model ảnh** (Image model), the **Tỉ lệ ảnh** (Aspect ratio) (landscape for YouTube, portrait for TikTok) and tick accounts under **Tài khoản xoay** (Rotating accounts). If the source is a video, leave **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) on: Shorts become portrait videos, regular videos become landscape. To keep characters looking the same in every scene, tick **🧍 Giữ nhân vật cố định** (Keep characters consistent).
 
-6. In the **Chế độ chạy** (Run mode) box, keep *“Từ phụ đề ra video · chạy cả 4 bước”* (Subtitles to video · run all 4 steps) and click <kbd>Bắt đầu</kbd> (Start).
+6. **Card 4 · Video**: choose the **Khung hình** (Frame size), background music, **Xuất ra** (Export as) and check the **Lưu tại** (Save to) line.
 
-7. When it finishes, click <kbd>▶ Xem video</kbd> (Watch video) to watch it, or <kbd>📂 Mở dự án</kbd> (Open project) to open the folder with the images and video.
+7. In the **Chế độ chạy** (Run mode) box, keep *“Từ phụ đề ra video · chạy cả 4 bước”* (Subtitles to video · run all 4 steps) and click <kbd>Bắt đầu</kbd> (Start).
+
+8. When it finishes, the tool shows *“Đã xuất video.”* (Video exported). Click <kbd>▶ Xem video</kbd> (Watch video) to watch it, or <kbd>📂 Mở dự án</kbd> (Open project) to open the folder with the images and video.
+   If **📦 Đóng gói để đăng** (Package for upload) is on, the tool skips this box and packages the video right away. The status line says *“Đã đóng gói: title”* (Packaged: title) and the log says *“✅ Sẵn sàng đăng: …”* (Ready to post).
 
 </Steps>
 
@@ -42,7 +48,39 @@ This section has two screens:
 Use <kbd>➕ Thêm nhanh</kbd> (Quick add) on the Queue screen to add a whole folder of videos or many links at once, then let the computer run overnight. See [Script queue](/en/lam-video/hang-doi/).
 </Aside>
 
-## 1 · Input source
+<Aside type="caution" title="Every run from the first step is a new project">
+Any mode that starts from the transcription step creates a **new project folder** named by date and time (for example `20261121_093015`). The previous run is not overwritten. Modes that start from a later step (re-splitting scenes, generating images, exporting video) continue inside the project that is currently open.
+</Aside>
+
+## Every button explained
+
+The detail page has two parts: the **left column** holds the settings cards and run buttons, the **right panel** shows results (characters, scene table, log). The sections below go from top to bottom.
+
+### Top strip: position in the queue
+
+| Button / box | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>← Hàng đợi</kbd> (Queue) | Go back to the Queue screen. | If the script you are viewing is in the queue, the settings you just changed are **saved into that row automatically** when you leave. |
+| Position text | *“Kịch bản 2 / 5 · name”* (Script 2 / 5) when viewing a queue row; *“Dự án đang mở · file name”* (Open project) when working on a single project. | Tells you which script you are editing. |
+| <kbd>＋ Đưa vào hàng đợi</kbd> (Add to queue) | Push the open project into the queue, with exactly the settings on screen. | Already split into scenes: the queue continues from where it stopped. Only a file chosen: the queue runs it from the start. While the queue is running, this button says it can't add yet (use <kbd>➕ Thêm nhanh</kbd>). |
+| <kbd>‹ Trước</kbd> / <kbd>Sau ›</kbd> (Previous / Next) | Open the previous / next script in the queue. | Greyed out at the start or end of the list. |
+
+### 1 · Input source
+
+| Button / box | What it does | When to use · notes |
+| --- | --- | --- |
+| <kbd>Chọn file…</kbd> (Choose file) | Pick the source file. The line below shows the type, name and size, for example *“Video: abc.mp4 (52.3MB)”*. | Choosing a new file clears the table to start a new job (the old project stays on disk). A subtitle file is read immediately and each line appears in the table. |
+| *“…hoặc dán link video vào đây”* box | Paste a YouTube, TikTok, Facebook… link. | Pressing <kbd>Enter</kbd> is the same as clicking Download. The box is locked when `yt-dlp.exe` is missing. |
+| <kbd>Tải về</kbd> (Download) | Download the video from the link into the project folder, then pick it up as if you had chosen it. | Quality follows the **Tải về** box in *Cài đặt nhận dạng chi tiết* (Detailed recognition settings). |
+| <kbd>Cookie</kbd> | Load a `cookies.txt` file (JSON exported from an extension also works) to download videos that need sign-in, private videos, or when the site asks “not a robot”. | Once loaded, the line under the link box says *“đã nạp cookie”* (cookie loaded). For YouTube, the tool can also take cookies from the Google accounts in the tool when it gets blocked: see the **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** box on the [Queue](/en/lam-video/hang-doi/#proxy-pool-and-youtube-cookie-pool-row) screen. |
+| *“yt-dlp …”* line | Shows the yt-dlp version and whether a cookie is loaded. | *“⚠️ Chưa có yt-dlp…”* (yt-dlp not found) means `yt-dlp.exe` is missing next to the app. |
+| **✂️ Chỉ lấy một đoạn** (Only use one part) | When ticked, the tool makes the video from **one part** of the source instead of the whole file. The two time boxes next to it become active. | Off. This box is always visible, not inside the collapsed block. Example: a 5-hour video and you only want minute 1 to minute 5: tick it, **Từ** `00:01:00`, **đến** `00:05:00`. Subtitles, scenes, images and the video all cover only that part, with times counted again from 0. Queue rows and presets remember this box too. |
+| **Từ** (From) box | Start time, as hours:minutes:seconds. | `00:00:00`. It must be shorter than the source, otherwise the tool shows **Đoạn cắt sai** (Wrong cut range). |
+| **đến** (to) box | End time. | `00:00:00` = up to the end of the source. Any other value must be later than **Từ**. |
+| **Mẫu cài đặt** (Settings preset) | Picking a preset changes the whole set of settings (style, models, ratio, frame size, prompt, music…). *“— Không dùng mẫu —”* (No preset) leaves the boxes as they are. | One preset per channel. Presets **do not** store the source file or link, so switching preset mid-way does not lose the current video. |
+| **Quản lý** (Manage) link next to the preset | Opens a menu: *Thêm mẫu từ cài đặt đang đặt* (Add preset from current settings), *Sửa mẫu đang chọn* (Edit selected preset), *Xoá mẫu đang chọn* (Delete selected preset). The last line of the box, *“⚙ Tùy chỉnh…”* (Customize…), opens the same menu. | *Edit* overwrites the preset with the settings currently on screen. If the name already exists the tool asks whether to overwrite or rename. |
+| **Cài đặt nhận dạng chi tiết ▾** (Detailed recognition settings) | Opens / closes the download and speech-recognition block. When closed, a summary line still shows the values in use, for example *“480p · small · Tự động nhận diện · GPU”*. | Usually no need to open it once you use a preset. |
+| Library status line | *“Sẵn sàng”* (Ready) when everything is installed, or *“Còn thiếu: …”* (Missing: …) listing what is missing (ffmpeg, the transcription part…). | Fix anything listed under *Còn thiếu* before running. |
 
 The tool accepts these file types:
 
@@ -52,150 +90,408 @@ The tool accepts these file types:
 | Audio | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma` |
 | Video | `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`, `.wmv`, `.flv`, `.ts` |
 
-If you provide a subtitle file, the tool reads it directly and skips the transcription step. If you provide audio or video, the tool listens and writes the subtitles itself.
+With a subtitle file, the tool reads it directly and skips transcription; the exported video **has no sound** (pictures only, plus the `.srt` file). With audio or video, the tool listens, writes the subtitles, and puts the original audio back into the video.
 
-### Download a video from a link
+When **✂️ Chỉ lấy một đoạn** (Only use one part) is on:
 
-Paste a YouTube, TikTok, Facebook… link into the link box, then click <kbd>Tải về</kbd> (Download) (or press Enter). Once downloaded, the tool picks up the file automatically.
+- Audio / video source: the tool cuts it during transcription, so the audio in the video is only that part too.
+- Subtitle source: the tool keeps the lines inside the range and writes a new file like `original-name_cut60-300.srt` into the project folder. The log says *“✂️ Chỉ lấy đoạn từ 00:01:00 tới 00:05:00: N/M câu thoại”* (Only part from … to …: N/M lines).
+- If you change the range **after** transcribing, you must run again from the transcription step (mode *Từ phụ đề ra video · chạy cả 4 bước*).
 
-<Aside type="caution" title="Video requires sign-in or asks “not a robot”">
-Click the <kbd>Cookie</kbd> button to load a `cookies.txt` file (JSON files exported from an extension also work), then download again. The line under the link box will say *“đã nạp cookie”* (cookie loaded).
-</Aside>
+#### The “Cài đặt nhận dạng chi tiết” block
 
-### Settings presets
+| Box | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **Tải về** (Download) | Quality when downloading from a link: *Chỉ tiếng · nhẹ nhất* (Audio only · lightest), *480p · nhẹ*, *720p*, *1080p · nặng nhất* (heaviest). | 480p · nhẹ | The tool only uses the audio; the pictures are redrawn by AI. Choose *Audio only* if you don't need to keep the original video. |
+| **Tải xong thì phân tích phong cách video** (Analyze video style after download) | After <kbd>Tải về</kbd> finishes, AI looks at a few frames and suggests an image style similar to the original video. The tool asks whether to use it. | Off | Uses one extra Gemini turn (about 30–60 seconds). Only runs when downloading from a link **and** the downloaded file is a video (not with *Audio only*). |
+| **Nhận dạng** (Recognition) | Speech recognizer: tiny (~75MB), base (~145MB), small (~485MB), medium (~1.5GB), large-v3 (~3GB). | small | Bigger is more accurate but slower. The tool downloads each one the first time you use it. |
+| **Ngôn ngữ** (Language) | Dialogue language: Tự động nhận diện (Auto-detect), Tiếng Việt, English, 中文, 日本語, 한국어, ไทย, Français, Español, Deutsch. | Auto-detect | Choosing the right language is more accurate than auto-detect. |
+| **Chỉ dùng CPU (bật nếu GPU lỗi)** (CPU only, turn on if GPU fails) | Forces transcription on the CPU. | Off | Only turn on if transcription on the graphics card fails. CPU is much slower. |
+| GPU status line | *“GPU sẵn sàng…”* (GPU ready), *“Không thấy GPU NVIDIA dùng được — nhận dạng chạy bằng CPU.”* (No usable NVIDIA GPU — recognition runs on CPU) or *“Có GPU NVIDIA nhưng thiếu thư viện CUDA…”* (NVIDIA GPU found but CUDA libraries missing). | — | — |
+| **Cài thư viện GPU** (Install GPU libraries) link | Downloads and installs the CUDA libraries (about 2GB) so transcription runs on the NVIDIA card. | — | Only appears when the computer has an NVIDIA card but lacks the libraries. The full installer package already includes the `cuda` folder next to `LVC Image Gen.exe`. |
 
-If you often use the same set of settings (style, model, frame size…), save them as a **preset**:
+The Recognition, Language, CPU only boxes and the GPU line only appear when the source is audio or video.
 
-- **Mẫu cài đặt** (Settings preset) box → **Quản lý** (Manage) link → *Thêm mẫu từ cài đặt đang đặt* (Add preset from current settings).
-- Next time, just pick the preset and every box is filled in. Presets do not save the source file or link.
-
-### Detailed recognition settings
-
-Click **Cài đặt nhận dạng chi tiết ▾** (Detailed recognition settings) to open it. This block only appears when the source is audio or video.
-
-| Box | Meaning | Default |
-| --- | --- | --- |
-| Tải về (Download) | Quality when downloading from a link. The tool only needs the audio, so a light option is enough. | 480p · nhẹ (light) |
-| Tải xong thì phân tích phong cách video (Analyze video style after download) | AI watches the original video to suggest an image style. Uses one extra Gemini turn. | Off |
-| Nhận dạng (Recognition) | The speech recognizer. Larger ones are more accurate but slower and heavier. The tool downloads each one the first time you use it. | small (~485 MB) |
-| Ngôn ngữ (Language) | Language of the dialogue. | Tự động nhận diện (Auto-detect) |
-| Chỉ dùng CPU (CPU only) | Turn on if transcription with the graphics card fails. | Off |
-
-<Aside>
-Computers with an NVIDIA card transcribe much faster. The status line will say *“GPU sẵn sàng”* (GPU ready) or *“nhận dạng chạy bằng CPU”* (recognition running on CPU). An NVIDIA card needs the `cuda` folder next to `LVC Image Gen.exe` (included in the full installer package).
-</Aside>
-
-## 2 · Scene splitting
+### 2 · Scene splitting
 
 AI reads the dialogue, splits it into scenes and writes an image description (prompt) for each scene.
 
-| Box | Meaning |
-| --- | --- |
-| Mỗi cảnh (Each scene) | Length of one scene, 2–30 seconds. Default 5 seconds. |
-| Model kịch bản (Script model) | The AI used for scene splitting. For long scripts use **Gemini 3.1 Pro** or **ChatGPT**, since they fail less often than Flash. |
-| Phong cách (Style) | Image style: 3D Pixar, cinematic photo, Anime, Ghibli, news graphics… Click **Quản lý** (Manage) to add your own style. |
-| Prompt | How AI splits scenes. There are presets for children's fairy tales and educational videos. |
-| Ngôn ngữ prompt (Prompt language) | Best left at **English**: image models understand English best. |
-| Bối cảnh (Setting) | Leave empty to let AI choose. Fill it in if you want every scene in a specific place. |
-| Ghi chú cho AI (Notes for AI) | Optional. Extra instructions for the AI. |
+| Box | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **Mỗi cảnh** (Each scene) | How many seconds each scene (one image) lasts, 2 to 30. | 5 seconds | Smaller means more images, faster cuts, and more drawing turns. |
+| Script model box (next to Each scene) | The AI that splits scenes and writes prompts: *Gemini 3.8 Flash*, *Gemini 3.5 Flash-Lite*, *Gemini 3.1 Pro*, *Gemini 4 Argon*, the *ChatGPT · …* entries and the *OpenRouter · … (free)* entries. | Gemini 3.8 Flash | Gemini uses the Google accounts in the **Tài Khoản** (Accounts) tab; ChatGPT uses **Tài Khoản → 💬 ChatGPT**; OpenRouter uses the API key in the **Cài Đặt** (Settings) tab. For long scripts use **Gemini 3.1 Pro** or **ChatGPT**, which fail less often than Flash. Gemini 4 Argon needs a Pro/Ultra account. With Gemini, the work is shared among the ticked accounts; see [Gemini switches accounts](#gemini-switches-accounts-while-splitting-scenes). |
+| **Phong cách** (Style) | Image style: 3D Pixar Animation, Cinematic Photorealistic, Anime / Manga, Studio Ghibli, watercolor, comic book, news graphics, stick figures… Since version 1.1.65 there are also *Người que - Explainer nền màu* (stick figures with round white heads on a coloured background, good for explainer channels) and *Hoạt hình đầu tròn - Truyện tranh lịch sử* (chibi characters with white egg-shaped heads, history comic style). | First item in the library | Hover an item to read its description. The last line *“⚙ Tùy chỉnh…”* opens the library with an empty form for a new style. The two new styles appear in the library by themselves after updating. |
+| **Quản lý** (Manage) link next to Style | Opens the **Kho phong cách** (Style library) to add, edit, delete. | — | See *Style library / Custom prompt library* near the end of this page. |
+| **Prompt** | Extra instructions for the AI when splitting scenes: *Mặc định hệ thống* (System default), *Kể chuyện cổ tích cho trẻ em* (Children's fairy tales), *Video kiến thức / giảng bài* (Educational video), or your own. | System default | *System default* adds nothing. The **Quản lý** link next to it opens the **Kho prompt tùy chỉnh** (Custom prompt library). |
+| **Ngôn ngữ prompt** (Prompt language) | Language the AI writes image prompts in: English, Vietnamese, Chinese, Japanese. | English | Keep English: image models understand English best. |
+| **Bối cảnh** (Setting) | A shared place / era for every scene. | Empty (*“Để trống = AI tự quyết”*, empty = AI decides) | Fill in to lock the setting, for example “a Vietnamese village in the 1990s”. |
+| **Ghi chú cho AI** (Notes for AI) | Extra instructions for the AI. | Empty | Optional. |
+| Estimate line | Once subtitles exist: *“N câu thoại · Xs (Y phút) → khoảng K cảnh / K ảnh”* (N lines · X s → about K scenes / K images). | *“Chưa có sub”* (No subtitles yet) | Changing **Each scene** updates the estimate. |
 
-Gemini script models use the Google accounts in the **Tài Khoản** (Accounts) tab. ChatGPT uses the account in **Tài Khoản → 💬 ChatGPT**. OpenRouter uses the API key in the **Cài Đặt** (Settings) tab.
+#### Gemini switches accounts while splitting scenes
 
-## 3 · Image generation
+When the script model is Gemini, the dialogue is split into several **parts** handed out to the Google accounts ticked in card 3. Since version 1.1.66:
 
-| Box | Meaning | Default |
-| --- | --- | --- |
-| Model ảnh (Image model) | Banana2, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana2 |
-| Tỉ lệ ảnh (Aspect ratio) | *Ngang 16:9 · YouTube* (Landscape) or *Dọc 9:16 · TikTok* (Portrait). | Landscape |
-| Luồng (Threads) | Number of images drawn at the same time (1–10). Too high and Google may rate-limit you. | 3 |
-| Upscale | Enlarge images to 2K or 4K. Only Banana2, BananaPro and BananaLite can do this. Each image uses one extra turn. | Không (None) |
-| 🧍 Giữ nhân vật cố định (Keep characters consistent) | Draws a 9-angle set for each character first, so characters look the same in every scene. | Off |
-| 🏞️ Giữ bối cảnh cố định (Keep settings consistent) | Draws each location first, so the setting does not change between scenes. | Off |
-| Gỡ logo Gemini ở góc ảnh (Remove Gemini logo from image corner) | Removes the small logo in the corner of the image. Needs at least 4 images in one batch. | — |
-| Tài khoản xoay (Rotating accounts) | Tick the accounts used for drawing. ✓ means ready, a red ✗ means not signed in. | — |
+- **If a part fails on one account, it moves to another account** that hasn't tried it yet, instead of stopping the whole run. The log says *“🔀 Phần 3/8 hỏng trên … — chuyển sang tài khoản khác (2 tài khoản chưa thử phần này)”* (Part 3/8 failed on … — moving to another account, 2 accounts haven't tried this part). The first part works the same way: if the first account fails, the next one takes it.
+- **A regular-plan Gemini account that doesn't accept the chosen model** (for example Gemini 3.1 Pro): the tool resends with that account's default model instead of failing with HTTP 400. The log says *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* (Account doesn't accept the chosen model — resending with its default model).
+- If every try still gives no scenes, the error message **lists the accounts it tried**, for example *“Không đọc được cảnh nào hợp lệ từ Gemini (đã thử 3/3 tài khoản: …). Xem các dòng ❌ phía trên để biết lý do…”* (Could not read any valid scene from Gemini, tried 3/3 accounts: … See the ❌ lines above for the reasons). Open each of those accounts in the **Tài Khoản** tab and check its Gemini sign-in.
 
-<Aside type="tip">
-To pick characters yourself, attach your own character images or preview the cast, click <kbd>🎭 Nhân vật && bối cảnh…</kbd> (Characters & settings). See the [Characters & settings](/en/lam-video/nhan-vat-canh/) page.
+So ticking **several accounts** helps the scene step as well, not only the drawing step.
+
+### 3 · Image generation
+
+| Box | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **Model ảnh** (Image model) | Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** is the new name of *Banana2* since version 1.1.66 (same model, renamed to match the model actually running). Muse AI uses the account in **Tài Khoản → 🎭 Muse AI**; GPT Image uses **Tài Khoản → 💬 ChatGPT**. ImageGen4 does not accept reference images. |
+| **Tỉ lệ ảnh** (Aspect ratio) | *Ngang 16:9 · YouTube* (Landscape) or *Dọc 9:16 · TikTok* (Portrait). | Landscape 16:9 | This box and **Khung hình** (Frame size) in card 4 **always point the same way**: switch this one to Portrait and Frame size switches to portrait at the same sharpness (720p ↔ 720p portrait), and the other way round. No more portrait images inside a landscape video. |
+| **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** (Portrait/landscape follows the source video) | Right before drawing, the tool measures the source video: an upright video (Shorts, TikTok, Reels) gets 9:16 images + portrait frame; a wide video gets 16:9 images + landscape frame. The chosen sharpness is kept. The log says *“📐 Video nguồn dọc 9:16 → ảnh dọc 9:16, video 720x1280”* (Source video portrait 9:16 → portrait images, 720x1280 video). | On | A subtitle or audio source (no picture) keeps the chosen ratio. Once the project has images it no longer changes (so old and new images don't point different ways). The *Tạo lại ảnh còn thiếu* mode doesn't change it either. **Turn it off** when you want a different orientation on purpose, e.g. a portrait TikTok from a landscape YouTube video. |
+| **Luồng / tài khoản** (Threads per account) | Images drawn at the same time **on each account**, 1–10. Total images at once = this number × the number of ticked accounts. Example: 2 threads × 3 accounts = 6 images at once. | 3 | Before version 1.1.65 this box was called **Luồng** and was one shared total. To go faster, **tick more accounts** rather than raising this number: one account firing too fast easily gets Google's “unusual activity” warning. |
+| **Upscale** | Enlarge images to 2K or 4K after drawing. | Không (None) | Only Banana 2.1, BananaPro, BananaLite can do this; other models show a warning and skip it. Each image takes one extra call, so it is slower. |
+| **🧍 Giữ nhân vật cố định (bộ 9 góc)** (Keep characters consistent, 9-angle set) | Before drawing scenes, draws **one 3x3 grid image** of 9 angles for each character, then attaches it as a reference to every scene with that character. | Off | Each character costs one extra turn (up to 12 characters). Locked when the image model is ImageGen4. If this step fails the tool still draws the scenes, just without references. |
+| **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** (Keep settings consistent, location images) | AI lists the locations; each place gets one empty background image, attached to every scene set there. | Off | Each location costs one extra turn. Locked when the image model is ImageGen4. |
+| **Số địa điểm** (Number of locations) | Maximum number of locations to draw, 0–8. | Tự động (Auto) | Only shown when Keep settings is on. *Auto* = AI counts, up to 8. Set a low number if you only need a few main places. |
+| <kbd>🎭 Nhân vật & bối cảnh…</kbd> (Characters & settings) | Opens the **1. Nhân vật/cảnh** page in the right panel. The button text shows what you have declared, for example *“(2 nhân vật, 1 bối cảnh · 1 có ảnh)”* (2 characters, 1 setting · 1 with image). | *“chưa khai — tool tự lo”* (none declared — the tool handles it) | Rows with an image: the tool uses your image directly, no turn spent. See [Characters & settings](/en/lam-video/nhan-vat-canh/). |
+| **Gỡ logo Gemini ở góc ảnh** (Remove Gemini logo from image corner) | Removes the Gemini star in the bottom-right corner after drawing. Since version 1.1.66 the tool **checks every image on its own**: images with the star are cleaned, even when you redraw just 1–2 images; images without the logo (images made through Flow / Banana 2.1) are left untouched. The log says something like *“🧽 Đã gỡ logo khỏi 5 ảnh · 3 ảnh không có logo — giữ nguyên”* (Removed logo from 5 images · 3 images had no logo — kept as is). | Off (the tool remembers your choice) | It no longer needs 4 images in one run, and it no longer stamps a dark star onto clean images. Only removes the visible logo; Google's hidden SynthID mark is untouched. The hover hint on this box still says *“Cần ít nhất 4 ảnh…”* (needs at least 4 images): that text is out of date, ignore it. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool) | When on, accounts **without their own proxy** get a random proxy from the **Proxy pool** (one IP per account if the pool is big enough). An IP that Google flags for “unusual activity” rests for a while and the account switches to another proxy. The grey text next to it: *(kho trống)* (pool empty), *(N proxy)* or *(a/b sẵn sàng)* (a/b ready); red means it's on but no proxy is usable. | Off | Accounts with their own proxy set in the Accounts tab keep it. Character / setting reference images go through the pool too. This box is **the same** as the box with the same name on the Queue screen: turn one on and the other follows. See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
+| <kbd>Kho proxy…</kbd> (Proxy pool) | Opens the box for adding / removing / checking proxies in the shared pool. | — | See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
+| **Tài khoản xoay** (Rotating accounts) | List of Google accounts. Ticked accounts are used for drawing. *✓* means ready, a red *✗* means not signed in. | As in the Accounts tab | Hover a row to see the account's latest error. The account selection is shared by every script; it is not saved per queue row. |
+| **Chọn hết** / **Bỏ hết** (Select all / Clear all) links | Tick / untick every account. | — | — |
+| **Làm mới** (Refresh) link | Reloads the list and sign-in state from the **Tài Khoản** tab. | — | Click after signing in another account. |
+| Account summary line | *“N/M tài khoản sẵn sàng đang được xoay.”* (N/M ready accounts rotating) in green, or a warning when no account is signed in. | — | A warning here means image generation will fail. |
+
+<Aside type="note" title="Images drawn as several comic panels are redrawn automatically">
+With the 9:16 portrait format and comic-like styles, the model sometimes draws one image made of 2–3 stacked comic panels separated by black or white gutters. Since version 1.1.65 the tool checks each new image: if it finds panel gutters, it deletes the image and redraws it, up to 2 times (the last try drops the 9-angle reference image, because a 3×3 grid easily pulls the model into panels). The log says *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh xếp chồng — vẽ lại (1/2)”* (Scene N: image drawn as stacked comic panels — redrawing). If it is still split after 2 redraws, the tool keeps the last image and logs *“⚠️ … nên xem lại cảnh”* (… check this scene): look at it yourself, edit the prompt and redraw that scene.
 </Aside>
 
-## 4 · Video
+<Aside type="note" title="Accounts flagged as “unusual” by Google rest by themselves">
+When an account gets throttled after a batch of images, the **whole account rests** for 2 minutes, then 5, then 10 minutes if it happens again. After the rest, the tool sends 1 test image and only reopens all threads once it comes back. Meanwhile images go to other free accounts. The log says *“😴 …: "bất thường" … — CẢ tài khoản nghỉ 2 phút…”* (… "unusual" … — the WHOLE account rests 2 minutes…). You don't need to do anything; ticking more accounts and turning on the Proxy pool makes it happen less.
+</Aside>
 
-| Box | Meaning | Default |
+### 4 · Video
+
+| Box | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **Khung hình** (Frame size) | Orientation and resolution: *Ngang · YouTube 720p / 1080p / 2K / 4K* (Landscape), *Dọc · TikTok 720p / 1080p / 2K* (Portrait). | Ngang · YouTube 720p | 720p exports fastest with the smallest file. 4K renders slowest. Changing the orientation here makes **Tỉ lệ ảnh** (Aspect ratio) in card 3 follow. Portrait has no 4K: going from Landscape 4K to portrait picks the nearest portrait size. |
+| FPS box (next to Frame size) | 24 / 25 / 30 / 60 frames per second. | 30 fps | — |
+| **Zoom mở cảnh** (Scene-open zoom) | Each scene opens at this zoom level, then slowly grows to 100% while the line is spoken. 50–99%. | 80% | Lower numbers mean a stronger zoom. |
+| **trôi** (drift) box | How far the image pans left or right while zooming, 0–100%. | 85% | 0% means zoom only, no pan. Since version 1.1.65 images **only pan sideways** (no more up-down or diagonal drift) and the motion is smoothed: no more stutter or shimmering on horizontal lines such as roof tiles or the horizon. Re-exporting an old project rebuilds its clips the new way, so the first export takes a bit longer. |
+| <kbd>Chọn nhạc…</kbd> (Choose music) | Pick a background music file. The button then shows the file name. | No music | Music loops to fill the length and fades out at the end. |
+| **Bỏ** (Remove) link | Remove the background music. | — | Only shown when music is chosen. |
+| Music volume box | Music volume relative to the original audio, 0–200%. | 25% | Only editable when music is chosen. |
+| **Xuất ra** (Export as) | *Video MP4*, *Bản nháp CapCut* (CapCut draft: a CapCut project matching the dialogue, editable later), *Cả hai* (Both: draft first, then the MP4). | Video MP4 | The two run modes with *“bản nháp CapCut”* in their name always produce a draft, whatever this box says. |
+| **Hoà tan (CapCut)** (Crossfade) | Crossfade length between scenes in the CapCut draft, 0–3 seconds. | 0 | Only affects the CapCut draft; MP4 still cuts hard. Keep 0: CapCut may rearrange overlapping scenes and shift the timing. Add crossfades inside CapCut instead. |
+| **Thư mục CapCut** (CapCut folder) | Where CapCut stores projects (read-only). Hover for the full path. | Tự dò (Auto-detect) | — |
+| <kbd>Chọn…</kbd> (Choose) | Pick the CapCut draft folder yourself. | — | Use it when CapCut is installed elsewhere (Microsoft Store version, drive D…). For an unusual folder the tool asks before accepting it. |
+| <kbd>Tự dò</kbd> (Auto-detect) | Drop your manual choice and go back to auto-detect. | — | Greyed out when already on auto-detect. |
+| **Gắn phụ đề vào video** (Burn subtitles into video) | On: text is drawn onto the picture. Off: clean video plus a separate `.srt` file. | Off | For YouTube, keep it off and upload the `.srt` separately. |
+| Font size box (next to Burn subtitles) | Subtitle font size, 12–72 px. | 24 px | Only editable when Burn subtitles is ticked. |
+| **Lưu tại: …** (Save to) | Root folder holding every project. | `output\sub_to_slide` next to the app | Hover for the full path. |
+| **Đổi** (Change) link | Choose another save folder. The tool remembers it. | — | The open project stays where it is; only **new** runs go to the new folder. |
+| **Dự án đang mở: …** (Open project) | Folder of the project you are working on. | — | Only shown once a project exists. |
+
+### Run mode and the Start button
+
+| Button / box | What it does | When to use · notes |
 | --- | --- | --- |
-| Khung hình (Frame size) | Landscape (YouTube) or portrait (TikTok), from 720p to 4K. 720p exports fastest. | Landscape 720p |
-| FPS | 24 / 25 / 30 / 60 frames per second. | 30 |
-| Zoom mở cảnh / trôi (Scene-open zoom / drift) | How much the image zooms in at the start of a scene and how much it drifts. 0% drift means zoom only. | 80% / 85% |
-| Nhạc nền (Background music) | Choose a music file. The music loops to fill the length and fades out at the end. | Volume 25% |
-| Xuất ra (Export as) | *Video MP4*, *Bản nháp CapCut* (CapCut draft) or *Cả hai* (Both). | Video MP4 |
-| Gắn phụ đề vào video (Burn subtitles into video) | On: text appears on the video. Off: a clean video plus a `.srt` file (best turned off when posting to YouTube). | — |
-| Lưu tại (Save to) | Project save folder. Click **Đổi** (Change) to choose another place. | — |
+| **Chế độ chạy** (Run mode) | Choose which steps to run (tables below). | Hover the Start button to read what it will do with the selected mode. |
+| <kbd>Bắt đầu</kbd> (Start) | Runs the selected mode. While running, it reads *“Đang chạy…”* (Running…) and is locked. | If data for the first step is missing (no subtitles, no scenes), *run to the end* modes step back to what is missing; *Chỉ …* (Only) modes show an error. |
+| <kbd>Dừng</kbd> (Stop) | Stops the current step right away. It reads *“Đang dừng…”* (Stopping…) until it has fully stopped. | Finished images and scenes already split are kept. If the queue is running, this button stops **the whole queue**. |
 
-If you export a **Bản nháp CapCut** (CapCut draft), set **Hoà tan (CapCut)** (Crossfade) to 0. Click **Tự dò** (Auto-detect) to let the tool find the CapCut folder on your computer.
+How to read mode names:
 
-## Run modes
-
-The mode name tells you what it does:
-
-- Contains **“ra …”** (to …) or **“tới …”** (through …): runs to the end and produces a video.
+- Contains **“ra …”** (to …) or **“tới …”** (through …): runs from that step to the end.
 - Starts with **“Chỉ”** (Only): does exactly one step, then stops.
 
 <Tabs>
 <TabItem label="Run to the end">
 
-| Mode | When to use |
-| --- | --- |
-| Từ phụ đề ra video · chạy cả 4 bước (Subtitles to video · run all 4 steps) | Making the video for the first time. |
-| Từ phụ đề ra bản nháp CapCut (Subtitles to CapCut draft) | You want to keep editing in CapCut. |
-| Tạo lại phân cảnh ra video (Redo scene splitting to video) | You don't like how the scenes were split and want AI to split them again. |
-| Tạo lại từ ảnh tới video (Redo from images through video) | Keep the scenes, redraw all images. |
-| Tạo lại ảnh còn thiếu ra video (Redo missing images to video) | Some scenes failed to draw: only redraw those scenes, then export the video. |
+| Mode | What it does | When to use |
+| --- | --- | --- |
+| Từ phụ đề ra video · chạy cả 4 bước (Subtitles to video · run all 4 steps) | Transcribe → split scenes → draw images → export (per **Xuất ra**). Creates a new project. | Making the video for the first time. |
+| Từ phụ đề ra bản nháp CapCut (Subtitles to CapCut draft) | Same, but always produces a **CapCut draft**. | You want to keep editing in CapCut. |
+| Tạo lại phân cảnh ra video (Redo scene splitting to video) | Re-split scenes from the existing subtitles, redraw images, export video. | You don't like the scene split. |
+| Tạo lại từ ảnh tới video (Redo from images through video) | Keep the scenes, redraw **every** image, then export video. | Changing the style or image model. Costs turns for every scene. |
+| Tạo lại ảnh còn thiếu ra video (Redo missing images to video) | Only draw scenes without an image, then export video. | A few scenes failed, or you just reset some scenes. |
 
 </TabItem>
 <TabItem label="One step only">
 
 | Mode | What it does |
 | --- | --- |
-| Chỉ tách sub (Transcribe only) | Only listens and writes subtitles. |
-| Chỉ tạo prompt phân cảnh (Scene prompts only) | Only splits scenes and writes image descriptions. |
-| Chỉ tạo lại ảnh (Redraw images only) | Redraws every image, no video export. |
-| Tạo lại ảnh còn thiếu (Redo missing images) | Only draws the scenes that are missing images. |
-| Chỉ xuất video (Export video only) | Builds the video from the existing images. |
-| Chỉ tạo bản nháp CapCut (CapCut draft only) | Only exports the CapCut draft. |
+| Chỉ tách sub (Transcribe only) | Only listens and writes subtitles (with an `.srt` source it says it skips). Creates a new project. |
+| Chỉ tạo prompt phân cảnh (Scene prompts only) | Only splits scenes and writes prompts. Use it to proofread prompts before spending drawing turns. |
+| Chỉ tạo lại ảnh (Redraw images only) | Redraws **every** image, no video export. |
+| Tạo lại ảnh còn thiếu (Redo missing images) | Only draws scenes that have no image, no video export. |
+| Chỉ xuất video (Export video only) | Builds the video from the existing images (per **Xuất ra**). |
+| Chỉ tạo bản nháp CapCut (CapCut draft only) | Only builds the CapCut draft from the existing images. |
 
 </TabItem>
-<TabItem label="Reference images">
+<TabItem label="Reference images (your own images)">
 
-Use this when you **already have images** and don't want AI to draw.
+Use this group when you **already have images** and don't want AI to draw.
 
-1. Choose one of the two reference image modes.
-2. The tool asks *“Lấy ảnh từ đâu?”* (Where to get images from?): choose **📁 Cả folder** (Whole folder) or **🖼️ Từng file** (Individual files).
-3. Images are assigned to scenes in **file name order**. Name them `01.png`, `02.png`…
-4. Then choose **Chỉ xuất video** (Export video only) to build the video.
+| Mode | What it does |
+| --- | --- |
+| Dùng ảnh tham chiếu tạo phụ đề, chỉ đính nhân vật tham chiếu | Transcribe → split scenes, then open a picker for your own images, assign them to scenes and **stop** (no automatic export). |
+| Gắn ảnh tham chiếu vào prompt | No AI at all. Opens the image picker straight away for the existing scenes. |
 
-These modes cannot run in the queue.
+1. The tool asks *“Lấy ảnh từ đâu?”* (Where to get images from?): choose <kbd>📁 Cả folder</kbd> (Whole folder) or <kbd>🖼️ Từng file</kbd> (Individual files).
+2. Images are assigned in **file name order**: the first image to scene 1, the second to scene 2… Name them `01.png`, `02.png`…
+3. If there are fewer images, the last scenes stay empty: right-click that row → *🖼️ Chọn ảnh cho cảnh này…* (Choose image for this scene).
+4. Then choose **Chỉ xuất video** (Export video only) and click <kbd>Bắt đầu</kbd>.
+
+These modes need you to pick images by hand, so they **cannot run in the queue**.
 
 </TabItem>
 </Tabs>
 
-Each time you run from the first step, the tool creates a **new project folder** named by date and time. It does not overwrite the previous run.
+### Links under the Start button
 
-## View and edit results
+| Button | What it does | When to use · notes |
+| --- | --- | --- |
+| **Dùng folder ảnh có sẵn** (Use an existing image folder) | Assigns the images in a folder to scenes in file name order. If you pick the project folder itself, the tool uses the `images` subfolder. | You edited / replaced images yourself and only want to export again. Scenes beyond the number of images are marked *“Thiếu ảnh”* (Missing image). Needs scenes first. |
+| **Trích xuất nội dung** (Extract content) | Writes the dialogue to 2 `.txt` files in the project folder: plain text, and a version with numbers and timestamps. The tool asks whether to open the folder. | Translating, rewriting or checking the dialogue. Uses the scenes if they exist, otherwise the subtitles. |
+| **▶ Xem video** / **▶ Mở CapCut** (Watch video / Open CapCut) | Opens the exported video in the default player; after a draft, opens CapCut. | Only shown when the video or draft really exists on disk. If CapCut isn't found, the tool opens the draft folder. |
+| **Mở dự án** (Open project) | Opens the current project folder (images, subtitles, `scenes.json`, video). | Before the first run it opens the **Lưu tại** folder. |
+| **Xóa dự án** (Delete project) | Deletes the **whole** current project folder after asking. | Cannot be undone. |
+| **Xuất dự án** (Export project) | Packs the whole project (images, subtitles, scenes) into one `.lvcproj` file. | Moving a project to another computer. Run at least scene splitting first. |
+| **Nhập dự án** (Import project) | Loads a `.lvcproj` file and fixes paths for this computer. | Replaces what is open on screen (the old project stays on disk); the tool asks first. |
+| **Lưu mẫu cài đặt** (Save settings preset) | Saves all current settings as a preset. | Same as *Quản lý → Thêm mẫu từ cài đặt đang đặt*. If the name exists, the tool asks before overwriting. |
 
-The results panel on the right has two pages: **1. Nhân vật/cảnh** (Characters/settings) (key <kbd>Ctrl</kbd>+<kbd>1</kbd>) and **2. Phân cảnh & ảnh** (Scenes & images) (<kbd>Ctrl</kbd>+<kbd>2</kbd>).
+### Right panel
 
-- The **step bar** *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* (1. Transcribe › 2. Scene splitting › 3. Image generation › 4. Render video) is clickable. Click a step to run only that step.
-- **Double-click** a scene to see details and edit its prompt. Press <kbd>F2</kbd> to edit quickly in place.
-- **Right-click** a scene:
-  - *🖼️ Chọn ảnh cho cảnh này…* (Choose image for this scene): replace it with your own image.
-  - *Đặt lại trạng thái* (Reset status): mark it to be redrawn. The old image file is not deleted.
+#### Top row
 
-After resetting, choose the **Tạo lại ảnh còn thiếu ra video** (Redo missing images to video) mode and click <kbd>Bắt đầu</kbd> (Start).
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| <kbd>1. Nhân vật/cảnh</kbd> (Characters/settings) (<kbd>Ctrl</kbd>+<kbd>1</kbd>) | Page for building the character and setting list and attaching your own images. The number in brackets is the row count. | See [Characters & settings](/en/lam-video/nhan-vat-canh/). |
+| <kbd>2. Phân cảnh & ảnh</kbd> (Scenes & images) (<kbd>Ctrl</kbd>+<kbd>2</kbd>) | The scene table. The number in brackets is the scene count. | When splitting, drawing or rendering runs, the tool switches to this page by itself. |
+| <kbd>📂 Mở dự án</kbd> (Open project) | Same as the **Mở dự án** link on the left. | — |
+| <kbd>▶ Xem video</kbd> / <kbd>▶ Mở CapCut</kbd> | Same as the links with the same name on the left. | Only shown once a video or draft exists. |
 
-The row of links under the Start button also has:
+#### Step bar and progress bar
 
-- **Trích xuất nội dung** (Extract content): export the dialogue to a `.txt` file, with or without timestamps.
-- **Xuất dự án / Nhập dự án** (Export project / Import project): package the project as a `.lvcproj` file to move it to another computer.
-- **Xóa dự án** (Delete project): deletes it permanently; it cannot be recovered.
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* | Shows which step you are on (finished steps change colour). **Clicking a step runs only that step**, without the following ones. | Clicking *3. Tạo ảnh* redraws **every** scene. While something runs, clicks do nothing and the log says *“⏳ Đang chạy — đợi xong rồi hãy bấm bước khác”* (Running — wait before clicking another step). |
+| Status text (right) | What is happening, for example *“Phân cảnh 3/8 — đã có 40 cảnh”*, *“Ảnh: 58/60 — sẵn sàng render”*, *“Hoàn thành”* (Done). | — |
+| Progress bar | Percent of the current step. | Restarts from 0 at each new step. |
+
+#### Scene table (page 2)
+
+| Column | Meaning |
+| --- | --- |
+| **#** | Scene number. |
+| **Thời gian** (Time) | Start → end and scene length. |
+| **Thoại** (Dialogue) | The scene's dialogue. |
+| **Prompt tạo ảnh** (Image prompt) | The image description. The only editable column. |
+| **Ảnh** (Image) | Scene thumbnail. |
+| **Trạng thái** (Status) | *Chờ tạo ảnh* (Waiting for image), *Xong* (Done, green), or a short error message (red). Hover to read the full error. |
+| 🔍 | Click once to open the scene details. |
+
+Before scene splitting, the table shows each subtitle line with the prompt column reading *“(chưa phân cảnh)”* (not split yet) and status *“Sub gốc”* (Original subtitle). During splitting, scenes fill in batch by batch.
+
+| Action | What it does |
+| --- | --- |
+| Double-click a row | Opens the scene detail box (large image, prompt editing). |
+| <kbd>F2</kbd> on a row | Quick-edit the prompt in the table. Leaving it empty restores the old prompt. |
+| Hold <kbd>Ctrl</kbd> / <kbd>Shift</kbd> and click | Select several scenes to right-click at once. |
+
+#### Right-click menu on the scene table
+
+| Item | What it does | Notes |
+| --- | --- | --- |
+| *Xem chi tiết cảnh N* (View scene N details) | Opens the detail box of the first selected scene. | — |
+| *Sửa prompt tại chỗ* (Edit prompt in place) | Same as <kbd>F2</kbd>. | — |
+| *🖼️ Chọn ảnh cho cảnh này…* (Choose image for this scene) | Assigns one of your images to the scene. | With several rows selected it becomes *🖼️ Chọn ảnh cho N cảnh đang chọn…*: pick several images, assigned in order. |
+| *Đặt lại trạng thái (N cảnh)* (Reset status, N scenes) | Detaches the image from the selected scenes and sets them back to *Chờ tạo ảnh*. | The old image file is **not deleted**. The tool switches **Run mode** to *Tạo lại ảnh còn thiếu* by itself. |
+| *Đặt lại trạng thái TẤT CẢ cảnh* (Reset ALL scenes) | Same, for every scene. | The next drawing run redraws everything. |
+
+<Aside type="tip" title="Redraw a scene you don't like">
+Edit the prompt (double-click or <kbd>F2</kbd>) → right-click → *Đặt lại trạng thái* → the tool selects *Tạo lại ảnh còn thiếu* → click <kbd>Bắt đầu</kbd>. To get the video at the same time, switch to *Tạo lại ảnh còn thiếu ra video*. Editing the prompt without resetting the status keeps the old image.
+</Aside>
+
+#### Scene detail box
+
+| Button / box | What it does |
+| --- | --- |
+| Header line | Scene number, timestamps, length, characters in the scene, status. |
+| **ẢNH ĐÃ TẠO** (Generated image) | Large scene image (*“Cảnh này chưa có ảnh”*, no image yet, if not drawn). |
+| <kbd>Mở file ảnh</kbd> / <kbd>Mở thư mục</kbd> (Open image / Open folder) | Open the image in your image viewer / open the folder holding it. |
+| **THOẠI** (Dialogue) | The dialogue (read-only). |
+| **PROMPT TẠO ẢNH (sửa được)** (Image prompt, editable) | Multi-line prompt editor. |
+| <kbd>Copy prompt</kbd> | Copies the prompt to the clipboard. |
+| <kbd>Lưu prompt</kbd> (Save prompt) | Saves the new prompt and closes. The next drawing run uses it. |
+| <kbd>Đóng</kbd> (Close) | Closes without saving. |
+
+#### Log
+
+The **Log** panel records everything the tool does, with timestamps. The **Xóa** (Clear) link empties it (the project is not affected). The same log also appears in the **Nhật ký chung** (Shared log) on the Queue screen.
+
+### Sub-dialogs
+
+#### Style library / Custom prompt library
+
+Open with the **Quản lý** link or the *“⚙ Tùy chỉnh…”* line at the end of the Style / Prompt box.
+
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| List on the left | Items in the library. Click one to view / edit. | — |
+| <kbd>Thêm mới</kbd> (Add new) | Opens an empty form for a new item. | Opening through *“⚙ Tùy chỉnh…”* starts with the empty form. |
+| <kbd>Xóa</kbd> (Delete) | Deletes the selected item. | — |
+| <kbd>Khôi phục mục mặc định</kbd> (Restore default items) | Adds back default items you deleted. | Does not delete your own items. |
+| <kbd>Trích xuất từ ảnh / video</kbd> (Extract from image / video) | (Style library only.) Pick a sample image or video; Gemini reads its style and fills in the name and description. | Videos are cut into 4 frames before sending. Review before saving. |
+| **Tên phong cách** / **Tên prompt** (Style name / Prompt name) | Name shown in the box. | — |
+| **Mô tả chi tiết** / **Nội dung hướng dẫn** (Detailed description / Instructions) | Style: the description is added straight into the image prompt, so write it in English. Prompt: extra instructions for scene splitting, one per line. | The system default prompt is always kept; this text is only added on top. |
+| <kbd>Lưu mục này</kbd> (Save this item) | Saves the item being edited. | — |
+| <kbd>Xong</kbd> (Done) | Closes the library; the box reloads and selects the item you just saved. | — |
+
+#### Boxes the tool shows by itself
+
+| Box | When it appears | Buttons |
+| --- | --- | --- |
+| **Phân cảnh chưa đủ** (Scene splitting incomplete) | AI skipped a long section (the video would freeze there). The box lists the missing ranges. | <kbd>Dừng lại để sửa</kbd> (Stop to fix): stop, then run *Chỉ tạo prompt phân cảnh* again (add Google accounts or wait 15–30 minutes first). <kbd>Vẫn tạo ảnh</kbd> (Draw images anyway): continue. |
+| **Còn cảnh chưa có ảnh** (Some scenes have no image) | You export while some scenes have no image. | <kbd>Yes</kbd>: export with the scenes that have images (the previous scene stretches over the gap). <kbd>No</kbd>: stop to assign images. |
+| **Lấy ảnh từ đâu?** (Where to get images from?) | Reference-image modes. | <kbd>📁 Cả folder</kbd>, <kbd>🖼️ Từng file</kbd>, <kbd>Hủy</kbd> (Cancel). |
+| **Phong cách trích xuất được** (Extracted style) | After analysing the downloaded video's style. | <kbd>Dùng phong cách này</kbd> (Use this style: saves it to the library and selects it; if the name is already taken, a number is added, e.g. *“… 2”*) or <kbd>Giữ nguyên</kbd> (Keep current). |
+| **Xong** (*“Đã xuất video.”*) | Video exported. | <kbd>▶ Xem video</kbd>, <kbd>Mở thư mục</kbd> (Open folder), <kbd>Đóng</kbd>. |
+| **Đã dựng bản nháp** (Draft built) | CapCut draft built. Shows scenes, subtitle lines and length. | <kbd>▶ Mở CapCut</kbd>, <kbd>Mở thư mục</kbd>, <kbd>Đóng</kbd>. |
+| **Cài thư viện GPU** (Install GPU libraries) | You clicked the Install GPU libraries link. | <kbd>Yes</kbd> to download about 2GB and install. |
+
+While the queue is running, the tool **does not show these boxes** (so one box can't block the whole batch): errors and notices go to the log and to that row's Status column.
+
+## Packaging for upload
+
+Turn on the **📦 Đóng gói để đăng** (Package for upload) block and each finished video is turned into **one folder ready to post**: the video with the thumbnail at the start, a `thumbnail.jpg` image with a bold headline, and a `metadata.md` file with the title, alternative titles, description, hashtags, tags and a pinned comment. You (or your posting tool) just take that folder and upload it.
+
+<TutorialVideo id="publish-package" />
+
+### Where to turn it on
+
+The **📦 Đóng gói để đăng** block is on the **Queue screen** of 🎞️ Phụ đề/âm thanh → Video, right under the top button row (the detail page doesn't have it: click <kbd>← Hàng đợi</kbd> to go back). Turning it on once applies to **every video** in this section: videos run by the queue and videos you start with <kbd>Bắt đầu</kbd> on the detail page. The tool remembers these boxes.
+
+<Steps>
+
+1. On the Queue screen, tick **📦 Đóng gói để đăng**.
+
+2. Click <kbd>Chọn…</kbd> (Choose) next to **Thư mục xuất:** (Export folder) and pick the folder that will hold the videos waiting to be posted (the folder your posting tool watches, if you have one).
+
+3. Set **Giới hạn video trong thư mục: tối đa** (Folder limit: at most, default 10) and **Thumbnail ở đầu video** (Thumbnail at the start, default 1 second).
+
+4. Run the queue or click <kbd>Bắt đầu</kbd> as usual. When each video is exported, the tool packages it right away: the status line says *“Đang đóng gói để đăng…”* (Packaging for upload…), the log says *“📦 Đóng gói để đăng → …”* and then *“✅ Sẵn sàng đăng: …”* (Ready to post).
+
+</Steps>
+
+### Every box in the block
+
+| Button / box | What it does | Default | Notes |
+| --- | --- | --- | --- |
+| **📦 Đóng gói để đăng** (Package for upload) | Turns the whole packaging step on / off. | Off | Only runs when there is an **MP4 video** (**Xuất ra** is *Video MP4* or *Cả hai*). A CapCut draft alone is not packaged. |
+| **Thư mục xuất:** (Export folder) | Path of the folder holding the packages. Hover to see all of it. | *(chưa chọn)* (not chosen) | On but no folder chosen: the queue **stops right away** and shows **Chưa chọn thư mục xuất** (No export folder chosen); a single run from the detail page leaves the video in the project folder and the log shows ⚠️. |
+| <kbd>Chọn…</kbd> (Choose) | Picks the export folder. | — | Best use a separate folder only for videos waiting to be posted. |
+| <kbd>Mở</kbd> (Open) | Opens the export folder in Explorer. | — | Greyed out when no folder is chosen or it no longer exists. |
+| **Giới hạn video trong thư mục: tối đa** … **video** (Folder limit: at most … videos) | Maximum number of videos allowed to wait in the export folder, 0–999. When it is reached, **the queue waits**; as soon as you or your posting tool takes videos away, **the queue continues by itself**. | 10 | Set 0 (the box shows *không giới hạn*, no limit) for no limit. See [Keep at most N videos waiting](#keep-at-most-n-videos-waiting). |
+| **Thumbnail ở đầu video** (Thumbnail at the start of the video) | How long the thumbnail stays at the start of the video, 0–5 seconds (steps of 0.5). The dialogue is pushed back by the same amount. | 1.0 second | Set 0 (the box shows *không gắn*, not attached) and the video has no thumbnail segment at the start; the thumbnail is only the file's cover image. |
+| **Xoá file trung gian sau khi đóng gói** (Delete intermediate files after packaging) | After packaging, deletes the images, clips, downloaded source video and joined video in the **project folder**. Keeps the scenes (`scenes.json`), subtitles and text files. | On | Running 100 videos won't fill your disk. In exchange, that project **has no images left**: to fix a scene and export again you must redraw the images (costs turns). Untick it if you want to keep projects for editing. |
+| Text *Trong thư mục: x/N video* (In folder: x/N videos) | Videos currently waiting in the export folder / the limit. Recounted every 15 seconds. | — | Only shown when the block is on and a folder is chosen. |
+
+### What the tool does when packaging
+
+1. **Writes the text**: the AI (the **script model** chosen in card 2) reads the dialogue and writes a title, 4 alternative titles, a description, hashtags, tags, a pinned comment and a short hook line to print on the thumbnail. Everything is written **in the language of the subtitles**. The log says *“✅ Tiêu đề: …”* (Title: …).
+2. **Draws the thumbnail** with the video's own **image model, style, accounts and character reference images**, so the characters on the thumbnail look like those in the video: one large main subject, a clear background, and the hook in big outlined letters. If drawing fails, the tool waits 75 seconds for the account to cool down and tries again, up to 3 times. If it still fails, it takes **the first scene image** and prints the hook on it in yellow with a black outline.
+3. **Builds the video**: the thumbnail stays at the start for the time set in **Thumbnail ở đầu video**, then the main video plays. The title, description and tags are written into the `.mp4` file's metadata, and the thumbnail becomes the file's cover image.
+4. **Creates the package folder** in the export folder, named after the title. The tool works in a temporary folder (name starting with a dot) and renames it at the end, so a posting tool never grabs a half-written file.
+5. **Cleans the project** if **Xoá file trung gian sau khi đóng gói** is ticked.
+
+Each video costs **1 extra AI text turn** and **1 extra image turn** (the thumbnail).
+
+### What the output folder looks like
+
+```text
+Export folder\
+└─ <Video title>\
+   ├─ <Video title>.mp4
+   ├─ thumbnail.jpg
+   └─ metadata.md
+```
+
+- The folder name and the `.mp4` file name **are the title**, accents kept. Characters Windows forbids (`\ / : * ? " < > |`) become spaces; titles longer than 100 characters are cut at the end of a word.
+- Two videos with the same title: the second folder becomes `<Title> (2)`.
+- Each folder holds **exactly one video file**.
+
+The `metadata.md` file is laid out like this (section names in English, content in the subtitles' language):
+
+```markdown
+# <Main title>
+
+Source: <original link — only for rows added from a link>
+
+## Titles
+1. <Main title>
+2. <Alternative title>
+3. <Alternative title>
+4. <Alternative title>
+5. <Alternative title>
+
+## Description
+<2–4 paragraphs>
+
+#Hashtag1 #Hashtag2 #Hashtag3
+
+## Tags
+tag 1, tag 2, tag 3, …
+
+## Pinned comment
+<one question inviting viewers to comment>
+
+## Thumbnail text
+<the hook printed on the thumbnail>
+```
+
+### Using each part when you post
+
+| Part | How to use it |
+| --- | --- |
+| The `<Title>.mp4` file | Upload it. The video already has the thumbnail at the start, a cover image and the title / description / tags in its metadata. Posting tools read the title from the file name. |
+| `thumbnail.jpg` | Upload it as the video's **thumbnail**. Long side at most 1280 px, under 2 MB, as YouTube requires. |
+| **Titles** section | Line 1 is the main title (same as the file name). Lines 2–5 are alternative titles, each from a different angle (question, surprise, outcome…). Pick the one you like, or use them for A/B title tests. |
+| **Description** section | Paste it into the video description. It has no links or hashtags. |
+| Hashtag line | Paste it at the end of the description (YouTube shows hashtags above the title). |
+| **Tags** section | Paste it into the tags box in YouTube Studio; the tags are already comma-separated. |
+| **Pinned comment** section | Post it as the first comment and **pin** it to drive engagement. |
+| **Thumbnail text** section | The hook printed on the thumbnail, for reference. |
+| **Source** line | The original video link, so you can trace the source. Don't post this line. |
+
+### Keep at most N videos waiting
+
+The tool counts **subfolders containing at least one video file** in the export folder. Empty folders (video taken away but folder left behind) and the temporary folder being packaged don't count.
+
+- When the limit is reached, the queue **waits** before starting a new row. The queue summary line and the log say *“⏸ Hàng đợi: Thư mục xuất đã đủ giới hạn 10/10 video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”* (Queue: export folder has reached its 10/10 limit — waiting for the posting tool to take some, then continuing).
+- The tool checks again every 30 seconds. Once you delete or move some videos away, the log says *“▶ Hàng đợi: thư mục xuất đã có chỗ — làm tiếp”* (Queue: export folder has room — continuing).
+- Clicking <kbd>⏹ Dừng</kbd> while waiting stops the queue at once.
+
+### Other notes
+
+- Running a row that was **already packaged** again (for example *Làm lại từ đầu*) **replaces** that row's old package with the new one; the log says *“♻️ Đã thay gói cũ: …”* (Replaced old package). The export folder never holds two copies of the same video.
+- After packaging, the row's name in the queue becomes **the AI-written title** (unless you renamed the row yourself). The row's <kbd>▶ Video</kbd> button opens the packaged video.
+- While packaging is on, the tool no longer shows the *“Đã xuất video.”* box after exporting; check the log and the export folder instead.
+
+## What's in a project folder
+
+Each project is a folder inside **Lưu tại**, named by date and time. It usually contains:
+
+- `images\`: the scene images.
+- `scenes.json`: scenes, prompts and the status of each scene. When you reopen the tool, it reads this file to continue.
+- The `.srt` subtitle file and the video `original-name_slideshow.mp4`.
+- `source\`: videos downloaded from links (if any). `clips\`: pre-built segments that make exporting faster.
+- A file `original-name_cut60-300.srt`: the cut subtitles, when **✂️ Chỉ lấy một đoạn** is on with a subtitle source.
+- `_thumbnail\`: the thumbnail drawn during packaging (when **📦 Đóng gói để đăng** is on).
+
+The upload package is **not** here but in the **export folder** (see [Packaging for upload](#packaging-for-upload)). If **Xoá file trung gian sau khi đóng gói** is ticked, after packaging the project folder only keeps `scenes.json`, the subtitles and small text files; images, clips and videos are deleted.
+
+Queue rows added from a link are downloaded into their **own** project folder from the start, never mixed into the project that happens to be open.
+
+Close and reopen the tool, and it reopens the unfinished project by itself (the log says *“📂 Đã mở lại việc dở…”*, reopened unfinished work).
 
 <Aside type="note">
 Scenes without an image are left out of the video. The previous scene is stretched so there is no gap.
@@ -205,15 +501,32 @@ Scenes without an image are left out of the video. The previous scene is stretch
 
 | Message | How to fix |
 | --- | --- |
-| **Chưa có tài khoản dùng được** (No usable account) | Tick accounts in the *3 · Tạo ảnh* (Image generation) card. For accounts marked ✗, sign in again in the **Tài Khoản** (Accounts) tab, then click **Làm mới** (Refresh). |
-| **Thiếu ffmpeg** (ffmpeg missing) | Put `ffmpeg.exe` next to `LVC Image Gen.exe` (included in the full installer package) and reopen the tool. |
-| **Chưa có yt-dlp** (yt-dlp not found) | Put `yt-dlp.exe` next to `LVC Image Gen.exe`. Without this file the link box is locked; everything else still works. |
+| **Chưa có tài khoản dùng được** (No usable account) — *“Không có tài khoản nào vừa được tích chọn vừa đăng nhập.”* | Tick accounts in the *3 · Tạo ảnh* card. For accounts marked ✗, sign in again in the **Tài Khoản** tab, then click **Làm mới** (Refresh). |
+| **Thiếu ffmpeg** (ffmpeg missing) | Put `ffmpeg.exe` next to `LVC Image Gen.exe` (included in the full installer package) and reopen the tool. CapCut drafts don't need ffmpeg. |
+| **Chưa tách được sub** (Can't transcribe yet) — *“Cần file transcribe_worker.exe đặt CẠNH file "LVC Image Gen.exe".”* | Copy that file into the tool's install folder and reopen. Meanwhile you can still use ready-made `.srt` files. |
+| *“⚠️ Chưa có yt-dlp…”* (yt-dlp not found) | Put `yt-dlp.exe` next to `LVC Image Gen.exe`. Without it the link box is locked; everything else still works. |
 | **Link không hợp lệ** (Invalid link) | Paste the full link, starting with `http://` or `https://`. |
+| Link download fails (YouTube asks to sign in, *“Sign in to confirm you're not a bot”*) | Keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** on (it is on by default) on the Queue screen: the tool takes YouTube cookies from the Google accounts in the tool and downloads again. If it still fails, click <kbd>Cookie</kbd>, load `cookies.txt`, then download again. See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
+| **Đoạn cắt sai** (Wrong cut range) — *“Đoạn cắt sai: mốc "đến" (…) phải sau mốc "từ" (…)”* / *“Đoạn cắt bắt đầu ở … nhưng nguồn chỉ dài …”* / *“Không có câu thoại nào trong đoạn …”* | Fix the **Từ** / **đến** boxes on the **✂️ Chỉ lấy một đoạn** row: **đến** must be after **Từ** (or `00:00:00` = to the end), and **Từ** must be inside the source's length. |
+| **Chưa chọn thư mục xuất** (No export folder chosen) — *“Đã bật "Đóng gói để đăng" nhưng chưa chọn thư mục xuất.”* | Go to the Queue screen, click <kbd>Chọn…</kbd> in the **📦 Đóng gói để đăng** block, then run the queue again. |
+| Queue stands still, log *“⏸ Hàng đợi: Thư mục xuất đã đủ giới hạn…”* | Not an error: the export folder holds as many waiting videos as the limit allows. Take some videos away, or raise the **Giới hạn video trong thư mục** box (or set it to 0). |
+| Log *“⏳ Thumbnail chưa vẽ được (lượt 1/3) — chờ 75s…”* (Thumbnail not drawn yet, try 1/3 — waiting 75 s) | The account just drew many images and is being throttled. The tool waits and redraws; if all tries fail, it uses the first scene image with the hook printed on it. Nothing to do. |
+| **Không đọc được cảnh nào hợp lệ từ Gemini** (Could not read any valid scene from Gemini) *(đã thử N/M tài khoản: …)* | Read the ❌ lines above in the log to see what went wrong on each account. Usually an account isn't signed in to Gemini: open it in the **Tài Khoản** tab, check gemini.google.com, then run *Chỉ tạo prompt phân cảnh* again. |
+| Log *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác”* | Not an error: the tool is moving that part to another account by itself. |
+| Log *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* | A regular-plan account doesn't have the script model you chose; the tool uses its default model. For the exact model, use a higher-plan account. |
+| Log *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh…”* | Not an error: the tool redraws that scene by itself. If the log says *“vẽ lại 2 lần vẫn chia ô”* (still split after 2 redraws), check that scene, edit its prompt and redraw. |
+| **Định dạng lạ** (Unknown format) | Only subtitle (`.srt`/`.vtt`), audio or video files from the table above are accepted. |
 | **Sub rỗng** (Empty subtitles) | The subtitle file has no dialogue lines. Check the file. |
-| **Không tạo được ảnh** (Could not generate images) | Check your accounts and image model. See the log for the reason for each image. |
-| **Phân cảnh chưa đủ** (Scene splitting incomplete) | AI skipped a long section. Click *Dừng lại để sửa* (Stop to fix) and run scene splitting again; or add more Google accounts and wait 15–30 minutes. |
-| *Nội dung vi phạm chính sách — sửa lời tả* (Content violates policy — edit the description) | Make that scene's prompt gentler, then redraw. |
-| *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút* (Too many requests at once — lower Threads, wait 5 minutes) | Lower the **Luồng** (Threads) box, wait a few minutes, then run *Tạo lại ảnh còn thiếu* (Redo missing images). |
+| **Chưa có file** / **Chưa phân cảnh** (No file / No scenes yet) | The selected mode needs an earlier step. Choose a file, or run *Chỉ tạo prompt phân cảnh* first. |
+| **Không có cảnh nào thiếu ảnh** (No scene is missing an image) | Every scene already has an image. To redraw one, right-click → *Đặt lại trạng thái*. |
+| **Không tạo được ảnh** (Could not generate images) — *“Không tạo được ảnh nào (0/N)…”* | Check accounts and the image model. Read the log for each image's reason. |
+| **Phân cảnh chưa đủ** (Scene splitting incomplete) | Click *Dừng lại để sửa* and run *Chỉ tạo prompt phân cảnh* again; or add Google accounts and wait 15–30 minutes. With several accounts ticked, a failed part moves to another account by itself. |
+| **Cần chọn ảnh bằng tay** (Images must be picked by hand) | Reference-image modes don't run in the queue. Change that row's run mode. |
+| *⚠️ Đang chạy bước "…" — bấm Dừng trước rồi hãy chạy lại* (Step "…" is running — stop it first) | Wait for the running step, or click <kbd>Dừng</kbd>. |
+| *Nội dung vi phạm chính sách — sửa lời tả* (Content violates policy — edit the description) | Make that scene's prompt gentler, reset its status and redraw. |
+| *Dính người nổi tiếng — bỏ tên riêng* (Famous person detected — remove names) | Remove real people's names from the prompt. |
+| *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút* (Too many requests at once — lower Threads, wait 5 minutes) | Lower **Luồng / tài khoản** (Threads per account), wait a few minutes, then run *Tạo lại ảnh còn thiếu*. Turn on **🌐 Lấy proxy ngẫu nhiên từ kho** so each account uses its own IP. |
 | *Hết lượt hôm nay của model — đổi tài khoản* (Model's daily quota used up — switch account) | Tick another account or change the image model. |
+| *Tài khoản hết phiên — đăng nhập lại* (Account session expired — sign in again) | Sign that account in again in the **Tài Khoản** tab. |
 
 See also: [Common errors](/en/ho-tro/loi-thuong-gap/).

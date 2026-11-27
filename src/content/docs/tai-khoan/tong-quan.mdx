@@ -5,54 +5,156 @@ sidebar:
   order: 1
 ---
 
-import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 Tool tạo ảnh bằng **tài khoản của chính bạn**. Mục **👤 Tài Khoản** ở thanh bên trái có ba tab con:
 
 <CardGrid>
-	<LinkCard title="🎬 Google Flow" description="Model Banana 2, Banana Pro, Banana Lite, ImageGen4. Dùng cho hầu hết tính năng." href="/tai-khoan/google-flow/" />
-	<LinkCard title="🎭 Muse AI" description="Model Muse AI, thêm bằng đăng nhập tay hoặc cookie." href="/tai-khoan/muse-ai/" />
-	<LinkCard title="💬 ChatGPT" description="GPT Image để tạo ảnh và ChatGPT để viết kịch bản." href="/tai-khoan/chatgpt/" />
+	<LinkCard title="🎬 Google Flow" description="Model Banana 2.1, Banana Pro, Banana Lite, ImageGen4 và Gemini viết kịch bản. Dùng cho hầu hết tính năng." href="/tai-khoan/google-flow/" />
+	<LinkCard title="🎭 Muse AI" description="Model Muse AI. Thêm bằng đăng nhập tay, dán cookie hoặc dán hàng loạt." href="/tai-khoan/muse-ai/" />
+	<LinkCard title="💬 ChatGPT" description="GPT Image để tạo ảnh và ChatGPT để viết kịch bản. Thêm bằng token, cookie hoặc đăng nhập tay." href="/tai-khoan/chatgpt/" />
 </CardGrid>
 
 <TutorialVideo id="accounts-overview" />
 
-## Quy tắc chung của bảng tài khoản
+## Làm nhanh
 
-Ba tab con dùng chung cách thao tác:
+<Steps>
 
-| Thành phần | Ý nghĩa |
+1. Bấm **👤 Tài Khoản** ở thanh bên trái, chọn tab con (**🎬 Google Flow**, **🎭 Muse AI** hoặc **💬 ChatGPT**).
+2. Thêm tài khoản bằng một trong các nút ở hàng **⚡ Thao Tác Nhanh** (tab Google Flow ghi **⚡ Thực Tác Nhanh**).
+3. Đợi cột **Trạng thái** báo **✅ Hoạt động**.
+4. Bấm công tắc ở cột **Dùng** cho hiện **● Bật**. Chỉ tài khoản đang bật mới được dùng khi tạo ảnh.
+
+</Steps>
+
+## Bố cục chung của một tab con
+
+Ba tab con xếp giống nhau, từ trên xuống:
+
+| Vùng | Có gì |
 | --- | --- |
-| Ô tích cột **✓** | Chỉ để **chọn dòng** cho các nút “… Đã Chọn”. |
-| Công tắc cột **Dùng** (● Bật / ● Tắt) | Quyết định tài khoản có được dùng để tạo ảnh hay không. Bấm là lưu ngay. |
-| Cột **Hành động** | <kbd>▶</kbd>/<kbd>■</kbd> mở hoặc dừng trình duyệt, <kbd>🔄</kbd> nạp lại đăng nhập, <kbd>🔍</kbd> kiểm tra. |
-| **Nhật ký** cuối trang | Thu gọn khi không có lỗi, tự mở ra khi có lỗi. Có nút *Chép toàn bộ* để gửi cho bên hỗ trợ. |
+| Tiêu đề | Tên tab: **⚙ Quản Lý Tài Khoản & Token** (Google Flow), **🎭 Quản Lý Tài Khoản Muse AI**, **💬 Quản Lý Tài Khoản ChatGPT**. |
+| Hàng **⚡ Thao Tác Nhanh** | Các nút thêm tài khoản. Bên phải là con đếm **🔌 Đang dùng — a / b** (tab Google Flow ghi **🔌 Tài khoản đang dùng — a / b**). |
+| Hàng **⚙️ Quản Lý** | Các nút làm việc với nhiều dòng một lúc (nút có chữ “Đã Chọn”). |
+| Thanh lọc | Ô tìm và các ô chọn để lọc bảng. Tab Google Flow có thêm nút <kbd>⚙️ Cài đặt</kbd>. |
+| Bảng tài khoản | Mỗi dòng một tài khoản. Chuột phải để mở menu, nhấp đúp để xem chi tiết. |
+| Thanh tiến độ | Chỉ hiện khi đang kiểm tra hoặc thêm hàng loạt (tab Muse AI, ChatGPT). |
+| Thanh trạng thái | Dải xanh dưới bảng: tổng số tài khoản, số đang dùng, số dùng được… |
+| **Nhật ký** | Dải thu gọn ở cuối tab, tự mở ra khi có lỗi. |
 
-<Aside type="caution" title="Tích chọn khác với bật dùng">
-Tích ô ✓ **không** làm tài khoản được dùng. Phải bật công tắc ở cột **Dùng**.
+<Aside type="tip">
+Con đếm **Đang dùng** đếm số tài khoản đang **bật ở cột Dùng**, không phải số dòng bạn đang tích. Ở tab Muse AI, con đếm đổi màu: đỏ khi không bật tài khoản nào, cam khi bật một phần, xanh khi bật hết.
 </Aside>
 
-- Các nút có chữ **“Đã Chọn”** chỉ làm với dòng đã tích. Chưa tích dòng nào thì tool hỏi có làm cho tất cả không (mặc định là *Không*).
-- Nút **Xoá** thì bắt buộc phải tích dòng trước.
-- Mục bị mờ trong menu chuột phải: rê chuột lên để xem lý do.
+## Ô tích và công tắc Dùng là hai thứ khác nhau
+
+| Thành phần | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Ô tích cột **✓** | Chỉ để **chọn dòng** cho việc sắp làm (các nút “… Đã Chọn”, menu chuột phải). | Không lưu gì xuống máy. Đóng tool là mất. Bấm vào bất kỳ chỗ nào trong ô là đảo dấu tích. |
+| Công tắc cột **Dùng** (**● Bật** / **● Tắt**) | Quyết định tài khoản có được dùng khi tạo ảnh hay không. | Bấm là **lưu ngay**. Dòng đang tắt bị mờ cả hàng. |
+
+<Aside type="caution" title="Tích chọn không làm tài khoản được dùng">
+Tích ô ✓ **không** bật tài khoản. Muốn tài khoản được dùng, phải bấm công tắc ở cột **Dùng** cho hiện **● Bật**.
+</Aside>
+
+- Ở tab **Google Flow**, bấm vào một dòng (bôi đen) thì ô tích của dòng đó được tích theo. Giữ <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> khi bấm để chọn nhiều dòng. Bấm vào ô ✓ của một dòng để thêm hoặc bớt riêng dòng đó mà không mất các dòng khác.
+- Ở tab **Muse AI** và **ChatGPT**, ô tích và vùng bôi đen tách riêng. Nút “Đã Chọn” dùng dòng **đã tích** trước; chưa tích dòng nào thì dùng dòng đang bôi đen.
+
+## Nút có chữ “Đã Chọn”
+
+- Chỉ làm với các dòng đã chọn.
+- Chưa chọn dòng nào: tool hỏi *“Chưa tích dòng nào — … cả N tài khoản?”*. Mặc định là **No** (Không). Bấm **Yes** thì làm cho cả bảng.
+- Nút **Xoá** không hỏi kiểu đó. Chưa chọn dòng nào thì tool **từ chối** và nhắc bạn tích dòng trước, vì xoá không hoàn tác được.
+- Dòng đang bận việc khác bị bỏ qua, lý do ghi vào Nhật ký.
+
+## Cột Hành động
+
+Mỗi dòng có ba nút nhỏ, cùng thứ tự ở cả ba tab:
+
+| Nút | Google Flow | Muse AI | ChatGPT |
+| --- | --- | --- | --- |
+| <kbd>▶</kbd> / <kbd>■</kbd> | Mở / dừng trình duyệt với hồ sơ của tài khoản. | Mở Firefox (qua proxy của tài khoản) để bạn thao tác tay. | Mở Firefox để bạn tự đăng nhập chatgpt.com. |
+| <kbd>🔄</kbd> | Nạp lại cookie Flow + Gemini, rồi tự kiểm credit. | Mở Firefox ẩn lấy cookie mới, rồi kiểm tra tài khoản. | Lấy token mới, rồi đọc hạn mức ảnh. |
+| <kbd>🔍</kbd> | Kiểm tra credit còn lại. | Giống nút 🔄 (ở tab này kiểm tra luôn lấy cookie mới trước). | Giống nút 🔄 (ở tab này kiểm tra luôn lấy token mới trước). |
+
+Khi dòng đang có việc chạy, cả ba nút hiện <kbd>⏳</kbd> và bị khoá. Đợi việc xong rồi bấm lại.
+
+## Menu chuột phải
+
+Bấm chuột phải vào một dòng để mở menu. Vài quy tắc chung:
+
+- Đang chọn nhiều dòng mà bấm chuột phải vào **một trong số đó**: menu làm cho cả nhóm, nhãn ghi thêm **(N tài khoản)**.
+- Bấm chuột phải vào một dòng **ngoài** nhóm đang chọn: menu chỉ làm cho dòng đó.
+- Mục chỉ làm được một dòng mỗi lần thì ghi **(chỉ dòng đang trỏ)**: tool làm cho đúng dòng bạn vừa bấm chuột phải.
+- Mục bị mờ là chưa làm được cho tài khoản đó. **Rê chuột lên** mục mờ để đọc lý do.
+- Mục ghi **· sắp có** là tính năng chưa có trong bản này.
+
+## Nhấp đúp vào dòng
+
+Bấm một lần chỉ chọn dòng. **Nhấp đúp** mở hộp **Chi tiết** của tài khoản để chép nhanh email, mật khẩu, mã 2FA… Hộp này không khoá tool: bạn vẫn bấm được trên bảng và trên cửa sổ trình duyệt trong lúc hộp đang mở.
+
+Ở tab Google Flow, nhấp đúp vào ô **Proxy** thì mở ô đổi proxy thay vì hộp Chi tiết.
+
+<Aside type="caution" title="Hộp Chi tiết hiện mật khẩu">
+Hộp Chi tiết (và hộp Chỉnh sửa) có thể hiện mật khẩu và khoá 2FA. Không mở hai hộp này khi đang chia sẻ màn hình hoặc quay video.
+</Aside>
+
+## Thanh lọc
+
+- Ô tìm lọc ngay khi gõ. **Dán nhiều dòng** (ví dụ một cột email chép từ Excel) thì tool lọc đúng các tài khoản đó. Ô tìm đổi thành *“📋 Đang lọc theo N … đã dán — gõ gì vào đây để bỏ”*.
+- Các ô chọn lọc **cộng dồn**: chọn hai ô thì chỉ còn dòng thoả cả hai.
+- Đang lọc thì cạnh thanh lọc hiện **Hiện a / b — đang lọc**.
+- Bộ lọc **không được nhớ**. Mở lại tool là bảng hiện đủ.
+
+## Nhật ký
+
+Khung **Nhật ký** nằm ở cuối mỗi tab con.
+
+| Thành phần | Làm gì |
+| --- | --- |
+| Dải tiêu đề **▸ Nhật ký — N dòng, không có lỗi** | Bấm để mở hoặc thu gọn khung. Có lỗi thì dải chuyển đỏ, ghi **[N lỗi]**. Lỗi mới làm khung **tự mở**, kèm chữ *“— tự mở vì có lỗi mới”*. |
+| Dòng chữ nhỏ cạnh dải | Dòng nhật ký mới nhất, khi khung đang thu gọn. |
+| Chữ bên phải dải (tab Google Flow) | **▶ Đang chạy a / b việc** khi đang chạy; xong thì đổi thành **✔ N việc đã xong** hoặc **✔ a xong · b hỏng**. |
+| <kbd>Chép toàn bộ</kbd> | Chép cả nhật ký ra bộ nhớ tạm để dán gửi bên hỗ trợ. Chỉ hiện khi khung đang mở. |
+| <kbd>Xoá</kbd> | Xoá nội dung nhật ký và đặt lại số lỗi về 0. |
+
+<Aside type="caution">
+Nhật ký có thể chứa email và proxy. Xem lại trước khi gửi, che phần không muốn lộ.
+</Aside>
 
 ## Proxy
 
-Mỗi tài khoản có thể đi qua một proxy riêng. Tool nhận các dạng:
+Mỗi tài khoản có thể đi qua một proxy riêng. Để trống là đi thẳng bằng mạng của máy.
+
+| Tab | Dạng proxy nhận |
+| --- | --- |
+| Google Flow | `ip:port` · `user:pass@ip:port` · `ip:port:user:pass`, có hoặc không có `http://`, và cả `socks5://ip:port`. |
+| Muse AI | `ip:port` hoặc `ip:port:user:pass`. |
+| ChatGPT | `ip:port` hoặc `ip:port:user:pass`. |
 
 ```text
-ip:port
-ip:port:user:pass
-user:pass@ip:port
-socks5://ip:port
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+socks5://1.2.3.4:1080
 ```
 
-- Đổi proxy: chuột phải tài khoản → *🔑 Đổi proxy…*, hoặc nhấp đúp vào ô Proxy.
-- Đổi cho nhiều tài khoản: dán mỗi dòng một proxy, khớp theo thứ tự. Dòng trống nghĩa là không dùng proxy.
-- Proxy mới có tác dụng từ lần mở trình duyệt sau. Cửa sổ đang mở thì bấm <kbd>■</kbd> rồi <kbd>▶</kbd>.
-- Kiểm tra proxy: chuột phải → *🔍 Kiểm tra ▸ Proxy*. Proxy hỏng thì cột Trạng thái báo **🌐 Proxy lỗi**.
+- **Đổi proxy một tài khoản**: chuột phải → *🔑 Đổi proxy…* (Google Flow) hoặc *🛡 Đổi proxy…* (Muse AI, ChatGPT). Ở tab Google Flow còn nhấp đúp vào ô **Proxy** được.
+- **Đổi cho nhiều tài khoản một lượt** (Google Flow): chọn nhiều dòng, chuột phải → *🔑 Đổi proxy cho N tài khoản…*. Dán mỗi dòng một proxy, khớp theo thứ tự tài khoản liệt kê trong hộp. Dòng trống nghĩa là tài khoản đó đi thẳng. Thiếu dòng thì các tài khoản còn lại giữ proxy cũ.
+- **Proxy mới có tác dụng từ lần mở trình duyệt sau.** Cửa sổ đang mở thì bấm <kbd>■</kbd> rồi <kbd>▶</kbd>.
+- **Kiểm tra proxy**: chuột phải → *🔍 Kiểm tra ▸ Proxy*. Tool thử proxy và ghi IP ra ngoài vào Nhật ký, không mở trình duyệt. Proxy hỏng thì cột Trạng thái báo **🌐 Proxy lỗi**.
 
-<Aside>
-Tài khoản ChatGPT chỉ nhận proxy HTTP, không nhận SOCKS.
-</Aside>
+### Kho proxy: không phải gán tay từng tài khoản
+
+Từ bản 1.1.65 có thêm **Kho proxy**: dán một danh sách proxy một lần, rồi tích ô **🌐 Lấy proxy ngẫu nhiên từ kho** ở tab **🔥 Tạo Image** hoặc **🎞️ Phụ đề/âm thanh → Video**. Khi chạy, tài khoản Google chưa có proxy riêng được bốc ngẫu nhiên một IP trong kho. IP bị Google báo “hoạt động bất thường” thì tool tự đổi IP, vẫn bị thì cho tài khoản nghỉ 2 → 5 → 10 phút rồi gửi thử 1 ảnh.
+
+- Proxy riêng đặt ở đây **luôn được ưu tiên**. Kho chỉ cấp IP cho tài khoản chưa có proxy riêng.
+- Kho proxy chỉ dùng cho tài khoản Google Flow. Muse AI và ChatGPT vẫn đi theo proxy riêng.
+
+Cách dùng và từng nút của hộp Kho proxy: xem [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/).
+
+## Mật khẩu và khoá 2FA được mã hoá
+
+Mật khẩu và khoá 2FA được mã hoá trên máy, gắn với máy và tài khoản Windows đã nhập chúng. Chép thư mục tool sang máy khác thì tool không mở được mật khẩu cũ: hộp Chi tiết báo *“Không mở được mật khẩu đã lưu…”*. Khi đó bấm **Sửa** và nhập lại trên máy mới.

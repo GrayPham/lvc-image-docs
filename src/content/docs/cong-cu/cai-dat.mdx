@@ -1,48 +1,139 @@
 ---
 title: Tab Cài Đặt
-description: Khoá API Gemini, OpenRouter, công cụ tải video, cookie, user-agent và proxy dùng chung.
+description: Khoá API Gemini, OpenRouter, công cụ tải video, cookie, cách lấy mã xác minh, user-agent và kho proxy dùng chung.
 sidebar:
   order: 4
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Mở bằng **⚙️ Cài Đặt** ở cuối thanh bên trái. Sửa xong, bấm <kbd>💾 Lưu cài đặt</kbd>.
+Mở bằng **⚙️ Cài Đặt** ở cuối thanh bên trái. Mọi cài đặt bày hết trên một trang, không có mục ẩn. Tài khoản và proxy riêng từng tài khoản thì đặt ở tab **Tài Khoản**.
 
 <TutorialVideo id="settings" />
 
-## ① Khoá API
+## Làm nhanh
 
-| Ô | Ý nghĩa |
-| --- | --- |
-| Gemini API key | Mỗi dòng một key. Key hết lượt thì tool tự chuyển sang key khác. Dùng cho bước viết kịch bản. **Tạo ảnh không cần key.** |
-| OpenRouter API key | Tuỳ chọn, để dùng các model kịch bản của OpenRouter. Bấm <kbd>Kiểm tra key</kbd> (không tốn lượt), rồi mở lại tool để thấy danh sách model. |
+<Steps>
 
-## ② Tải video từ link
+1. Ở thanh bên trái, bấm **⚙️ Cài Đặt**.
 
-- **Công cụ tải (yt-dlp)**: bấm <kbd>Cập nhật</kbd> để lên bản mới nhất (~17 MB).
-- **Cookie tải video**: nạp hoặc dán cookie cho các trang đòi đăng nhập.
+2. Cần viết kịch bản bằng AI: dán **Gemini API key** vào mục **① Khoá API**, mỗi dòng một key.
 
-<Aside type="tip" title="Tải video báo “403 Forbidden”?">
-Gần như luôn do yt-dlp đã cũ. Bấm **Cập nhật** ở mục này rồi tải lại.
+3. Cần tải video từ link: ở mục **② Tải video từ link**, bấm <kbd>Cập nhật</kbd> cho yt-dlp và nạp cookie nếu trang đòi đăng nhập.
+
+4. Các mục còn lại để mặc định, trừ khi bên hỗ trợ hướng dẫn đổi.
+
+5. Sửa xong không cần bấm gì: tool **tự lưu** sau khoảng 0,8 giây, nhật ký hiện **💾 Đã tự lưu cài đặt**. Bấm <kbd>💾 Lưu cài đặt</kbd> nếu muốn lưu ngay và thấy hộp xác nhận.
+
+</Steps>
+
+<Aside type="note" title="Lưu ở đây không làm mất cài đặt chỗ khác">
+Khi lưu, tool chỉ ghi các ô của trang Cài Đặt. Đường dẫn Chrome/Firefox, số trình duyệt, nhóm tài khoản… đặt ở tab Tài Khoản được giữ nguyên.
 </Aside>
 
-## ③ Lấy mã xác minh
+## Giải thích từng nút
 
-Cách tool lấy mã xác minh khi tạo ảnh bằng Google Flow:
+Trang gồm thanh trên cùng (ba nút), năm thẻ đánh số ①–⑤ chia hai cột (cột trái ① ②, cột phải ③ ④ ⑤; cửa sổ hẹp thì xếp một cột), và ô nhật ký ở đáy.
 
-| Lựa chọn | Ghi chú |
+### Thanh trên cùng
+
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>Khôi phục mặc định</kbd> | Hỏi xác nhận (*Bạn có chắc muốn reset tất cả cài đặt về mặc định? ⚠️ Tất cả API keys sẽ bị xóa! (Accounts sẽ được giữ lại)*). Chọn **Yes** thì xoá Gemini key, OpenRouter key, User-Agent; đưa cách lấy mã về **Theo profile tài khoản**, bật lại ô API mới và ô tự lưu. Ghi ngay, hiện hộp *✅ Đã reset về cài đặt mặc định!* | Khi cài đặt rối, muốn làm lại từ đầu. **Không** xoá tài khoản, **không** xoá cookie tải video, yt-dlp và **Kho proxy** (muốn xoá kho thì mở kho, bấm <kbd>Xoá hết</kbd>). Chép key ra chỗ khác trước khi bấm. |
+| <kbd>Kiểm tra kết nối</kbd> | Chỉ **kiểm tra định dạng**: Gemini API key đầu tiên có bắt đầu bằng `AIza` không. Kết quả ghi vào nhật ký, rồi hiện hộp *Kiểm tra hoàn tất*. | Không gọi mạng, không kiểm proxy hay OpenRouter. Dòng *❌ Gemini Bearer Token: Chưa nhập* là ô cũ đã bỏ — bỏ qua. Kiểm OpenRouter thật thì dùng nút <kbd>Kiểm tra key</kbd>. |
+| <kbd>💾 Lưu cài đặt</kbd> | Lưu ngay mọi ô của trang, hiện hộp *✅ Đã lưu cài đặt thành công!*, nhật ký ghi số Gemini key đã lưu. | Bắt buộc bấm khi đã tắt **Tự động lưu khi thay đổi**. Bật tự lưu thì bấm hay không cũng được. |
+
+### ① Khoá API
+
+Dùng cho bước viết kịch bản, phân cảnh, câu chuyện. **Tạo ảnh không cần khoá** — chạy bằng tài khoản.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Gemini API key** (ô nhiều dòng) | Danh sách key Gemini, mỗi dòng một key. Key hết lượt (lỗi 429) thì tool xoay sang key khác. Góc phải hiện số key, ví dụ **3 key**. | Dòng quá ngắn (10 ký tự trở xuống) bị bỏ qua; key trùng chỉ giữ một. Ô này **hiện rõ chữ** — làm mờ khi quay màn hình. | Trống |
+| **OpenRouter API key · tuỳ chọn** | Key của OpenRouter, ô hiện dạng chấm. Có key thì bước **Phân cảnh** ở tab **Phụ đề/âm thanh → Video** chọn được các model **"OpenRouter · …"**. | Lấy key miễn phí ở openrouter.ai/keys. Để trống = chỉ dùng Gemini web. | Trống |
+| <kbd>Kiểm tra key</kbd> | Hỏi OpenRouter xem key còn dùng được không (**không tốn lượt**), rồi tải danh sách model miễn phí mới nhất. Kết quả hiện ngay dưới ô: *✅ Key hợp lệ · đã dùng $… · N model free (mở lại app để thấy trong tab Phụ đề/âm thanh → Video)*. | Báo đỏ: *❌ Chưa nhập key*, *❌ Key không hợp lệ hoặc đã bị thu hồi*, *❌ Không kết nối được: …*. Có model mới thì **mở lại tool** mới thấy trong danh sách. Cửa sổ có thể đứng vài giây trong lúc hỏi. | — |
+
+### ② Tải video từ link
+
+Cho ô "dán link" và hàng đợi của tab **Phụ đề/âm thanh → Video**.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Dòng **Công cụ tải (yt-dlp)** | Cho biết bản đang dùng: *Đang dùng yt-dlp …*, hoặc *Chưa có yt-dlp — bấm Cập nhật để tải về (~17MB)* (chữ cam). | Lỗi *403 Forbidden* khi tải gần như luôn do bản đã cũ. |
+| <kbd>Cập nhật</kbd> | Tải bản yt-dlp mới nhất về cạnh tool. Chữ trạng thái chạy *⏳ Đang hỏi bản mới nhất…*, xong báo *✅ Đã cập nhật lên …* hoặc *✅ Đang dùng bản mới nhất (…)*. | Bấm khi tải video báo lỗi. Báo *Không thay được file cũ… Đóng mọi lượt tải đang chạy rồi thử lại* thì chờ các lượt tải xong rồi bấm lại. Cửa sổ có thể đứng vài giây khi tải. |
+| Dòng **Cookie tải video** | Cho biết cookie đã nạp theo nền tảng, ví dụ *✓ đã nạp: YouTube 23 · TikTok 12*; chưa có thì *chưa nạp — YouTube hay đòi cookie (xác minh không phải bot)*. | Dùng chung một tệp với hộp **Thêm nhanh** của tab Phụ đề/âm thanh → Video. Cookie lưu ngay khi nạp, không chờ nút Lưu. |
+| <kbd>Nạp file…</kbd> | Chọn **một hay nhiều** file `cookies.txt` / JSON xuất từ extension (Cookie-Editor, EditThisCookie…). | Mỗi file một nền tảng cũng được. Nạp nền tảng mới không làm mất nền tảng khác; nạp lại nền tảng cũ thì thay bản cũ. |
+| <kbd>Dán cookie…</kbd> | Mở hộp **Dán cookie tải video** (bảng dưới). | Khi có cookie dạng chữ, không có file. |
+| <kbd>Xoá…</kbd> | Mở menu: **Bỏ cookie *nền tảng* (số)** cho từng nền tảng, và **Bỏ hết cookie**. Hỏi xác nhận: *Link cần đăng nhập sẽ tải lỗi cho tới khi nạp lại.* | Mờ đi khi chưa có cookie nào. |
+
+**Hộp “Dán cookie tải video”**
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **Nền tảng** | Chọn nền tảng của cookie: **Tự nhận theo nội dung** (mặc định), YouTube, TikTok, Douyin, Facebook, Instagram, X (Twitter), Bilibili, Vimeo. | cookies.txt / JSON tự mang tên trang web, để *Tự nhận* là được — một lần dán chứa được nhiều nền tảng. Chuỗi `tên=giá trị; …` không ghi trang nào, nên chọn nền tảng (để *Tự nhận* thì tool đoán theo tên cookie). |
+| Ô **Dán cookie vào đây…** | Chỗ dán nội dung cookie. | Cookie là thông tin đăng nhập — **làm mờ khi quay**. |
+| <kbd>Lưu, dán tiếp</kbd> | Lưu, làm trống ô, đưa **Nền tảng** về *Tự nhận* để dán nền tảng khác. | Báo *✓ Đã lưu N cookie …* màu xanh. |
+| <kbd>Lưu</kbd> | Lưu rồi đóng hộp. | Ô trống thì báo *Chưa dán gì.* |
+| <kbd>Đóng</kbd> | Đóng hộp, không lưu phần đang dán. | — |
+
+<Aside type="tip" title="Tải video báo “403 Forbidden”?">
+Gần như luôn do yt-dlp đã cũ. Bấm <kbd>Cập nhật</kbd> ở mục ② rồi tải lại. Vẫn lỗi với YouTube thì nạp cookie YouTube.
+</Aside>
+
+### ③ Lấy mã xác minh (token reCAPTCHA)
+
+Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **trình duyệt tool dùng để lấy mã**. Bấm vào đâu trên thẻ cũng chọn được; thẻ đang chọn có viền xanh.
+
+| Thẻ / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Theo profile tài khoản** · *Khuyên dùng* | Tài khoản Chrome lấy mã bằng Chrome trên máy, tài khoản Firefox lấy mã bằng Firefox Portable — cùng bản với trình duyệt của tài khoản, khai đúng user agent. Thẻ ghi rõ số phiên bản Chrome/Firefox đang có. | Để mặc định. Mã được lấy ở một hồ sơ khách chưa đăng nhập (lấy trong hồ sơ đã đăng nhập thì Flow chặn). Đổi trình duyệt của một tài khoản: tab Tài Khoản → chuột phải → **🔁 Chuyển trình duyệt**. | ✔ Chọn |
+| **Chrome · hồ sơ khách** | **Mọi** tài khoản lấy mã bằng Chrome trên máy, mỗi lượt một hồ sơ khách tạm. Bị Flow từ chối thì tự đổi hồ sơ khách rồi thử lại. Không cần extension. | Khi bên hỗ trợ hướng dẫn. Cần Chrome cài trên máy. | — |
+| **Firefox riêng tư (Camoufox)** | Lấy mã bằng một Firefox chống nhận dạng, mỗi lượt một "vân tay" khác — chạy nhiều ảnh liên tục đỡ bị chặn. | Lần đầu tải thêm khoảng **470 MB**. Chỉ đổi bước lấy mã; thêm tài khoản và lấy cookie vẫn chạy bằng trình duyệt của tài khoản. | — |
+| Khung vàng *… (đã ngừng hỗ trợ)* | Chỉ hiện khi máy còn lưu một cách lấy mã cũ (Browser Mode / Extension Pool). Khi đó không thẻ nào được chọn. | Bấm một trong ba thẻ trên để chuyển; khung vàng tự mất. | Ẩn |
+| **Dùng API mới của flow.google.com (batchexecute)** | Cả bốn tab tạo ảnh gọi Flow bằng đường API mới của Google. | Đường mới hỏng thì tool tự lùi về đường cũ, không làm hỏng lượt chạy. Prompt có ảnh tham chiếu vẫn đi đường cũ. Bỏ tích là về hẳn đường cũ — chỉ làm khi bên hỗ trợ yêu cầu. | Bật |
+
+### ④ User-Agent & proxy dùng chung
+
+Ít khi phải đổi. Để trống là tool tự chọn đúng.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **User-Agent gửi kèm API** | Chuỗi trình duyệt khai với Google cho mọi lệnh gọi (tạo ảnh, thay thế, câu chuyện, kịch bản). | Để trống = dùng UA đúng với trình duyệt của tài khoản. Chỉ điền khi bên hỗ trợ yêu cầu; điền UA lệch với trình duyệt lấy mã có thể làm mã bị từ chối. | Trống |
+| <kbd>Lấy UA Chrome</kbd> | Điền UA theo bản Chrome cài trên máy. Nhật ký ghi *🔍 Đã quét Chrome UA: …* | Máy không có Chrome thì tool điền một UA Chrome chung chung. | — |
+| <kbd>Lấy UA Firefox</kbd> | Điền UA theo bản Firefox cài trên máy (Firefox thường, không phải Firefox Portable của tool). Nhật ký ghi *🦊 Đã quét Firefox UA: …* | Máy không có Firefox thì điền một UA Firefox chung chung. | — |
+| <kbd>Xoá</kbd> | Làm trống ô User-Agent — quay về tự chọn. | Khi lỡ điền UA sai. | — |
+| **Kho proxy dùng chung** + số đếm | Góc phải đếm số proxy trong kho, ví dụ **5 proxy**; có proxy đang bị Google chặn thì ghi thêm, ví dụ **5 proxy · 2 đang bị chặn**. | Số đếm cập nhật khi đóng hộp Kho proxy mở từ đây. Từ bản 1.1.65 ô dán danh sách cũ đã được thay bằng kho này. | Trống |
+| <kbd>Mở kho proxy…</kbd> | Mở hộp **🌐 Kho proxy**: dán proxy, kiểm IP, bỏ cờ, bật/tắt, xoá. | Từng nút của hộp: xem [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/). Bảng trong hộp không bao giờ hiện mật khẩu proxy, nhưng ô dán thì có — làm mờ khi quay. | — |
+| Dòng gợi ý dưới nút | *Bật "Lấy proxy ngẫu nhiên từ kho" ở tab Tạo ảnh / Phụ đề → Video để tài khoản chưa có proxy riêng bốc IP trong kho. Proxy riêng từng tài khoản đặt ở tab Tài khoản (chuột phải → Đổi proxy).* | Mở kho ở đây chỉ để quản lý danh sách. Muốn tài khoản dùng kho, phải tích ô **🌐 Lấy proxy ngẫu nhiên từ kho** ở tab chạy (tab **🔥 Tạo Image** hoặc **🎞️ Phụ đề/âm thanh → Video**). | — |
+
+- **Proxy cũ tự chuyển sang kho.** Máy đã dán proxy ở ô *Proxy dùng chung cho bể trình duyệt* (bản 1.1.64 trở về trước) thì lần đầu mở bản mới, tool tự đổ danh sách đó vào kho (bỏ trùng), nhật ký ghi *🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy*. Lần lưu cài đặt kế tiếp (tự lưu hoặc bấm <kbd>💾 Lưu cài đặt</kbd>) xoá hẳn danh sách cũ, nên proxy bạn xoá khỏi kho sau đó không bị đổ lại.
+- Ô **Sử dụng Proxy** ở tab **Thay Thế** giờ cũng lấy các proxy đang bật trong kho này.
+- Proxy riêng cho từng tài khoản thì đặt ở tab **Tài Khoản** (chuột phải → **🔑 Đổi proxy…**), và luôn được ưu tiên hơn kho. Xem [Proxy](/tai-khoan/tong-quan/#proxy).
+
+### ⑤ Chung
+
+| Ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Tự động lưu khi thay đổi** | Đổi bất kỳ ô nào ở ①, ③, ④ thì tool tự lưu sau khoảng **0,8 giây** kể từ lần gõ cuối (gõ liền tay không ghi đĩa mỗi chữ). Nhật ký ghi *💾 Đã tự lưu cài đặt*, không bật hộp thông báo. | Bật/tắt chính ô này cũng được lưu ngay. Tắt đi thì phải bấm <kbd>💾 Lưu cài đặt</kbd>, không thì tắt tool là mất phần vừa sửa. | Bật |
+
+### Nhật ký (đáy trang)
+
+| Nút / ô | Làm gì |
 | --- | --- |
-| Theo profile tài khoản | **Khuyên dùng.** |
-| Chrome · hồ sơ khách | Dùng Chrome. |
-| Firefox riêng tư (Camoufox) | Lần đầu tải thêm khoảng 470 MB. |
+| Ô **Nhật ký** | Ghi các việc vừa làm: tự lưu, lưu, kiểm tra kết nối, quét UA, nạp cookie, lỗi khi lưu. |
+| <kbd>Xoá nhật ký</kbd> | Làm trống ô nhật ký. Không ảnh hưởng cài đặt. |
 
-Nếu chưa được bên hỗ trợ hướng dẫn, hãy để mặc định.
+## Lỗi hay gặp
 
-## ④ User-Agent & proxy dùng chung
-
-- **User-Agent**: bấm <kbd>Lấy UA Chrome</kbd> hoặc <kbd>Lấy UA Firefox</kbd> để điền tự động.
-- **Proxy**: mỗi dòng một proxy (`ip:port` hoặc `ip:port:user:pass`). Danh sách này dùng khi bạn tích **🌐 Sử dụng Proxy** ở tab Tạo Image hoặc Thay Thế.
-
-Proxy riêng cho từng tài khoản thì đặt ở tab **Tài Khoản**. Xem [Proxy](/tai-khoan/tong-quan/#proxy).
+| Thông báo | Nghĩa · cách xử lý |
+| --- | --- |
+| **Lỗi** — *Không thể lưu settings: …* | Tool không ghi được tệp cài đặt cạnh tool (thư mục không cho ghi, hoặc tệp đang bị chương trình khác giữ). Đặt tool ở thư mục bạn có quyền ghi (không đặt trong `Program Files`), mở lại tool rồi lưu lại; vẫn lỗi thì chụp nhật ký gửi hỗ trợ. |
+| *❌ Key không hợp lệ hoặc đã bị thu hồi* (OpenRouter) | Key sai hoặc đã xoá trên openrouter.ai. Tạo key mới, dán lại, bấm <kbd>Kiểm tra key</kbd>. |
+| *❌ Không kết nối được: …* | Mạng chặn OpenRouter. Kiểm mạng/VPN rồi thử lại. |
+| **Quét UA** — *Không quét được Chrome UA* / *Firefox UA* | Không đọc được bản trình duyệt. Để trống ô User-Agent là được. |
+| **Không nạp được cookie** / **Có file không nạp được** | File không phải cookies.txt hay JSON cookie hợp lệ. Xuất lại bằng Cookie-Editor rồi nạp. |
+| Tải video báo *403 Forbidden* | yt-dlp đã cũ — bấm <kbd>Cập nhật</kbd>; với YouTube thì nạp thêm cookie. |
+| Nhật ký *❌ Gemini Bearer Token: Chưa nhập* sau khi bấm <kbd>Kiểm tra kết nối</kbd> | Ô cũ, không còn dùng. Bỏ qua. |
+| Không thấy ô dán proxy ở mục ④ nữa | Từ bản 1.1.65 ô đó thay bằng **Kho proxy**. Bấm <kbd>Mở kho proxy…</kbd>. Proxy cũ đã được tự chuyển vào kho. |
+| Nhật ký *⚠️ Không chuyển được danh sách proxy cũ sang kho: …* | Tool không ghi được tệp kho cạnh tool (thư mục không cho ghi). Đặt tool ở thư mục bạn có quyền ghi, mở lại tool. Vẫn lỗi thì mở <kbd>Mở kho proxy…</kbd> và dán lại proxy bằng tay. |

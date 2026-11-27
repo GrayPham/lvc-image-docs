@@ -8,9 +8,9 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Mục **🧩 Trợ lý AI** cho các trợ lý AI như **Claude, Cursor, Antigravity** điều khiển tool ngay trong khung chat. Ví dụ: thêm prompt, đổi cài đặt, bấm chạy, hỏi tiến độ.
+Mục **🧩 Trợ lý AI** cho các trợ lý AI như **Claude, Cursor, Antigravity** điều khiển tool ngay trong khung chat. Ví dụ: thêm prompt, đổi cài đặt, bấm chạy, hỏi tiến độ. Kỹ thuật này gọi là **MCP**, nên tiêu đề trong tool ghi *Trợ lý AI điều khiển tool (MCP)*.
 
-Khác với [API Server](/cong-cu/api-server/) (lệnh vào, ảnh ra), Trợ lý AI điều khiển chính **các tab** của tool. Hai tính năng dùng cổng và khoá khác nhau.
+Khác với [API Server](/cong-cu/api-server/) (lệnh vào, ảnh ra), Trợ lý AI điều khiển chính **các tab** của tool: nó thêm prompt vào đúng bảng bạn đang nhìn và bấm đúng nút bạn vẫn bấm. Hai tính năng bật tắt độc lập, dùng cổng và khoá khác nhau.
 
 <TutorialVideo id="ai-assistant" />
 
@@ -22,11 +22,11 @@ Khác với [API Server](/cong-cu/api-server/) (lệnh vào, ảnh ra), Trợ l�
 
 2. Bấm <kbd>Tạo khoá mới</kbd> ở mục **2 · KHOÁ KẾT NỐI**.
 
-3. Bấm <kbd>▶ Bật máy chủ</kbd>. Trạng thái báo **🟢 Đang chạy**.
+3. Bấm <kbd>▶  Bật máy chủ</kbd>. Trạng thái báo **🟢 Đang chạy**.
 
 4. Ở mục **3 · CÀI VÀO TRỢ LÝ**, bấm <kbd>Cài</kbd> cạnh trợ lý bạn dùng. Tool tự ghi cấu hình, bạn không phải gõ lệnh.
 
-5. Khởi động lại trợ lý theo hướng dẫn trên dòng đó.
+5. Khởi động lại trợ lý theo bảng dưới.
 
 </Steps>
 
@@ -44,26 +44,119 @@ Trước khi ghi, tool sao lưu file cấu hình cũ của trợ lý. Bấm <kbd
 - Đổi khoá hoặc đổi cổng thì phải bấm **Cài lại** ở các trợ lý đã cài.
 </Aside>
 
+## Giải thích từng nút
+
+Tab chia hai cột. **Cột trái** là cấu hình, nút bật/tắt và phần cài vào trợ lý. **Cột phải** là cấu hình để dán tay, danh sách công cụ và nhật ký.
+
+### 1 · MÁY CHỦ
+
+| Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
+| --- | --- | --- | --- |
+| **Nghe ở** | Chọn ai được nối vào. Hai lựa chọn: *Chỉ máy này (127.0.0.1)* và *Mọi máy trong mạng (0.0.0.0)*. | Chỉ máy này (127.0.0.1) | Claude, Cursor chạy trên cùng máy thì để *Chỉ máy này*. Chọn *Mọi máy trong mạng* tool hiện cảnh báo **Mở ra mạng ngoài**: ai có khoá là điều khiển được tool và tiêu credit của bạn. Chỉ bật khi thật sự cần. |
+| **Cổng** | Số cổng máy chủ lắng nghe, từ 1024 đến 65535. | 5200 | Khác cổng 5199 của [API Server](/cong-cu/api-server/), để hai thứ chạy cùng lúc được. Chỉ đổi khi cổng đang bị chương trình khác dùng. Đổi cổng xong, bấm <kbd>▶  Bật máy chủ</kbd> một lần để tool nhớ, rồi bấm **Cài lại** ở các trợ lý. |
+
+### 2 · KHOÁ KẾT NỐI
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Khoá** | Ô chứa khoá kết nối. Mặc định hiện dấu chấm để che. Khi trống, ô hiện chữ mờ *Bấm "Tạo khoá mới"*. | Khoá dán tay chỉ được lưu khi bạn bấm <kbd>▶  Bật máy chủ</kbd>. Chọn *Mọi máy trong mạng* thì khoá phải dài ít nhất 32 ký tự. |
+| <kbd>👁</kbd> | Hiện / ẩn khoá. | Sau khi bấm <kbd>Tạo khoá mới</kbd>, khoá tự hiện ra. Bấm <kbd>👁</kbd> để che lại trước khi chia sẻ màn hình. |
+| <kbd>📋</kbd> | Chép khoá. Nhật ký ghi *📋 Đã chép khoá kết nối*. | Ô trống thì bấm không có tác dụng. |
+| <kbd>Tạo khoá mới</kbd> | Sinh khoá ngẫu nhiên mới (bắt đầu bằng `lvcmcp_`), lưu ngay và cập nhật cấu hình mẫu. Nhật ký ghi *🔑 Đã tạo khoá mới — bấm Cài lại ở các trợ lý đã cài*. | Tool **không hỏi lại**: bấm là khoá cũ bị thay. Các trợ lý đã cài chuyển sang **cần cài lại**. Nút bị mờ khi máy chủ đang chạy, tắt máy chủ trước. |
+| Dòng chữ cam | Nhắc: ai có khoá là điều khiển được tool của bạn, thêm prompt, bấm chạy, tiêu credit. | Chỉ để đọc. |
+
+### Bật / tắt và trạng thái
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>▶  Bật máy chủ</kbd> | Lưu cài đặt rồi mở máy chủ tại `http://127.0.0.1:<cổng>/mcp`. Nhật ký ghi *✅ MCP bật: http://127.0.0.1:5200/mcp · 14 tool*. | Khi đang chạy, nút đổi thành <kbd>■  Tắt máy chủ</kbd>. Lỗi thì hiện hộp **Không bật được**. |
+| <kbd>■  Tắt máy chủ</kbd> | Dừng máy chủ. Trợ lý mất kết nối ngay. Nhật ký ghi *🛑 MCP đã tắt*. | Tắt trước khi đổi cổng, đổi khoá, đổi **Nghe ở**. |
+| Ô bị mờ khi đang chạy | **Nghe ở**, **Cổng**, **Khoá**, <kbd>Tạo khoá mới</kbd> không sửa được khi máy chủ đang chạy. | Muốn đổi thì tắt máy chủ trước. |
+| Dòng trạng thái | **Đang tắt**, hoặc **🟢 Đang chạy — http://127.0.0.1:5200/mcp** kèm dòng *14 tool · đã gọi … · hỏng …*. Cập nhật khoảng 1,5 giây một lần. | **đã gọi** tăng mỗi lần trợ lý dùng một công cụ. **hỏng** tăng khi công cụ báo lỗi, xem lý do ở **Nhật ký**. |
+| **Tự bật khi mở tool** | Mở tool là máy chủ tự bật, kể cả khi bạn không vào tab này. | Nên tích nếu bạn dùng trợ lý hằng ngày. Chưa có khoá thì tool bỏ qua và ghi *⚠️ "Tự bật" bỏ qua: chưa có khoá kết nối.* |
+
+### 3 · CÀI VÀO TRỢ LÝ
+
+Mỗi trợ lý một dòng: **Claude Desktop**, **Claude Code**, **Cursor**, **Antigravity**. Rê chuột lên dòng để xem đường dẫn file cấu hình và lời dặn sau khi cài.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Tên trợ lý | Trợ lý mà dòng này cài vào. | Chỉ để đọc. |
+| Chữ trạng thái | **đã cài** (xanh): cấu hình khớp cổng và khoá hiện tại. **cần cài lại** (cam): đã cài nhưng cổng hoặc khoá đã đổi. **chưa cài** (xám). **không đọc được** (đỏ): file cấu hình của trợ lý hỏng hoặc không đọc được. | Gặp **cần cài lại** thì bấm <kbd>Cài lại</kbd>. |
+| <kbd>Cài</kbd> / <kbd>Cài lại</kbd> | Ghi mục `lvc-image-gen` (địa chỉ và khoá) vào file cấu hình của trợ lý. Chỉ thêm đúng mục của tool, giữ nguyên các máy chủ MCP khác. Sao lưu file cũ trước khi ghi (tên có chữ `.lvc-backup-`). | Chưa có khoá thì tool báo **Chưa có khoá**. Cài xong hiện hộp **Đã cài** ghi đường dẫn file và bản sao lưu. Nếu máy chủ chưa bật, hộp nhắc *Máy chủ MCP phải ĐANG BẬT thì trợ lý mới nối vào được.* |
+| <kbd>Gỡ</kbd> | Xoá mục `lvc-image-gen` khỏi file cấu hình, giữ nguyên mọi mục khác. Cũng sao lưu trước khi sửa. | Chỉ bấm được khi dòng đó **đã cài** hoặc **cần cài lại**. Tool không hỏi lại. Nhật ký ghi *🗑️ Đã gỡ khỏi …*. |
+
+| Trợ lý | File cấu hình tool ghi vào |
+| --- | --- |
+| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Claude Code | `.claude.json` trong thư mục người dùng |
+| Cursor | `.cursor\mcp.json` trong thư mục người dùng |
+| Antigravity | `.gemini\config\mcp_config.json` trong thư mục người dùng. Đường dẫn này chưa thống nhất giữa các bản Antigravity, cài xong nhớ kiểm lại trong app. |
+
+### Cột phải · Cách nối vào trợ lý
+
+Dùng khi bạn muốn tự dán cấu hình thay vì bấm <kbd>Cài</kbd>, hoặc trợ lý không có trong danh sách.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>Chép lệnh Claude Code</kbd> | Chép lệnh `claude mcp add --transport http lvc-image-gen http://127.0.0.1:5200/mcp --header "Authorization: Bearer <khoá>"`, đã điền địa chỉ và khoá thật. | Dán vào cửa sổ lệnh rồi Enter. |
+| <kbd>Chép JSON (Cursor · Antigravity)</kbd> | Chép khối cấu hình `mcpServers` có địa chỉ và header khoá. | Dán vào file `.cursor/mcp.json` hoặc phần MCP trong Cài đặt của Cursor, Antigravity. Dùng được cho trợ lý khác nhận MCP qua HTTP. |
+| Khung hướng dẫn | Hiện lệnh Claude Code, khối JSON, bảng **14 tool trợ lý dùng được** và mục **Cần biết**. | Khung này hiện **khoá đầy đủ**, không che. Đừng chụp màn hình gửi người khác. |
+
+### Cột phải · Nhật ký
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Nhật ký** | Ghi theo giờ: bật/tắt, cài/gỡ, mỗi công cụ trợ lý gọi (`🔌 <tên> ✓`), công cụ báo lỗi (`⚠️ <tên>: lý do`). Giữ tối đa 600 dòng. | Xem để biết trợ lý vừa làm gì trên tool của bạn. |
+| <kbd>Xóa</kbd> | Xoá chữ trong khung nhật ký. | Không ảnh hưởng máy chủ. |
+
+### Hộp thoại
+
+| Hộp thoại | Hiện khi | Nên làm |
+| --- | --- | --- |
+| **Mở ra mạng ngoài** | Chọn *Mọi máy trong mạng (0.0.0.0)*. | Đọc cảnh báo, bấm OK. Chỉ dùng khi thật sự cần. |
+| **Không bật được** | Bấm <kbd>▶  Bật máy chủ</kbd> mà có lỗi. | Xem [Lỗi hay gặp](#lỗi-hay-gặp). |
+| **Chưa có khoá** | Bấm <kbd>Cài</kbd> khi ô khoá trống. | Bấm <kbd>Tạo khoá mới</kbd> trước. |
+| **Đã cài** | Cài thành công. | Khởi động lại trợ lý theo bảng ở mục Cài đặt. |
+| **Không cài được** / **Không gỡ được** | Ghi file cấu hình thất bại. | Đọc lý do. Thường là file cấu hình hỏng hoặc không có quyền ghi. |
+
 ## Trợ lý làm được gì
 
-Bạn nói chuyện bình thường với trợ lý, ví dụ *“thêm 20 prompt này vào tab Tạo Image, tỉ lệ 16:9, rồi chạy”*. Trợ lý dùng các công cụ sau:
+Bạn nói chuyện bình thường với trợ lý, ví dụ *“thêm 20 prompt này vào tab Tạo Image, tỉ lệ 16:9, rồi chạy”*. Trợ lý dùng 14 công cụ sau. Công cụ đánh dấu **tiêu credit** sẽ tiêu tiền thật.
 
-| Nhóm | Việc |
-| --- | --- |
-| Xem | Tình trạng tool, danh sách model, danh sách prompt đang có. |
-| Tạo Image | Thêm prompt, đổi cài đặt (model, tỉ lệ, số ảnh, luồng), xoá prompt, chạy, dừng. |
-| Phụ đề/âm thanh → Video | Đặt link video, chạy, dừng. |
-| Kịch Bản → Video | Đặt ý tưởng hoặc truyện, chạy từ một bước bất kỳ, dừng. |
+| Công cụ | Làm gì | Tiêu credit |
+| --- | --- | --- |
+| `lvc_status` | Xem phiên bản, tài khoản Google đang bật, tab nào đang chạy. Chỉ báo về các tab đã mở. | Không |
+| `lvc_list_models` | Liệt kê model, nhà cung cấp, model nào nhận ảnh tham chiếu, model nào upscale được. | Không |
+| `image_add_prompts` | Thêm prompt vào bảng [Tạo Image](/tao-anh/tao-image/). Nhận danh sách có sẵn, hoặc cả khối văn bản để tool tự cắt (theo SHOT 1, P1, Cảnh 1, “1.”, dấu `\|`, dòng trống). Có thể ghép khối chung vào đầu hoặc cuối mọi prompt, hoặc xoá bảng trước khi thêm. | Không |
+| `image_list_prompts` | Đọc bảng prompt kèm trạng thái và đường dẫn ảnh đã xong (mặc định 50 dòng). | Không |
+| `image_clear_prompts` | Xoá **toàn bộ** prompt và kết quả trong bảng Tạo Image. Không hoàn tác được. | Không |
+| `image_set_settings` | Đổi model, tỉ lệ, số ảnh mỗi prompt, số luồng, số lần thử lại. Số vượt giới hạn của ô sẽ bị kẹp lại và báo cho trợ lý. | Không |
+| `image_start` | Bấm chạy tạo ảnh cho mọi prompt trong bảng. Tab đang chạy việc khác thì việc này xếp hàng. | **Có** |
+| `image_stop` | Dừng lượt tạo ảnh đang chạy. | Không |
+| `sub_to_slide_set_url` | Điền link video hoặc đường dẫn file vào tab [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/). Chỉ điền, chưa chạy. | Không |
+| `sub_to_slide_start` | Chạy dây chuyền: tải nguồn (nếu mới có link), tách lời, phân cảnh, tạo ảnh. | **Có** |
+| `sub_to_slide_stop` | Dừng bước đang chạy. | Không |
+| `script_to_video_set_story` | Điền ý tưởng hoặc câu chuyện vào tab [Kịch Bản → Video](/lam-video/kich-ban/). Chỉ điền, chưa chạy. | Không |
+| `script_to_video_start` | Chạy dây chuyền từ một bước: viết truyện, nhân vật, phân cảnh, tạo ảnh, hoặc dựng video. Mặc định chạy từ đầu. | **Có** |
+| `script_to_video_stop` | Dừng bước đang chạy. | Không |
+
+Trợ lý điều khiển được cả tab bạn **chưa từng mở**: tool tự dựng tab đó khi cần.
 
 <Aside type="note" title="Trợ lý hỏi trước khi tiêu credit">
-Các lệnh bắt đầu chạy tiêu credit thật. Trợ lý được dặn phải hỏi bạn trước khi gọi các lệnh này.
+Các lệnh bắt đầu chạy tiêu credit thật. Trợ lý được dặn phải hỏi bạn trước khi gọi các lệnh này. Bạn vẫn nên bật phần xác nhận công cụ trong trợ lý của mình để chắc chắn.
 </Aside>
 
 ## Lỗi hay gặp
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| Chưa có khoá MCP | Bấm *Tạo khoá mới* trước. |
-| Cổng … đang bị chương trình khác dùng | Đổi cổng khác. |
-| Tệp cấu hình đang KHÔNG phải JSON hợp lệ | File cấu hình của trợ lý bị hỏng. Sửa hoặc xoá file đó rồi bấm Cài lại. |
-| Trợ lý báo không kết nối được | Kiểm tra máy chủ đang **🟢 Đang chạy** và đã khởi động lại trợ lý. |
+| Chưa có khoá MCP. Bấm "Tạo khoá mới" trước. | Bấm <kbd>Tạo khoá mới</kbd> rồi bật lại. |
+| Mở ra mạng ngoài thì khoá phải dài ít nhất 32 ký tự. Bấm "Tạo khoá mới". | Khoá dán tay quá ngắn. Tạo khoá mới. |
+| Cổng … đang bị chương trình khác dùng. Đổi cổng khác. | Đổi **Cổng**, bật lại, rồi bấm **Cài lại** ở các trợ lý. |
+| Tệp cấu hình đang KHÔNG phải JSON hợp lệ (…). Tool không ghi đè lên nó — hãy sửa hoặc xoá tệp rồi cài lại. | File cấu hình của trợ lý bị hỏng. Sửa hoặc xoá file đó rồi bấm Cài lại. |
+| Không sao lưu được cấu hình cũ (…) nên tool KHÔNG ghi đè. Kiểm tra quyền ghi thư mục đó. | Thư mục cấu hình không ghi được. Kiểm tra quyền, hoặc dùng nút chép cấu hình để dán tay. |
+| Trợ lý báo *Thiếu hoặc sai khoá MCP.* | Khoá trong trợ lý khác khoá trong tool. Bấm **Cài lại**. |
+| Trợ lý báo *Bảng chưa có prompt nào — gọi image_add_prompts trước.* | Bảng Tạo Image đang trống. Bảo trợ lý thêm prompt trước. |
+| Trợ lý báo *Tác vụ đang mở ở tab Tạo Image đang chạy rồi.* | Đợi lượt đang chạy xong, hoặc bảo trợ lý dừng trước. |
+| Trợ lý báo không kết nối được | Kiểm tra máy chủ đang **🟢 Đang chạy**, trạng thái dòng trợ lý là **đã cài**, và đã khởi động lại trợ lý. |

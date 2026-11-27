@@ -1,6 +1,6 @@
 # Làm web docs cho một tool mới (theo khung LVC Image Gen)
 
-Tài liệu này hướng dẫn dựng trang hướng dẫn sử dụng cho một tool khác của LVC (ví dụ **LVC Muse**). Trang mới giống hệt trang [imagedoc.lvcmedia.vn](https://imagedoc.lvcmedia.vn):
+Tài liệu này hướng dẫn dựng trang hướng dẫn sử dụng cho một tool khác của LVC (ví dụ **LVC Muse**). Trang mới giống hệt trang [imagedocs.lvcmedia.vn](https://imagedocs.lvcmedia.vn):
 
 - Sidebar trái có mục lục, icon, nhóm gập/mở và nút thu gọn.
 - Nút sáng/tối, nút đổi ngôn ngữ **VI | EN**, ô tìm kiếm.

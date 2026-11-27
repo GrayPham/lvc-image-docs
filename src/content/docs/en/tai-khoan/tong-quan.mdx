@@ -5,54 +5,156 @@ sidebar:
   order: 1
 ---
 
-import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 The tool creates images with **your own accounts**. The **👤 Tài Khoản** (Accounts) section in the left sidebar has three sub-tabs:
 
 <CardGrid>
-	<LinkCard title="🎬 Google Flow" description="Banana 2, Banana Pro, Banana Lite and ImageGen4 models. Used by most features." href="/en/tai-khoan/google-flow/" />
-	<LinkCard title="🎭 Muse AI" description="The Muse AI model. Add accounts by manual sign-in or by cookie." href="/en/tai-khoan/muse-ai/" />
-	<LinkCard title="💬 ChatGPT" description="GPT Image for creating images and ChatGPT for writing scripts." href="/en/tai-khoan/chatgpt/" />
+	<LinkCard title="🎬 Google Flow" description="Banana 2.1, Banana Pro, Banana Lite, ImageGen4 models and Gemini script writing. Used by most features." href="/en/tai-khoan/google-flow/" />
+	<LinkCard title="🎭 Muse AI" description="The Muse AI model. Add accounts by manual sign-in, by pasting a cookie or in bulk." href="/en/tai-khoan/muse-ai/" />
+	<LinkCard title="💬 ChatGPT" description="GPT Image for images and ChatGPT for scripts. Add accounts by token, cookie or manual sign-in." href="/en/tai-khoan/chatgpt/" />
 </CardGrid>
 
 <TutorialVideo id="accounts-overview" />
 
-## General rules of the account tables
+## Quick start
 
-All three sub-tabs work the same way:
+<Steps>
 
-| Element | Meaning |
+1. Click **👤 Tài Khoản** (Accounts) in the left sidebar and pick a sub-tab (**🎬 Google Flow**, **🎭 Muse AI** or **💬 ChatGPT**).
+2. Add an account with one of the buttons in the **⚡ Thao Tác Nhanh** (Quick actions) row. On the Google Flow tab this row is labelled **⚡ Thực Tác Nhanh**.
+3. Wait until the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active).
+4. Click the switch in the **Dùng** (Use) column so it shows **● Bật** (On). Only accounts that are switched on are used to create images.
+
+</Steps>
+
+## Layout of a sub-tab
+
+All three sub-tabs are laid out the same way, from top to bottom:
+
+| Area | Contents |
 | --- | --- |
-| Checkbox in the **✓** column | Only **selects rows** for the “… Đã Chọn” (… Selected) buttons. |
-| Switch in the **Dùng** (Use) column (● Bật / ● Tắt) (On / Off) | Decides whether the account is used to create images. Clicking it saves immediately. |
-| **Hành động** (Actions) column | <kbd>▶</kbd>/<kbd>■</kbd> opens or stops the browser, <kbd>🔄</kbd> reloads the sign-in, <kbd>🔍</kbd> checks the account. |
-| **Nhật ký** (Log) at the bottom of the page | Collapsed when there are no errors, opens by itself when an error occurs. Has a *Chép toàn bộ* (Copy all) button so you can send it to support. |
+| Title | The tab name: **⚙ Quản Lý Tài Khoản & Token** (Google Flow), **🎭 Quản Lý Tài Khoản Muse AI**, **💬 Quản Lý Tài Khoản ChatGPT**. |
+| **⚡ Thao Tác Nhanh** row | Buttons that add accounts. On the right is the counter **🔌 Đang dùng — a / b** (In use — a / b); the Google Flow tab writes **🔌 Tài khoản đang dùng — a / b**. |
+| **⚙️ Quản Lý** (Manage) row | Buttons that work on several rows at once (the ones labelled “Đã Chọn”, i.e. “Selected”). |
+| Filter bar | A search box and drop-downs to filter the table. The Google Flow tab also has the <kbd>⚙️ Cài đặt</kbd> (Settings) button. |
+| Account table | One row per account. Right-click for the menu, double-click for details. |
+| Progress bar | Only shown while checking or bulk-adding (Muse AI, ChatGPT tabs). |
+| Status bar | The green strip under the table: total accounts, accounts in use, usable accounts… |
+| **Nhật ký** (Log) | A collapsed strip at the bottom of the tab that opens by itself on errors. |
 
-<Aside type="caution" title="Ticking is not the same as enabling">
-Ticking the ✓ box does **not** make the account used. You must turn on the switch in the **Dùng** column.
+<Aside type="tip">
+The **In use** counter counts accounts that are **switched on in the Dùng column**, not the rows you have ticked. On the Muse AI tab the counter changes colour: red when no account is on, orange when some are on, green when all are on.
 </Aside>
 
-- Buttons with **“Đã Chọn”** in their name only act on ticked rows. If no row is ticked, the tool asks whether to apply the action to all of them (the default is *Không* (No)).
-- The **Xoá** (Delete) button requires you to tick rows first.
-- Greyed-out items in the right-click menu: hover over them to see why.
+## The tick box and the Use switch are two different things
+
+| Element | What it does | Notes |
+| --- | --- | --- |
+| Tick box in the **✓** column | Only **selects the row** for the next action (the “… Đã Chọn” buttons, the right-click menu). | Nothing is saved. It is lost when you close the tool. Clicking anywhere in the cell toggles the tick. |
+| Switch in the **Dùng** (Use) column (**● Bật** / **● Tắt**, On / Off) | Decides whether the account is used to create images. | **Saved immediately.** A switched-off row is greyed out. |
+
+<Aside type="caution" title="Ticking does not turn an account on">
+Ticking ✓ does **not** enable the account. To use it, click the **Dùng** switch until it shows **● Bật**.
+</Aside>
+
+- On the **Google Flow** tab, clicking a row (highlighting it) also ticks it. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several rows. Click a row's ✓ cell to add or remove just that row without losing the others.
+- On the **Muse AI** and **ChatGPT** tabs, ticks and highlighting are separate. “Đã Chọn” buttons use the **ticked** rows first; if nothing is ticked they use the highlighted rows.
+
+## Buttons labelled “Đã Chọn” (Selected)
+
+- They only work on the selected rows.
+- If nothing is selected, the tool asks *“Chưa tích dòng nào — … cả N tài khoản?”* (Nothing ticked — do this for all N accounts?). The default answer is **No**. Click **Yes** to run it on the whole table.
+- **Delete** buttons do not ask that question. With nothing selected the tool **refuses** and tells you to tick rows first, because deleting cannot be undone.
+- Rows that are busy with another job are skipped; the reason is written to the Log.
+
+## Hành động (Actions) column
+
+Each row has three small buttons, in the same order on all three tabs:
+
+| Button | Google Flow | Muse AI | ChatGPT |
+| --- | --- | --- | --- |
+| <kbd>▶</kbd> / <kbd>■</kbd> | Open / stop the browser with the account's profile. | Open Firefox (through the account's proxy) for manual work. | Open Firefox so you can sign in to chatgpt.com yourself. |
+| <kbd>🔄</kbd> | Reload the Flow + Gemini cookies, then check credits automatically. | Open a hidden Firefox to get fresh cookies, then check the account. | Get a new token, then read the image quota. |
+| <kbd>🔍</kbd> | Check the remaining credits. | Same as 🔄 (on this tab a check always fetches fresh cookies first). | Same as 🔄 (on this tab a check always fetches a fresh token first). |
+
+While a row has a job running, all three buttons show <kbd>⏳</kbd> and are locked. Wait for the job to finish, then click again.
+
+## Right-click menu
+
+Right-click a row to open the menu. General rules:
+
+- If several rows are selected and you right-click **one of them**, the menu acts on the whole group and the labels add **(N tài khoản)** (N accounts).
+- If you right-click a row **outside** the selected group, the menu acts on that row only.
+- Items that can only handle one row at a time show **(chỉ dòng đang trỏ)** (only the row under the pointer): the tool works on the row you right-clicked.
+- A greyed-out item cannot be done for that account. **Hover** over it to read why.
+- Items ending in **· sắp có** (coming soon) are not available in this version.
+
+## Double-clicking a row
+
+A single click only selects the row. A **double-click** opens the account's **Chi tiết** (Details) window, where you can quickly copy the email, password, 2FA code… This window does not block the tool: you can still click the table and the browser window while it is open.
+
+On the Google Flow tab, double-clicking the **Proxy** cell opens the proxy editor instead of the Details window.
+
+<Aside type="caution" title="The Details window shows passwords">
+The Details window (and the Edit window) can show the password and the 2FA key. Do not open them while sharing your screen or recording a video.
+</Aside>
+
+## Filter bar
+
+- The search box filters as you type. **Paste several lines** (for example an email column copied from Excel) and the tool filters exactly those accounts. The box then reads *“📋 Đang lọc theo N … đã dán — gõ gì vào đây để bỏ”* (Filtering by N pasted items — type anything here to clear).
+- The drop-downs **add up**: choosing two filters keeps only rows that match both.
+- While filtering, the bar shows **Hiện a / b — đang lọc** (Showing a / b — filtered).
+- Filters are **not remembered**. When you reopen the tool, the table shows everything.
+
+## Nhật ký (Log)
+
+The **Nhật ký** panel sits at the bottom of every sub-tab.
+
+| Element | What it does |
+| --- | --- |
+| Header strip **▸ Nhật ký — N dòng, không có lỗi** (Log — N lines, no errors) | Click to expand or collapse. With errors the strip turns red and shows **[N lỗi]** (N errors). A new error **opens the panel automatically**, with *“— tự mở vì có lỗi mới”* (opened because of a new error). |
+| Small text next to the strip | The latest log line, while the panel is collapsed. |
+| Text on the right of the strip (Google Flow tab) | **▶ Đang chạy a / b việc** (Running a / b jobs) while working; afterwards **✔ N việc đã xong** (N jobs done) or **✔ a xong · b hỏng** (a done · b failed). |
+| <kbd>Chép toàn bộ</kbd> (Copy all) | Copies the whole log to the clipboard so you can send it to support. Only visible while the panel is open. |
+| <kbd>Xoá</kbd> (Clear) | Clears the log and resets the error count to 0. |
+
+<Aside type="caution">
+The log can contain emails and proxies. Check it before sending and hide anything you do not want to share.
+</Aside>
 
 ## Proxy
 
-Each account can go through its own proxy. The tool accepts these formats:
+Each account can go through its own proxy. Leave it empty to connect directly with the computer's network.
+
+| Tab | Accepted proxy formats |
+| --- | --- |
+| Google Flow | `ip:port` · `user:pass@ip:port` · `ip:port:user:pass`, with or without `http://`, and also `socks5://ip:port`. |
+| Muse AI | `ip:port` or `ip:port:user:pass`. |
+| ChatGPT | `ip:port` or `ip:port:user:pass`. |
 
 ```text
-ip:port
-ip:port:user:pass
-user:pass@ip:port
-socks5://ip:port
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+socks5://1.2.3.4:1080
 ```
 
-- Change the proxy: right-click the account → *🔑 Đổi proxy…* (Change proxy…), or double-click the Proxy cell.
-- Change it for many accounts: paste one proxy per line, matched in order. An empty line means no proxy.
-- A new proxy takes effect the next time the browser opens. If the window is already open, click <kbd>■</kbd> then <kbd>▶</kbd>.
-- Check a proxy: right-click → *🔍 Kiểm tra ▸ Proxy* (Check ▸ Proxy). If the proxy is broken, the Status column shows **🌐 Proxy lỗi** (Proxy error).
+- **Change one account's proxy**: right-click → *🔑 Đổi proxy…* (Google Flow) or *🛡 Đổi proxy…* (Muse AI, ChatGPT). On the Google Flow tab you can also double-click the **Proxy** cell.
+- **Change several accounts at once** (Google Flow): select several rows, right-click → *🔑 Đổi proxy cho N tài khoản…*. Paste one proxy per line, matched in the order the accounts are listed in the box. An empty line means that account connects directly. If there are fewer lines than accounts, the rest keep their old proxy.
+- **A new proxy takes effect the next time the browser opens.** If a window is open, click <kbd>■</kbd> then <kbd>▶</kbd>.
+- **Check a proxy**: right-click → *🔍 Kiểm tra ▸ Proxy*. The tool tests the proxy and writes the outgoing IP to the Log, without opening a browser. A broken proxy shows **🌐 Proxy lỗi** (Proxy error) in the Status column.
 
-<Aside>
-ChatGPT accounts only accept HTTP proxies, not SOCKS.
-</Aside>
+### Proxy pool: no need to assign proxies one by one
+
+Since version 1.1.65 there is also a **proxy pool**: paste a list of proxies once, then tick **🌐 Lấy proxy ngẫu nhiên từ kho** (Pick a random proxy from the pool) in the **🔥 Tạo Image** or **🎞️ Phụ đề/âm thanh → Video** tab. While running, Google accounts without their own proxy get a random IP from the pool. If Google reports “hoạt động bất thường” (unusual activity) on an IP, the tool switches IP; if it keeps happening, the account rests for 2 → 5 → 10 minutes and then sends 1 test image.
+
+- A per-account proxy set here **always wins**. The pool only hands out IPs to accounts without their own proxy.
+- The proxy pool is only used for Google Flow accounts. Muse AI and ChatGPT keep using their own proxy.
+
+How to use it and every button of the pool window: see [Proxy pool & YouTube cookies](/en/tai-khoan/kho-proxy/).
+
+## Passwords and 2FA keys are encrypted
+
+Passwords and 2FA keys are encrypted on the computer, tied to the computer and the Windows user that entered them. If you copy the tool folder to another computer, the tool cannot open the old passwords: the Details window says *“Không mở được mật khẩu đã lưu…”* (Cannot open the saved password…). Click **Sửa** (Edit) and enter them again on the new computer.

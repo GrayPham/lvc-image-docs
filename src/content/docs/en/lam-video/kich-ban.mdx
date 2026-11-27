@@ -8,7 +8,11 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-All you need is **a one-sentence idea**, and AI writes the narration. Or you can **paste an existing story**. The tool builds the characters, splits scenes, draws images, then exports a slideshow video with a `.srt` subtitle file.
+All you need is **a one-sentence idea**, and AI writes the narration. Or you can **paste an existing story**. The tool builds the characters, splits scenes, draws images, then exports a slideshow video with a zoom effect and a `.srt` subtitle file.
+
+The tool runs 5 linked steps: **1. Lời dẫn › 2. Nhân vật › 3. Phân cảnh › 4. Tạo ảnh › 5. Video** (Narration › Characters › Scenes › Images › Video). You can run all 5 steps at once, or run one step at a time and check the result before moving on.
+
+Unlike the [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/) tab, there are no subtitles or original audio to set the timing here, so the tool decides each scene's length from the narration and the total duration you choose.
 
 <TutorialVideo id="video-from-script" />
 
@@ -19,100 +23,292 @@ All you need is **a one-sentence idea**, and AI writes the narration. Or you can
 1. In the left sidebar, click **📖 Kịch Bản → Video** (Script → Video).
 
 2. **Card 1 · Kịch bản** (Script):
-   - **Chế độ** (Mode): choose *Từ ý tưởng (AI viết)* (From an idea (AI writes)) and type your idea, for example a one-sentence summary of the story.
+   - **Chế độ** (Mode): choose *Từ ý tưởng (AI viết)* (From an idea (AI writes)) and type your idea in the box right below, for example a one-sentence summary of the story.
    - Or choose *Đã có sẵn truyện* (I already have a story) and paste the story into the **Lời dẫn** (Narration) box.
-   - Choose the **Thời lượng** (Duration) (seconds), the **narration language** and the **Lĩnh vực (giọng kể)** (Genre (narration voice)).
+   - Choose the **Thời lượng** (Duration) in seconds, the narration language (box next to it) and the **Lĩnh vực (giọng kể)** (Genre (narration voice)).
 
-3. **Card 2 · Nhân vật** (Characters): keep the defaults so the tool draws an image for each character and uses it as a reference, which keeps characters looking the same in every scene.
+3. **Card 2 · Nhân vật** (Characters): keep the defaults. The tool draws an image of each character and uses it as a reference, so characters look the same in every scene.
 
-4. **Card 3 · Phân cảnh** (Scene splitting): choose how many seconds **Mỗi cảnh** (Each scene) lasts, the script model and the **Phong cách (ảnh)** (Style (images)).
+4. **Card 3 · Phân cảnh (Gemini web)** (Scenes): choose how many seconds **Mỗi cảnh** (Each scene) lasts, the script-writing model (box next to it) and the **Phong cách (ảnh)** (Style (images)).
 
-5. **Card 4 · Tạo ảnh** (Image generation): choose the image model, aspect ratio and tick your accounts.
+5. **Card 4 · Tạo ảnh** (Images): choose the **Model ảnh** (Image model), the **Tỉ lệ ảnh** (Aspect ratio) and tick accounts in the **Tài khoản xoay** (Rotating accounts) list.
 
-6. **Card 5 · Video**: choose the frame size. The **Âm thanh** (Audio) box is for background music or your own voice-over file.
+6. **Card 5 · Video**: choose the **Khung hình** (Frame). If you have background music or a voice-over file, click <kbd>Chọn nhạc…</kbd> (Choose music).
 
-7. In **Chế độ chạy** (Run mode), keep *“Từ ý tưởng ra video · chạy cả 5 bước”* (Idea to video · run all 5 steps) and click <kbd>Bắt đầu</kbd> (Start).
+7. In **Chế độ chạy** (Run mode), choose *Từ ý tưởng ra video · chạy cả 5 bước* (Idea to video · run all 5 steps) and click <kbd>Bắt đầu</kbd> (Start).
 
-8. When done, the tool shows the video's path. Click **Mở dự án** (Open project) to open the folder.
+8. When done, the tool shows a **Xong** (Done) box with the video's path. Click <kbd>Mở dự án</kbd> (Open project) to open the folder.
 
 </Steps>
 
-<Aside type="tip" title="Length estimate">
-The tool shows the line *“Cần ~N từ cho Xs → khoảng K cảnh”* (Need ~N words for Xs → about K scenes). The reading pace is about 2.5 words per second.
+<Aside type="tip" title="The safest way to work">
+1. Choose the **Chỉ tạo lời dẫn** (Narration only) run mode and click <kbd>Bắt đầu</kbd>. Read it through and edit it in the **Lời dẫn** box until you're happy.
+2. Switch **Chế độ** in card 1 to *Đã có sẵn truyện* (I already have a story).
+3. Choose *Từ ý tưởng ra video · chạy cả 5 bước* again and click <kbd>Bắt đầu</kbd>. The narration step now just takes the text in the box; AI does not rewrite it.
 </Aside>
 
-## Key settings
+<Aside type="caution" title="After editing the narration, switch to “Đã có sẵn truyện”">
+Once AI has written the narration, run modes that start from the Characters step onward keep using **the AI's version**; they do not reread the **Lời dẫn** box. To make the tool use your edited version, follow steps 2 and 3 in the box above.
+</Aside>
 
-### Card 1 · Script
+## Every button explained
 
-| Box | Meaning | Default |
-| --- | --- | --- |
-| Chế độ (Mode) | *Từ ý tưởng (AI viết)* (From an idea (AI writes)) or *Đã có sẵn truyện* (I already have a story). | Từ ý tưởng (From an idea) |
-| Thời lượng (Duration) | Desired video length, in seconds. | 60 |
-| Ngôn ngữ lời dẫn (Narration language) | Tiếng Việt, English, Español, 日本語. | Tiếng Việt |
-| Lĩnh vực (giọng kể) (Genre (narration voice)) | Fairy tale, everyday life, news, knowledge, history, horror, romance, review… | — |
+The screen has two columns. The **left column** holds the 5 settings cards, numbered after the 5 steps, with the run bar at the bottom. The **right column** is the results panel: the step bar, the progress bar, two pages **1. Nhân vật/cảnh** (Characters/settings) and **2. Phân cảnh & ảnh** (Scenes & images), and the **Log** panel.
+
+<Aside type="note">
+The settings return to their defaults every time you open the tool. The tool only remembers the **save location** and the **Gỡ logo Gemini ở góc ảnh** (Remove Gemini logo) box. Your work in progress (narration, characters, scenes, images) is remembered, see [The tool saves your work](#the-tool-saves-your-work).
+</Aside>
+
+### Card 1 · Kịch bản (Script)
+
+| Button / box | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Chế độ** (Mode) | *Từ ý tưởng (AI viết)*: AI writes the narration from your idea. *Đã có sẵn truyện*: uses the story you paste word for word, skipping the AI writing step. | Từ ý tưởng (AI viết) | With *Đã có sẵn truyện*, the idea box is hidden and the label changes to *Lời dẫn — dán truyện của bạn vào đây* (Narration — paste your story here). |
+| Idea box | Type your idea, e.g. “Bao the dog saves the garden on a moonlit night”. | Empty | Only shown in *Từ ý tưởng* mode. Leave it empty and run, and the tool says **Chưa có ý tưởng** (No idea yet). |
+| **Lời dẫn** (Narration) | The video's narration. AI fills it in when it finishes writing. In *Đã có sẵn truyện* mode you paste your story here. | Empty | Each scene's narration is also its `.srt` subtitle. |
+| **Thời lượng** (Duration) | Desired total video length. The tool uses it to work out how many words and scenes are needed. | 60 seconds | Accepts 10 to 99999 seconds. From 12 minutes up, AI writes the narration chapter by chapter so it is long enough. If you already have a voice-over file, set it to that file's length. |
+| Language box (next to Duration) | Language of the **narration**: Tiếng Việt, English, Español, 日本語. | Tiếng Việt | Not the same as **Ngôn ngữ prompt** (Prompt language) in card 3. Japanese is counted in characters instead of words. |
+| **Lĩnh vực (giọng kể)** (Genre (narration voice)) | Changes the **narration voice**: fairy tale / children, everyday stories, news, knowledge / education, history, business / startups, health / lifestyle, horror / mystery, action / adventure, romance, product review, motivation. | Cổ tích / Thiếu nhi (Fairy tale / Children) | Only changes the voice, **not** the image style. |
+| *Phong cách ảnh đang dùng* line (Image style in use) | Reminds you of the image style chosen in card 3. | — | Turns into a warning when the genre needs real photos (News, History, Product review) but the style is a cartoon or drawing. |
+| Estimate line | E.g. *“Cần ~150 từ cho 60s → khoảng 12 cảnh · lời dẫn hiện có 140 từ (≈56s khi đọc)”* (Need ~150 words for 60s → about 12 scenes · narration has 140 words now (≈56s read aloud)). | — | Recalculates when you change the duration, language, **Mỗi cảnh** or edit the narration. Reading pace is about 2.5 words per second. |
 
 <Aside type="caution">
-**Lĩnh vực** (Genre) only changes the **narration voice**, not the image style. The image style is set by the **Phong cách (ảnh)** (Style (images)) box in card 3. For example, if you want a news video with real photos, choose the *Tài liệu - Ảnh thực tế* (Documentary - Real photo) or *Tin tức - Đồ họa tin* (News - News graphics) style.
+**Lĩnh vực** (Genre) only changes the **narration voice**. The image style is set by **Phong cách (ảnh)** (Style (images)) in card 3. For example, for a news video with real photos, choose the *Tài liệu - Ảnh thực tế* (Documentary - Real photo) or *Tin tức - Đồ họa tin* (News - News graphics) style.
 </Aside>
 
-### Card 2 · Characters
+### Card 2 · Nhân vật (Characters)
 
-| Box | Meaning | Default |
+| Button / box | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** (Create character images and use them as references) | Turns on step **2. Nhân vật**: AI finds the characters in the narration, draws each one, then attaches that image to every scene they appear in. | On | Turn it off to skip step 2; each scene is drawn on its own and characters may change faces between scenes. Turning it off also greys out **Số nhân vật**. |
+| **Vẽ bộ 9 góc thay vì một ảnh chân dung** (Draw a 9-angle set instead of one portrait) | Each character is drawn as **one** 3×3 grid image with 9 views (front, side, back, close-up, full body…). | Off | Helps faces and builds stay right in side or back shots. Still only 1 turn per character. Each cell is small, about 341×341 px. |
+| **Giữ bối cảnh cố định (vẽ ảnh nền cho từng địa điểm)** (Keep settings fixed (draw a background for each location)) | While splitting scenes, AI lists the story's locations. Each place gets **one** background image (no people), attached to every scene set there. | Off | Each location costs 1 extra image turn. Backgrounds are drawn right before the scene images. If a background fails, scene images are still made as usual. |
+| **Số địa điểm** (Number of locations) | Maximum number of locations to draw backgrounds for. | Tự động (Auto) | Only shown when **Giữ bối cảnh cố định** is on. *Tự động* = AI counts, up to 8. |
+| <kbd>🎭 Nhân vật & bối cảnh…</kbd> (Characters & settings) | Opens the **1. Nhân vật/cảnh** page in the right column (same as <kbd>Ctrl</kbd>+<kbd>1</kbd>). | — | The button text tells you how much you have declared, e.g. *(chưa khai — tool tự lo)* (nothing declared — the tool handles it) or *(2 nhân vật, 1 bối cảnh · 1 có ảnh)* (2 characters, 1 setting · 1 with image). See [Characters & settings](/en/lam-video/nhan-vat-canh/). |
+| **Số nhân vật** (Number of characters) | Limits how many characters AI creates, 1 to 12. | Tự động (Auto) | *Tự động*: AI reads the story and decides, without dropping anyone (up to 12). Set a number and extra characters are dropped; the log says who. |
+| Summary line | *Chưa có nhân vật* (No characters yet), or *“2/3 nhân vật có ảnh tham chiếu — sẽ đính kèm khi tạo ảnh phân cảnh”* (2/3 characters have reference images — they will be attached to scene images). | — | Read-only. |
+
+Characters you declare on the **1. Nhân vật/cảnh** page always win: the tool uses your names, descriptions and images. Rows that already have an image are not redrawn and cost no turns.
+
+### Card 3 · Phân cảnh (Gemini web) (Scenes)
+
+| Button / box | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Mỗi cảnh** (Each scene) | Desired length of one scene, 2 to 30 seconds. | 5 seconds | The real timing follows each scene's narration length, then is fitted to your total duration. |
+| Model box (next to Mỗi cảnh) | Picks the AI that writes the script. This box is used for **all** of: writing the narration, finding characters, analyzing characters and splitting scenes. | Gemini 3.8 Flash | See the model table below. |
+| **Phong cách (ảnh)** (Style (images)) | Sets the **image style** of every scene and character image (3D Pixar, real photo, anime, watercolor, stick figure…). Since version 1.1.65 there are also *Người que - Explainer nền màu* (stick figures on a coloured background) and *Hoạt hình đầu tròn - Truyện tranh lịch sử* (round-headed chibi history comic). | First item in the library | Hover over each line to see its description. The last line *⚙ Tùy chỉnh…* (Customize) opens the library to create a new style. New styles appear in the library by themselves after updating. |
+| <kbd>Quản lý</kbd> (Manage) next to Style | Opens the **Kho phong cách** (Style library) box: add, edit, delete, or extract a style from a sample image/video. | — | See [the Style and Prompt library box](#the-style-library-and-custom-prompt-library-box). |
+| **Prompt** | Adds your own instructions for AI when splitting scenes and writing image prompts. *Mặc định hệ thống* (System default) = adds nothing. | Mặc định hệ thống | Comes with the presets *Kể chuyện cổ tích cho trẻ em* (Fairy tales for children) and *Video kiến thức / giảng bài* (Knowledge / lecture video). |
+| <kbd>Quản lý</kbd> next to Prompt | Opens the **Kho prompt tùy chỉnh** (Custom prompt library) box. | — | The system prompt is always kept; library content is only added on top. |
+| **Ngôn ngữ prompt** (Prompt language) | Language of the image descriptions sent to the image model: English, Vietnamese, Chinese, Japanese. | English | Keep English; image models understand it best. |
+| **Bối cảnh** (Setting) | A shared setting line for the whole video, e.g. “a northern Vietnamese village in the 1990s”. It goes into every image prompt. | Empty (AI decides) | Use it when images keep coming out in the wrong place or era. What you type overrides what AI chose. |
+| **Ghi chú cho AI** (Notes for AI) | Extra instructions for AI, used in the narration and scene steps. | Empty | Optional. E.g. “happy ending”, “prefer close-ups”. |
+
+Model box choices:
+
+| Choice | Account used | Notes |
 | --- | --- | --- |
-| Tạo ảnh nhân vật và dùng làm ảnh tham chiếu (Create character images and use them as references) | Draws an image for each character first, then uses it when drawing the scenes. | On |
-| Vẽ bộ 9 góc thay vì một ảnh chân dung (Draw a 9-angle set instead of one portrait) | One 9-angle sheet per character. Still only 1 turn per character. | Off |
-| Giữ bối cảnh cố định (Keep settings consistent) | Draws a background image for each location. Choose the **Số địa điểm** (Number of locations) or leave it at *Tự động* (Auto) (up to 8). | Off |
-| Số nhân vật (Number of characters) | 0–12, or leave it at *Tự động* (Auto). | Auto |
+| Gemini 3.8 Flash | Google accounts in the **Tài Khoản** (Accounts) tab | Fast, fine for most videos. |
+| Gemini 3.5 Flash-Lite (nhanh nhất, hay hỏng ở kịch bản dài) (fastest, often fails on long scripts) | Google account | Good for short stories. |
+| Gemini 3.1 Pro (chậm hơn, ít hỏng hơn) (slower, fails less) | Google account | Recommended for long scripts. |
+| Gemini 4 Argon (mạnh nhất, cần tài khoản Pro/Ultra) (strongest, needs Pro/Ultra) | Google account on Pro/Ultra | |
+| ChatGPT · Tự động theo gói tài khoản (dùng tài khoản ChatGPT) (Auto by plan), ChatGPT · GPT-6 Instant (nhanh), ChatGPT · GPT-6 Thinking (kỹ hơn, chậm hơn) | Account in **Tài Khoản → 💬 ChatGPT** | *Tự động* (Auto) is safest: if the account lacks the chosen model, it falls back to the plan's model. See [ChatGPT account](/en/tai-khoan/chatgpt/). |
+| OpenRouter · … (free) | OpenRouter API key in the **Cài Đặt** (Settings) tab | Only the scene-splitting step goes through OpenRouter. Narration and character steps still run on Gemini, so you still need a Google account. |
 
-Click <kbd>🎭 Nhân vật && bối cảnh…</kbd> (Characters & settings) to view and edit the cast or attach your own images. See the [Characters & settings](/en/lam-video/nhan-vat-canh/) page.
+With Gemini, the tool uses the accounts **ticked** in the **Tài khoản xoay** list (card 4). If Google temporarily blocks one account, the tool tries the next one. In the scene-splitting step, since version 1.1.66:
 
-### Cards 3, 4, 5
+- A part of the script that fails on one account **moves to another account** that hasn't tried it (the first part too); the log says *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác…”* (Part N/M failed on … — moving to another account).
+- A **regular-plan Gemini account that doesn't accept the chosen model** gets the request resent with its default model; the log says *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* (Account doesn't accept the chosen model — resending with its default model).
+- If nothing works, the error message lists **the accounts it tried** (see [Common errors](#common-errors)).
 
-The boxes in the Scene splitting, Image generation and Video cards are the same as in the Subtitles/audio → Video tab. See the detailed explanation on [that page](/en/lam-video/phu-de-am-thanh/#2--scene-splitting).
+### The Style library and Custom prompt library box
 
-The only difference: in card **5 · Video**, the **Âm thanh** (Audio) box has a default volume of **60%**. If you don't choose any audio, the video is silent and comes with a `.srt` file.
+Open it with the <kbd>Quản lý</kbd> (Manage) button or the *⚙ Tùy chỉnh…* line at the end of the dropdown.
 
-## Run modes
+| Button / box | What it does | Notes |
+| --- | --- | --- |
+| List on the left | Items in the library. Click one to view or edit. | Hovering shows *Mục mặc định của hệ thống* (System default item) for built-in items. |
+| <kbd>Thêm mới</kbd> (Add new) | Clears the form on the right to create a new item. | |
+| <kbd>Xóa</kbd> (Delete) | Deletes the selected item. | |
+| <kbd>Khôi phục mục mặc định</kbd> (Restore default items) | Adds back built-in items you deleted. | Does not touch items you created. |
+| <kbd>Trích xuất từ ảnh / video</kbd> (Extract from image / video) | Pick a sample image or video; Gemini reads its style and fills in the name and description. | Style library only. A video is cut into 4 frames combined into one image before sending. |
+| **Tên phong cách** / **Tên prompt** (Style name / Prompt name) | Name shown in the dropdown. | |
+| **Mô tả chi tiết** / **Nội dung hướng dẫn** (Detailed description / Instructions) | Style: text added straight into the image prompt, best written in English. Prompt: one extra instruction per line. | Unsaved changes show *Có thay đổi chưa lưu* (Unsaved changes). |
+| <kbd>Lưu mục này</kbd> (Save this item) | Saves the item you are editing. | |
+| <kbd>Xong</kbd> (Done) | Closes the box. The dropdown in card 3 selects the item you just worked on. | |
+
+### Card 4 · Tạo ảnh (Images)
+
+| Button / box | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Model ảnh** (Image model) | Picks the drawing model: Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** is the new name of *Banana2* since version 1.1.66 (same model). **ImageGen4 does not accept reference images**, so characters can't keep their faces. Muse AI and GPT Image use their own accounts in the Accounts tab. |
+| **Tỉ lệ ảnh** (Aspect ratio) | *Ngang 16:9 · YouTube* (Landscape) or *Dọc 9:16 · TikTok* (Portrait). | Landscape 16:9 | Should match the **Khung hình** (Frame) in card 5. |
+| **Luồng** (Threads) | Total number of images drawn at the same time, 1 to 10. | 3 | In this tab it is still a total, not multiplied by the number of accounts (unlike the **Luồng / tài khoản** box in the Subtitles/audio → Video tab). Too high and Google may throttle you. |
+| **Upscale** | Raises image resolution after drawing: Không (None), 2K, 4K. | Không | Only Banana 2.1, BananaPro, BananaLite can do it. |
+| Model warning line | Warns when the chosen model can't upscale or can't take character references, and suggests switching model. | Empty | The warning text still says *Banana2*: that is **Banana 2.1** in the Image model box. |
+| **Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the corner) | Removes the Gemini star from the bottom-right corner after drawing. Since version 1.1.66 the tool **checks every image on its own**: images with the star are cleaned (even when you redraw only 1–2 images), images without the logo (Flow / Banana 2.1 images) are left untouched. | Off (the tool remembers your choice) | No longer needs 4 images in one run, and no longer stamps a dark star onto clean images. Does not remove the hidden SynthID mark. The hover hint still says *“Cần ít nhất 4 ảnh…”* (needs at least 4 images): outdated text, ignore it. |
+| **Tài khoản xoay** (Rotating accounts) | List of Google accounts. The tool uses the ticked accounts and spreads images across them. | Follows the ticks in the Accounts tab | ✓ means signed in, a red ✗ means not signed in. Ticking here also changes the tick in the Accounts tab (shared). |
+| <kbd>Chọn hết</kbd> (Select all) | Ticks every account. | — | |
+| <kbd>Bỏ hết</kbd> (Clear all) | Unticks every account. | — | |
+| <kbd>Làm mới</kbd> (Refresh) | Reloads the account list. | — | Click after signing in to more accounts in the Accounts tab. |
+| Account summary line | *“2/3 tài khoản sẵn sàng đang được xoay.”* (2/3 accounts ready and rotating), or a warning *Chưa có tài khoản…* (No accounts yet…) / *Không tài khoản nào đang chọn đã đăng nhập → tạo ảnh sẽ lỗi.* (None of the ticked accounts is signed in → image generation will fail). | — | Fix any warning before running. |
+
+If the model draws an image as **several stacked comic panels** (common with 9:16 portrait and comic styles), the tool notices, deletes it and redraws that scene, up to 2 times. The log says *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh xếp chồng — vẽ lại (1/2)”* (Scene N: image drawn as stacked comic panels — redrawing). If it is still split, the tool keeps the last image and reports *“⚠️ … nên xem lại cảnh”* (… check this scene).
+
+This tab does **not** have the Proxy pool box, the follow-the-source-video box or the Package for upload block: those are only in the [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/) tab.
+
+### Card 5 · Video
+
+| Button / box | What it does | Default | When to use · notes |
+| --- | --- | --- | --- |
+| **Khung hình** (Frame) | Orientation and sharpness: Ngang · YouTube 720p (nhanh nhất), 1080p, 2K, 4K; Dọc · TikTok 720p (nhanh nhất), 1080p, 2K. | Ngang · YouTube 720p | Sharper means slower rendering and bigger files. Hover over each line to see the pixel size. |
+| fps box | Frames per second: 24, 25, 30, 60. | 30 fps | 30 is plenty for a slideshow. |
+| **Zoom mở cảnh** (Opening zoom) | Zoom level when a scene starts, then slowly zooms to 100%. 50 to 99%. | 80 % | Lower number = stronger zoom effect. |
+| **trôi** (drift) | How far the frame pans left or right (picked at random) while zooming. 0 to 100%. | 85 % | 0% = zoom straight into the center, no pan. Since version 1.1.65 images only pan sideways, no more up-down or diagonal drift, and the motion is smoother, with no stutter. |
+| <kbd>Chọn nhạc…</kbd> (Choose music) | Pick a background music or voice-over file. The button then shows the file name. | None | Music loops to fill the video and fades out at the end. The log shows the file length so you can match **Thời lượng**. No file = silent video. |
+| <kbd>Bỏ</kbd> (Remove) | Removes the chosen audio file. | Hidden | Only shown after a file is chosen. |
+| Volume box | Volume of the audio file, 0 to 200%. | 60 % | Only adjustable after choosing a file. |
+| **Gắn phụ đề vào video** (Burn subtitles into the video) | On: subtitles are drawn into the picture and viewers can't turn them off. Off: only a separate `.srt` file next to the video. | Off | Subtitles come from each scene's narration. The `.srt` file is always exported either way. |
+| Font size box (px) | Size of burned-in subtitles, 12 to 72 px. | 24 px | Only adjustable when **Gắn phụ đề vào video** is on. |
+| **Lưu tại** (Saved at) line | Root folder holding all projects. | `output\script_to_video` next to the tool | Hover to see the full path. |
+| <kbd>Đổi</kbd> (Change) | Pick a new root folder. The tool remembers it. | — | The open project stays where it is. Only new runs go into the new folder. |
+| **Dự án đang mở** (Open project) line | Folder of the current project. | Hidden | Only shown once a project exists. |
+
+### Run bar (bottom of the left column)
+
+| Button / box | What it does | When to use · notes |
+| --- | --- | --- |
+| **Chế độ chạy** (Run mode) | Picks which step to start from and how far to go. See [Run modes](#run-modes). | Reading tip: “ra video” / “tới video” (to video) = runs to the end; starts with “Chỉ” (Only) = does exactly one step and stops. |
+| <kbd>Bắt đầu</kbd> (Start) | Runs the selected mode. Hover over the button to see which steps will run. | While running, it shows *Đang chạy…* (Running…) and is locked. Modes that start from the Narration step always create a **new project folder**, so old videos are never overwritten. |
+| <kbd>Dừng</kbd> (Stop) | Stops the running step immediately. | Shows *Đang dừng…* (Stopping…) until fully stopped. Finished images are kept; then choose *Tạo lại ảnh còn thiếu* to continue. |
+| <kbd>Dùng folder ảnh có sẵn</kbd> (Use an existing image folder) | Pick a folder; the tool assigns images to scenes in file-name order (first image to scene 1…). | Needs scenes first. Extra images are ignored; scenes without an image show *Thiếu ảnh* (Missing image). Then choose *Chỉ xuất video*. Accepts `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. |
+| <kbd>Mở dự án</kbd> (Open project) | Opens the current project folder, or the **Lưu tại** folder if there's no project yet. | |
+| <kbd>Xóa dự án</kbd> (Delete project) | Deletes the whole current project folder (images, script, video). | Asks first. **Cannot be undone.** |
+| <kbd>Xuất dự án</kbd> (Export project) | Packs the whole project (script, characters, images, scenes) into **one** `.lvcproj` file. | For moving to another computer. Run at least the scene step first. |
+| <kbd>Nhập dự án</kbd> (Import project) | Opens an exported `.lvcproj` file. Paths inside are adjusted for this computer. | Replaces the work on screen (asks first). The old project is not deleted from disk. |
+
+### Run modes
 
 <Tabs>
 <TabItem label="Run to the end">
 
-| Mode | When to use |
-| --- | --- |
-| Từ ý tưởng ra video · chạy cả 5 bước (Idea to video · run all 5 steps) | Making the video for the first time. |
-| Tạo lại nhân vật ra video (Redo characters to video) | You want to redraw the characters, then continue. |
-| Tạo lại phân cảnh ra video (Redo scene splitting to video) | You want AI to split the scenes again. |
-| Tạo lại từ ảnh tới video (Redo from images through video) | Keep the scenes, redraw all images. |
-| Tạo lại ảnh còn thiếu ra video (Redo missing images to video) | Only redraw the failed scenes, then export the video. |
+| Mode | Steps run | When to use |
+| --- | --- | --- |
+| Từ ý tưởng ra video · chạy cả 5 bước (Idea to video · run all 5 steps) | 1 → 5 | A new video. Creates a new project folder. |
+| Tạo lại nhân vật ra video (Redo characters to video) | 2 → 5 | AI rebuilds the characters, redraws them, then continues. |
+| Tạo lại phân cảnh ra video (Redo scenes to video) | 3 → 5 | AI splits the scenes again, keeping narration and characters. |
+| Tạo lại từ ảnh tới video (Redo from images through video) | 4 → 5 | Keep the scenes, redraw all images, export the video. |
+| Tạo lại ảnh còn thiếu ra video (Redo missing images to video) | 4 (missing only) → 5 | Only redraw failed scenes, then export. |
 
 </TabItem>
 <TabItem label="One step only">
 
 | Mode | What it does |
 | --- | --- |
-| Chỉ tạo lời dẫn (Narration only) | Only writes the narration, so you can read and edit it first. |
+| Chỉ tạo lời dẫn (Narration only) | Only writes the narration so you can read and edit it. Creates a new project folder. |
 | Chỉ tạo nhân vật (Characters only) | Only builds and draws the characters. |
-| Chỉ tạo prompt phân cảnh (Scene prompts only) | Only splits scenes. |
-| Chỉ tạo lại ảnh (Redraw images only) | Redraws every image. |
-| Tạo lại ảnh còn thiếu (Redo missing images) | Only draws the scenes missing images. |
-| Chỉ xuất video (Export video only) | Builds the video from the existing images. |
+| Chỉ tạo prompt phân cảnh (Scene prompts only) | Only splits scenes and writes image prompts, no drawing. |
+| Chỉ tạo lại ảnh (Redraw images only) | Redraws every scene image. |
+| Tạo lại ảnh còn thiếu (Redo missing images) | Only draws scenes without an image. |
+| Chỉ xuất video (Export video only) | Builds the video from the existing images. Scenes without images are skipped. |
 
 </TabItem>
 </Tabs>
 
-<Aside type="tip" title="The safest way to work">
-Run **Chỉ tạo lời dẫn** (Narration only) first. Read it through and edit it in the Lời dẫn (Narration) box until you're happy. Then switch the mode to **Đã có sẵn truyện** (I already have a story) and run to the end.
-</Aside>
+If **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** is off, run-to-the-end modes skip step 2 automatically.
 
-This tab **has no queue**. The tool saves the session after each step, so you can close and reopen the tool and carry on.
+### Right column: step bar and two pages
+
+| On screen | What it does | Notes |
+| --- | --- | --- |
+| Step bar *1. Lời dẫn › 2. Nhân vật › 3. Phân cảnh › 4. Tạo ảnh › 5. Video* | The running step is highlighted; finished steps change color. | Read-only. |
+| Status label (right) | A short note on what's happening: *Sẵn sàng* (Ready), *Lời dẫn 150 từ*, *12 cảnh — sẵn sàng tạo ảnh*, *Ảnh: 12/12*, *Hoàn thành* (Finished)… | |
+| Progress bar | Percentage of the running step. | Dropping to 0 on a new step is normal. |
+| Page button **1. Nhân vật/cảnh** | Opens the cast and settings page. The number in brackets is the row count. Shortcut <kbd>Ctrl</kbd>+<kbd>1</kbd>. | See [Characters & settings](/en/lam-video/nhan-vat-canh/). Its <kbd>▶ Tạo kịch bản với nhân vật</kbd> button only runs the scene step. |
+| Page button **2. Phân cảnh & ảnh** | Opens the scene table. The number in brackets is the scene count. Shortcut <kbd>Ctrl</kbd>+<kbd>2</kbd>. | The tool switches pages for you: the Characters step opens page 1, the Scenes step onward opens page 2. |
+
+### Scene table (page 2)
+
+| Column | Meaning |
+| --- | --- |
+| **#** | Scene number. |
+| **Thời gian** (Time) | Where the scene starts and ends, plus its length, e.g. *00:00:05 → 00:00:10 (5.0s)*. |
+| **Lời dẫn** (Narration) | The line read in this scene, also its subtitle. Hover to see it all. |
+| **Prompt tạo ảnh** (Image prompt) | The description sent to the image model. The only editable column. |
+| **Ảnh** (Image) | Thumbnail once drawn. |
+| **Trạng thái** (Status) | *Chờ tạo ảnh* (Waiting, grey), *Xong* (Done, green), red text = error. Hover to read the full error. |
+| 🔍 | Click to open the scene details box. |
+
+Editing a prompt:
+
+- **Double-click** any cell in the row: opens the details box with a large prompt editor.
+- Select the prompt cell and press <kbd>F2</kbd>: quick edit in the row.
+- An empty prompt is undone automatically.
+
+Editing a prompt does not change the old image. Right-click the row → *Đặt lại trạng thái* (Reset status), then run *Tạo lại ảnh còn thiếu*.
+
+### Scene table right-click menu
+
+Select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>.
+
+| Item | What it does |
+| --- | --- |
+| *Xem chi tiết cảnh N* (View scene N details) | Opens the details box of the first selected scene. |
+| *Sửa prompt tại chỗ* (Edit prompt in place) | Opens the in-row prompt editor (same as <kbd>F2</kbd>). |
+| *Đặt lại trạng thái (N cảnh)* (Reset status (N scenes)) | Drops the images of the selected scenes and sets them back to *Chờ tạo ảnh*. The tool switches **Chế độ chạy** to *Tạo lại ảnh còn thiếu*. |
+| *Đặt lại trạng thái TẤT CẢ cảnh* (Reset status of ALL scenes) | Same, for every scene. |
+
+Old image files on disk are not deleted when you reset.
+
+### Scene details box
+
+| Button / box | What it does |
+| --- | --- |
+| Header line | Scene number, time, length, characters in the scene, status. |
+| **ẢNH ĐÃ TẠO** (Generated image) | The scene's image, sized to the window. Shows *Cảnh này chưa có ảnh* (This scene has no image yet) if none. |
+| <kbd>Mở file ảnh</kbd> (Open image file) | Opens the image in the Windows image viewer. |
+| <kbd>Mở thư mục</kbd> (Open folder) | Opens the folder containing the image. |
+| **THOẠI** (Dialogue) | The scene's narration (read-only). |
+| **PROMPT TẠO ẢNH (sửa được)** (Image prompt (editable)) | Large prompt editor. |
+| <kbd>Copy prompt</kbd> | Copies the prompt to the clipboard. |
+| <kbd>Lưu prompt</kbd> (Save prompt) | Saves the edited prompt. The next drawing uses it. |
+| <kbd>Đóng</kbd> (Close) | Closes without saving. |
+
+### Log panel
+
+Records everything the tool does, with timestamps. ❌ lines are errors; read them for the reason. The <kbd>Xóa</kbd> (Clear) button at the top only clears the log text; it doesn't affect the project.
+
+## The tool saves your work
+
+- After **every step**, the tool saves the narration, characters, scenes and images. Close and reopen the tool and your work is still there; the log says *Đã mở lại việc dở* (Reopened unfinished work).
+- This tab **has no queue**: one video at a time.
+- Each project is a folder named by date and time inside **Lưu tại**. It contains:
+  - the video `…_slideshow.mp4` (named after the story title),
+  - a `.srt` subtitle file with the same name,
+  - the `images` (scene images) and `characters` (character images) folders,
+  - `scenes.json` with the scenes and prompts.
 
 ## Common errors
 
 | Message | How to fix |
 | --- | --- |
-| **Chưa có ý tưởng** (No idea yet) | Type your idea into the box in card 1. |
-| **Chưa có lời dẫn** (No narration yet) | The *Đã có sẵn truyện* (I already have a story) mode needs you to paste the story into the Lời dẫn (Narration) box. |
-| **Chưa có tài khoản dùng được** (No usable account) | Tick accounts in the *4 · Tạo ảnh* (Image generation) card, or sign in again in the **Tài Khoản** (Accounts) tab and click **Làm mới** (Refresh). |
-| **Không tạo được ảnh** (Could not generate images) | Every scene failed. See the log for the reason; usually the account's session expired or it ran out of turns. |
-| *Không tạo được ảnh nhân vật nào* (Could not create any character images) | Scenes are still drawn, but without reference images. Check whether the image model supports references. |
+| **Chưa có ý tưởng** (No idea yet) | Type your idea in card 1, or switch to *Đã có sẵn truyện*. |
+| **Chưa có lời dẫn** (No narration yet) | *Đã có sẵn truyện* mode needs a story pasted into Lời dẫn. Running from step 2 onward also needs narration first. |
+| *Không tìm thấy tài khoản Gemini nào đã đăng nhập…* (No signed-in Gemini account found) | Sign in to a Google account in the **Tài Khoản** tab and try again. |
+| *Gemini không trả về nội dung sau khi thử N tài khoản…* (Gemini returned nothing after trying N accounts) | Accounts may be throttled by Google. Wait a few minutes, tick more accounts, or switch to Gemini 3.1 Pro. |
+| **Không đọc được cảnh nào hợp lệ từ Gemini** (Could not read any valid scene from Gemini) *(đã thử N/M tài khoản: …)* (tried N/M accounts) | Scene splitting tried every account in brackets and got no scenes. Read the ❌ lines above in the log for each account's reason. Usually an account isn't signed in to Gemini: open it in the **Tài Khoản** tab, check gemini.google.com, then run *Chỉ tạo prompt phân cảnh* again. |
+| Log *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác…”* | Not an error: the tool is moving that part to another account by itself. |
+| Log *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* | A regular-plan account doesn't have the model you chose; the tool uses its default model. For the exact model, use a higher-plan account. |
+| *ChatGPT không trả lời sau khi thử N tài khoản…* (ChatGPT didn't answer after trying N accounts) | Check the account in **Tài Khoản → 💬 ChatGPT**. |
+| **Chưa có tài khoản dùng được** (No usable account) | Tick accounts in card *4 · Tạo ảnh*. If not signed in, go to **Tài Khoản**, then click <kbd>Làm mới</kbd>. |
+| **Chưa phân cảnh** (No scenes yet) | Run the scene step before drawing images or using an image folder. |
+| **Không có cảnh nào thiếu ảnh** (No scene is missing an image) | Every scene has an image. To redraw one, right-click → *Đặt lại trạng thái*. |
+| **Không tạo được ảnh** (Could not generate images) | Every scene failed. Check the log; usually the session expired, turns ran out or the prompt was blocked. |
+| *Không tạo được ảnh nhân vật nào…* (Could not create any character images) | Scenes are still drawn, without reference images. Check that the image model accepts references (ImageGen4 doesn't). |
+| Log *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh…”* (image drawn as comic panels) | Not an error: the tool redraws it. If it says *“vẽ lại 2 lần vẫn chia ô”* (still split after 2 redraws), edit that scene's prompt, reset its status and redraw. |
+| *Không vẽ được ảnh nền… vẫn tạo ảnh cảnh bình thường* (Could not draw backgrounds… scene images still made) | Only the setting backgrounds are missing; the video continues. |
+| **Chưa có ảnh** (No images yet) | At least one scene needs an image to export a video. |
+| **Thiếu ffmpeg** (ffmpeg missing) | Put `ffmpeg.exe` next to the tool or in an `ffmpeg` folder, then reopen the tool. |
+| *Đang chạy bước … — bấm Dừng trước rồi hãy chạy lại* (Step … is running — click Stop first) | A step is still running. Wait, or click <kbd>Dừng</kbd>. |
+
+For other errors, see [Common errors](/en/ho-tro/loi-thuong-gap/).

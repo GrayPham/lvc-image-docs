@@ -1,6 +1,6 @@
 ---
 title: Tạo Image
-description: Dán nhiều prompt một lần, tool tạo ảnh hàng loạt bằng Google Flow, Muse AI hoặc ChatGPT.
+description: Dán nhiều prompt một lần, tool tạo ảnh hàng loạt bằng Google Flow, Muse AI hoặc ChatGPT. Giải thích từng nút của tab Tạo Image.
 sidebar:
   order: 1
 ---
@@ -20,13 +20,13 @@ Bạn dán nhiều prompt (lời tả ảnh) cùng lúc. Tool chia việc cho c�
 
 2. Bấm <kbd>➕ Thêm Prompts</kbd>, dán prompt vào ô (mặc định **mỗi dòng một prompt**) rồi bấm **OK**.
 
-3. Ở khung **⚙️ Cài đặt**, chọn **Tỷ lệ**, **Ảnh/prompt** (số ảnh mỗi prompt) và **Model**.
+3. Ở khung **⚙️ Cài đặt**, chọn **📐 Tỷ lệ**, **🎨 Ảnh/prompt** (số ảnh mỗi prompt) và **🖼️ Model**.
 
 4. Ở khung **💾 Tải xuống**, kiểm tra thư mục lưu ảnh. Bấm <kbd>📁</kbd> để đổi.
 
 5. Bấm <kbd>▶ Bắt đầu</kbd>.
 
-6. Xong, bấm <kbd>📁 Mở</kbd> để mở thư mục ảnh.
+6. Xong, bấm <kbd>📁 Mở</kbd> (dưới bảng) để mở thư mục ảnh.
 
 </Steps>
 
@@ -34,160 +34,381 @@ Bạn dán nhiều prompt (lời tả ảnh) cùng lúc. Tool chia việc cho c�
 Trước khi chạy, hãy chắc chắn đã có tài khoản được **bật** ở tab **Tài Khoản**. Xem [Tài khoản Google Flow](/tai-khoan/google-flow/).
 </Aside>
 
-## Thêm prompt
+## Bố cục tab
 
-Hộp **📝 Quản lý Prompts** có 4 chế độ:
+Từ trên xuống:
 
-| Chế độ | Dùng khi |
-| --- | --- |
-| ➕ Thêm hàng loạt — mỗi dòng một prompt | Mỗi prompt nằm gọn trên một dòng. |
-| 📑 Tách theo mốc | Prompt dài nhiều dòng, chia bằng mốc như `SHOT 1`, `Cảnh 1`, `P1`, `1.`, dấu `|`… Để ô **Mốc** là *Tự nhận*. |
-| 📝 Thêm 1 prompt | Cả khối chữ là một prompt. |
-| 🧩 Dán JSON | Dán file JSON, ví dụ file `scenes.json` của tab Phụ đề/âm thanh → Video. |
+1. **Dải tác vụ**: hàng tab giống trình duyệt. Mỗi tác vụ là một mẻ ảnh riêng.
+2. **Thanh nút của tác vụ**: dòng đếm ảnh, <kbd>➕ Thêm Prompts</kbd>, <kbd>▶ Bắt đầu</kbd>, <kbd>⏹️ Dừng</kbd>, <kbd>🗑️</kbd>.
+3. **Cột trái**: khung **🖼️ Ảnh tham chiếu**, khung **⚙️ Cài đặt**, khung **💾 Tải xuống**.
+4. **Cột phải**: **📋 Bảng Xem Trước & Chỉnh Sửa** và khung **📋 Log**.
 
-Một số tiện ích khác trong hộp:
+Kéo thanh chia giữa hai cột để nới cột nào rộng hơn.
 
-- <kbd>📂 Import từ file</kbd>: nạp prompt từ file `.txt` hoặc `.json`.
-- Cột **Sẽ tạo ra** cho xem trước. Bấm một mục để sửa riêng, hoặc bấm *🚫 Bỏ mục này*.
-- **Prompt cố định**: đoạn chữ được ghép vào **mọi** prompt, ở đầu hoặc cuối. Thường dùng để thêm phong cách chung, ví dụ kiểu vẽ hay ánh sáng.
+## Giải thích từng nút
 
-Prompt mới được **thêm nối** vào bảng, không thay prompt cũ.
+### 1. Dải tác vụ
 
-## Cài đặt
+Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết quả. Bạn chuẩn bị được nhiều mẻ rồi để chúng chạy lần lượt.
 
-| Ô | Ý nghĩa | Mặc định |
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
-| 📐 Tỷ lệ | Dọc 9:16, ngang 16:9 hoặc vuông 1:1. | Dọc 9:16 |
-| 🎨 Ảnh/prompt | Số ảnh cho mỗi prompt (1–4). | 2 |
-| ⚡ Luồng | **Tổng** số ảnh vẽ cùng lúc (1–10), không nhân theo số tài khoản. | 3 |
-| 🖼️ Model | Banana 2, Banana Pro, Banana Lite, ImageGen4, 🎭 Muse AI, 💬 GPT Image. | Banana 2 |
-| 🌐 Sử dụng Proxy | Dùng proxy trong danh sách ở tab **Cài Đặt**. | Tắt |
-| 🔍 Tự động Upscale | Phóng ảnh lên 2K hoặc 4K ngay khi tạo. Upscale lỗi thì vẫn giữ ảnh gốc. | Tắt |
-| 🧽 Gỡ logo Gemini | Xoá logo nhỏ ở góc ảnh. | Tắt |
-| 🖼️ Định dạng | Tự động, PNG, JPG hoặc WEBP. | Tự động |
+| Ô tác vụ (vd. *Tác vụ 1*) | Bấm để mở tác vụ đó. Vòng tròn bên trái là tiến độ (xanh dương: đang chạy, xanh lá có dấu tích: xong hết). Số `3/10` là số prompt đã có ảnh trên tổng số prompt. | Đổi tác vụ lúc đang chạy vẫn được: mẻ cũ chạy tiếp ở nền, ảnh về đúng tác vụ của nó. |
+| Bấm đúp ô tác vụ | Mở hộp **Đổi tên tác vụ**. | Đặt tên dễ nhớ, vd. *Chó mèo*, *Phim tập 3*. |
+| <kbd>✕</kbd> trên ô tác vụ | Đóng tác vụ. Nếu tác vụ có prompt, tool hỏi lại. | Prompt và kết quả của tác vụ bị xoá khỏi tool, **ảnh đã tạo vẫn nằm trong thư mục lưu**. Đóng tác vụ đang chạy: tool hỏi, dừng mẻ rồi mới đóng. Tác vụ cuối cùng không biến mất mà trở về trống. |
+| `🕒 2` trên ô tác vụ | Tác vụ đang xếp hàng, thứ 2. | Tới lượt tool tự chạy. |
+| `⏳ dừng…` trên ô tác vụ | Tác vụ đang dừng để đóng. | Đợi tối đa 30 giây. |
+| <kbd>＋</kbd> | Thêm tác vụ mới, trống. | Tối đa **30** tác vụ. |
+| <kbd>⏸</kbd> / <kbd>▶</kbd> | Tạm dừng / chạy tiếp **hàng đợi**. | Khác nút Dừng: tác vụ đang chạy vẫn chạy nốt, chỉ là xong thì không tự sang tác vụ kế. Dùng khi muốn sửa các tác vụ phía sau. Trạng thái này được nhớ qua lần mở app sau. |
+| <kbd>⚙  Cài đặt</kbd> | Mở hộp **⚙️ Cài đặt hàng đợi** (bảng bên dưới). | |
 
-### Chọn model
+#### Menu chuột phải trên một tác vụ
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| 🖼️ Xem ảnh | Mở ảnh đầu tiên của tác vụ trong cửa sổ xem ảnh. | Chỉ hiện khi tác vụ đã xong hết. |
+| 📂 Mở thư mục | Mở thư mục lưu ảnh của tác vụ. | Chỉ hiện khi tác vụ đã xong hết. |
+| ✏️ Đổi tên | Đổi tên tác vụ. | Giống bấm đúp. |
+| 📄 Nhân bản | Tạo tác vụ mới tên *(bản sao)*, chép **prompt, ảnh tham chiếu và cài đặt**, không chép kết quả. | Dùng để chạy lại cùng bộ prompt với model hoặc tỷ lệ khác. |
+| 🗑️ Đóng tác vụ | Như nút ✕. | Khi chỉ còn một tác vụ, mục này đổi thành **🗑️ Dọn trống tác vụ**. |
+
+#### Hộp ⚙️ Cài đặt hàng đợi
+
+| Ô | Làm gì | Mặc định |
+| --- | --- | --- |
+| **Số luồng tối đa mỗi tài khoản** (1–12) | Một tài khoản không nhận quá số ảnh này cùng lúc, dù ô **⚡ Luồng** đặt cao hơn. Dồn quá nhiều vào một tài khoản dễ bị siết tốc độ. | 3 |
+| **Nghỉ giữa hai tác vụ (giây)** (0–3600) | Hàng đợi nghỉ bấy nhiêu giây rồi mới chạy tác vụ kế. | 30 |
+| **Tự chuyển sang tác vụ tiếp theo khi tác vụ hiện tại xong** | Tắt thì hàng đợi tự tạm dừng sau mỗi tác vụ (giống bấm ⏸). | Bật |
+| **Khi một dòng lỗi** | Thử lại 1 lần rồi chạy tiếp / Bỏ qua dòng đó, chạy tiếp / Tạm dừng hàng đợi và báo cho tôi. | Thử lại 1 lần rồi chạy tiếp |
+| **Khi mọi tài khoản hết credit** | Tạm dừng hàng đợi và báo cho tôi / Dừng hẳn hàng đợi. | Tạm dừng hàng đợi và báo cho tôi |
+| **Thông báo khi cả hàng đợi chạy xong** | Bật/tắt thông báo. | Bật |
+| **Mở lại app thì chạy tiếp hàng đợi còn dở** | Bật/tắt chạy tiếp khi mở app. Bật lên là tool tiêu credit ngay khi vừa mở. | Tắt |
+| Danh sách **Tác vụ đang có** | Liệt kê mọi tác vụ: số prompt đã xong / tổng, và *xong*, *trống* hoặc *còn việc*. | Hàng đợi chạy đúng thứ tự từ trên xuống, tác vụ đã xong thì bỏ qua. |
+| <kbd>↑ Lên</kbd> / <kbd>↓ Xuống</kbd> | Chọn một tác vụ rồi đổi chỗ nó trong danh sách. | Đổi thứ tự có hiệu lực ngay, kể cả khi bấm Huỷ. |
+| <kbd>Lưu cài đặt</kbd> / <kbd>Huỷ</kbd> | Lưu hoặc bỏ thay đổi. | |
+
+<Aside type="note">
+Đến bản 1.1.66, bốn ô **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** và **Mở lại app thì chạy tiếp hàng đợi còn dở** mới được lưu lại, tool chưa áp chúng khi chạy. Dòng lỗi vẫn giữ ❌ để bạn tự chạy lại (xem [Chạy, dừng và chạy lại ảnh lỗi](#chạy-dừng-và-chạy-lại-ảnh-lỗi)).
+</Aside>
+
+### 2. Thanh nút của tác vụ
+
+Bốn nút này chỉ tác động lên **tác vụ đang mở**.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Dòng đếm `10 prompts × 2 = 20 ảnh` | Số prompt × số ảnh mỗi prompt = tổng số ảnh. Có từ 2 tác vụ trở lên thì kèm tên tác vụ đang mở. | Nhìn để biết sắp tạo bao nhiêu ảnh. |
+| <kbd>➕ Thêm Prompts</kbd> | Mở hộp **📝 Quản lý Prompts**. Prompt mới **thêm nối** vào cuối bảng, không thay prompt cũ. | Bị khoá khi tác vụ này đang chạy. |
+| <kbd>▶ Bắt đầu</kbd> | Chạy các dòng đang **⏳ Chờ...**. Bỏ qua dòng ✅, ❌, 🚫. | Đang có tác vụ khác chạy thì nút thành <kbd>🕒 Xếp hàng</kbd>. Đã xếp thì hiện <kbd>🕒 Xếp hàng thứ N</kbd>. Đang chạy thì hiện <kbd>⏳ Đang xử lý...</kbd>, đang dừng thì <kbd>⏳ Đang dừng…</kbd>. |
+| <kbd>⏹️ Dừng</kbd> | Dừng mẻ đang chạy (tool hỏi lại). Nếu còn tác vụ xếp hàng: **Yes** chỉ dừng mẻ này, **No** dừng hết và bỏ cả hàng đợi, **Cancel** thôi. | Khi tác vụ đang mở chỉ đang xếp hàng, nút đổi thành <kbd>✖ Bỏ xếp hàng</kbd>. Ảnh đang dở có thể vẫn về muộn vài giây. |
+| <kbd>🗑️</kbd> | **Xoá sạch** mọi prompt, kết quả và Log của tác vụ (có hỏi lại). | Không xoá file ảnh trên máy. Muốn giữ prompt để chạy lại thì dùng <kbd>♻️ Đặt lại trạng thái</kbd>. |
+
+Khi tác vụ đang chạy, các ô **🎨 Ảnh/prompt**, **📐 Tỷ lệ**, **⚡ Luồng** bị khoá.
+
+### 3. Hộp 📝 Quản lý Prompts
+
+Mở bằng <kbd>➕ Thêm Prompts</kbd>. Bên trái là ô **Nhập prompt**, bên phải là danh sách **Sẽ tạo ra**.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Chế độ thêm prompt** | Chọn cách tool cắt chữ bạn dán thành prompt (4 chế độ, bảng dưới). | Mặc định *➕ Thêm hàng loạt*. |
+| **Mốc** | Kiểu dòng mốc để cắt cảnh. Chỉ hiện ở chế độ *📑 Tách theo mốc*. | Để **Tự nhận (khuyên dùng)**. |
+| Ô gõ mốc riêng | Gõ chữ mở đầu mỗi cảnh, không kèm số, vd. `Phân cảnh`. Nhiều kiểu thì ngăn bằng dấu phẩy. | Chỉ hiện khi chọn **✏️ Tự đặt mốc…**. Tool vẫn đòi có **số** ngay sau chữ đó (`Phân cảnh 1`). |
+| **Bỏ dòng mốc** | Tích thì dòng mốc (vd. `SHOT 1`) bị bỏ khỏi prompt. | Mặc định giữ, vì dòng mốc hay mang thông tin có ích (`SHOT 1 — WIDE SHOT`). Tích khi dòng mốc chỉ có số thứ tự. |
+| **Nhập prompt** | Ô dán chữ. Gợi ý trong ô đổi theo chế độ. | |
+| **Sẽ tạo ra** | Danh sách prompt tool cắt được. Bấm một mục để sửa riêng mục đó. | Hiện tối đa 200 mục, nhãn đếm vẫn đúng tổng. |
+| <kbd>◀</kbd> / <kbd>▶</kbd> | Sang mục trước / mục sau. | |
+| <kbd>🚫 Bỏ mục này</kbd> | Không tạo prompt cho mục đang chọn. Bấm lại để lấy về. | Dùng khi tool cắt ra một mảnh rác. |
+| Ô sửa mục | Sửa nội dung riêng của mục đang chọn. | |
+| <kbd>💾 Lưu mục này</kbd> | Ghi phần sửa. Để trống rồi lưu là trả mục về như tool cắt. | Bấm OK cũng tự lưu phần đang gõ. |
+| <kbd>↩️ Hoàn tác mục này</kbd> | Bỏ phần sửa tay của mục. | |
+| **Prompt cố định** | Đoạn chữ ghép vào **mọi** prompt, áp cho cả 4 chế độ. | Thường là phong cách, bối cảnh, bảng màu chung của cả lô. |
+| **Ghép vào** | **Đầu mỗi prompt** hoặc **Cuối mỗi prompt**. | Mặc định *Đầu*: cả lô đồng bộ hơn. *Cuối*: hành động từng cảnh rõ hơn, nhưng phong cách dễ trôi. |
+| Dòng báo (chữ nhỏ) | Báo cắt được bao nhiêu, lỗi JSON, không thấy mốc… | Đọc dòng này trước khi bấm OK. |
+| Nhãn `N prompts` | Số prompt sẽ thêm vào bảng. | |
+| <kbd>📂 Import từ file</kbd> | Nạp chữ từ file `.txt` hoặc `.json` vào ô **Nhập prompt**. File `.json` tự chuyển sang chế độ *🧩 Dán JSON*. | File phải lưu dạng UTF-8. |
+| <kbd>🗑️ Xóa tất cả</kbd> | Xoá chữ trong ô **Nhập prompt** của hộp này (có hỏi lại). | Không đụng tới bảng. |
+| <kbd>OK</kbd> / <kbd>Cancel</kbd> | Thêm prompt vào bảng / đóng không thêm. | Đổi chế độ hoặc sửa chữ dán vào là mất phần sửa tay từng mục. |
+
+**4 chế độ:**
+
+| Chế độ | Cách cắt | Dùng khi |
+| --- | --- | --- |
+| ➕ Thêm hàng loạt — mỗi dòng một prompt | Mỗi dòng không trống là một prompt. | Prompt ngắn, gọn một dòng. |
+| 📑 Tách theo mốc — SHOT 1, P1, Cảnh 1, \| … | Cắt ở dòng mốc, mỗi cảnh dài bao nhiêu dòng cũng được. | Dán cả kịch bản nhiều cảnh. |
+| 📝 Thêm 1 prompt — cả khối là một prompt | Cả khối chữ là một prompt. | Một prompt chi tiết nhiều dòng. |
+| 🧩 Dán JSON — mỗi đối tượng một prompt | Mỗi đối tượng trong mảng JSON thành một prompt. | Dán file `scenes.json` của tab Phụ đề/âm thanh → Video, hoặc JSON từ chatbot. |
+
+**Các lựa chọn của ô Mốc:** Tự nhận (khuyên dùng) · Mỗi dòng một prompt · Dòng trống ngăn cách · Ký tự gạch đứng · SHOT 1, SHOT 2… · SCENE 1 / Cảnh 1… · P1, P2, P3… · `1.` / `2)` / `3 -`… · ✏️ Tự đặt mốc….
+
+**JSON nhận được các dạng:** mảng đối tượng `[{"prompt": "..."}]`, mảng chuỗi `["...", "..."]`, cả file có khoá `scenes` / `prompts` / `items` / `data`, mỗi dòng một đối tượng, và cả khi dán từ chatbot còn dính rào code. Tool tìm câu prompt theo các khoá `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`…
+
+### 4. Khung 🖼️ Ảnh tham chiếu — Reference (Tối đa 10)
+
+Ảnh tham chiếu giúp ảnh tạo ra giữ đúng khuôn mặt nhân vật, sản phẩm hay phong cách. Khung này chứa **ảnh chung** cho cả tác vụ.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **🔄 Tự động áp dụng** | Khi bấm Bắt đầu, ảnh chung được gán cho mọi prompt **chưa có** ảnh tham chiếu riêng. | Mặc định **bật**. Prompt đã có ảnh riêng thì giữ nguyên. |
+| Ô ảnh **#1, #2, #3…** | Hiện ảnh đã chọn, viền xanh khi có ảnh. | Ban đầu có 3 ô. |
+| <kbd>📁</kbd> dưới ô | Chọn ảnh (`.png`, `.jpg`, `.jpeg`, `.webp`). | |
+| <kbd>❌</kbd> dưới ô | Bỏ ảnh khỏi ô. | |
+| <kbd>➕ Thêm</kbd> | Thêm một ô ảnh. Nhãn đổi thành *➕ Thêm nhân vật (còn N)*. | Tối đa 10 ô, đủ thì nút thành *✅ Đã đạt tối đa (10)*. |
+| <kbd>✨ Áp dụng tất cả</kbd> | Gán ngay ảnh chung cho **mọi** prompt. | **Ghi đè** cả ảnh riêng đã gán. Chỉ bấm được khi đã có ảnh chung và có prompt. |
+| <kbd>👥 Thêm nhân vật hàng loạt</kbd> | Chọn nhiều ảnh nhân vật → xác nhận tên → tool tự gán ảnh vào prompt có chứa tên đó. | Phải thêm prompt trước. Ảnh **không** được lưu vào kho. |
+| <kbd>📚 Gán từ kho</kbd> | Mở **Kho nhân vật** (dùng chung với tab Câu chuyện), chọn nhân vật rồi gán theo tên. | Kho mở được cả khi chưa có prompt, để bạn xây kho trước. |
+
+<Aside type="caution" title="Đặt tên nhân vật dài và riêng">
+Tool dò tên trong prompt bằng cách **tìm chuỗi con**, không theo ranh giới từ, không phân biệt hoa thường. Nhân vật tên `An` sẽ dính vào mọi prompt có chữ *bàn*, *sang*, *an toàn*… Hãy đặt tên từ 3 ký tự trở lên và riêng biệt, vd. `Mimi`, `Bao_cat`. Dấu gạch dưới và dấu cách được coi như nhau. Mỗi prompt nhận tối đa 10 ảnh.
+</Aside>
+
+#### Hộp 👥 Xác nhận tên nhân vật
+
+Hiện sau khi chọn ảnh ở <kbd>👥 Thêm nhân vật hàng loạt</kbd>.
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Ô tên cạnh mỗi ảnh | Tên lấy sẵn từ tên file (bỏ đuôi, bỏ tiền tố `character_`). Sửa được. | Xoá trống tên thì ảnh đó bị bỏ qua. |
+| <kbd>Hủy</kbd> | Đóng, không gán gì. | |
+| <kbd>✅ Áp dụng</kbd> | Quét mọi prompt, gán ảnh vào prompt có tên. Hiện bảng kết quả *Đã gán cho X/Y prompts*. | Ảnh được **thêm** vào ảnh riêng đã có, không xoá ảnh cũ. |
+
+#### Hộp 📚 Kho nhân vật — Chọn để gán vào Prompt
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Dòng đầu `👥 Tổng · ☑️ Đang chọn · 🖼️ Có ảnh` | Đếm nhân vật trong kho. | |
+| <kbd>➕ Thêm nhân vật</kbd> | Chọn một ảnh, gõ tên, tool chép ảnh vào kho. | Trùng tên thì báo và không thêm. |
+| <kbd>📦 Thêm hàng loạt</kbd> | Chọn nhiều ảnh → bảng **📦 Thêm nhân vật hàng loạt vào kho** (bên dưới). | |
+| <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> | Tích / bỏ tích mọi nhân vật. | Trạng thái tích được nhớ cho lần mở sau. |
+| Ô tích trên thẻ | Chọn nhân vật này để gán. | Thẻ ghi *⚠️ Thiếu ảnh* thì không gán được. |
+| <kbd>✏️</kbd> trên thẻ | Mở hộp **✏️ Sửa nhân vật**: sửa **Tên nhân vật** và **Mô tả**, bấm <kbd>💾 Lưu</kbd>. | Mô tả chỉ là ghi chú để bạn nhận ra, **không gửi lên AI**. |
+| <kbd>🗑️</kbd> trên thẻ | Xoá nhân vật khỏi kho (có hỏi lại). | |
+| <kbd>Hủy</kbd> | Đóng, không gán. | Thay đổi trong kho (thêm, xoá, tích) vẫn được lưu. |
+| <kbd>✅ Áp dụng gán nhân vật</kbd> | Gán nhân vật **đang tích** và **có ảnh** vào prompt chứa tên. | Bị khoá khi chưa có prompt. Không ai được tích thì tool hỏi có tích hết rồi gán luôn không. |
+
+**Bảng 📦 Thêm nhân vật hàng loạt vào kho:** mỗi ảnh một dòng có ô tích, ô **Tên nhân vật** và ô **Mô tả nhân vật** (điền sẵn theo tên file). <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> tích hoặc bỏ cả loạt. Tên trùng tô **đỏ** (tool tự thêm số, vd. `Mimi 2`), tên dưới 3 ký tự tô **cam** (dễ gán nhầm). Ảnh không đọc được hiện ❌ và tự bỏ tích. Bấm <kbd>📦 Thêm vào kho</kbd> để lưu.
+
+#### Gán ảnh theo tên nhân vật
+
+<Steps>
+
+1. Thêm prompt trước. Trong prompt phải có tên nhân vật, vd. *Mimi is drinking coffee*.
+2. Bấm <kbd>👥 Thêm nhân vật hàng loạt</kbd> và chọn nhiều ảnh, vd. `Mimi.png`, `Bao.png`.
+3. Kiểm tra tên trong hộp **👥 Xác nhận tên nhân vật**, sửa nếu cần.
+4. Bấm <kbd>✅ Áp dụng</kbd>. Cột **Ảnh Reference** trong bảng hiện ảnh đã gán.
+
+</Steps>
+
+### 5. Khung ⚙️ Cài đặt
+
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **📐 Tỷ lệ** | `Portrait (9:16)` dọc, `Landscape (16:9)` ngang, `Square (1:1)` vuông. | Portrait (9:16) | Khoá khi đang chạy. |
+| **🎨 Ảnh/prompt** | Số ảnh cho mỗi prompt, 1–4. | 2 | Dòng thuộc nhóm (📦) luôn 1 ảnh. |
+| **⚡ Luồng** | **Tổng** số ảnh vẽ cùng lúc, 1–10. Không nhân theo số tài khoản. | 3 | Không vượt quá *số tài khoản × Số luồng tối đa mỗi tài khoản* (⚙ Cài đặt hàng đợi). Bị báo *Bắn quá nhiều cùng lúc* thì giảm ô này. Ô **Luồng / tài khoản** nhân theo số tài khoản (2 luồng × 3 tài khoản = 6 ảnh) là của tab **Phụ đề → Video**, không phải ô này. |
+| **🖼️ Model** | Banana 2.1 · Banana Pro · Banana Lite · ImageGen4 (không ref) · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 2.1 | Xem phần *Chọn model* bên dưới. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** | Tắt: tài khoản đi qua proxy riêng gán ở tab **Tài Khoản**, chưa gán thì đi thẳng bằng IP máy. Bật: tài khoản **chưa có proxy riêng** được bốc ngẫu nhiên một proxy trong **Kho proxy** (mỗi tài khoản một IP nếu kho đủ). IP bị Google báo *hoạt động bất thường* thì tạm nghỉ, tài khoản tự đổi sang proxy khác rồi thử lại. | Tắt | Tài khoản đã gán proxy riêng vẫn giữ proxy của nó. Mỗi tác vụ nhớ lựa chọn riêng. Thay cho ô *🌐 Sử dụng Proxy* của bản cũ. Xem [Kho proxy](/tai-khoan/kho-proxy/). |
+| Chữ cạnh ô (vd. `(5 proxy)`) | Số proxy trong kho: `(N proxy)`, `(a/b sẵn sàng)` khi có proxy đang bị tạm nghỉ, `(kho trống)` khi chưa có proxy nào. | | Chữ chuyển **đỏ** khi đã bật ô mà kho không còn proxy nào dùng được. Lúc đó tài khoản chưa có proxy riêng chạy bằng IP máy. |
+| <kbd>Kho proxy…</kbd> | Mở hộp **🌐 Kho proxy** để dán, xoá, kiểm tra proxy dùng chung. | | Kho dùng chung với tab Phụ đề → Video và tab Cài Đặt. |
+| **🔍 Tự động Upscale** | Phóng ảnh lên **2K** hoặc **4K** ngay khi tạo xong. Upscale lỗi thì vẫn giữ ảnh gốc. | Tắt | Dùng với Banana 2.1 / Pro / Lite. Ảnh lâu xong hơn. |
+| **2K** / **4K** | Độ phân giải upscale. | 4K | Chỉ bấm được khi đã tích *Tự động Upscale*. |
+| **🧽 Gỡ logo Gemini ở góc ảnh** | Sau khi ảnh tải về, kiểm **từng ảnh**: ảnh có ngôi sao Gemini ở góc thì gỡ, ảnh không có thì giữ nguyên. | Tắt | Xem phần [Gỡ logo Gemini](#gỡ-logo-gemini). |
+| **🖼️ Định dạng** | `Tự động (như bản gốc)` · `PNG` · `JPG` · `WEBP`. | Tự động | *Tự động* giữ nguyên bản server trả về, không mất chất lượng. *PNG* nặng hơn nhiều nếu bản gốc là JPG. *JPG* nhẹ, hợp ghép video. *WEBP* nhẹ nhất, vài phần mềm cũ không mở được. |
+
+Khi chọn **🎭 Muse AI** hoặc **💬 GPT Image**, hai ô *Gỡ logo* và *Tự động Upscale* bị làm mờ (rê chuột để xem lý do). Lựa chọn của bạn vẫn được giữ, đổi về Banana là dùng lại.
+
+#### Chọn model
 
 <Tabs>
 <TabItem label="Banana (Google Flow)">
 
 Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 
-- **Banana 2 / Banana Pro / Banana Lite**: nhận ảnh tham chiếu và upscale được.
-- **ImageGen4**: không nhận ảnh tham chiếu.
+- **Banana 2.1**: mặc định, nhận ảnh tham chiếu, upscale 2K/4K.
+- **Banana Pro**: chất lượng cao, nhận ảnh tham chiếu, upscale 2K/4K.
+- **Banana Lite**: nhẹ và nhanh, nhận ảnh tham chiếu, upscale 2K/4K.
+- **ImageGen4 (không ref)**: **không** nhận ảnh tham chiếu.
 
 </TabItem>
 <TabItem label="🎭 Muse AI">
 
-- Dùng tài khoản ở **Tài Khoản → 🎭 Muse AI**.
-- Chậm hơn Google Flow, không upscale.
-- Số ảnh chạy cùng lúc bằng số tài khoản Muse đang bật.
+- Dùng tài khoản ở **Tài Khoản → 🎭 Muse AI**, không dùng tài khoản Google Flow.
+- Chậm hơn Google Flow (mỗi ảnh là một lượt chat), không upscale, không gỡ logo.
+- Số ảnh chạy cùng lúc = số nhỏ hơn giữa ô **⚡ Luồng** và số tài khoản Muse đang bật.
+- Gửi kèm tối đa 6 ảnh tham chiếu mỗi prompt.
+- Chưa bật tài khoản Muse nào thì tool báo *Chưa có tài khoản Muse* khi bấm chạy.
 
 </TabItem>
 <TabItem label="💬 GPT Image">
 
 - Dùng tài khoản ở **Tài Khoản → 💬 ChatGPT**.
-- Khoảng 70 giây một ảnh, không upscale.
+- Khoảng 70 giây một ảnh, không upscale, không gỡ logo.
 - Số ảnh chạy cùng lúc = số tài khoản × **Luồng/tài khoản** (đặt ở tab ChatGPT), không theo ô Luồng của tab này.
-- Ảnh bị bộ lọc chặn thì tool tự vẽ lại.
+- Ảnh tham chiếu của dòng được tải lên kèm prompt.
+- Ảnh vẽ xong mà bị bộ lọc chặn thì tool tự vẽ lại vài lần (ô Trạng thái hiện *🔁 Bị chặn, vẽ lại*).
+- Mọi tài khoản đều hết lượt trong ngày thì tool báo *Hết lượt ChatGPT hôm nay* trước khi chạy.
 
 </TabItem>
 </Tabs>
 
-Khi chọn Muse AI hoặc GPT Image, hai ô *Gỡ logo* và *Tự động Upscale* bị làm mờ vì không dùng được.
+### 6. Khung 💾 Tải xuống
 
-## Ảnh tham chiếu
+| Nút / ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **Tự động tải về** | Tải ảnh về máy ngay khi có kết quả. | Bật | Tắt thì ảnh chỉ nằm trên server, phải bấm <kbd>⬇️ Tải tất cả</kbd> sau. Gỡ logo cần ô này bật. |
+| Ô đường dẫn | Thư mục lưu ảnh. Chỉ đọc, rê chuột để xem đủ đường dẫn. | Thư mục `Downloads\GeminiImages` của người dùng | Mỗi tác vụ nhớ thư mục riêng. |
+| <kbd>📁</kbd> | Chọn thư mục lưu ảnh khác. | | |
 
-Ảnh tham chiếu giúp ảnh tạo ra giữ đúng khuôn mặt nhân vật, sản phẩm hay phong cách bạn muốn. Khung **🖼️ Ảnh tham chiếu** nhận tối đa 10 ảnh.
+### 7. Bảng Xem Trước & Chỉnh Sửa
 
-- Bấm <kbd>📁</kbd> ở mỗi ô để chọn ảnh, <kbd>➕ Thêm</kbd> để thêm ô.
-- **🔄 Tự động áp dụng** (mặc định bật): khi bấm chạy, ảnh chung được gán cho mọi prompt **chưa có** ảnh tham chiếu riêng.
-- <kbd>✨ Áp dụng tất cả</kbd>: gán ngay ảnh chung cho mọi prompt.
+Thanh tiến độ trên bảng đếm `số ảnh xong / tổng ảnh (%)` của mẻ đang chạy.
 
-### Gán ảnh theo tên nhân vật
+**Các cột:**
 
-<Steps>
+| Cột | Nội dung |
+| --- | --- |
+| **#** | Số thứ tự. Dòng trong nhóm hiện `📦1-3` (nhóm 1, dòng 3) và có màu nền riêng. |
+| **Prompt** | 60 ký tự đầu của prompt. Xuất prompt thì vẫn ra đủ. |
+| **Số lượng** | Số ảnh sẽ tạo, vd. `2 ảnh`. Dòng trong nhóm: `1 ảnh (📦)`. |
+| **Model** | Model đang chọn. |
+| **Ảnh Reference** | Ảnh tham chiếu của dòng, hoặc *Không có*. |
+| **Trạng thái** | `⏳ Chờ...`, `⏳ Đang xử lý...`, `⏳ Đổi tài khoản...`, `Upscale 4K...`, `✅ Hoàn thành`, hoặc `❌` kèm lý do ngắn. Rê chuột để xem lý do đầy đủ và cách sửa. |
+| **Tiến độ** | Thanh tiến độ của dòng. Dòng hỏng hẳn: thanh đầy màu đỏ. |
+| **Kết quả** | Ảnh thu nhỏ (*Chưa tải* nếu chưa có). **Bấm vào ảnh để xem to.** Dòng lỗi hiện lý do ở đây. |
 
-1. Thêm prompt trước.
-2. Bấm <kbd>👥 Thêm nhân vật hàng loạt</kbd> và chọn nhiều ảnh.
-3. Tool lấy tên từ tên file (sửa được). Ví dụ ảnh `Bao.png` có tên *Bao*.
-4. Tool tự gán ảnh vào những prompt có chứa tên đó.
+Kéo mép tiêu đề cột **Trạng thái** và **Kết quả** để nới rộng. Giữ Ctrl hoặc Shift khi bấm để chọn nhiều dòng.
 
-</Steps>
+**Thanh dưới bảng:**
 
-Bấm <kbd>📚 Gán từ kho</kbd> để lấy nhân vật đã lưu trong kho.
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **🔍 Lọc trạng thái** | Tất cả · ✅ Thành công · ❌ Lỗi · ⏳ Đang xử lý · ⏳ Chờ... | Lọc xong, nút Xuất prompt chỉ xuất các dòng đang hiện. |
+| <kbd>🔄 Chạy lại tất cả task lỗi</kbd> | Đưa mọi dòng ❌ về **⏳ Chờ...**, xoá kết quả cũ của chúng. Nhãn đổi thành *🔄 Chạy lại N task lỗi*. | **Không chạy ngay**: bấm tiếp <kbd>▶ Bắt đầu</kbd>. Con số N đếm cả các dòng đang Chờ. |
+| <kbd>⬇️ Tải tất cả</kbd> | Tải các ảnh đã tạo mà chưa có trên máy. | Bấm được sau khi mẻ chạy xong. Dùng khi đã tắt *Tự động tải về*. |
+| <kbd>💾 JSON</kbd> | Xuất toàn bộ kết quả kỹ thuật (đường dẫn, mã ảnh, lỗi…) ra file `.json`. | File có cả email tài khoản và dữ liệu phiên. **Không gửi file này cho người lạ.** |
+| <kbd>📤 Xuất prompt</kbd> | Xuất prompt các dòng **đang hiện** ra `.txt` (mỗi dòng một prompt), `.json` (kèm trạng thái và ảnh) hoặc `.csv` (mở bằng Excel). | Nhãn đổi thành *📤 Xuất N prompt* hoặc *📤 Xuất N prompt (đang lọc)*. |
+| <kbd>📁 Mở</kbd> | Mở thư mục lưu ảnh. Chưa có thì tool tạo. | |
+| <kbd>♻️ Đặt lại trạng thái</kbd> | Bỏ mọi kết quả, đưa **mọi** dòng về Chờ. **Giữ prompt**. | Muốn chạy lại cả bộ prompt. File ảnh cũ vẫn trên máy. |
+
+#### Menu chuột phải trong bảng
+
+Chọn một hoặc nhiều dòng rồi bấm chuột phải. Các mục hiện tuỳ theo dòng đang chọn.
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| ✏️ Sửa prompt đã chọn / ✏️ Sửa N prompts đã chọn | Mở hộp **📝 Quản lý Prompts** với prompt của các dòng đó để sửa chữ. | Gõ nhiều prompt hơn số dòng: phần thừa bị bỏ. Ít hơn: các dòng cuối giữ prompt cũ. Tool hỏi trước cả hai trường hợp. |
+| 🖼️ Sửa Prompt + Reference | Mở hộp sửa prompt và tối đa 10 ảnh tham chiếu riêng của **dòng dưới chuột**. | |
+| 📋 Copy prompt đã chọn | Chép prompt đầy đủ vào clipboard, mỗi prompt một dòng. | Dán sang phần mềm khác bằng Ctrl+V. |
+| 📤 Xuất prompt đã chọn ra file | Như nút Xuất prompt nhưng chỉ các dòng đang chọn. | |
+| 🖼️ Sửa Prompt + Reference hàng loạt (N dòng) | Đặt **cùng** một prompt và/hoặc **cùng** bộ ảnh tham chiếu cho nhiều dòng. | Chỉ hiện khi chọn từ 2 dòng. |
+| 🖼️ Áp dụng N ảnh Reference cho dòng này / cho N dòng | Gán ảnh chung (khung bên trái) cho các dòng chọn. Ghi đè ảnh riêng cũ. | Chỉ hiện khi khung Ảnh tham chiếu có ảnh. |
+| 🗑️ Xóa Reference của các dòng đã chọn | Bỏ hết ảnh tham chiếu của các dòng đó. | Các dòng đó tạo ảnh chỉ từ chữ. Mục này đi cùng mục trên. |
+| 📷 Gán ảnh lần lượt cho N dòng đã chọn | Chọn nhiều ảnh: ảnh 1 vào dòng chọn đầu, ảnh 2 vào dòng kế… | Thay ảnh riêng cũ của dòng. |
+| 📷 Gán ảnh lần lượt cho tất cả prompts | Như trên cho cả bảng, bắt đầu từ prompt 1. | Hiện khi bấm chuột phải mà chưa chọn dòng nào. Tool báo ảnh thừa hoặc prompt thiếu ảnh. |
+| 📦 Gom nhóm N dòng | Gom các dòng **liền nhau** thành một chuỗi (xem [Gom nhóm](#gom-nhóm-chuỗi-ảnh-liền-mạch)). | Từ 2 dòng trở lên. |
+| 📦 Bỏ gom nhóm | Tách các dòng chọn ra khỏi nhóm. | |
+| 🔄 Chạy lại dòng đã chọn / 🔄 Chạy lại N dòng đã chọn | Đưa **mọi** dòng chọn về Chờ (kể cả dòng ✅), xoá kết quả cũ. | Rồi bấm <kbd>▶ Bắt đầu</kbd>. |
+| 🔄 Chạy lại N dòng lỗi đã chọn | Chỉ đưa các dòng ❌ trong vùng chọn về Chờ. | Chỉ hiện khi vùng chọn có cả dòng lỗi lẫn dòng không lỗi. |
+| 🔍 Upscale (N ảnh) → 🔍 Upscale 1K / 2K / 4K | Phóng các ảnh đã tạo của dòng chọn. File mới lưu vào thư mục ảnh, tên có đuôi `_upscale_2K`… | Chỉ hiện khi dòng có ảnh tạo thành công bằng Google Flow. **1K** chỉ tải lại bản gốc từ server, không phóng thêm. |
+| 🗑️ Xóa dòng đã chọn / 🗑️ Xóa N dòng đã chọn | Xoá các dòng khỏi bảng (có hỏi lại). | Không xoá file ảnh. |
+| ♻️ Đặt lại trạng thái (giữ prompt) | Như nút ♻️ dưới bảng. | |
+| 🗑️ Xóa tất cả (cả prompt) | Như nút 🗑️ trên thanh nút. | |
+| 🔍 Xem chi tiết | Mở hộp **🔍 Chi tiết tác vụ** của dòng: prompt đầy đủ, ảnh tham chiếu, trạng thái, kết quả từ server. Nút <kbd>📋 Copy to Clipboard</kbd> chép cả khối. | Dùng khi cần gửi hỗ trợ. Khối này có email tài khoản, che đi trước khi đăng công khai. |
+
+#### Hộp sửa mở từ menu
+
+| Hộp | Nút / ô | Làm gì |
+| --- | --- | --- |
+| 🖼️ Chỉnh sửa Prompt + Ảnh Reference Riêng | **📝 Prompt** | Sửa chữ prompt. Để trống thì tool báo lỗi. |
+| | <kbd>📁 Chọn hàng loạt</kbd> | Chọn nhiều ảnh một lần, điền lần lượt vào các ô (tối đa 10). |
+| | <kbd>📁</kbd> / <kbd>❌</kbd> ở từng ô #1–#10 | Chọn / bỏ ảnh của ô đó. |
+| | <kbd>OK</kbd> | Lưu prompt và bộ ảnh riêng cho dòng. |
+| 🖼️ Sửa hàng loạt (N prompts) | **Áp dụng prompt mới cho tất cả dòng đã chọn** | Tích rồi gõ prompt mới. Không tích: giữ prompt cũ. |
+| | **Thay đổi ảnh reference** | Tích để bật hai nút bên dưới. |
+| | <kbd>📁 Chọn ảnh reference...</kbd> | Chọn bộ ảnh dùng chung cho các dòng. |
+| | <kbd>🗑️ Xóa tất cả ảnh</kbd> | Bỏ hết ảnh tham chiếu của các dòng. |
+| | <kbd>✅ Áp dụng</kbd> / <kbd>❌ Hủy</kbd> | Áp / bỏ thay đổi. |
+
+### 8. Khung 📋 Log
+
+Ghi lại từng bước: thêm prompt, bắt đầu, ảnh nào xong, ảnh nào lỗi, tải về, gỡ logo, upscale.
+
+| Nút | Làm gì |
+| --- | --- |
+| <kbd>▼ Mở rộng</kbd> / <kbd>▲ Thu nhỏ</kbd> | Nới khung Log cao ra để đọc, hoặc thu lại. Mặc định thu nhỏ. |
+
+Khi cần hỗ trợ, chụp khung Log gửi kèm.
 
 ## Chạy, dừng và chạy lại ảnh lỗi
 
-- Bấm <kbd>▶ Bắt đầu</kbd>. Nếu đang có tác vụ khác chạy, nút thành <kbd>🕒 Xếp hàng</kbd>: tới lượt sẽ tự chạy.
+- Bấm <kbd>▶ Bắt đầu</kbd>. Nếu đang có tác vụ khác chạy, nút thành <kbd>🕒 Xếp hàng</kbd>: tới lượt sẽ tự chạy (vào trước làm trước).
 - Bấm <kbd>⏹️ Dừng</kbd> để dừng. Nếu còn tác vụ đang xếp hàng, tool hỏi bạn dừng mẻ này hay dừng hết.
 
 <Aside type="caution" title="Tool không tự chạy lại dòng lỗi">
 Khi bấm Bắt đầu, tool bỏ qua các dòng đã ✅ xong, ❌ lỗi hoặc 🚫 bị bỏ. Muốn chạy lại dòng lỗi:
 
-- Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>, rồi bấm <kbd>▶ Bắt đầu</kbd>.
-- Hoặc chuột phải các dòng lỗi → *🔄 Chạy lại N dòng lỗi đã chọn*.
+- Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> → **Yes**, rồi bấm <kbd>▶ Bắt đầu</kbd>.
+- Hoặc chọn các dòng, chuột phải → *🔄 Chạy lại N dòng đã chọn*, rồi bấm <kbd>▶ Bắt đầu</kbd>.
+
+Lỗi do nội dung (vi phạm chính sách, người nổi tiếng…) thì phải **sửa prompt** trước, chạy lại y nguyên sẽ bị chặn tiếp.
 </Aside>
 
-## Bảng kết quả
+## Gom nhóm (chuỗi ảnh liền mạch)
 
-- Ô **🔍 Lọc trạng thái** lọc theo thành công, lỗi, đang xử lý, chờ.
-- Rê chuột lên ô **Trạng thái** để xem lý do lỗi đầy đủ.
-- Các nút dưới bảng:
+Chọn từ 2 dòng **liền nhau** → chuột phải → *📦 Gom nhóm N dòng* → **OK**. Trong nhóm:
 
-| Nút | Làm gì |
-| --- | --- |
-| <kbd>⬇️ Tải tất cả</kbd> | Tải các ảnh chưa có trên máy. |
-| <kbd>📤 Xuất prompt</kbd> | Xuất các dòng đang hiện ra `.txt`, `.json` hoặc `.csv`. |
-| <kbd>♻️ Đặt lại trạng thái</kbd> | Giữ prompt, đưa mọi dòng về Chờ để chạy lại. |
-| <kbd>🗑️</kbd> trên thanh nút | **Xoá sạch** mọi prompt. |
+- Các prompt chạy **lần lượt**, không song song.
+- Ảnh của prompt trước làm ảnh tham chiếu cho prompt sau, giúp kể chuyện liền mạch.
+- Mỗi prompt trong nhóm chỉ tạo **1 ảnh**.
+- Một prompt lỗi thì **dừng cả nhóm**.
 
-### Menu chuột phải
-
-- **Sửa**: *✏️ Sửa prompt đã chọn*, *🖼️ Sửa Prompt + Reference*.
-- **Ảnh tham chiếu**: áp ảnh chung, xoá ảnh của dòng, *📷 Gán ảnh lần lượt*.
-- **📦 Gom nhóm N dòng**: chỉ gom được các dòng liền nhau. Trong nhóm, ảnh của prompt trước làm tham chiếu cho prompt sau, giúp kể chuyện liền mạch.
-- **🔍 Upscale (N ảnh)** → 1K / 2K / 4K cho ảnh đã có.
-- **🔄 Chạy lại**, **🗑️ Xóa dòng đã chọn**, **🔍 Xem chi tiết**.
-
-## Dải tác vụ
-
-Phía trên cùng có dải tác vụ giống các tab trên trình duyệt. Mỗi tác vụ giữ riêng prompt, cài đặt và kết quả, nên bạn chuẩn bị được nhiều mẻ ảnh rồi để chúng chạy lần lượt.
-
-- <kbd>＋</kbd> thêm tác vụ mới (tối đa 30).
-- Chuột phải một tác vụ: *✏️ Đổi tên*, *📄 Nhân bản* (chép prompt và cài đặt), *🗑️ Đóng tác vụ*.
-- <kbd>⏸</kbd> tạm dừng hàng đợi; tác vụ đang chạy vẫn chạy nốt.
-- <kbd>⚙ Cài đặt</kbd> mở **Cài đặt hàng đợi**:
-
-| Ô | Mặc định |
-| --- | --- |
-| Nghỉ giữa hai tác vụ | 30 giây |
-| Tự chuyển sang tác vụ tiếp theo | Bật |
-| Khi một dòng lỗi | Thử lại 1 lần rồi chạy tiếp |
-| Khi mọi tài khoản hết credit | Tạm dừng hàng đợi và báo |
-| Mở lại app thì chạy tiếp hàng đợi còn dở | Tắt (bật lên là tiêu credit ngay khi mở app) |
+Dòng không liền nhau thì tool báo *Chỉ gom nhóm các dòng LIÊN TIẾP nhau!*.
 
 ## Gỡ logo Gemini
 
-Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Lưu ý:
+Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Từ bản 1.1.66, tool **kiểm từng ảnh một** theo viền ngôi sao ở góc phải dưới:
 
-- Phải bật **Tự động tải về** và có thư mục lưu.
-- Cần **ít nhất 4 ảnh cùng kích thước** trong một lượt để tool dò được vị trí logo.
+- Ảnh **có** ngôi sao Gemini: tool gỡ, kể cả khi lượt đó chỉ có 1 ảnh (vd. bạn chạy lại 1–2 dòng lỗi).
+- Ảnh **không có** logo: tool giữ nguyên, không đụng vào. Ảnh tạo qua Google Flow hiện nay (vd. **Banana 2.1**) thường không đóng logo, nên để ô này tích cũng không sao.
+- Một lượt có cả ảnh có logo lẫn ảnh sạch (nhiều tài khoản khác nhau) vẫn xử lý đúng từng ảnh.
+
+Lưu ý:
+
+- Chỉ áp cho ảnh Google Flow (Banana, ImageGen4).
+- Phải bật **Tự động tải về** và có thư mục lưu. Tool gỡ khi các ảnh trong mẻ đã tải xong.
 - Tool **ghi đè lên file gốc**. Cần giữ bản có logo thì sao lưu trước.
 - Chỉ gỡ logo nhìn thấy được, không gỡ dấu ẩn SynthID.
+- Ảnh đã bị in hằn ngôi sao tối ở góc khi chạy bản cũ (trước 1.1.66) thì không sửa ngược được. Hãy tạo lại ảnh đó.
+
+Khung **📋 Log** báo:
+
+| Dòng log | Nghĩa |
+| --- | --- |
+| `🧽 Đang gỡ logo Gemini trên N ảnh...` | Bắt đầu kiểm N ảnh vừa tải. |
+| `🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh)` | N ảnh có logo đã được gỡ. Có thêm `· K ảnh không gỡ được` nếu có ảnh lỗi (file hỏng, đang bị mở…). |
+| `✅ Không thấy logo trên N ảnh — không đụng vào ảnh nào` | Cả lượt đều là ảnh sạch, tool không sửa gì. Đây là chuyện bình thường. |
 
 ## Ý nghĩa lỗi trong bảng
 
 | Thông báo | Cách xử lý |
 | --- | --- |
 | Nội dung vi phạm chính sách — sửa lời tả | Sửa prompt nhẹ nhàng hơn. Chạy lại y nguyên sẽ bị chặn tiếp. |
+| Nội dung tình dục / Nội dung bạo lực / Ngôn từ thù ghét — sửa lời tả | Bỏ các chi tiết đó khỏi prompt. |
+| Dính trẻ vị thành niên — sửa lời tả | Bỏ chi tiết về trẻ em khỏi prompt. |
 | Dính người nổi tiếng — bỏ tên riêng | Bỏ tên người thật khỏi prompt. |
 | Ảnh tham chiếu có người nổi tiếng — đổi ảnh | Dùng ảnh tham chiếu khác. |
+| Ảnh tham chiếu có trẻ em — đổi ảnh | Dùng ảnh tham chiếu khác. |
+| Prompt phải viết bằng tiếng Anh | Viết lại prompt bằng tiếng Anh. |
 | Tài khoản chưa xác minh tuổi — đổi tài khoản | Xác minh tuổi tài khoản Google, hoặc dùng tài khoản khác. |
-| Hỏng mã xác minh — bấm chạy lại task lỗi | Chạy lại. Nếu cả loạt đều dính, giảm Luồng. |
-| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút | Giảm Luồng, chờ vài phút. |
+| Hỏng mã xác minh — bấm chạy lại task lỗi | Chạy lại. Nếu cả loạt đều dính, giảm Luồng. Google báo *hoạt động bất thường* liên tục với một tài khoản thì tool tự cho tài khoản đó nghỉ (2 → 5 → 10 phút), hết giờ gửi thử 1 ảnh rồi mới chạy tiếp. Bật [Kho proxy](/tai-khoan/kho-proxy/) để tool tự đổi IP. |
+| Mã xác minh đã dùng rồi — bấm chạy lại | Chạy lại. |
+| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút | Giảm **⚡ Luồng**, chờ vài phút. |
 | Hết lượt hôm nay của model — đổi tài khoản | Đổi tài khoản, đổi model hoặc chờ sang ngày mới. |
-| Tài khoản hết phiên — đăng nhập lại | Vào tab **Tài Khoản**, chuột phải tài khoản → *🔄 Reload cookie*. |
-| Máy chủ Google lỗi / quá tải | Chờ vài phút rồi chạy lại. |
+| Hết lượt của tài khoản / Tài khoản chạm giới hạn — đổi tài khoản | Tắt tài khoản đó ở tab Tài Khoản, dùng tài khoản khác. |
+| Tài khoản hết phiên — đăng nhập lại | Vào tab **Tài Khoản**, chuột phải tài khoản → *🔄 Reload cookie (Flow + Gemini)*. |
+| Google từ chối tài khoản — đăng nhập lại | Như trên. |
+| Google đang quá tải / Máy chủ Google lỗi — chạy lại sau ít phút | Chờ vài phút rồi chạy lại. |
+| Google lỗi chung — chạy lại task lỗi | Chạy lại. |
+| ❌ không rõ lý do — xem khung Log | Mở rộng khung Log để đọc, hoặc chuột phải dòng → *🔍 Xem chi tiết*. |
 
 Xem thêm: [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).

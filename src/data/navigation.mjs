@@ -30,6 +30,7 @@ export const navigation = [
 		en: 'Accounts',
 		items: [
 			{ label: 'Tổng quan & proxy', en: 'Overview & proxy', link: '/tai-khoan/tong-quan/', icon: 'list-format' },
+			{ label: 'Kho proxy & cookie YouTube', en: 'Proxy pool & YouTube cookies', link: '/tai-khoan/kho-proxy/', icon: 'seti:lock' },
 			{
 				label: 'Các loại tài khoản',
 				en: 'Account types',

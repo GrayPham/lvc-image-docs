@@ -16,7 +16,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../components/TutorialVideo.astro';
 
 <TutorialVideo id="intro" />
@@ -28,7 +28,13 @@ import TutorialVideo from '../../components/TutorialVideo.astro';
 		Dán hàng trăm prompt, tool chia việc cho nhiều tài khoản và tự lưu ảnh. Hỗ trợ Google Flow, Muse AI, GPT Image.
 	</Card>
 	<Card title="Phụ đề / âm thanh → Video" icon="seti:video">
-		Đưa vào file phụ đề, âm thanh, video hoặc link YouTube. Tool tách lời, vẽ ảnh từng cảnh và xuất video.
+		Đưa vào file phụ đề, âm thanh, video hoặc link YouTube. Tool tách lời, vẽ ảnh từng cảnh và xuất video. Mỗi video được đóng gói sẵn để đăng: video, ảnh thumbnail có chữ tiêu đề và file metadata (tiêu đề, mô tả, hashtag).
+	</Card>
+	<Card title="Hàng đợi chạy qua đêm" icon="list-format">
+		Dán nhiều link một lần rồi đi ngủ. Tool bỏ qua link trùng, tự chạy lại dòng lỗi, máy tắt ngang thì mở lại tự chạy tiếp.
+	</Card>
+	<Card title="Kho proxy" icon="setting">
+		Mỗi tài khoản lấy ngẫu nhiên một IP trong kho, IP bị chặn thì tự đổi. Kèm kho cookie YouTube để tải link bớt bị chặn.
 	</Card>
 	<Card title="Kịch bản → Video" icon="pencil">
 		Chỉ cần một câu ý tưởng: AI viết lời dẫn, lập nhân vật, vẽ ảnh và xuất video.
@@ -46,3 +52,69 @@ import TutorialVideo from '../../components/TutorialVideo.astro';
 	<LinkCard title="Làm video đầu tiên" description="Lộ trình 10 phút tới video đầu tiên." href="/bat-dau/video-dau-tien/" />
 	<LinkCard title="Gặp lỗi?" description="Các lỗi thường gặp và cách xử lý." href="/ho-tro/loi-thuong-gap/" />
 </CardGrid>
+
+## Cửa sổ chính trông thế nào
+
+Cửa sổ có tiêu đề **LVC Image Gen Tool v1.1.66** và chia ba phần:
+
+- **Thanh bên trái** (nền tối): chọn mục làm việc, nút Hỗ trợ, Cập nhật, thông tin bản quyền.
+- **Vùng giữa**: nội dung của mục đang chọn.
+- **Thanh xanh dưới đáy**: tên tài khoản tool, hạn license, Hỗ trợ, Đăng xuất, số phiên bản.
+
+### Thanh bên trái: các mục làm việc
+
+Bấm một mục để mở. Mục đang mở được tô sáng. Lần đầu bấm vào một mục, tool mới dựng mục đó, nên có thể chờ một chút.
+
+| Mục | Làm gì | Hướng dẫn |
+| --- | --- | --- |
+| <kbd>👤 Tài Khoản</kbd> | Thêm, kiểm tra, bật/tắt tài khoản tạo ảnh. Bên trong có ba thẻ: **🎬 Google Flow**, **🎭 Muse AI**, **💬 ChatGPT**. Mục này mở sẵn khi vào tool. | [Tổng quan tài khoản](/tai-khoan/tong-quan/) |
+| <kbd>🔥 Tạo Image</kbd> | Tạo ảnh hàng loạt từ danh sách prompt. | [Tạo Image](/tao-anh/tao-image/) |
+| <kbd>🔄 Thay Thế</kbd> | Thay nhân vật trong loạt ảnh có sẵn. | [Thay Thế nhân vật](/tao-anh/thay-the/) |
+| <kbd>📖 Kịch Bản → Video</kbd> | Từ một câu ý tưởng hoặc truyện, AI viết lời, vẽ ảnh, xuất video. | [Kịch Bản → Video](/lam-video/kich-ban/) |
+| <kbd>🎞️ Phụ đề/âm thanh → Video</kbd> | Từ phụ đề, âm thanh, video hoặc link: tách lời, chia cảnh, vẽ ảnh, xuất video. Có hàng đợi chạy qua đêm. | [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/) |
+| <kbd>✂️ Auto Cap</kbd> | Ghép ảnh, tiếng, phụ đề thành dự án CapCut. | [Auto Cap](/cong-cu/auto-cap/) |
+| <kbd>🔌 API Server</kbd> | Cho phần mềm khác gọi tool tạo ảnh qua API. | [API Server](/cong-cu/api-server/) |
+| <kbd>🧩 Trợ lý AI</kbd> | Cho Claude, Cursor… điều khiển tool (MCP). | [Trợ lý AI](/cong-cu/tro-ly-ai/) |
+| <kbd>⚙️ Cài Đặt</kbd> | Cài đặt chung: khoá API, tải video, cách lấy mã xác minh… | [Tab Cài Đặt](/cong-cu/cai-dat/) |
+
+### Thanh bên trái: phần dưới cùng
+
+| Nút / nhãn | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>💬 Hỗ trợ</kbd> | Mở Fanpage LVC Media trên trình duyệt để nhắn hỗ trợ. | Xem [Liên hệ hỗ trợ](/ho-tro/lien-he/) để biết cần gửi kèm gì. |
+| <kbd>🔄 Cập nhật</kbd> | Kiểm tra bản mới ngay. | Xem [Cập nhật tool](/bat-dau/cap-nhat/). |
+| **v1.1.66** | Số phiên bản đang chạy. **Bấm vào** để mở lại hộp **🎉 Có gì mới?** | |
+| Tên tài khoản | Tài khoản tool đang đăng nhập. | Chỉ để xem. |
+| **License: Hợp lệ** | Bản quyền đang dùng được. | Ngày hết hạn xem ở thanh xanh dưới đáy. |
+| <kbd>« Thu gọn</kbd> | Thu thanh bên trái lại chỉ còn biểu tượng, nhường chỗ cho vùng giữa. Nút đổi thành <kbd>»</kbd>; bấm lại để mở rộng. | Khi thu gọn, rê chuột lên biểu tượng để thấy tên mục. Số phiên bản, tên và License tạm ẩn. |
+
+### Thanh xanh dưới đáy cửa sổ
+
+| Nút / nhãn | Làm gì | Lưu ý |
+| --- | --- | --- |
+| **👤 tên tài khoản** | Tài khoản tool đang đăng nhập. | |
+| **📋 Hết hạn: dd/mm/yyyy (còn N ngày)** | Ngày hết hạn license và số ngày còn lại. Key vĩnh viễn ghi **📋 License không giới hạn**. | Còn dưới 7 ngày, tool nhắc gia hạn lúc mở. |
+| <kbd>💬 Hỗ trợ</kbd> | Mở Fanpage LVC Media. | Giống nút Hỗ trợ ở thanh bên trái. |
+| <kbd>🚪 Đăng xuất</kbd> | Đăng xuất tài khoản tool và quay lại màn đăng nhập. | Phải dán lại license key sau khi đăng xuất. Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). |
+| **🔖 v1.1.66** | Số phiên bản. Bấm vào để mở lại hộp **🎉 Có gì mới?** | |
+
+### Mỗi lần mở tool, chuyện gì xảy ra
+
+1. Màn hình xanh **LVC Image Gen — Đang khởi động...**
+2. Tool tự đăng nhập và kiểm tra bản quyền với máy chủ (cần mạng).
+3. Cửa sổ chính mở ở mục **👤 Tài Khoản**.
+4. Hộp **🎉 Có gì mới?** hiện ra. Bấm <kbd>👍 Bắt đầu sử dụng</kbd>.
+5. Khoảng 2 giây sau, tool tự kiểm tra bản mới. Có bản mới mới hiện hộp hỏi.
+6. Nếu bạn đã tích **Tự bật khi mở tool** ở **🔌 API Server** hoặc **🧩 Trợ lý AI**, các máy chủ này tự chạy sau khoảng 3 giây.
+7. Nếu lần trước hàng đợi **Phụ đề/âm thanh → Video** đang chạy dở thì bị tắt ngang (mất điện, treo máy), tool tự hẹn chạy tiếp hàng đợi đó. Xem [Hàng đợi](/lam-video/hang-doi/).
+
+### Đóng tool
+
+Bấm nút X của cửa sổ. Hộp **Xác nhận thoát** hỏi *“Bạn có chắc muốn đóng ứng dụng?”*
+
+- <kbd>Yes</kbd>: tool lưu trạng thái các tab, **dừng mọi việc đang chạy** (tạo ảnh, tách sub, xuất video), đóng các trình duyệt tool đã mở, rồi tắt.
+- <kbd>No</kbd> (mặc định): quay lại làm tiếp.
+
+<Aside type="caution">
+Đang chạy hàng đợi qua đêm thì đừng đóng tool: việc đang làm sẽ dừng ngay.
+</Aside>

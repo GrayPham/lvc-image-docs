@@ -8,9 +8,11 @@ sidebar:
 import { Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-This page takes you along the shortest path: from a freshly installed tool to your first video.
+This page takes you along the shortest path: from a freshly installed tool to your first video. Each step uses only the buttons you need. Full explanations of every button are on each section's own page.
 
 <TutorialVideo id="quick-start" />
+
+## Quick steps
 
 <Steps>
 
@@ -18,28 +20,66 @@ This page takes you along the shortest path: from a freshly installed tool to yo
    See [Install the tool](/en/bat-dau/cai-dat/) and [License sign-in](/en/bat-dau/dang-nhap/).
 
 2. **Add at least one Google account**.
-   Go to **👤 Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow) → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add account automatically). Wait until the Trạng thái (Status) column shows **✅ Hoạt động** (Active) and the **Dùng** (Use) switch is on.
+   Go to **👤 Tài Khoản → 🎬 Google Flow** → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add account automatically). Wait until the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active) and the **Dùng** (Use) switch is on.
 
 3. **Prepare a source**: a `.srt` subtitle file, an audio file, a short video, or a YouTube/TikTok link.
 
-4. **Open 🎞️ Phụ đề/âm thanh → Video** (Subtitles/audio → Video) → <kbd>Mở dự án đang làm →</kbd> (Open current project).
+4. **Open 🎞️ Phụ đề/âm thanh → Video** → <kbd>Mở dự án đang làm →</kbd> (Open current project).
 
-5. Click <kbd>Chọn file…</kbd> (Choose file) or paste a link and click <kbd>Tải về</kbd> (Download).
+5. In **1 · Nguồn đầu vào** (Input source): click <kbd>Chọn file…</kbd> (Choose file) to pick a file on your computer, or paste a link into the *…hoặc dán link video vào đây* (…or paste a video link here) field and click <kbd>Tải về</kbd> (Download).
 
-6. Choose the image **Phong cách** (Style) and **Tỉ lệ ảnh** (Aspect ratio) — landscape for YouTube, portrait for TikTok. Leave the other fields at their defaults.
+6. In **2 · Phân cảnh** (Scenes), choose the image **Phong cách** (Style). In **3 · Tạo ảnh** (Create images), choose the **Tỉ lệ ảnh** (Aspect ratio) — landscape for YouTube, portrait for TikTok — and check that your Google account is ticked in the list. With a video source you don't need to pick the ratio: **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) is on by default, so Shorts become portrait videos and regular videos become landscape. Leave everything else at the defaults.
 
-7. Click <kbd>Bắt đầu</kbd> (Start). The tool runs in order: transcribe → split scenes → create images → export video.
+7. Set **Chế độ chạy** (Run mode) to *Từ phụ đề ra video · chạy cả 4 bước* (From subtitles to video · all 4 steps), then click <kbd>Bắt đầu</kbd> (Start). The tool goes through: transcribe → split into scenes → create images → export video.
 
 8. Click <kbd>▶ Xem video</kbd> (Watch video) to see the result.
 
 </Steps>
 
 <Aside type="tip" title="The first transcription takes a while">
-On first use, the tool has to download the speech recognition model (~485 MB). It will be much faster after that.
+The first time, the tool has to download the speech recognition model (~485 MB). After that it is much faster.
 </Aside>
+
+## Every button on this path
+
+### In 👤 Tài Khoản (Accounts)
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| **🎬 Google Flow** tab | The list of Google accounts used to create images. | Open by default when you enter the tool. |
+| <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> | Opens the add-account box: enter email, password (and 2FA key if any), and the tool signs in by itself. | If a captcha, verification code or QR scan appears, the tool **waits** for you to do it in the open browser window. See [Google Flow accounts](/en/tai-khoan/google-flow/). |
+| **Trạng thái** (Status) column | Account condition. You need **✅ Hoạt động**. | Seeing **🔒 Cần đăng nhập** (needs sign-in), **⚠️ Hết hạn** (expired)…? See [Common errors](/en/ho-tro/loi-thuong-gap/). |
+| **Dùng** (Use) switch | When on, the account is used to create images. | The tool turns it off itself when the account's session expires or it runs out of credits. |
+
+### In 🎞️ Phụ đề/âm thanh → Video (Subtitles/audio → Video)
+
+| Button / field | What it does | Notes |
+| --- | --- | --- |
+| <kbd>Mở dự án đang làm →</kbd> | Opens the detail page of the current project from the **Queue** screen. | Go back with <kbd>←  Hàng đợi</kbd> (Queue). |
+| <kbd>Chọn file…</kbd> | Picks a source file: `.srt`, `.vtt`, audio or video. | The line next to it shows the chosen file name. |
+| *…hoặc dán link video vào đây* field | Paste a YouTube, TikTok… link. | Locked if `yt-dlp.exe` is missing. |
+| <kbd>Tải về</kbd> (Download) | Downloads the video from the link as the source. | Needs the Internet. |
+| **Phong cách** (Style) | Drawing style of the images (cartoon, realistic photo…). | Changing the style after drawing means re-creating the images. |
+| **Tỉ lệ ảnh** (Aspect ratio) | Frame of the images and the video: landscape for YouTube, portrait for TikTok/Shorts. | The **Khung hình** (Frame size) box in section 4 follows the same orientation. |
+| **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** (Portrait/landscape follows the source video) | With a video source the tool measures it: an upright video gives portrait images and video, a wide one gives landscape. | On by default. With a subtitle / audio source, your **Tỉ lệ ảnh** choice is used. Turn it off to change orientation on purpose. |
+| Account list (in **3 · Tạo ảnh**) | Ticked accounts are used for drawing. Accounts with **Dùng** on are ticked already. | No accounts shown: click <kbd>Làm mới</kbd> (Refresh) on the list. |
+| **Chế độ chạy** (Run mode) | Run all four steps or a single step. | The first time, choose *Từ phụ đề ra video · chạy cả 4 bước*. |
+| <kbd>Bắt đầu</kbd> (Start) | Runs the chosen mode. The step strip at the top lights up step by step. | Click <kbd>Dừng</kbd> (Stop) to stop. |
+| <kbd>▶ Xem video</kbd> (Watch video) | Opens the exported video in your computer's default player. | Without a video yet, the tool says *Chưa render xong video nào trong lượt này.* (No video rendered in this run yet.) |
+
+Full explanations of every button in this tab: [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/).
+
+## Where people get stuck
+
+| Message | Fix |
+| --- | --- |
+| **Chưa có tài khoản dùng được** (No usable account) | Tick an account in **3 · Tạo ảnh**. If it is not signed in, sign in under **👤 Tài Khoản**, then click <kbd>Làm mới</kbd> on the account list. |
+| **Thiếu ffmpeg** (ffmpeg missing) | `ffmpeg.exe` is missing next to the tool. Copy the [full package](/en/bat-dau/cap-nhat/) over. |
+| **Không tạo được ảnh** (No images created) | Read the **Log** panel for the exact error, then look it up in [Common errors](/en/ho-tro/loi-thuong-gap/). |
 
 ## What next?
 
 <LinkCard title="Keep characters the same in every scene" href="/en/lam-video/nhan-vat-canh/" />
 <LinkCard title="Make many videos overnight with the queue" href="/en/lam-video/hang-doi/" />
-<LinkCard title="Make a video from a one-sentence idea" href="/en/lam-video/kich-ban/" />
+<LinkCard title="Make a video from a one-line idea" href="/en/lam-video/kich-ban/" />
+<LinkCard title="Ready-to-post packages: thumbnail, title, description" href="/en/lam-video/phu-de-am-thanh/#packaging-for-upload" />

@@ -1,6 +1,6 @@
 ---
 title: Cập nhật tool
-description: Tool tự cập nhật, hoặc cập nhật bằng cách chép đè bộ cài đầy đủ.
+description: Tool tự báo bản mới, tải và cài lại. Hộp Có gì mới, nút Cập nhật, và cách chép đè bộ cài đầy đủ khi cần.
 sidebar:
   order: 3
 ---
@@ -10,17 +10,19 @@ import TutorialVideo from '../../../components/TutorialVideo.astro';
 
 <TutorialVideo id="update" />
 
+## Làm nhanh
+
 <Tabs>
 <TabItem label="Tự cập nhật (thường dùng)">
 
-Mỗi lần mở, tool tự kiểm tra bản mới.
+Khoảng 2 giây sau khi cửa sổ chính mở, tool tự hỏi máy chủ có bản mới không. Không có thì im lặng.
 
 <Steps>
 
-1. Có bản mới, hộp **🎉 Có phiên bản mới!** hiện ra. Bấm **Yes**.
-2. Tool hỏi *“Bạn có chắc muốn đóng ứng dụng?”*. Bấm **Yes** để tool đóng và cập nhật.
-3. Cửa sổ **Đang cập nhật LVC Image Gen** tải bản mới, xong tự mở lại tool.
-4. Hộp **🎉 Có gì mới?** liệt kê các thay đổi của bản mới.
+1. Có bản mới, hộp **🎉 Có phiên bản mới!** hiện ra, ghi phiên bản hiện tại và phiên bản mới. Bấm <kbd>Yes</kbd>.
+2. Hộp **Xác nhận thoát** hỏi *“Bạn có chắc muốn đóng ứng dụng?”*. Bấm <kbd>Yes</kbd>.
+3. Cửa sổ **🔄 Đang cập nhật LVC Image Gen** tải bản mới. Xong, nó ghi *✅ Cập nhật lên vX.Y.Z thành công!* và tự mở lại tool sau 2 giây.
+4. Tool tự đăng nhập, rồi hiện hộp **🎉 Có gì mới?** của bản mới. Bấm <kbd>👍 Bắt đầu sử dụng</kbd>.
 
 </Steps>
 
@@ -29,31 +31,97 @@ Muốn kiểm tra ngay, bấm <kbd>🔄 Cập nhật</kbd> ở góc dưới than
 </TabItem>
 <TabItem label="Chép đè bộ cài đầy đủ">
 
-Dùng khi tự cập nhật bị lỗi, hoặc khi bản cũ của bạn thiếu file đi kèm (ví dụ thiếu Firefox).
+Dùng khi tự cập nhật lỗi nhiều lần, hoặc khi bản của bạn thiếu file đi kèm (ví dụ thiếu Firefox, thiếu `ffmpeg`). Tự cập nhật chỉ thay file chương trình, **không** thêm các file đi kèm còn thiếu.
 
 <Steps>
 
-1. Tải file `LVC_Image_Gen_vX.Y.Z.rar` mới nhất và giải nén.
-2. **Tắt hẳn** LVC Image Gen, kể cả icon dưới khay đồng hồ.
-3. Chép **toàn bộ nội dung** thư mục vừa giải nén **đè lên** thư mục tool cũ. Khi Windows hỏi, chọn **Replace**.
+1. Tải file `LVC_Image_Gen_vX.Y.Z.rar` mới nhất và giải nén ra một thư mục tạm.
+2. **Tắt hẳn** LVC Image Gen. Mở **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) kiểm tra không còn dòng **LVC Image Gen** nào.
+3. Chép **toàn bộ nội dung** thư mục vừa giải nén **đè lên** thư mục tool cũ. Windows hỏi thì chọn **Replace the files in the destination**.
 4. Mở lại `LVC Image Gen.exe`.
 
 </Steps>
 
-Bộ cài không chứa tài khoản, cookie hay cài đặt, nên chép đè **không mất dữ liệu** của bạn.
+Bộ cài không chứa tài khoản, cookie, dự án hay cài đặt, nên chép đè **không mất dữ liệu** của bạn.
 
 </TabItem>
 </Tabs>
 
+## Giải thích từng nút
+
+### Nút và nhãn phiên bản trong cửa sổ chính
+
+| Nút / nhãn | Ở đâu | Làm gì | Lưu ý |
+| --- | --- | --- | --- |
+| <kbd>🔄 Cập nhật</kbd> | Góc dưới thanh bên trái (thu gọn thì chỉ còn 🔄). | Hỏi máy chủ ngay. Có bản mới: hiện hộp **🎉 Có phiên bản mới!**. Đã mới nhất: hiện hộp **✅ Đã cập nhật**. Không kết nối được: hộp **Lỗi kết nối**. | Khác với lần tự kiểm lúc mở tool: bấm nút thì luôn có câu trả lời. |
+| **v1.1.66** | Dưới nút Cập nhật, thanh bên trái. | Bấm vào để mở lại hộp **🎉 Có gì mới?** của bản đang chạy. | Ẩn khi thanh bên trái thu gọn. |
+| **🔖 v1.1.66** | Góc phải thanh xanh dưới đáy cửa sổ. | Như trên. Rê chuột lên hiện *Phiên bản hiện tại* và *Bấm để xem phiên bản này có gì mới*. | Luôn hiện. |
+
+### Hộp 🎉 Có phiên bản mới!
+
+| Nút / dòng | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| **Phiên bản hiện tại** / **Phiên bản mới** | Cho biết bạn đang ở bản nào và sẽ lên bản nào. | |
+| <kbd>Yes</kbd> | Đồng ý cập nhật. Tool ghi thông tin bản mới, mở trình cập nhật, rồi tự đóng (qua hộp **Xác nhận thoát**). | Nút mặc định. Lưu việc đang làm trước khi bấm: đóng tool sẽ **dừng mọi việc đang chạy** (tạo ảnh, tách sub, xuất video). |
+| <kbd>No</kbd> | Để sau. Tool chạy tiếp bình thường. | Lần mở tool sau sẽ hỏi lại. |
+
+### Hộp Xác nhận thoát
+
+Hiện ra ngay sau khi bấm <kbd>Yes</kbd> ở trên.
+
+| Nút | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>Yes</kbd> | Lưu trạng thái các tab, dừng việc đang chạy, đóng trình duyệt, tắt tool để trình cập nhật thay file. | **Luôn bấm Yes** khi đang cập nhật. |
+| <kbd>No</kbd> | Giữ tool mở. | Trình cập nhật **đã chạy rồi** và vẫn tải bản mới. Bấm No thì xong nó mở thêm một bản tool, gặp hộp *LVC Image Gen đang mở rồi*. Lỡ bấm No thì tự tắt tool đang mở. |
+
+### Cửa sổ Đang cập nhật LVC Image Gen
+
+Tiêu đề cửa sổ: **LVC Image Update - Đang cập nhật...**. Cửa sổ luôn nổi trên cùng và không có nút X để tránh tắt nhầm giữa chừng.
+
+| Phần | Hiện gì |
+| --- | --- |
+| **Phiên bản mới: vX.Y.Z** | Bản đang được cài. |
+| Dòng trạng thái | Lần lượt: *Đang chuẩn bị...* → *[1/N] Đang tải tên-file...* kèm số MB đã tải → *Đang kiểm tra tên-file...* → *Đang cài đặt files mới...* → *Đang dọn dẹp...* → *Hoàn thành!* |
+| Thanh tiến độ | Phần trăm đã làm. Xanh lá khi thành công, chuyển **đỏ** khi lỗi. |
+| <kbd>Đóng</kbd> | Chỉ hiện khi **lỗi**. Bấm để đóng cửa sổ cập nhật. |
+
+Mạng chập giữa chừng, tool tự thử lại tối đa **4 lần**, mỗi lần tải tiếp từ chỗ đang dở chứ không tải lại từ đầu. Dòng trạng thái ghi *Mạng chập khi tải … — thử lại sau Ns (lần k/4)*.
+
+### Hộp 🎉 Có gì mới?
+
+Hiện **mỗi lần mở tool** (khoảng nửa giây sau khi cửa sổ chính hiện), liệt kê điểm mới của phiên bản đang chạy.
+
+| Nút / dòng | Làm gì |
+| --- | --- |
+| Tiêu đề xanh | Số phiên bản và tên đợt cập nhật, ví dụ *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini*. |
+| Danh sách gạch đầu dòng | Mỗi dòng là một thứ mới bạn làm được. |
+| *💡 Bấm số phiên bản ở góc dưới để xem lại bất cứ lúc nào* | Nhắc chỗ mở lại hộp này. |
+| <kbd>👍 Bắt đầu sử dụng</kbd> | Đóng hộp lúc mở tool. |
+| <kbd>👍 Đã hiểu</kbd> | Đóng hộp khi bạn tự mở lại bằng cách bấm số phiên bản. |
+
+<Aside type="tip" title="Hai hộp chồng lên nhau lúc mở tool">
+Hộp **Có gì mới?** và hộp **Có phiên bản mới!** có thể hiện gần như cùng lúc. Trả lời hộp nằm trên trước, rồi đóng hộp còn lại.
+</Aside>
+
+## Sau khi cập nhật
+
+- Lần mở đầu tiên của bản mới chậm hơn bình thường: tool bung bản mới (khoảng 700 MB) vào ổ C. Từ lần sau sẽ nhanh.
+- Tool tự xoá phần bung của các bản cũ, không cần dọn tay.
+- Kiểm tra số phiên bản ở góc dưới thanh bên trái đã đổi sang bản mới.
+
 ## Lỗi khi cập nhật
 
-| Thông báo | Cách xử lý |
-| --- | --- |
-| Lỗi kết nối | Không vào được máy chủ cập nhật. Kiểm tra mạng rồi bấm *Cập nhật* lại. |
-| Lỗi tải file … sau 4 lần thử | Mạng chập chờn. Thử lại sau ít phút, hoặc dùng cách chép đè bộ cài đầy đủ. |
-| File … bị lỗi (hash không khớp) | File tải về bị hỏng. Cập nhật lại. |
-| Không thể xóa file cũ | Tool vẫn đang chạy. Tắt hẳn tool (kể cả icon dưới khay) rồi thử lại. |
+| Thông báo | Nghĩa là | Cách xử lý |
+| --- | --- | --- |
+| **Lỗi kết nối**: Không thể kết nối đến server cập nhật. Vui lòng kiểm tra kết nối internet. | Không vào được máy chủ cập nhật. | Kiểm tra mạng, tắt VPN, rồi bấm <kbd>🔄 Cập nhật</kbd> lại. |
+| **Lỗi**: Không tìm thấy file cập nhật: … Vui lòng tải lại ứng dụng từ website. | Thiếu `lvc_image_update.exe` cạnh tool (thường do phần mềm diệt virus xoá). | Chép đè bộ cài đầy đủ. |
+| **Lỗi**: Không tìm thấy file cập nhật: …`AppData\Local\LVC_Image_Gen\<số bản>\lvc_image_update.exe` | Đường dẫn trong thông báo nằm trong `AppData\Local`: tool bị mở từ **biểu tượng ghim trên thanh tác vụ**, vốn trỏ vào bản bung tạm chứ không phải thư mục cài. Gặp ở bản 1.1.63 trở về trước. | Tắt tool, mở **`LVC Image Gen.exe` trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd> lại. Từ bản 1.1.64, mở từ biểu tượng ghim thì tool tự chuyển sang đúng file trong thư mục cài, không còn báo lỗi này. Nên bỏ ghim biểu tượng cũ và ghim lại sau khi đã mở tool từ thư mục cài. |
+| **Lỗi**: Không thể khởi chạy updater: … | Windows hoặc phần mềm diệt virus chặn mở trình cập nhật. | Cho phép thư mục tool trong phần mềm diệt virus, thử lại. |
+| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử: … Mạng tới cdn.lvcmedia.vn đang chập. | Mạng đứt liên tục khi tải. | Thử lại sau ít phút, hoặc tải bộ cài đầy đủ rồi giải nén đè. |
+| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | File tải về bị hỏng giữa đường. | Bấm <kbd>Đóng</kbd>, mở lại tool và cập nhật lại. |
+| **Lỗi cập nhật**: Không thể xóa file cũ … / Không thể cài đặt … | Tool cũ vẫn đang chạy hoặc bị khoá file. | Tắt hẳn tool (kiểm tra Task Manager), rồi cập nhật lại. |
+| Cập nhật xong mà mở lên vẫn báo có bản mới | File chương trình không được thay. | Dùng cách **Chép đè bộ cài đầy đủ** ở trên. |
 
 <Aside type="tip">
-Phần mềm diệt virus đôi khi chặn file cập nhật. Nếu cập nhật lỗi nhiều lần, thêm thư mục tool vào danh sách loại trừ của phần mềm diệt virus.
+Phần mềm diệt virus đôi khi chặn hoặc xoá file cập nhật. Nếu cập nhật lỗi nhiều lần, thêm thư mục tool vào danh sách loại trừ của phần mềm diệt virus.
 </Aside>

@@ -1,6 +1,6 @@
 ---
 title: Install the tool
-description: System requirements, and how to extract and run LVC Image Gen for the first time.
+description: System requirements, how to extract the package, what each file is for, and running LVC Image Gen for the first time.
 sidebar:
   order: 1
 ---
@@ -10,71 +10,128 @@ import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <TutorialVideo id="install" />
 
-## System requirements
-
-- **Windows 10 or later, 64-bit.**
-- **Google Chrome** if you use Google accounts with Chrome. The tool downloads the ChromeDriver that matches the Chrome on your computer.
-- **NVIDIA graphics card**: optional. It only makes the *Tách sub* (Transcribe) step run faster.
-
-## First-time install
+## Quick steps
 
 <Steps>
 
-1. Download the file `LVC_Image_Gen_vX.Y.Z.rar` (the full installer package).
+1. Download `LVC_Image_Gen_vX.Y.Z.rar` (the full installer package). The current version is `LVC_Image_Gen_v1.1.66.rar`.
 
-2. Extract **the whole folder** to a permanent location, for example `D:\LVC_Image_Gen`.
+2. Right-click the `.rar` file → extract **the whole folder** to a permanent place, for example `D:\LVC_Image_Gen`. If WinRAR asks for a password, enter the one LVC Media sent with the file.
 
-3. Open the extracted folder and run **`LVC Image Gen.exe`**.
+3. Open the extracted folder and double-click **`LVC Image Gen.exe`**.
 
-4. Sign in to your tool account and activate your license. See [License sign-in](/en/bat-dau/dang-nhap/).
+4. A blue **LVC Image Gen — Đang khởi động...** (Starting...) screen appears. The first start can take a few dozen seconds.
 
-5. Add image accounts in the **Tài Khoản** (Accounts) section. See [Accounts overview](/en/tai-khoan/tong-quan/).
+5. When the **LVC Image Gen - Đăng Nhập** (Sign in) window appears, installation is done. Sign in as described in [License sign-in](/en/bat-dau/dang-nhap/).
+
+6. Add your image accounts under **👤 Tài Khoản** (Accounts). See [Accounts overview](/en/tai-khoan/tong-quan/).
 
 </Steps>
 
-<Aside type="caution" title="Don't run it from inside the archive">
-Do not open `LVC Image Gen.exe` from inside the `.rar` file, and do not move the `.exe` file somewhere else on its own. The tool needs its companion files right **next to** it.
+<Aside type="caution" title="Do not run it from inside the archive">
+Do not open `LVC Image Gen.exe` from inside the WinRAR window, and do not move the `.exe` on its own somewhere else. The tool looks for `ffmpeg`, Firefox, the extension… **next to** the `.exe`. Run it from anywhere else and they are all missing.
 </Aside>
 
-## What's in the folder
+## System requirements
+
+| Requirement | Why it is needed | Notes |
+| --- | --- | --- |
+| **Windows 10 or later, 64-bit** | The tool is built for 64-bit Windows only. | Check in Windows Settings → System → About. |
+| **Internet connection** | Every time it opens, the tool verifies your license with the server. Creating images, downloading videos and updating also need the Internet. | No connection means you cannot get into the tool. |
+| **A few GB free on drive C** | Each tool version unpacks about **700 MB** into `%LOCALAPPDATA%\LVC_Image_Gen\<version>` so it starts quickly. | The tool deletes old versions' folders by itself after an update. |
+| **Google Chrome** | Needed if your Google accounts run in Chrome. The tool downloads a matching ChromeDriver (~10 MB) by itself. | No Chrome? Switch the account to the Firefox that ships with the tool. |
+| **NVIDIA graphics card** | Optional. It only makes the *transcribe* step faster. | Without one, the tool transcribes on the CPU. |
+
+## What is in the folder
 
 <FileTree>
-- LVC_Image_Gen
-  - LVC Image Gen.exe main program
-  - lvc_image_update.exe updater
-  - ffmpeg.exe **required**, for extracting audio and exporting video
-  - ffprobe.exe **required**, for measuring file duration
-  - transcribe_worker.exe used by the Transcribe step
-  - yt-dlp.exe used to download videos from links
-  - cuda/ optional (~560 MB), lets Transcribe run on an NVIDIA card
+- LVC_Image_Gen_vX.Y.Z
+  - LVC Image Gen.exe the main program
+  - lvc_image_update.exe the updater
+  - ffmpeg.exe **required**: extracts audio, exports video
+  - ffprobe.exe **required**: measures file length
+  - yt-dlp.exe downloads videos from links
+  - transcribe_worker.exe **required** for the Tách sub (transcribe) step
+  - logo.ico
+  - logo.png
+  - HUONG_DAN.txt short guide shipped with the package
+  - cuda/ optional (~560 MB), transcribe with an NVIDIA card
   - data/
-    - firefox-portable/ Firefox browser for accounts
-  - browser133/
+    - certifi/
+      - cacert.pem **required** for the Update button
+    - firefox-portable/ Firefox for Firefox accounts
+  - .camoufox_runtime/ separate browser for Muse AI accounts
   - extension/
+    - Lvc_image_helper.xpi add-on for Firefox
+    - chrome/ extension for Chrome
+    - CACH_CAI.txt how to install the extension by hand
+  - browser133/ part of the package, leave it alone
 </FileTree>
 
-<Aside type="tip" title="No NVIDIA card?">
-You can **delete the `cuda` folder** to save space. The tool detects this and transcribes with the CPU (slower).
-</Aside>
+### What each file does
+
+| File / folder | What it does | Can I delete it? · notes |
+| --- | --- | --- |
+| `LVC Image Gen.exe` | The main program. Double-click to open the tool. | No. For a desktop shortcut: right-click → *Send to → Desktop (create shortcut)*. Do not **copy** the `.exe` elsewhere. Pinning to the taskbar is fine; since 1.1.64, opening from the pinned icon makes the tool switch to the right file in this folder by itself. |
+| `lvc_image_update.exe` | The window that downloads and installs a new version when you agree to update. | No. Without it, updating reports *“Không tìm thấy file cập nhật”* (update file not found). |
+| `ffmpeg.exe`, `ffprobe.exe` | Extract audio from video, measure length, combine images into a video. | No. Without them the tool reports *Thiếu ffmpeg* (ffmpeg missing). |
+| `yt-dlp.exe` | Downloads videos from YouTube, TikTok… links for the Subtitles/audio → Video tab. | Better not. Without it the link field is locked. Get the latest version in [Settings](/en/cong-cu/cai-dat/) → **② Tải video từ link** → <kbd>Cập nhật</kbd> (Update). |
+| `transcribe_worker.exe` | Runs the **Tách sub** (transcribe speech into subtitles) step in a separate process so the main tool does not crash. | No. Without it the tool reports *“Bản này chưa có phần tách sub từ audio/video”* (this version cannot transcribe). Other steps (using a ready `.srt`, scene splitting, image generation, video export) still work. |
+| `cuda\` | Libraries for NVIDIA cards that speed up transcription. | **Yes**, if your computer has no NVIDIA card. The tool switches to the CPU. |
+| `data\certifi\cacert.pem` | Security certificates so the tool and the updater connect safely. | No. Without it, updating fails with a certificate error. |
+| `data\firefox-portable\` | The bundled Firefox, used for accounts that run in Firefox. | Not if you use Firefox accounts. Without it the tool reports *“Bản tool này chưa có sẵn trình duyệt Firefox đi kèm”* (this version has no bundled Firefox). |
+| `.camoufox_runtime\` | Separate browser for Muse AI accounts. | Better not. Without it, the first Muse AI use downloads about 470 MB. |
+| `extension\` | The **LVC Image Helper** extension for Chrome and Firefox. Normally the tool installs it itself; `CACH_CAI.txt` explains manual installation. | No. |
+| `browser133\` | A component of the package. | Leave it as is. |
 
 ## Folders the tool creates
 
-On first run, the tool creates more folders next to the `.exe` file:
+On first run, the tool creates these **next to** the `.exe`:
 
-| Folder / file | Contents |
-| --- | --- |
-| `data\` | Sign-in, license and settings. |
-| `profiles\` | Browser profiles for your accounts. |
-| `app_data.json` | Account list and settings. |
-| `output\` | Your projects and finished videos. |
-| `logs\` | Logs, used when you need to send them to support. |
+| Folder / file | Contains | Notes |
+| --- | --- | --- |
+| `data\` | Tool sign-in session, saved license key, ChatGPT accounts, character library… | Encrypted per **computer** and per **Windows user**. Copy it to another computer and you must sign in again. |
+| `profiles\` | Chrome profile of each Google account. | Holds Google sign-in sessions. |
+| `profiles_firefox\` | Firefox profile of each account. | Holds Google sign-in sessions. |
+| `app_data.json` | Account list and settings. | Holds emails, passwords, cookies. |
+| `proxy_pool.json` | The shared [proxy pool](/en/tai-khoan/kho-proxy/). Appears once you add proxies to the pool. | Holds proxy passwords. |
+| `ytdlp_cookie_pool\` | The YouTube cookie pool, one file per account. Appears once you use the YouTube cookie pool. | Holds Google sign-in cookies. |
+| `output\` | Projects, images and videos you made. | Back this folder up to keep your work. |
+| `logs\`, `app_debug.log`, `crash.log` | Run logs. | Send them to [support](/en/ho-tro/lien-he/) when something goes wrong. |
+| `.dang_chay.lock` | A “tool is running” marker that blocks two copies at once. | The tool cleans it up. No need to delete it by hand. |
 
-<Aside type="danger" title="Don't share these folders">
-`data\`, `profiles\` and `app_data.json` contain your accounts' sign-in sessions. Before giving the tool to someone else, **delete** these items first.
+<Aside type="danger" title="Never share these">
+`data\`, `profiles\`, `profiles_firefox\`, `app_data.json`, `proxy_pool.json` and `ytdlp_cookie_pool\` hold your accounts' sign-in sessions and passwords. Before sending the tool to someone else, **delete** them.
 </Aside>
 
-## Opening two copies at once
+## Opening the tool twice
 
-Only keep **one window** of the tool open. If you open another, the tool shows *“LVC Image Gen đang mở rồi”* (LVC Image Gen is already open). Switch to the window that is already open. Two copies running at the same time overwrite each other's queue and settings.
+Only **one window** may run from one folder. Open it again and the **LVC Image Gen đang mở rồi** (already open) box appears:
 
-Only click **Vẫn mở** (Open anyway) when you are sure the other copy is completely frozen.
+| Button | What it does | When to use |
+| --- | --- | --- |
+| <kbd>Close</kbd> (default) | Does not open another copy. The running copy stays as it is. | Almost always. Then switch to the open tool window on the taskbar. |
+| <kbd>Ignore</kbd> | Opens a second copy anyway. This is the button the message calls *“Vẫn mở”* (Open anyway). | Only when the other copy is **completely frozen**. Two copies running together overwrite each other's queue, unfinished work and settings. |
+
+<Aside type="tip" title="Told it is open but you see no window?">
+Open **Task Manager** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>), find **LVC Image Gen**, choose **End task**, then open the tool again.
+</Aside>
+
+## Moving the tool to another computer
+
+<Steps>
+
+1. Copy **the whole tool folder** to the new computer (including `output\` if you want to keep your projects).
+2. Open the tool. The old session is encrypted for the old computer and cannot be used: the tool may show **Lỗi Auto-Login** (auto sign-in error). Click <kbd>OK</kbd> and the sign-in window appears.
+3. Sign in and enter your license key again. Keys are counted per device, so the new computer may use one device slot.
+4. Open **👤 Tài Khoản** and check each account. Chrome accounts usually need to sign in again, because Chrome locks sign-in sessions to the computer. Firefox accounts usually keep their session.
+
+</Steps>
+
+## Removing the tool
+
+The tool does not install into Windows, so there is no entry in Control Panel:
+
+1. Close the tool completely.
+2. Delete the tool folder (back up `output\` first if needed).
+3. Also delete `%LOCALAPPDATA%\LVC_Image_Gen` to free space on drive C (paste this path into the File Explorer address bar).

@@ -1,0 +1,226 @@
+---
+title: Kho proxy & cookie YouTube
+description: Kho proxy cho mỗi tài khoản một IP riêng, tự đổi IP khi Google chặn; kho cookie YouTube giúp tải link không bị đòi xác minh robot.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../components/TutorialVideo.astro';
+
+Hai kho dùng chung cho cả tool, có từ bản **1.1.65**:
+
+- **🌐 Kho proxy**: bạn dán sẵn một danh sách proxy. Khi chạy, tài khoản chưa có proxy riêng được bốc ngẫu nhiên một IP trong kho. IP bị Google chặn thì tool tự đổi IP khác.
+- **🍪 Kho cookie YouTube**: tải link YouTube bị chặn bằng câu *“Sign in to confirm you're not a bot”* thì tool tự lấy cookie YouTube từ chính các tài khoản Gmail trong tool rồi tải lại.
+
+## Kho proxy
+
+<TutorialVideo id="proxy-pool" />
+
+Chạy nhiều tài khoản trên cùng một IP máy thì Google dễ báo **“hoạt động bất thường”** và chặn tạo ảnh. Mỗi tài khoản một IP riêng thì đỡ bị chặn hơn nhiều. Kho proxy làm việc đó cho bạn: không phải gán proxy tay cho từng tài khoản.
+
+Kho proxy đang được dùng ở:
+
+- Tab **🔥 Tạo Image**.
+- Tab **🎞️ Phụ đề/âm thanh → Video**: ảnh cảnh, và ảnh tham chiếu ở trang **Nhân vật & bối cảnh**.
+- Lúc tải link bị chặn ở tab **🎞️ Phụ đề/âm thanh → Video** (xem [Kho cookie YouTube](#kho-cookie-youtube)).
+
+Tài khoản Muse AI và ChatGPT không dùng kho này. Chúng đi theo proxy riêng đặt ở tab Tài Khoản.
+
+### Làm nhanh
+
+<Steps>
+
+1. Mở hộp **🌐 Kho proxy**: bấm nút <kbd>Kho proxy…</kbd> ở tab **🔥 Tạo Image** (thẻ **⚙️ Cài đặt**) hoặc tab **🎞️ Phụ đề/âm thanh → Video**. Ở **⚙️ Cài Đặt → ④** thì bấm <kbd>Mở kho proxy…</kbd>.
+2. Dán proxy vào ô dưới chữ **1. Dán proxy để thêm vào kho**, mỗi dòng một proxy, rồi bấm <kbd>➕ Thêm vào kho</kbd>.
+3. Bấm <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd>. Dòng nào có số ở cột **IP ra** là proxy chạy được.
+4. Bấm <kbd>Đóng</kbd>.
+5. Ở tab sắp chạy, tích ô **🌐 Lấy proxy ngẫu nhiên từ kho**.
+6. Chạy như bình thường. Đầu lượt chạy, Nhật ký ghi *“🌐 Kho proxy: N proxy, M dùng được ngay”*.
+
+</Steps>
+
+Proxy ghi theo một trong các dạng sau, có hoặc không có `http://`:
+
+```text
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+socks5://1.2.3.4:1080
+```
+
+Mật khẩu proxy có ký tự `#`, `/`, `?` vẫn dùng được.
+
+<Aside type="tip" title="Bao nhiêu proxy là đủ?">
+Nên có **ít nhất một proxy cho mỗi tài khoản** đang bật, cộng thêm vài cái dự phòng. Tool ưu tiên cho mỗi tài khoản một IP chưa ai dùng. Kho ít hơn số tài khoản thì vài tài khoản phải dùng chung IP, dễ bị chặn hơn.
+</Aside>
+
+### Tài khoản nào đi proxy nào
+
+Proxy riêng đặt ở tab **Tài Khoản** (chuột phải → **🔑 Đổi proxy…**) luôn được **ưu tiên**. Kho chỉ cấp IP cho tài khoản **chưa có** proxy riêng.
+
+| Tài khoản | Ô **🌐 Lấy proxy ngẫu nhiên từ kho** tắt (mặc định) | Ô bật |
+| --- | --- | --- |
+| Có proxy riêng | Đi bằng proxy riêng. | Vẫn đi bằng proxy riêng. Nếu Google báo “hoạt động bất thường” trên proxy đó, tool chuyển tài khoản sang một proxy trong kho **cho tới hết lượt chạy**. Proxy riêng đã lưu không bị đổi. |
+| Chưa có proxy riêng | Đi thẳng bằng IP máy. | Được bốc ngẫu nhiên một proxy trong kho. Tool ưu tiên proxy chưa tài khoản nào đang giữ. Tài khoản giữ IP đó suốt lượt chạy, chỉ đổi khi IP bị chặn. |
+
+- Bật ô mà kho trống: tài khoản không có proxy riêng chạy bằng IP máy. Nhật ký báo *“⚠️ Đã bật "Lấy proxy ngẫu nhiên từ kho" nhưng kho proxy trống — tài khoản không có proxy riêng sẽ chạy bằng IP máy.”*
+- Proxy bốc từ kho không lấy được mã xác minh ngay ở bước thử đầu lượt: tool gắn cờ nó và thử thêm tối đa 3 proxy khác trong kho. Proxy **riêng** thì tool không tự đổi: tool báo lỗi để bạn sửa.
+- Proxy đang **⏸ Đã tắt** hoặc **⛔ Bị chặn** không bao giờ được bốc.
+
+### Khi Google báo “hoạt động bất thường”
+
+Google trả mã `PUBLIC_ERROR_UNUSUAL_ACTIVITY` khi soi thấy IP hoặc tài khoản gửi quá dồn. Từ bản 1.1.65, tool tự xử lý theo các bước sau. Phần **cho tài khoản nghỉ** chạy cả khi bạn **không** bật kho proxy.
+
+<Steps>
+
+1. **Lần đầu bị chặn**:
+   - Có bật kho: tool **đổi IP một lần** rồi gửi lại ngay trên tài khoản đó. IP cũ (nếu nằm trong kho) bị gắn cờ nghỉ **5 phút**; IP đó bị chặn lại trong vòng 1 giờ thì nghỉ **30 phút**.
+   - Không bật kho: ảnh đó chuyển sang tài khoản khác.
+2. **Vẫn bị chặn** (IP mới cũng bị, hoặc bị lần thứ hai liên tiếp, hoặc kho hết IP sạch để đổi): lỗi nằm ở tài khoản chứ không ở IP. **Cả tài khoản nghỉ**, mọi luồng của nó cùng ngừng gửi.
+3. **Thời gian nghỉ tăng dần**: 2 phút → 5 phút → 10 phút. Nếu tài khoản chạy trơn hơn 15 phút kể từ lần nghỉ trước, lần nghỉ sau quay lại 2 phút.
+4. **Trong lúc nghỉ**: ảnh đang chờ của tài khoản đó chuyển sang tài khoản khác đang rảnh. Không còn tài khoản nào rảnh thì luồng ngồi chờ.
+5. **Hết giờ nghỉ**: tool **gửi thử 1 ảnh**. Ra ảnh thì mở lại đủ luồng. Vẫn bị chặn thì nghỉ tiếp bậc sau.
+
+</Steps>
+
+Một tài khoản đổi 2 IP trong 5 phút mà vẫn bị chặn thì tool **ngừng đổi IP** cho tài khoản đó và cho nghỉ luôn. Nhờ vậy một tài khoản bị siết không làm cả kho bị gắn cờ.
+
+**Các dòng Nhật ký về kho proxy** (ở khung Nhật ký của tab đang chạy):
+
+| Dòng nhật ký | Nghĩa |
+| --- | --- |
+| *🌐 Kho proxy: N proxy, M dùng được ngay (K đang bị gắn cờ)* | Đầu lượt: kho có bao nhiêu proxy, bao nhiêu dùng được ngay. |
+| *🌐 tài khoản đi qua proxy kho 1.2.3.4:8080 (user)* | Tài khoản đó được cấp IP này. Mật khẩu proxy không bao giờ hiện trong nhật ký. |
+| *🌐 tài khoản: IP … không dùng được (…) → đổi sang …* | IP vừa bị chặn, tài khoản đã sang IP khác. |
+| *⚠️ tài khoản: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* | Mọi proxy đều đang tắt hoặc bị chặn. |
+| *🛑 tài khoản: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* | Tool thôi đổi IP, cho tài khoản nghỉ. |
+| *😴 tài khoản: "bất thường" … — CẢ tài khoản nghỉ 2 phút (bậc 1/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | Tài khoản bắt đầu nghỉ. Số phút và bậc đổi theo lần nghỉ. |
+| *⏳ tài khoản đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | Không còn tài khoản rảnh, luồng chờ. Tool không treo. |
+| *⏳ tài khoản: đang gửi thử 1 ảnh sau khi nghỉ — luồng này chờ kết quả rồi mới gửi.* | Đang gửi ảnh thử. |
+| *✅ tài khoản: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* | Tài khoản chạy lại bình thường. |
+
+### Giải thích từng nút
+
+#### Hàng “Lấy proxy ngẫu nhiên từ kho” ở tab chạy
+
+Hàng này có ba phần: ô tích, số đếm, nút **Kho proxy…**.
+
+| Chỗ đặt | Ở đâu | Lưu ý |
+| --- | --- | --- |
+| Tab **🔥 Tạo Image** | Thẻ **⚙️ Cài đặt**, dòng chữ tím. | Tab Tạo Image nhớ lựa chọn riêng của nó. |
+| Tab **🎞️ Phụ đề/âm thanh → Video**, trang hàng đợi | Khung ngay trên bảng hàng đợi, chung khung với hàng **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**. | Hai ô của tab này là **một**: tích ở trang hàng đợi thì ô ở thẻ **3 · Tạo ảnh** tích theo, và ngược lại. |
+| Tab **🎞️ Phụ đề/âm thanh → Video**, trang chi tiết dự án | Thẻ **3 · Tạo ảnh**, dưới ô **Gỡ logo Gemini ở góc ảnh**. | Dùng cho cả ảnh cảnh và ảnh tham chiếu ở trang **Nhân vật & bối cảnh**. |
+| **⚙️ Cài Đặt → ④** | Chỉ có nút <kbd>Mở kho proxy…</kbd>, không có ô tích. | Xem [Tab Cài Đặt](/cong-cu/cai-dat/). |
+
+| Nút / ô | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| Ô **🌐 Lấy proxy ngẫu nhiên từ kho** | Bật: tài khoản chưa có proxy riêng được bốc một IP trong kho; IP bị chặn thì tự đổi. Tắt: tài khoản đi proxy riêng, không có thì đi IP máy. | **Tắt.** Bấm là lưu ngay. Rê chuột lên ô để đọc hướng dẫn ngắn. |
+| Số đếm cạnh ô | **(kho trống)**, **(N proxy)**, hoặc **(a/b sẵn sàng)** khi có proxy đang bị chặn. | Chữ **đỏ** khi ô đang bật mà kho không còn proxy nào dùng được. |
+| <kbd>Kho proxy…</kbd> | Mở hộp **🌐 Kho proxy**. | Đóng hộp là số đếm cập nhật. |
+
+#### Hộp 🌐 Kho proxy
+
+Hộp bày hết trên một màn, từ trên xuống: khung hướng dẫn, ô dán, bảng proxy, hàng nút.
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Khung hướng dẫn (nền vàng) | Nhắc dạng proxy, cách bật kho ở tab chạy, thời gian gắn cờ (lần đầu 5 phút, bị lại trong 1 giờ thì 30 phút). Câu cuối: *“Mỗi tài khoản nên có một IP riêng — kho càng nhiều proxy càng mượt.”* | Đọc một lần là đủ. |
+| Ô dán (dưới **1. Dán proxy để thêm vào kho**) | Chỗ dán danh sách, mỗi dòng một proxy. | Dòng trống và dòng bắt đầu bằng `#` bị bỏ qua. Ô này hiện rõ mật khẩu proxy: **làm mờ khi quay màn hình**. |
+| <kbd>➕ Thêm vào kho</kbd> | Đọc ô dán, thêm proxy mới vào kho. Hiện hộp báo: *“Đã thêm N proxy”*, kèm *“N dòng trùng (bỏ qua)”* và *“N dòng sai dạng — cần ip:port hoặc ip:port:user:pass”* nếu có. | Thêm được ít nhất một proxy thì ô dán tự trống. Proxy đã có trong kho không bị thêm hai lần. Dòng thiếu cổng là sai dạng. |
+| Chữ đếm (bên phải **2. Proxy trong kho**) | *“N proxy · a sẵn sàng · b đang bị chặn”*. Sau khi kiểm IP có thêm *“· kiểm xong x/y chạy được”*. | |
+| Cột **Proxy** | Proxy dạng `1.2.3.4:8080 (user)`. | **Không bao giờ hiện mật khẩu.** |
+| Cột **Trạng thái** | **✅ Sẵn sàng** · **⛔ Bị chặn, nghỉ tới HH:MM** · **⏸ Đã tắt**. | Proxy bị chặn tự trở lại **✅ Sẵn sàng** khi hết giờ nghỉ. |
+| Cột **IP ra** | IP mà trang web nhìn thấy khi đi qua proxy này, điền sau khi bấm 🔎 Kiểm IP. | Trống là chưa kiểm hoặc kiểm không ra. |
+| Cột **Ghi chú** | Lý do lần hỏng gần nhất: lý do bị chặn, hoặc lý do kiểm IP không được. | Rê chuột lên ô để đọc đủ câu. |
+| <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> | Thử từng proxy, ghi IP ra vào cột **IP ra**. Proxy không ra IP thì ghi lý do vào **Ghi chú**. Trong lúc chạy nút ghi **🔎 Đang kiểm N proxy…** và bị khoá. | Có chọn dòng thì chỉ kiểm dòng đó, không chọn thì kiểm **tất cả**. Không mở trình duyệt. Kiểm IP **không** bỏ cờ chặn. Đóng hộp giữa chừng là dừng kiểm. |
+| <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd> | Xoá cờ **⛔ Bị chặn** và ghi chú của proxy, cho dùng lại ngay. | Không chọn dòng thì bỏ cờ **tất cả**. Không hỏi lại. Dùng khi chắc IP đã ổn, hoặc khi kho cạn và cần chạy tiếp. |
+| <kbd>⏯ Bật / tắt dòng chọn</kbd> | Đảo trạng thái các dòng đã chọn: đang bật thành **⏸ Đã tắt**, đang tắt thành bật. | Proxy tắt vẫn nằm trong kho nhưng không được bốc. Dùng để tạm cất proxy sắp hết hạn mà không phải xoá. Chưa chọn dòng thì không làm gì. |
+| <kbd>🗑 Xoá dòng chọn</kbd> | Xoá các dòng đã chọn khỏi kho. | Chưa chọn dòng thì báo *“Chọn dòng cần xoá trước.”* Xoá ngay, **không hỏi lại**. |
+| <kbd>Xoá hết</kbd> | Hỏi *“Xoá TOÀN BỘ proxy trong kho?”*, bấm **Yes** thì xoá sạch kho. | Kho trống thì nút không làm gì. Không hoàn tác được. |
+| <kbd>Đóng</kbd> | Đóng hộp. | Mọi thay đổi trong hộp đã lưu ngay khi bấm, không cần nút Lưu. |
+
+Bấm vào một dòng để chọn. Giữ <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> để chọn nhiều dòng.
+
+<Aside type="note" title="Danh sách proxy cũ ở tab Cài Đặt đi đâu?">
+Bản 1.1.64 trở về trước có ô **Proxy dùng chung cho bể trình duyệt** ở **⚙️ Cài Đặt → ④**. Lần đầu mở bản mới, tool **tự chuyển** danh sách đó vào Kho proxy, nhật ký trang Cài Đặt ghi *“🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy”*. Bạn không phải dán lại.
+</Aside>
+
+## Kho cookie YouTube
+
+<TutorialVideo id="youtube-cookie-pool" />
+
+Tải link YouTube hay bị chặn bằng câu *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Tài khoản Google trong tool đều là Gmail nên vào được YouTube. Tool lấy cookie YouTube của chính các tài khoản đó, mỗi tài khoản một tệp, rồi tải lại bằng cookie đó.
+
+Kho này dùng khi tải link ở tab **🎞️ Phụ đề/âm thanh → Video** (ô dán link và các dòng link trong hàng đợi).
+
+### Làm nhanh
+
+<Steps>
+
+1. Ở tab **👤 Tài Khoản → 🎬 Google Flow**, bật công tắc **Dùng** cho ít nhất một tài khoản **🦊 FF Portable** đã đăng nhập.
+2. Ở trang hàng đợi tab **🎞️ Phụ đề/âm thanh → Video**, để ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** được tích (mặc định đã tích).
+3. Dán link và chạy như bình thường. Bị YouTube chặn thì Nhật ký ghi *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”* rồi tool tự tải lại.
+4. Muốn xem tài khoản nào đã có cookie, bấm <kbd>Kho cookie…</kbd>.
+
+</Steps>
+
+### Tool thử những gì khi bị chặn
+
+Mỗi lượt tải, tool thử lần lượt và dừng ngay khi tải được:
+
+1. **Cookie có sẵn**: tệp cookie bạn tự nạp ở **⚙️ Cài Đặt → ② Tải video từ link**, rồi các tệp trong Kho cookie YouTube (tệp đã đăng nhập YouTube, mới nhất trước). Bước này **luôn chạy**, kể cả khi ô bị bỏ tích.
+2. **Lấy cookie mới** (chỉ khi ô được tích): mở hồ sơ Firefox của các tài khoản đang bật công tắc **Dùng**, vào youtube.com để Google tự đăng nhập YouTube, đóng lại, lưu cookie vào kho, rồi tải lại. Cửa sổ Firefox mở **ngoài màn hình**, không che việc bạn đang làm. Cookie của tài khoản nào vừa lấy chưa tới 30 phút thì dùng lại, không mở hồ sơ nữa.
+3. **Thử qua proxy** (chỉ khi ô được tích và Kho proxy có proxy dùng được): thử tải qua tối đa 3 proxy ngẫu nhiên trong Kho proxy. Bước này dùng kho kể cả khi ô **🌐 Lấy proxy ngẫu nhiên từ kho** đang tắt.
+
+Lỗi không liên quan tới cookie (video bị xoá, link sai…) thì tool dừng ngay, không thử tiếp.
+
+<Aside type="caution" title="Chỉ tài khoản Firefox lấy tự động được">
+Chrome mã hoá cookie trên máy nên tool chưa lấy tự động được. Tài khoản Chrome bị bỏ qua, Nhật ký ghi lý do. Muốn dùng tài khoản đó thì chuột phải → **🔁 Chuyển trình duyệt ▸ 🦊 Sang Firefox (mang cookie theo)**, hoặc tự nạp cookie YouTube ở **⚙️ Cài Đặt → ②**.
+</Aside>
+
+<Aside type="tip">
+Nên dùng **tài khoản phụ**: YouTube có thể soi tài khoản tải quá nhiều.
+</Aside>
+
+### Giải thích từng nút
+
+#### Hàng “Tải link bị chặn thì tự lấy cookie YouTube + proxy”
+
+Nằm ở trang hàng đợi tab **🎞️ Phụ đề/âm thanh → Video**, ngay dưới hàng **🌐 Lấy proxy ngẫu nhiên từ kho**.
+
+| Nút / ô | Làm gì | Mặc định · lưu ý |
+| --- | --- | --- |
+| Ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** | Tích: bị chặn thì tool tự lấy cookie mới từ tài khoản và tự thử qua Kho proxy (bước 2 và 3 ở trên). Bỏ tích: chỉ dùng cookie bạn tự nạp và cookie đã có trong kho. | **Tích sẵn.** Bấm là lưu ngay. Thường không phải đụng tới. |
+| Số đếm cạnh ô | **(N tài khoản có cookie YouTube)**, hoặc **(kho trống)**. | Chỉ đếm tệp đã đăng nhập YouTube. Số cập nhật khi mở lại tab hoặc sau khi đóng hộp Kho cookie. |
+| <kbd>Kho cookie…</kbd> | Mở hộp **🍪 Kho cookie YouTube**. | Rê chuột thấy chữ *“Xem / lấy / xoá…”*, nhưng hộp chỉ có xem và xoá: lấy cookie là việc tool tự làm khi tải bị chặn. |
+
+#### Hộp 🍪 Kho cookie YouTube
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| Khung hướng dẫn (nền vàng) | Giải thích vì sao có kho, tool tự thử những gì, chỉ hồ sơ Firefox lấy được, nên dùng tài khoản phụ. | |
+| Chữ đếm | *“N tệp cookie · M tài khoản đã đăng nhập YouTube”*. | |
+| Cột **Tài khoản (hồ sơ)** | Tên hồ sơ của tài khoản (không phải email). | |
+| Cột **Đăng nhập YouTube** | **✅ Có**: tệp có cookie đăng nhập, dùng được để tải. **⛔ Chưa**: chỉ có cookie khách, YouTube vẫn chặn. | Tệp **⛔ Chưa** không được dùng khi tải. Đăng nhập lại tài khoản đó ở tab Tài Khoản. |
+| Cột **Số cookie** | Số cookie YouTube trong tệp. | |
+| Cột **Lấy lúc** | Lần lưu gần nhất: *N phút trước*, *N giờ trước*, *N ngày trước*. | |
+| <kbd>🗑 Xoá dòng chọn</kbd> | Xoá tệp cookie của các dòng đã chọn. | Xoá ngay, không hỏi lại. Chưa chọn dòng thì không làm gì. Lần tải bị chặn sau, tool tự lấy lại nếu ô được tích. |
+| <kbd>📂 Mở thư mục</kbd> | Mở thư mục `ytdlp_cookie_pool` cạnh tool trong Explorer. | Trong đó là cookie đăng nhập: **không gửi cho ai, không quay nội dung tệp**. |
+| <kbd>Đóng</kbd> | Đóng hộp. | |
+
+## Lỗi hay gặp
+
+| Tool báo / bạn thấy | Nghĩa · cách xử lý |
+| --- | --- |
+| Số đếm cạnh ô kho proxy chuyển **đỏ** | Ô đang bật mà kho không còn proxy dùng được (trống, tắt hết, hoặc bị chặn hết). Thêm proxy, hoặc mở hộp Kho proxy bấm <kbd>♻️ Bỏ cờ</kbd>. |
+| *“N dòng sai dạng — cần ip:port hoặc ip:port:user:pass”* | Dòng đó không đọc được (thiếu cổng, gõ thừa chữ…). Sửa lại rồi bấm <kbd>➕ Thêm vào kho</kbd>. |
+| Cột **IP ra** trống, **Ghi chú** có lý do sau khi kiểm | Proxy chết, sai cổng, sai mật khẩu hoặc hết hạn. Đọc lý do trong **Ghi chú** (giống bảng [Proxy](/ho-tro/loi-thuong-gap/#proxy) ở trang Lỗi thường gặp). Xoá hoặc tắt proxy đó. |
+| *“⚠️ … kho proxy không còn IP sạch nào để đổi…”* | Mọi proxy đang bị chặn hoặc tắt. Thêm proxy mới, hoặc chờ hết giờ nghỉ, hoặc bấm <kbd>♻️ Bỏ cờ</kbd>. |
+| *“🛑 … đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản…”* hoặc *“😴 … CẢ tài khoản nghỉ …”* | Google đang siết tài khoản đó, không phải IP. Không cần làm gì: tool tự cho nghỉ và gửi thử lại. Hay bị thì giảm ô **Luồng** hoặc thêm tài khoản để chia tải. |
+| Đã bật ô mà Nhật ký báo kho trống | Kho chưa có proxy. Bấm <kbd>Kho proxy…</kbd> và dán proxy. |
+| *“Sign in to confirm you're not a bot”* khi tải link | Để ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** được tích và bật **Dùng** cho ít nhất một tài khoản Firefox đã đăng nhập. Vẫn lỗi: nạp cookie YouTube tay ở **⚙️ Cài Đặt → ②**, hoặc thêm proxy vào kho. |
+| Nhật ký: *“… hồ sơ Chrome — Chrome mã hoá cookie nên chưa lấy tự động được…”* | Tài khoản đó là Chrome. Chuyển sang Firefox, hoặc dùng tài khoản Firefox khác. |
+| Nhật ký: *“… cửa sổ Firefox của tài khoản đang mở — đóng nó (■) rồi lấy lại”* | Tài khoản đang mở trình duyệt nên tool không mở hồ sơ được. Bấm <kbd>■</kbd> ở tab Tài Khoản rồi tải lại. |
+| Nhật ký: *“… YouTube chưa đăng nhập trong hồ sơ này…”* | Hồ sơ đã bị đăng xuất. Đăng nhập lại tài khoản ở tab Tài Khoản rồi thử lại. |
+| Cột **Đăng nhập YouTube** ghi **⛔ Chưa** | Như trên. Đăng nhập lại tài khoản rồi để tool tự lấy lại ở lần tải sau. |

@@ -8,77 +8,112 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-You already have images, clips, an audio file and subtitles. **Auto Cap** combines them into a **CapCut project** you can open and keep editing, or **exports straight to MP4** without needing CapCut.
+You already have images, clips, an audio file and subtitles. **Auto Cap** combines them into a **CapCut project** you can open and keep editing, or **exports straight to MP4** without needing CapCut. Both outputs share the same timing plan, so the CapCut project and the MP4 always have the same rhythm and length.
 
 <TutorialVideo id="auto-cap" />
 
-## Steps
+## Quick start
 
 <Steps>
 
 1. In the left sidebar, click **✂️ Auto Cap**.
 
-2. **📁 Nguồn dữ liệu** (Data source):
-   - **Thư mục ảnh / video** (Image / video folder): click 📂 to choose one. Click <kbd>➕ Thêm thư mục</kbd> (Add folder) if you have several folders.
-   - **File tiếng** (Audio file): a voice-over or music file. If left empty, each image lasts 5 seconds.
+2. The **📁 Nguồn dữ liệu** (Data source) box:
+   - **Thư mục ảnh / video** (Image / video folder): click <kbd>📂</kbd> to choose a folder. If you have several folders, click <kbd>➕ Thêm thư mục</kbd> (Add folder).
+   - **File tiếng** (Audio file): the voice-over. If left empty, each image lasts 5 seconds.
    - **File SRT**: subtitles, optional.
 
-3. **⚙️ Tùy chọn** (Options): set **Tên dự án** (Project name, required) and choose **Độ phân giải** (Resolution).
+3. The **⚙️ Tùy chọn** (Options) box: type a **Tên dự án** (Project name, required) and choose a **Độ phân giải** (Resolution).
 
-4. **🎞 Đầu ra** (Output): check the **Draft CapCut** field. The tool finds CapCut's drafts folder automatically.
+4. The **🎞 Đầu ra** (Output) box: check the **Draft CapCut** field. The tool finds CapCut's drafts folder automatically; a ✅ line means it's right.
 
-5. Click <kbd>⚡ Tạo dự án CapCut</kbd> (Create CapCut project), then open CapCut and the project appears in the **Projects** list.
-   Or choose **File MP4 xuất ra** (Output MP4 file) and click <kbd>🎞 Kết xuất MP4</kbd> (Render MP4).
+5. Click <kbd>⚡ Tạo dự án CapCut</kbd> (Create CapCut project). When the **Đã tạo dự án CapCut** box appears you're done — open CapCut and the project is in the **Projects** list.
+   Want a video right away? Choose **File MP4 xuất ra** (MP4 output file) and click <kbd>🎞 Kết xuất MP4</kbd> (Export MP4).
 
 </Steps>
 
 <Aside type="tip" title="Name your files to get the right order">
-Images and clips are mixed together and **sorted by file name**. Name them `001_…`, `002_…`, `003_…` to match your script order. Clips keep their original length and are not zoomed.
+Images and clips are mixed into one sequence and **sorted by file name** (2 comes before 10). Name them `001_…`, `002_…`, `003_…` and they follow your script. With several folders, the tool goes through the whole first folder before the second. Subfolders are not read.
 </Aside>
 
-## All options
+Accepted formats: images `.jpg .jpeg .png .webp .bmp` · video `.mp4 .mov .mkv .avi .webm .m4v` · audio `.wav .mp3 .m4a .aac .flac .ogg`.
 
-### Data source
+## Every button explained
 
-| Field | Meaning | Default |
+The page has three boxes from top to bottom: **📁 Nguồn dữ liệu**, **⚙️ Tùy chọn**, **🎞 Đầu ra**. At the bottom are the run buttons and the log.
+
+### 📁 Nguồn dữ liệu (Data source)
+
+| Button / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Thư mục ảnh / video** | Path of a folder containing images and/or clips. You can type or paste a path too. | At least one folder is required. A folder that doesn't exist is reported before running. | Empty |
+| <kbd>📂</kbd> (next to each field) | Opens a folder picker (or file picker, depending on the field). | Click instead of typing the path. | — |
+| <kbd>🗑</kbd> (next to each folder row) | Removes that folder row. | The last row is never removed, only cleared, so there's always somewhere to pick a folder. | — |
+| <kbd>➕ Thêm thư mục</kbd> (Add folder) | Adds a new folder row below. | When your scenes are spread over several folders. Row order is scene order. | — |
+| **Chia thời lượng theo** (Split duration by) | What sets the video length. **Độ dài audio** (Audio length): the video is exactly as long as the audio; clips keep their own length, images share the remaining time. **Độ dài clip có sẵn** (Existing clip length): the video is the total of all clips plus 5 seconds per image. | Use *Độ dài clip có sẵn* when clips already carry dialogue, or when clips are longer than the audio. With no audio file, the tool times by clips/images anyway. | Độ dài audio |
+| **Dùng tiếng có sẵn trong clip** (Use the clips' own audio) | Keeps each clip's original sound at its place on the timeline. When on, music ducking also detects silences inside the clips. | Turn off to mute clips and hear only the separate audio file. | On |
+| **Chọn cả thư mục audio** (Pick a whole audio folder) | Turns **File tiếng** into **Thư mục audio** (Audio folder): all audio files in it are joined in name order. | When the voice-over is split into several files (one per scene). Each audio file may have an `.srt` with the **same name** — the tool shifts its timestamps to where that file starts. When on, the **File SRT** field is locked and cleared. | Off |
+| **File tiếng** / **Thư mục audio** | The voice-over file (or folder, if the option above is on). | Can be left empty: each image then lasts 5 seconds. | Empty |
+| **File SRT** / **File SRT (lấy .srt cùng tên)** | Subtitle file loaded into the project. Bold white text with a black outline, near the bottom of the frame. | Optional. In audio-folder mode the label changes to *(lấy .srt cùng tên — uses same-name .srt files)* and the field is locked. | Empty |
+
+<Aside type="caution" title="Clips longer than the audio">
+In **Độ dài audio** mode, if the clips together are already longer than the audio file, there's no room left for images and the tool reports an error. Switch **Chia thời lượng theo** to **Độ dài clip có sẵn**, or use a longer audio file.
+</Aside>
+
+### ⚙️ Tùy chọn (Options)
+
+| Button / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Tên dự án \*** (Project name) | The project name shown in CapCut. | Required. The tool strips accents, emoji and characters Windows forbids, and shortens it to 60 characters max. **If an older project has the same name, it is replaced by the new one** — use a different name to keep the old one. | Empty (hint `NBK_tap01`) |
+| **Độ phân giải** (Resolution) | Frame size: `1920 × 1080 · Ngang` (landscape), `1080 × 1920 · Dọc` (portrait), `1080 × 1080 · Vuông` (square), `2560 × 1440 · Ngang 2K`, `3840 × 2160 · Ngang 4K`. | Pick *Dọc* for Shorts/TikTok/Reels. Always 30 fps. | 1920 × 1080 · Ngang |
+| **Chuyển động ảnh (Ken Burns)** (Image motion) | Still images zoom/pan gently, cycling through 4 styles between neighbouring images. | Not applied to video clips (they already move). Turn off for static images. | On |
+| **Chuyển cảnh hoà tan** (Dissolve transitions) | Neighbouring scenes blend into each other instead of a hard cut. When off, **Dài** and **Kiểu** are locked. | Turn off for hard cuts. | On |
+| **Dài** (Length) | Dissolve length per transition, 0.2 to 5 seconds (step 0.1). | Keep it small for short images. | 1.0 s |
+| **Kiểu** (Style) | **2 track + alpha · an toàn** (safe): two staggered image tracks blended by opacity — uses no CapCut effect, so it can never be missing, and the length matches the audio exactly. **Transition của CapCut** (CapCut transition): one track with CapCut's built-in transition — you can change it later in CapCut, but it depends on that effect existing on your machine. | Keep *an toàn* if unsure. *2 track + alpha* needs every image to last at least **twice** the dissolve length; if not, the tool says so clearly instead of building a broken draft. | 2 track + alpha · an toàn |
+| **Logo** | A logo image placed in the top-right corner for the whole video. <kbd>📂</kbd> opens an image picker. | Optional. A transparent PNG looks best. | Empty |
+| **Thư mục nhạc nền** (Background music folder) | A folder of music. Tracks are joined in name order, looped to cover the whole video, with a 2-second fade at the start and end. | Optional. If the folder has no audio files, the tool skips it and notes it in the log. | Empty |
+| **Tự hạ nhạc khi có tiếng** (Duck music under speech) | Detects real silences in the voice-over: music drops while someone speaks and rises in the pauses, with smooth ramps. When off, **Nhạc khi im** is locked and music stays at one level. | Needs ffmpeg (bundled with the tool). If it can't run, it's skipped quietly and music stays at one level. | On |
+| **Nhạc khi có tiếng** (Music during speech) | Music volume while someone is speaking (0 = silent, 1 = loudest, step 0.05). | Lower it if music drowns the voice. With ducking off, this is the music level for the whole video. | 0.15 |
+| **Nhạc khi im** (Music during silence) | Music volume in the voice-over's pauses. | Only used when **Tự hạ nhạc khi có tiếng** is on. | 0.55 |
+
+### 🎞 Đầu ra (Output)
+
+| Button / field | What it does | When to use · notes | Default |
+| --- | --- | --- | --- |
+| **Draft CapCut \*** | CapCut's drafts folder — where the project is written. <kbd>📂</kbd> opens a folder picker. | Required. A wrong folder means CapCut won't see any project. | Auto-detected |
+| Line **✅ Đã tự tìm thấy thư mục draft của CapCut.** | The tool found the drafts folder. | Nothing to do. | — |
+| Line **⚠️ Chưa thấy thư mục draft…** | CapCut isn't installed, or is installed but has never opened a project. Building still works. | Open CapCut, create an empty project, then reopen the tool; or pick the right folder yourself. | — |
+| **File MP4 xuất ra** (MP4 output file) | Where to save the MP4. <kbd>📂</kbd> opens a **save file** dialog to name it. | Only needed for <kbd>🎞 Kết xuất MP4</kbd>. Picking an existing file overwrites it. | Empty |
+| **Chất lượng** (Quality) | MP4 quality: **Cao · chậm hơn** (High · slower), **Vừa · cân bằng** (Medium · balanced), **Nhanh · file to hơn** (Fast · bigger file). | Affects the MP4 only, not the CapCut project. On machines with an NVIDIA card the tool uses the card to export faster. | Vừa · cân bằng |
+| **Nung phụ đề vào hình (khi xuất MP4)** (Burn subtitles into the picture) | Subtitles are printed permanently into the MP4 image. | Burned text can't be edited; to edit subtitles use the CapCut project. When off, the MP4 has no subtitles. | On |
+
+### Run buttons and log
+
+| Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| Chia thời lượng theo (Split duration by) | *Độ dài audio* (Audio length): the video is as long as the audio file, and images share the time left after the clips. *Độ dài clip có sẵn* (Existing clip length): use this when the clips already contain dialogue. | Độ dài audio |
-| Dùng tiếng có sẵn trong clip (Use the clips' own audio) | Keeps the clips' original audio. | On |
-| Chọn cả thư mục audio (Select a whole audio folder) | Joins several audio files in name order. Each file can come with a `.srt` that has **the same name**. | Off |
+| <kbd>⚡ Tạo dự án CapCut</kbd> (Create CapCut project) | Builds the project into the **Draft CapCut** folder. A **Đã tạo dự án CapCut** box appears when done; open CapCut and it's in **Projects**. | Fast (a few seconds). The project stays editable: text, music, transitions. |
+| <kbd>🎞 Kết xuất MP4</kbd> (Export MP4) | Renders an MP4 directly, without opening CapCut. A **Xuất MP4 xong** (MP4 export done) box shows the file path. | Slower (depends on length and machine). Pick **File MP4 xuất ra** first. The tool uses a temporary `_lvc_render_tmp` folder next to the MP4 while exporting. |
+| Status text (right) | Shows **Sẵn sàng** (Ready), **Đang dựng bản nháp…** (Building draft), **Đang kết xuất MP4…** (Exporting MP4), **Xong · …s** (Done), **Xuất MP4 xong** or **Có lỗi** (Error). | Both buttons are locked while running. |
+| Log box | Records each step: number of images/clips, timeline length, music, subtitles, self-check result. The old log is cleared each time you run. | Read it when a ⚠️ warning appears. *0 tham chiếu treo — bản nháp lành* (0 dangling references — draft is healthy) means CapCut can open it. |
 
-Accepted formats: images `.jpg .jpeg .png .webp .bmp`, video `.mp4 .mov .mkv .avi .webm .m4v`, audio `.wav .mp3 .m4a .aac .flac .ogg`.
-
-### Options
-
-| Field | Meaning | Default |
-| --- | --- | --- |
-| Độ phân giải (Resolution) | 1920×1080 landscape, 1080×1920 portrait, 1080×1080 square, 2K, 4K. Always 30 fps. | 1920×1080 |
-| Chuyển động ảnh (Ken Burns) (Image motion) | Images zoom and pan gently, cycling through 4 styles. | On |
-| Chuyển cảnh hoà tan (Dissolve transition) | Two scenes blend into each other. **Dài** (Length) 0.2–5 seconds. | On, 1 second |
-| Logo | Adds a logo to the video. | — |
-| Thư mục nhạc nền (Background music folder) | Background music that plays throughout the video. | — |
-| Tự hạ nhạc khi có tiếng (Lower music under voice) | Music gets quieter during voice-over and louder again in the silences. | On |
-
-### Output
-
-| Field | Meaning | Default |
-| --- | --- | --- |
-| Draft CapCut | CapCut's drafts folder. The tool detects it automatically. | Auto-detected |
-| File MP4 xuất ra (Output MP4 file) | Only needed when you click *Kết xuất MP4*. | — |
-| Chất lượng (Quality) | Cao (High, slow), Vừa (Medium), Nhanh (Fast, larger file). | Vừa |
-| Nung phụ đề vào hình (Burn in subtitles) | The text is fixed onto the video. Once burned in, it can't be edited. | On |
-
-<Aside type="caution" title="CapCut folder not found?">
-If the tool says *“Chưa thấy thư mục draft”* (Draft folder not found), CapCut may not be installed, or it is installed but you have never created a project. Open CapCut, create an empty test project, then come back to the tool.
+<Aside type="note" title="The tool remembers your settings">
+After each **successful CapCut project build**, the tool remembers the fields on this page (name, folders, options) for next time. **File MP4 xuất ra**, **Chất lượng** and **Nung phụ đề** are not remembered. Exporting MP4 alone (without building a project) saves nothing.
 </Aside>
 
 ## Common errors
 
-| Message | What to do |
+| Message | Meaning · fix |
 | --- | --- |
-| **Còn thiếu** (Missing) | The tool lists the missing fields: project name, image folder, Draft CapCut folder… Fill them all in and click again. |
-| Không tìm thấy ảnh hoặc video nào (No images or videos found) | The selected folder has no files in a supported format. |
-| Các clip đã chiếm …s, dài hơn cả …s cần lấp (The clips take up …s, longer than the …s to fill) | The clips are longer than the audio file. Change *Chia thời lượng theo* to *Độ dài clip có sẵn*, or use a longer audio file. |
-| Nguồn quá ngắn để hoà tan (Source too short to dissolve) | Shorten the transition, use fewer images, or use a longer audio file. |
-| Đường dẫn bản nháp quá dài (Draft path too long) | Choose a Draft CapCut folder closer to the drive root, or use a shorter project name. |
-| Không tìm thấy ffmpeg (ffmpeg not found) | Put `ffmpeg.exe` next to the tool, or install CapCut (the tool uses CapCut's ffmpeg). |
+| **Còn thiếu** (Missing) — *Chưa chạy được:* … | The tool lists exactly what's missing: *chưa đặt tên dự án* (no project name), *chưa chọn thư mục ảnh/video* (no image/video folder), *thư mục không tồn tại* (folder doesn't exist), *chưa chọn thư mục Draft CapCut* (no drafts folder), *đường dẫn audio không hợp lệ* (invalid audio path), *không thấy file SRT* (SRT file not found). Fix it and click again. |
+| **Chưa chọn nơi lưu** — *Chọn "File MP4 xuất ra" trước khi kết xuất.* | Choose where to save the MP4 before clicking <kbd>🎞 Kết xuất MP4</kbd>. |
+| **Đang chạy** — *Đợi việc hiện tại xong đã.* | A build/export is still running. Wait for the status text to say it's done. |
+| Không tìm thấy ảnh hoặc video nào trong các thư mục đã chọn | The folder has no files in an accepted format (or they're in a subfolder). |
+| Không đọc được thời lượng của … clip | A clip is broken or in an unusual format. Re-export it as MP4 and retry. |
+| Thư mục audio không có file nào | **Chọn cả thư mục audio** is on but the folder has no audio files in an accepted format. |
+| Các clip đã chiếm …s, dài hơn cả …s cần lấp — không còn chỗ cho … ảnh | Clips are longer than the audio. Switch **Chia thời lượng theo** to **Độ dài clip có sẵn**, or use a longer audio file. |
+| Nguồn quá ngắn để hoà tan: «…» chỉ được …s | An image/clip is shorter than twice the dissolve length. Lower **Dài**, use fewer images, or use a longer audio file. |
+| Đường dẫn bản nháp quá dài so với giới hạn của Windows | Pick a Draft CapCut folder closer to the drive root, or shorten the project name. |
+| Không tìm thấy ffmpeg | Only when exporting MP4 on a machine without ffmpeg. Install CapCut (the tool uses CapCut's ffmpeg), or install ffmpeg and add it to PATH. |
+| ffmpeg lỗi (mã …) | The MP4 export failed midway. Check free disk space, try another **Chất lượng**, then send the log to support if it still fails. |
+| Log: *⚠️ … giây MỘT ảnh — quá dài* | Too few images for the audio length; the video looks frozen. Add images (about 5 seconds each). |
+| Log: *⚠️ … tham chiếu treo — CapCut có thể mở không lên* | The project may fail to open. Send the log to support. |

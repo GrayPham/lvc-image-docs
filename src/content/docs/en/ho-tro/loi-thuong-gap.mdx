@@ -1,6 +1,6 @@
 ---
 title: Common errors
-description: Common errors when using LVC Image Gen and how to fix them yourself.
+description: Common errors in LVC Image Gen, the exact message the tool shows, and how to fix them yourself.
 sidebar:
   order: 1
 ---
@@ -8,33 +8,77 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
-Search quickly with <kbd>Ctrl</kbd>+<kbd>F</kbd>, or click the **Search** box at the top of the page and type a few words from the error message.
+Search quickly with <kbd>Ctrl</kbd>+<kbd>F</kbd>, or click the **Search** box at the top of the page and type a few words from the error message. The tool shows messages in Vietnamese; they are quoted here exactly, with an English meaning.
 
 <TutorialVideo id="troubleshooting" />
 
-## Installation and startup
+## Where to read errors in the tool
 
-### LVC Image Gen đang mở rồi (already open)
+| Place | What it shows | Tip |
+| --- | --- | --- |
+| **Trạng thái** (Status) / **Kết quả** (Result) column in tables | A short line: *what is wrong — what to do*, e.g. *Hỏng mã xác minh — bấm chạy lại task lỗi*. | **Hover** over the cell to see the error code and the full instructions. |
+| **Nhật ký** / **Log** panel of each tab | Every step the tool takes, errors marked ❌ or ⚠️. | In the Accounts tab, the **Nhật ký** panel opens by itself on new errors and has a <kbd>Chép toàn bộ</kbd> (Copy all) button. |
+| Pop-up boxes | Errors that block the current task (missing file, no account…). | Read the box title and look it up on this page. |
 
-You are opening the tool a second time. Switch to the window that is already open. Two copies running at the same time overwrite each other's queue and settings. Only click **Vẫn mở** (Open anyway) when you are sure the other copy is completely frozen.
+## Start-up and license sign-in
+
+| Message | Meaning | Fix |
+| --- | --- | --- |
+| **LVC Image Gen đang mở rồi** (already open) | You are opening the tool a second time. | Click <kbd>Close</kbd> and switch to the open window. Only click <kbd>Ignore</kbd> (the “Vẫn mở” / open-anyway button) when the other copy is completely frozen. Two copies overwrite each other's queue and settings. |
+| ❌ Đăng nhập thất bại: … (Sign-in failed) | Wrong tool username/password, or a network error (reason contains `HTTPSConnectionPool`, `timed out`). | Re-check username and password. Network error: check the Internet, turn off VPN. |
+| ❌ Kích hoạt thất bại: … (Activation failed) | Wrong key, expired, device limit reached, or a network error. | See [License sign-in](/en/bat-dau/dang-nhap/). |
+| ⏰ License đã hết hạn vào … (License expired on …) | The key has expired. | Contact LVC Media to renew, then click <kbd>Kích Hoạt</kbd> with the new key. |
+| **Lỗi Kết Nối Server** (Server connection error) | The license server could not be reached. | Whatever you choose, you need the Internet to get in. Check your connection and reopen the tool. |
+| **Lỗi Auto-Login** (Auto sign-in error) | The saved session is broken, or the tool folder was just copied to another computer. | Click <kbd>OK</kbd> and sign in by hand. |
+| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. (Invalid license, activate again) | The server says the key is not valid. | Sign out, sign in and activate again. |
+| **License Hết Hạn**: Bản quyền đã hết hạn. Ứng dụng sẽ đóng. (License expired, the app will close) | The key expired while the tool was open (it checks every hour). | Renew, then reopen the tool. |
+| **Lỗi mở tab**: Không mở được tab này… (Cannot open this tab) | One sidebar section failed to build. | Other sections still work. Fully close and reopen the tool. Still failing: send a screenshot to support. |
+| **Lỗi không mong muốn**: Ứng dụng gặp lỗi… (Unexpected error) | An unexpected error. Details are written to `crash.log` next to the `.exe`. | Send `crash.log` and `app_debug.log` to [support](/en/ho-tro/lien-he/). |
+
+## Updating
+
+| Message | Fix |
+| --- | --- |
+| **Lỗi kết nối**: Không thể kết nối đến server cập nhật… (Cannot reach the update server) | Check your connection, then click <kbd>🔄 Cập nhật</kbd> again. |
+| **Lỗi**: Không tìm thấy file cập nhật… (Update file not found) | **Fixed in 1.1.64.** Usually happens when the tool is opened from its **pinned taskbar icon**: the path in the message points inside `AppData\Local\LVC_Image_Gen\…` instead of the install folder. Close the tool, open `LVC Image Gen.exe` **in the install folder**, then click <kbd>🔄 Cập nhật</kbd> (Update). From 1.1.64 on, the pinned icon also opens the right copy in the install folder. If the path really is the install folder, `lvc_image_update.exe` is missing: copy the full package over. |
+| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử… (Download failed after 4 tries) | Unstable connection. Try again in a few minutes, or copy the full package over. |
+| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) (File damaged) | The download is corrupt. Update again. |
+| **Lỗi cập nhật**: Không thể xóa file cũ … (Cannot delete the old file) | The old tool is still running. Fully close it (check Task Manager) and try again. |
+
+Step-by-step details in [Update the tool](/en/bat-dau/cap-nhat/).
+
+## Missing bundled files
 
 ### Thiếu ffmpeg (ffmpeg missing)
 
-The tool needs `ffmpeg.exe` to extract audio and export video. Put `ffmpeg.exe` and `ffprobe.exe` **next to** `LVC Image Gen.exe` (they are included in the full installer package), then reopen the tool.
+The box says *“Cần ffmpeg để tách tiếng khỏi video.”* (ffmpeg is needed to extract audio) or *“Cần ffmpeg để render video.”* (ffmpeg is needed to render video), with a list of places the tool looked. Put `ffmpeg.exe` and `ffprobe.exe` **next to** `LVC Image Gen.exe` (they are in the full package), then reopen the tool.
 
 ### Chưa có yt-dlp (yt-dlp not found)
 
-Put `yt-dlp.exe` next to `LVC Image Gen.exe`. Without this file, only the download-video-from-link field is locked.
+The line *“⚠️ Chưa có yt-dlp — đặt yt-dlp.exe cạnh app để dùng được ô link”* appears in the Subtitles/audio → Video tab, and the link field and <kbd>Tải về</kbd> (Download) button are locked. Quickest fix: go to **⚙️ Cài Đặt → ② Tải video từ link**, line **Công cụ tải (yt-dlp)** → click <kbd>Cập nhật</kbd> (Update) and the tool downloads it (~17 MB).
+
+### YouTube says “Sign in to confirm you're not a bot”
+
+Downloading a YouTube link in the **🎞️ Phụ đề/âm thanh → Video** tab fails with *“Sign in to confirm you're not a bot”*. Since 1.1.65 the tool takes YouTube cookies from the Gmail accounts in the tool by itself:
+
+<Steps>
+
+1. On the queue page of **🎞️ Phụ đề/âm thanh → Video**, tick **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** (Blocked download: get YouTube cookies + proxy automatically). It's ticked by default.
+2. Switch **Dùng** (Use) on for at least one signed-in **🦊 FF Portable** account (Chrome accounts can't be used automatically).
+3. Download again. The Log shows *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”* (YouTube blocked the download — getting fresh YouTube cookies from N accounts…).
+4. Still failing: add proxies to the **proxy pool**, or load YouTube cookies by hand in **⚙️ Cài Đặt → ② Tải video từ link**.
+
+</Steps>
+
+Details in [Proxy pool & YouTube cookies](/en/tai-khoan/kho-proxy/#youtube-cookie-pool).
 
 ### Chưa tách được sub (Cannot transcribe yet)
 
-The file `transcribe_worker.exe` is missing next to `LVC Image Gen.exe`. Reinstall with the full installer package using the [copy-over](/en/bat-dau/cap-nhat/) method.
+The box says *“Bản này chưa có phần tách sub từ audio/video.”* (This copy has no transcription component.) Your installation is missing the transcription part. Copy the latest [full package](/en/bat-dau/cap-nhat/) over. The other steps (using a ready `.srt` file, scenes, images, video export) still work.
 
-### Transcribe shows the `HF_HUB_OFFLINE` error
+### Transcription shows the `HF_HUB_OFFLINE` error
 
-The message contains *“Cannot find an appropriate cached snapshot”*, *“HF_HUB_OFFLINE”* or *“outgoing traffic has been disabled”*. This happens because another AI program on your computer has blocked the speech recognition model from downloading.
-
-Since version 1.1.60, the tool handles this automatically. If you still see it:
+The message contains *“Cannot find an appropriate cached snapshot”*, *“HF_HUB_OFFLINE”* or *“outgoing traffic has been disabled”*. Another AI program on your computer has blocked the speech recognition model from downloading. The tool already lifts this block when transcribing. If you still see it:
 
 <Steps>
 
@@ -48,73 +92,173 @@ Since version 1.1.60, the tool handles this automatically. If you still see it:
 
 </Steps>
 
-## Browser
+## Browsers
 
-### Bản tool này chưa có sẵn trình duyệt Firefox đi kèm (This version does not include Firefox)
+| Message | Meaning | Fix |
+| --- | --- | --- |
+| Không tìm thấy Google Chrome trên máy. Hãy cài Google Chrome, hoặc chuyển tài khoản này sang trình duyệt Firefox đi kèm tool. (Chrome not found) | Chrome is not installed. | Install Google Chrome, or right-click the account → **🔁 Chuyển trình duyệt ▸ → 🦊 Sang Firefox (mang cookie theo)** (switch to Firefox, keep cookies). |
+| ❌ Không tìm thấy ChromeDriver khớp Chrome! (No ChromeDriver matching Chrome) | The tool could not download the Chrome driver (~10 MB). The line below gives the real reason. | In order: check the Internet; see whether antivirus deleted `chromedriver.exe` in your user's `.wdm` folder (add an exclusion); if Chrome just updated to a very new version, wait a few days. **Reinstalling Chrome does not fix** these causes. |
+| Bản tool này chưa có sẵn trình duyệt Firefox đi kèm… (This version has no bundled Firefox) | The `data\firefox-portable\` folder is missing. | Copy the [full package](/en/bat-dau/cap-nhat/) over, or go to **👤 Tài Khoản → ⚙️ Cài đặt** (Accounts → Settings) and choose the path to `FirefoxPortable.exe`. |
+| Không thấy trình duyệt Firefox ở đường dẫn bạn đã chọn… (Firefox not found at the chosen path) | The Firefox path you chose is no longer valid. | Open the Accounts tab's **Settings** and choose the path again. |
+| Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (AutoConfig)… (Firefox opened but the tool's control did not load) | Firefox just updated itself, or antivirus blocks writes to the Firefox folder. | Reopen the tool and try again. Still failing: choose the Firefox path again in the Accounts tab's Settings, and add the tool folder to your antivirus exclusions. |
+| Firefox không mở được trang … trong … giây. (Firefox could not open the page in time) | The network or the account's proxy cannot reach the page. | Check the network and the proxy (see Proxy below). |
 
-The `data\firefox-portable\` folder is missing. Reinstall with the full installer package using the [copy-over](/en/bat-dau/cap-nhat/) method, or go to **Tài Khoản → ⚙️ Cài đặt** (Accounts → Settings) and choose the path to `FirefoxPortable.exe`.
+## Google accounts: the Status column
 
-### Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (Firefox opened but the tool's control add-on did not load)
+| Status | Meaning | Fix |
+| --- | --- | --- |
+| ✅ Hoạt động (Active) | Session alive, usable. | |
+| ❓ Chưa kiểm (Not checked) | The tool has not checked this account yet. | Right-click → **🔍 Kiểm tra ▸ → Phiên đăng nhập** (Check ▸ Sign-in session). |
+| 🔒 Cần đăng nhập (Needs sign-in) | The profile is not signed in to Google, or the session was lost. | Right-click → **🔐 Đăng nhập tự động (mail\|pass\|2fa)** (auto sign-in) or **👤 Đăng nhập thủ công** (manual sign-in). |
+| ⚠️ Hết hạn (Expired) | One of two: **session expired** (cookies unusable even after the tool re-read them) or **out of credits**. The tool **turns off the Dùng switch**. | Hover over the cell for the reason. Session expired: sign in again. Out of credits: top up or wait for the plan to renew, then turn **Dùng** back on. |
+| 🚫 Giới hạn (Limited) | Google is limiting the account. | Rest the account, use another one. |
+| 🌐 Proxy lỗi (Proxy error) | The account's proxy does not work. The tool will **not** fall back to your computer's own IP. | Right-click → **🔑 Đổi proxy…** (Change proxy), then **🔍 Kiểm tra ▸ → Proxy**. |
+| 📱 Cần quét QR · ✋ Cần xác minh · 📧 Cần OTP (Needs QR scan / verification / OTP) | Google wants you to verify by hand. | Do what the open browser window asks, then right-click → **🔄 Reload cookie (Flow + Gemini)**. |
+| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA (Wrong password / 2FA) | Sign-in details are wrong. | Right-click → **✏️ Sửa ▸** (Edit) to fix the password or 2FA key, then sign in again. |
+| ⛔ Google tạm chặn (Temporarily blocked by Google) | Google is temporarily blocking sign-in for this account. | Wait a while and try again, or change the proxy. |
+| ❌ Lỗi (Error) | Something else. | Hover over the cell and read the **Nhật ký** panel. |
 
-This usually happens because Firefox has just updated itself, or antivirus software is blocking writes to the Firefox folder. Reopen the tool and try again. If it still fails, add the tool folder to your antivirus exclusion list.
+Button details in [Google Flow accounts](/en/tai-khoan/google-flow/).
 
-### Không tìm thấy Google Chrome trên máy (Google Chrome not found on this computer)
+### Account messages while running
 
-Install Google Chrome, or switch the account to Firefox: right-click the account → *🔁 Chuyển trình duyệt* (Switch browser).
-
-## Google accounts
-
-| Message | What to do |
+| Message | Fix |
 | --- | --- |
-| Tài khoản hết phiên — đăng nhập lại (Account session expired — sign in again) | Right-click the account → *🔄 Reload cookie*. If that doesn't work, sign in again. |
-| Google từ chối tài khoản — đăng nhập lại (Google rejected the account — sign in again) | Same as above. |
-| Chưa chọn tài khoản nào để xoay (No account selected for rotation) | Turn on accounts in the **Tài Khoản** (Accounts) tab, tick the accounts in the tab you are running, then click **Làm mới** (Refresh). |
-| Tài khoản chưa xác minh tuổi (Account age not verified) | Google considers the account to belong to a minor. Verify your age at myaccount.google.com, or use another account. |
-| Hết lượt hôm nay của model (Model's daily quota used up) | The account has reached its daily limit. Switch accounts, switch models, or wait until the next day. The tool rests the account for 6 hours automatically. |
-| Bắn quá nhiều cùng lúc — giảm Luồng (Too many requests at once — lower Threads) | Lower the Luồng (Threads) value and wait a few minutes. The tool rests the account briefly, then uses it again. |
-| Hỏng mã xác minh — bấm chạy lại task lỗi (Verification code failed — rerun failed tasks) | Rerun the failed rows. If the whole batch fails, lower Threads. |
-| 🌐 Proxy lỗi (Proxy error) | Change the proxy: right-click → *🔑 Đổi proxy…* (Change proxy). |
+| Chưa chọn tài khoản nào để xoay. (No accounts selected for rotation) | Tick accounts in the running tab's account list, or sign in under **👤 Tài Khoản** and click <kbd>Làm mới</kbd> (Refresh). |
+| **Chưa có tài khoản dùng được** (No usable account): no account is both ticked and signed in. | Same as above. |
+| Không còn tài khoản dùng được — hết phiên (401) hoặc hết hạn mức ngày… (No usable accounts left) | All selected accounts failed. Reload cookies in the Accounts tab, or add other accounts. |
+| 💸 *account*: chỉ còn N credit — nạp thêm hoặc dùng tài khoản khác. (Only N credits left) | The account is out of credits. |
+| 🔒 *account*: hồ sơ chưa đăng nhập Google… (Profile not signed in to Google) | Right-click → **🔐 Đăng nhập tự động** or **👤 Đăng nhập thủ công**. |
+| ⚠️ *account*: cookie đang lưu không còn dùng được… (Saved cookies no longer work) | Right-click → **🔐 Đăng nhập tự động** to sign in again. |
+
+## Proxy
+
+Messages look like *“Proxy lỗi — account: reason. Đổi proxy (chuột phải → 🔑 Đổi proxy…) rồi …”* (Proxy error — change the proxy via right-click). Proxies in the **proxy pool** are checked with <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> in the pool window, and the reason shows in the **Ghi chú** (Note) column (see [Proxy pool](/en/tai-khoan/kho-proxy/)). Common reasons:
+
+| Reason in the message | Meaning | Fix |
+| --- | --- | --- |
+| proxy … từ chối tên đăng nhập/mật khẩu (mã 407) | Wrong proxy username/password, or the proxy has expired. | Re-check the `ip:port:user:pass` format, renew the proxy. |
+| ô proxy sai dạng — cần ip:port hoặc ip:port:user:pass | Wrong format. | Fix the proxy field. |
+| không nối được tới … — máy proxy đang tắt hoặc sai cổng | The proxy is down or the port is wrong. | Change the proxy. |
+| nối tới … quá N giây không trả lời | The proxy is too slow or down. | Change the proxy. |
+| không tìm ra địa chỉ IP của “…” | The proxy's domain points nowhere (DDNS not updated, domain expired). | Ask your proxy seller, or use the IP address. |
+| proxy … trả lời không đúng kiểu proxy HTTP | The proxy is another type (e.g. SOCKS) or the port is wrong. | Check the proxy type. |
+| proxy … trả mã N khi mở đường tới Google | The proxy blocks the way to Google. | Change the proxy. |
+
+## Image creation errors (Google Flow)
+
+The **Kết quả** (Result) cell shows a short line; hover to see the code. The table follows the short line in the cell:
+
+| Line in the cell (error code) | Meaning | Fix |
+| --- | --- | --- |
+| Hỏng mã xác minh — bấm chạy lại task lỗi (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`) | Google reports **“hoạt động bất thường”** (unusual activity): the verification code (reCAPTCHA token) was bad, or the IP / account is being watched for sending too much too fast. **Not a prompt problem**. | Since 1.1.65 the tool handles it during the run: switches IP (if the proxy pool is on), moves the image to another account, or rests the account (see just below). Images still failing at the end: click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Retry all failed tasks) then <kbd>▶ Bắt đầu</kbd> (Start). If it happens often: turn on the [proxy pool](/en/tai-khoan/kho-proxy/), lower **Luồng** (threads), add accounts. |
+| Mã xác minh đã dùng rồi — bấm chạy lại (`ERROR_3`) | A verification code works only once. | Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> then <kbd>▶ Bắt đầu</kbd>. |
+| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (`…TOO_MUCH_TRAFFIC`, `HTTP 429`) | Too many requests at once. | Lower **Luồng**, wait a few minutes. Editing the prompt does not help. |
+| Google đang quá tải — chờ vài phút (`PUBLIC_ERROR_HIGH_TRAFFIC`) | Google's servers are overloaded. | Wait, then re-run. |
+| Hết lượt hôm nay của model — đổi tài khoản (`…DAILY_QUOTA_REACHED`) | The account used up today's quota for the chosen model. | Change account, change model, or wait until tomorrow. The tool rests the account for 6 hours. |
+| Tài khoản hết phiên — đăng nhập lại (`HTTP 401`) | Cookies expired. | Accounts tab → right-click → **🔄 Reload cookie (Flow + Gemini)**. If that fails, sign in again. |
+| Google từ chối tài khoản — đăng nhập lại (`HTTP 403`) | Cookies belong to another account, or the project is not this account's. | Same as above. |
+| Tài khoản chưa xác minh tuổi — đổi tài khoản (`PUBLIC_ERROR_USER_MINOR`) | Google treats the account as under age. Editing the prompt does not help. | Verify age at myaccount.google.com, or use another account. |
+| Google lỗi chung — chạy lại task lỗi | Temporary Google error. | Re-run in a few minutes. |
+| Máy chủ Google lỗi / quá tải — chạy lại sau ít phút (`HTTP 500/502/503`) | Google server error. | Wait, then re-run. |
+| `ERROR_5` | Google could not find what was requested, most often a **model** that has been retired. | Choose another model in the **Model** field. If every model fails, tell support. |
+| `ERROR_7` · `ERROR_16` | No permission / not signed in. | Reload cookies or sign in again. |
+| `ERROR_8` | Quota exhausted. | Change account or wait. |
+
+### Accounts resting after “unusual activity”
+
+Since 1.1.65, when Google reports unusual activity on an account and switching IP (or account) doesn't help, **the whole account rests**: 2 minutes, then 5 minutes, then 10 minutes if it keeps happening. When the rest ends the tool sends 1 test image; if it comes out, all threads reopen. Meanwhile the images move to other free accounts. **You don't need to do anything.**
+
+| Log says | Meaning · fix |
+| --- | --- |
+| *😴 account: "bất thường" … — CẢ tài khoản nghỉ N phút (bậc a/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* (the whole account rests N minutes, level a of 3) | The account is resting. Wait; the tool continues by itself. |
+| *⏳ account đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* (resting — this thread waits, no other account free) | Every other account is busy or resting. The tool isn't frozen, just waiting. Add accounts to wait less. |
+| *🛑 account: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* (2 IPs in 5 minutes, still blocked — it's the account) | Switching IP won't help, so the tool rests the account. If frequent: lower **Luồng**. |
+| *⚠️ account: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* (no clean IP left in the pool) | Every pool proxy is blocked or disabled. Add proxies, or open the pool window and click <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd> (Unflag). |
+| *✅ account: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* (test image after resting worked) | The account runs normally again. |
+
+Details in [Proxy pool & YouTube cookies](/en/tai-khoan/kho-proxy/).
+
+### Verification code (reCAPTCHA token) errors
+
+Every Flow image needs a verification code fetched by a browser. Choose how in **⚙️ Cài Đặt → ③ Lấy mã xác minh (token reCAPTCHA)**; keep **Theo profile tài khoản** (Follow the account's profile, recommended).
+
+| The tool says | Fix |
+| --- | --- |
+| Trình duyệt lấy mã xác minh không phản hồi — bấm Dừng, chờ 30 giây rồi chạy lại. (The code browser is not responding) | Do exactly that: Stop, wait 30 seconds, run again. |
+| Trình duyệt lấy mã xác minh bị đóng giữa chừng — chạy lại; nếu lặp lại thì khởi động lại tool. (The code browser was closed halfway) | Do not close the browser windows the tool is using. |
+| Chưa lấy được mã xác minh — kiểm tra Chrome còn chạy không, rồi chạy lại. (No code yet, check Chrome) | Check Chrome, run again. |
+| Trang Google không nạp được phần xác minh — kiểm tra mạng hoặc phần mềm diệt virus chặn HTTPS. (Google page could not load verification) | Turn off your antivirus's HTTPS scanning, or exclude the tool. |
+| Máy chưa cài Chrome hoặc Chrome bị chặn — cài Chrome rồi chạy lại. (Chrome missing or blocked) | Install Chrome, or switch the account to Firefox. |
 
 ## Blocked content
 
-| Message | What to do |
+These errors **do not harm the account**, but re-running unchanged is blocked again: edit the prompt or change the image.
+
+| Line in the cell | Fix |
 | --- | --- |
-| Nội dung vi phạm chính sách — sửa lời tả (Content violates policy — edit the description) | Google's filter blocked the prompt. Running it again unchanged will still be blocked: you must rewrite the description more gently. This error does not harm your account. |
-| Dính người nổi tiếng — bỏ tên riêng (Celebrity detected — remove names) | Remove real people's names from the prompt. |
-| Ảnh tham chiếu có người nổi tiếng — đổi ảnh (Reference image contains a celebrity — change the image) | Use a different reference image. |
-| Prompt phải viết bằng tiếng Anh (Prompt must be in English) | Change **Ngôn ngữ prompt** (Prompt language) to English. |
+| Nội dung vi phạm chính sách — sửa lời tả (Policy violation — edit the description) | Write a gentler description. |
+| Nội dung tình dục / bạo lực / Ngôn từ thù ghét — sửa lời tả (Sexual / violent / hateful content) | Remove the blocked details. |
+| Dính trẻ vị thành niên — sửa lời tả (Minors involved) | Remove age/children details. |
+| Dính người nổi tiếng — bỏ tên riêng (Famous person — remove names) | Remove real people's names from the prompt. |
+| Ảnh tham chiếu có người nổi tiếng — đổi ảnh · Ảnh tham chiếu có trẻ em — đổi ảnh (Reference image has a famous person / a child) | Use another reference image. |
+| Prompt phải viết bằng tiếng Anh (Prompt must be in English) | Set **Ngôn ngữ prompt** (Prompt language) to English. |
+| Tiếng bị lọc, ảnh vẫn ra (Audio filtered, image still made) | The image is fine; only the audio is lost. |
+
+## Scene breakdown with Gemini
+
+The scene breakdown step in **🎞️ Phụ đề/âm thanh → Video** and **Kịch Bản → Video** (Script → Video) uses Gemini through the Google accounts in the tool.
+
+| Message | Meaning | Fix |
+| --- | --- | --- |
+| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… (No valid scenes from Gemini — tried N of M accounts: …; usually an account not signed in to Gemini) | No account returned any scene. Since 1.1.66, a part that fails on one account **moves to another account automatically**, and the message lists exactly which accounts were tried. | Read the ❌ lines above it in the Log. Open each listed account from **👤 Tài Khoản** (the <kbd>▶</kbd> button) and check gemini.google.com is still signed in. If the session expired, right-click → *🔄 Tải lại cookie Gemini* (Reload Gemini cookies) or sign in again, then run again. |
+| ❌ Gói init bị từ chối: HTTP 400 (Init packet rejected) | A **free-plan** Gemini account doesn't accept the chosen model. | **Fixed in 1.1.66**: the tool resends with the account's default model and the Log shows *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* (account doesn't accept the chosen model — resending with its default model). On older versions, update the tool. |
 
 ## ChatGPT
 
-| Message | What to do |
+| Message | Fix |
 | --- | --- |
-| Cloudflare chặn (403) (Blocked by Cloudflare) | Change the proxy or IP, or sign in to the account manually once. |
-| ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn (ChatGPT refused — broken session or limited account) | Sign in to the account again. |
-| phiên ChatGPT đã hết (401) (ChatGPT session expired) | Paste a new session page. See [ChatGPT accounts](/en/tai-khoan/chatgpt/). |
-| Tài khoản đã hết lượt tạo ảnh (Account has no image generations left) | Wait until the next day or use another account. |
-| ChatGPT đang chặn tốc độ (429) (ChatGPT is rate limiting) | Lower Threads per account, wait, then try again. |
-| ChatGPT trả lời bằng lời, không tạo ảnh (ChatGPT replied with text, no image) | The prompt may have been treated as a question. State clearly that you want an image drawn, or soften the content. |
+| *'charmap' codec can't encode character …* | **Fixed in 1.1.66.** Happens on computers whose Windows user name has Vietnamese accents (e.g. “Thảo”, “Hải”). Update the tool to the latest version. |
+| Cloudflare chặn (403) (Blocked by Cloudflare) | Change proxy or IP, or open the account and sign in by hand once. |
+| ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn (Rejected — broken session or limited account) | Sign the account in again. |
+| phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản (Session expired) | See [ChatGPT accounts](/en/tai-khoan/chatgpt/). |
+| ⛔ Đã TẮT tài khoản ChatGPT … — không lấy được token (hết phiên) (Account turned off — session expired) | Sign in again under **Tài Khoản → 💬 ChatGPT**, then turn the **Dùng** switch back on. |
+| Tài khoản đã hết lượt tạo ảnh · 📭 Hết lượt hôm nay (Out of image quota today) | Wait until tomorrow or use another account. |
+| ChatGPT đang chặn tốc độ (429) — chờ rồi thử lại (Rate limited) | Lower threads, wait and try again. |
+| ChatGPT trả lời bằng lời, không tạo ảnh (Replied with text, no image) | The prompt was read as a question. Say clearly you want an image drawn, or soften the content. |
 
-## License
+## Muse AI
 
-| Message | What to do |
+| Status | Fix |
 | --- | --- |
-| License đã hết hạn (License expired) | Contact LVC Media to renew, then enter the new key. |
-| Bản quyền không hợp lệ (Invalid license) | Sign out, then activate again. |
-| Lỗi Kết Nối Server (Server connection error) | Check your connection. The tool needs internet to verify your license every time it opens. |
+| 🔒 Cần đăng nhập (Needs sign-in) | The Muse session ended. Click 🔄 to sign in again, or 🍪 to paste new cookies. |
+| ❌ Cookie không hợp lệ (Invalid cookie) | The pasted cookie does not work. Paste another or click 🔄 to sign in. |
+| ⚠️ Chưa đăng nhập · ⚠️ Chưa kiểm tra (Not signed in / Not checked) | Click 🔄. |
+| 🌐 Proxy lỗi (Proxy error) | Right-click → **🛡 Đổi proxy…**, then **🔍 Kiểm tra ▸ Proxy** again. |
 
-## Unknown errors not on this list
+| Message | Fix |
+| --- | --- |
+| *'charmap' codec can't encode character …* (when checking, refreshing, signing in or creating images) | **Fixed in 1.1.66.** Happens on computers whose Windows user name has Vietnamese accents (e.g. “Thảo”, “Hải”). Update the tool, then click 🔄 on that account. |
+| *No module named 'websockets.asyncio'* | **Fixed in 1.1.63.** Update the tool, then click 🔄 on the account showing this error to sign in again. |
+| **HTTP 401** right after signing in by hand | The profile still held an old session. **Fixed in 1.1.63**: update the tool. When signing in by hand, keep going until you're fully inside Muse and **wait for the tool to close the window itself**; don't close it early. |
+| Log: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* (Only an old Muse session found — the window may have closed before Muse saved the new one) | The window was closed before Muse saved the new session. Click 🔄 to sign in again and wait for the tool to close the window. |
 
-If the tool shows *“Tool chưa có mô tả cho mã này”* (The tool has no description for this code yet) or an error you don't understand:
+Since 1.1.66, if you sign in on the Firefox window opened with the <kbd>▶</kbd> button in the **Hành động** (Actions) column (the Log says *🌐 … mở Firefox*) and then close it, the table **updates the status by itself** (to **✅ Hoạt động** if the session works); no extra 🔄 click needed.
+
+See [Muse AI accounts](/en/tai-khoan/muse-ai/).
+
+## Unknown errors not listed here
+
+If the tool says *“Tool chưa có mô tả cho mã này — gửi log kèm file loi_tao_anh_da_tk.txt cho dev.”* (No description for this code yet — send the log) or shows an error you do not understand:
 
 <Steps>
 
-1. Open the **Nhật ký** (Log) panel of the tab with the error and click *Chép toàn bộ* (Copy all), if available.
-2. Zip the `logs\` folder and the `app_debug.log` file next to `LVC Image Gen.exe`.
-3. Send them with a screenshot to [support](/en/ho-tro/lien-he/).
+1. Open the **Nhật ký** (Log) panel of the failing tab, click <kbd>Chép toàn bộ</kbd> (Copy all) if available, and paste it into your message.
+2. Zip the `logs\` folder together with `app_debug.log`, `crash.log` and `loi_tao_anh_da_tk.txt` (whichever exist) next to `LVC Image Gen.exe`.
+3. Send them with a screenshot and your version number to [support](/en/ho-tro/lien-he/).
 
 </Steps>
 
 <Aside type="caution">
-Do not send the `data\` or `profiles\` folders or the `app_data.json` file. These contain your accounts' sign-in sessions.
+Never send the `data\`, `profiles\` or `profiles_firefox\` folders or the `app_data.json` file. They hold your accounts' sign-in sessions and passwords.
 </Aside>

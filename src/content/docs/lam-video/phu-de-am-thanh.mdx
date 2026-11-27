@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Bạn đưa vào **file phụ đề, file âm thanh, video hoặc link video**. Tool tự tách lời thoại, chia cảnh khớp từng câu, cho AI vẽ ảnh cho từng cảnh rồi ghép thành video có hiệu ứng zoom. Bạn cũng có thể xuất ra **bản nháp CapCut** để chỉnh tiếp.
+Bạn đưa vào **file phụ đề, file âm thanh, video hoặc link video**. Tool tự tách lời thoại, chia cảnh khớp từng câu, cho AI vẽ ảnh cho từng cảnh rồi ghép thành video có hiệu ứng zoom và lia ngang. Bạn cũng có thể xuất ra **bản nháp CapCut** để chỉnh tiếp, hoặc bật [📦 Đóng gói để đăng](#đóng-gói-để-đăng) để mỗi video ra một thư mục có sẵn thumbnail, tiêu đề, mô tả, tag.
 
 <TutorialVideo id="video-from-subtitle" />
 
@@ -16,6 +16,8 @@ Mục này có hai màn hình:
 
 - **Hàng đợi**: danh sách các kịch bản sẽ chạy lần lượt. Xem trang [Hàng đợi kịch bản](/lam-video/hang-doi/).
 - **Trang chi tiết**: cài đặt và theo dõi một kịch bản. Trang này hướng dẫn phần đó.
+
+Mọi việc đi qua **4 bước**: *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video*.
 
 ## Làm một video từ đầu tới cuối
 
@@ -25,16 +27,20 @@ Mục này có hai màn hình:
 
 2. **Thẻ 1 · Nguồn đầu vào**: bấm <kbd>Chọn file…</kbd> để chọn file phụ đề, âm thanh hoặc video.
    Hoặc dán link vào ô *“…hoặc dán link video vào đây”* rồi bấm <kbd>Tải về</kbd>.
+   Video dài mà chỉ cần một đoạn thì tích **✂️ Chỉ lấy một đoạn** rồi gõ mốc **Từ** … **đến** ….
 
-3. **Thẻ 2 · Phân cảnh**: chọn **Mỗi cảnh** dài bao nhiêu giây (mặc định 5), **model kịch bản** và **Phong cách** ảnh.
+3. Nếu đã lưu mẫu cho kênh của bạn, chọn nó ở ô **Mẫu cài đặt**: các ô bên dưới tự điền theo mẫu.
 
-4. **Thẻ 3 · Tạo ảnh**: chọn **Model ảnh**, **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok) và tích các **tài khoản** dùng để vẽ.
+4. **Thẻ 2 · Phân cảnh**: chọn **Mỗi cảnh** dài bao nhiêu giây (mặc định 5), model kịch bản (ô ngay bên phải) và **Phong cách** ảnh.
 
-5. **Thẻ 4 · Video**: chọn **Khung hình**, nhạc nền và nơi lưu.
+5. **Thẻ 3 · Tạo ảnh**: chọn **Model ảnh**, **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok) và tích các tài khoản ở **Tài khoản xoay**. Nguồn là video thì cứ để ô **📐 Dọc/ngang tự theo video nguồn** bật sẵn: Shorts ra video dọc, video thường ra video ngang. Muốn nhân vật giống nhau ở mọi cảnh, tích **🧍 Giữ nhân vật cố định**.
 
-6. Ở ô **Chế độ chạy**, để *“Từ phụ đề ra video · chạy cả 4 bước”* rồi bấm <kbd>Bắt đầu</kbd>.
+6. **Thẻ 4 · Video**: chọn **Khung hình**, nhạc nền, **Xuất ra** và xem lại dòng **Lưu tại**.
 
-7. Chạy xong, bấm <kbd>▶ Xem video</kbd> để xem, hoặc <kbd>📂 Mở dự án</kbd> để mở thư mục chứa ảnh và video.
+7. Ở ô **Chế độ chạy**, để *“Từ phụ đề ra video · chạy cả 4 bước”* rồi bấm <kbd>Bắt đầu</kbd>.
+
+8. Chạy xong, tool hiện hộp *“Đã xuất video.”*. Bấm <kbd>▶ Xem video</kbd> để xem, hoặc <kbd>📂 Mở dự án</kbd> để mở thư mục chứa ảnh và video.
+   Nếu đang bật **📦 Đóng gói để đăng**, tool không hiện hộp này mà đóng gói luôn. Dòng trạng thái báo *“Đã đóng gói: tiêu đề”*, log ghi *“✅ Sẵn sàng đăng: …”*.
 
 </Steps>
 
@@ -42,7 +48,39 @@ Mục này có hai màn hình:
 Dùng <kbd>➕ Thêm nhanh</kbd> ở màn Hàng đợi để thêm cả thư mục video hoặc nhiều link cùng lúc, rồi để máy chạy qua đêm. Xem [Hàng đợi kịch bản](/lam-video/hang-doi/).
 </Aside>
 
-## 1 · Nguồn đầu vào
+<Aside type="caution" title="Mỗi lần chạy từ bước đầu là một dự án mới">
+Chế độ nào bắt đầu từ bước tách sub sẽ tạo **thư mục dự án mới** đặt tên theo ngày giờ (ví dụ `20261121_093015`). Lần chạy trước không bị ghi đè. Các chế độ bắt đầu từ bước sau (phân cảnh lại, tạo ảnh, xuất video) làm tiếp trong thư mục dự án đang mở.
+</Aside>
+
+## Giải thích từng nút
+
+Trang chi tiết chia làm hai phần: **cột trái** là các thẻ cài đặt và nút chạy, **khung bên phải** là kết quả (nhân vật, bảng cảnh, log). Phần dưới đi lần lượt từ trên xuống.
+
+### Dải trên cùng: vị trí trong hàng đợi
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>← Hàng đợi</kbd> | Quay lại màn Hàng đợi. | Nếu kịch bản đang xem nằm trong hàng đợi, cài đặt bạn vừa sửa được **tự ghi vào dòng đó** khi quay ra. |
+| Dòng chữ vị trí | *“Kịch bản 2 / 5 · tên”* khi đang xem một dòng của hàng đợi; *“Dự án đang mở · tên file”* khi đang làm một dự án lẻ. | Nhìn để biết mình đang sửa kịch bản nào. |
+| <kbd>＋ Đưa vào hàng đợi</kbd> | Đẩy dự án đang mở vào hàng đợi, kèm đúng cài đặt trên màn hình. | Đã phân cảnh rồi thì hàng đợi chạy tiếp từ chỗ dở. Mới chọn file thì hàng đợi chạy từ đầu. Khi hàng đợi đang chạy, nút này báo chưa thêm được (dùng <kbd>➕ Thêm nhanh</kbd>). |
+| <kbd>‹ Trước</kbd> / <kbd>Sau ›</kbd> | Mở kịch bản liền trước / liền sau trong hàng đợi. | Mờ đi khi đang ở đầu hoặc cuối danh sách. |
+
+### 1 · Nguồn đầu vào
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| <kbd>Chọn file…</kbd> | Chọn file nguồn. Dòng chữ bên dưới báo loại file, tên và dung lượng, ví dụ *“Video: abc.mp4 (52.3MB)”*. | Chọn file mới là xoá bảng đang hiện để làm việc mới (dự án cũ vẫn còn trên đĩa). File phụ đề được đọc ngay và hiện từng câu lên bảng. |
+| Ô *“…hoặc dán link video vào đây”* | Ô dán link YouTube, TikTok, Facebook… | Nhấn <kbd>Enter</kbd> cũng như bấm Tải về. Ô bị khoá khi máy thiếu `yt-dlp.exe`. |
+| <kbd>Tải về</kbd> | Tải video từ link về thư mục dự án, rồi tự nhận file như khi chọn tay. | Chất lượng tải theo ô **Tải về** trong khối *Cài đặt nhận dạng chi tiết*. |
+| <kbd>Cookie</kbd> | Nạp file `cookies.txt` (nhận cả file JSON xuất từ extension) để tải video cần đăng nhập, video riêng tư, hoặc khi trang hỏi “không phải robot”. | Nạp xong, dòng dưới ô link báo *“đã nạp cookie”*. Với YouTube, tool còn tự lấy cookie từ chính tài khoản Google trong tool khi bị chặn: xem ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** ở màn [Hàng đợi](/lam-video/hang-doi/#hàng-kho-proxy-và-kho-cookie-youtube). |
+| Dòng *“yt-dlp …”* | Báo phiên bản yt-dlp và đã nạp cookie hay chưa. | Hiện *“⚠️ Chưa có yt-dlp…”* là máy thiếu `yt-dlp.exe` cạnh app. |
+| **✂️ Chỉ lấy một đoạn** | Tích thì tool chỉ làm video từ **một đoạn** của nguồn, không làm cả file. Hai ô giờ bên cạnh sáng lên. | Tắt. Ô này luôn hiện, không nằm trong khối thu gọn. Ví dụ video 5 tiếng chỉ muốn làm phút 1 tới phút 5: tích ô, **Từ** `00:01:00`, **đến** `00:05:00`. Phụ đề, cảnh, ảnh và video ra đều chỉ của đoạn đó, mốc thời gian tính lại từ 0. Dòng hàng đợi và mẫu cài đặt cũng nhớ ô này. |
+| Ô **Từ** | Mốc bắt đầu, dạng giờ:phút:giây. | `00:00:00`. Mốc này phải nhỏ hơn độ dài nguồn, nếu không tool báo **Đoạn cắt sai**. |
+| Ô **đến** | Mốc kết thúc. | `00:00:00` = lấy tới hết nguồn. Đặt khác 0 thì phải lớn hơn mốc **Từ**. |
+| **Mẫu cài đặt** | Chọn một mẫu là cả bộ cài đặt (phong cách, model, tỉ lệ, khung hình, prompt, nhạc nền…) đổi theo. *“— Không dùng mẫu —”* là giữ nguyên các ô. | Mỗi kênh một mẫu. Mẫu **không** giữ file nguồn hay link, nên chọn mẫu giữa chừng không mất video đang làm. |
+| Link **Quản lý** (cạnh Mẫu cài đặt) | Bung menu: *Thêm mẫu từ cài đặt đang đặt*, *Sửa mẫu đang chọn*, *Xoá mẫu đang chọn*. Dòng cuối ô chọn *“⚙ Tùy chỉnh…”* mở đúng menu này. | *Sửa* là ghi đè mẫu bằng cài đặt đang đặt trên màn hình. Trùng tên thì tool hỏi ghi đè hay đặt tên khác. |
+| **Cài đặt nhận dạng chi tiết ▾** | Mở / đóng khối cài đặt tải về và nhận dạng giọng nói. Khi đóng, dòng tóm tắt bên dưới vẫn ghi giá trị đang dùng, ví dụ *“480p · small · Tự động nhận diện · GPU”*. | Đã chọn mẫu thì thường không cần mở. |
+| Dòng trạng thái thư viện | *“Sẵn sàng”* khi đủ thư viện, hoặc *“Còn thiếu: …”* liệt kê thứ máy đang thiếu (ffmpeg, phần tách sub…). | Thấy *Còn thiếu* thì sửa trước khi bấm chạy. |
 
 Tool nhận các loại file sau:
 
@@ -52,150 +90,408 @@ Tool nhận các loại file sau:
 | Âm thanh | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma` |
 | Video | `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`, `.wmv`, `.flv`, `.ts` |
 
-Nếu đưa vào file phụ đề, tool đọc luôn và bỏ qua bước tách sub. Nếu đưa vào âm thanh hoặc video, tool tự nghe và viết ra phụ đề.
+Nếu đưa vào file phụ đề, tool đọc luôn và bỏ qua bước tách sub; video xuất ra **không có tiếng** (chỉ có hình, kèm file `.srt`). Nếu đưa vào âm thanh hoặc video, tool tự nghe, viết ra phụ đề và ghép lại tiếng gốc vào video.
 
-### Tải video từ link
+Khi bật **✂️ Chỉ lấy một đoạn**:
 
-Dán link YouTube, TikTok, Facebook… vào ô link rồi bấm <kbd>Tải về</kbd> (hoặc nhấn Enter). Tải xong, tool tự nhận file.
+- Nguồn là âm thanh / video: tool cắt ngay lúc tách sub, nên tiếng ghép vào video cũng chỉ là đoạn đó.
+- Nguồn là phụ đề: tool giữ các câu nằm trong đoạn, ghi file mới kiểu `tên-gốc_cut60-300.srt` vào thư mục dự án. Log báo *“✂️ Chỉ lấy đoạn từ 00:01:00 tới 00:05:00: N/M câu thoại”*.
+- Đổi đoạn cắt **sau khi** đã tách sub thì phải chạy lại từ bước tách sub (chế độ *Từ phụ đề ra video · chạy cả 4 bước*).
 
-<Aside type="caution" title="Video đòi đăng nhập hoặc hỏi “không phải robot”">
-Bấm nút <kbd>Cookie</kbd> để nạp file `cookies.txt` (nhận cả file JSON xuất từ extension), rồi tải lại. Dòng chữ dưới ô link sẽ báo *“đã nạp cookie”*.
-</Aside>
+#### Khối “Cài đặt nhận dạng chi tiết”
 
-### Mẫu cài đặt
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **Tải về** | Chất lượng khi tải từ link: *Chỉ tiếng · nhẹ nhất*, *480p · nhẹ*, *720p*, *1080p · nặng nhất*. | 480p · nhẹ | Tool chỉ dùng phần tiếng, hình do AI vẽ lại. Chọn *Chỉ tiếng* cho nhẹ nếu không cần giữ video gốc. |
+| **Tải xong thì phân tích phong cách video** | Sau khi <kbd>Tải về</kbd> xong, AI xem vài khung hình rồi đề xuất một phong cách ảnh giống video gốc. Tool hỏi bạn có dùng không. | Tắt | Tốn thêm một lượt Gemini (khoảng 30–60 giây). Chỉ chạy khi tải từ link **và** file tải về là video (không chạy với *Chỉ tiếng*). |
+| **Nhận dạng** | Bộ nghe chữ: tiny (~75MB), base (~145MB), small (~485MB), medium (~1.5GB), large-v3 (~3GB). | small | Bộ lớn nghe đúng hơn nhưng chậm hơn. Lần đầu dùng bộ nào tool tự tải bộ đó. |
+| **Ngôn ngữ** | Ngôn ngữ lời thoại: Tự động nhận diện, Tiếng Việt, English, 中文, 日本語, 한국어, ไทย, Français, Español, Deutsch. | Tự động nhận diện | Chọn đúng ngôn ngữ thì nhận dạng chính xác hơn tự dò. |
+| **Chỉ dùng CPU (bật nếu GPU lỗi)** | Bắt buộc tách sub bằng CPU. | Tắt | Chỉ bật khi tách sub bằng card đồ hoạ bị lỗi. CPU chậm hơn nhiều. |
+| Dòng trạng thái GPU | *“GPU sẵn sàng — nhận dạng sẽ chạy trên GPU.”*, *“Không thấy GPU NVIDIA dùng được — nhận dạng chạy bằng CPU.”* hoặc *“Có GPU NVIDIA nhưng thiếu thư viện CUDA…”*. | — | — |
+| Link **Cài thư viện GPU** | Tải và cài thư viện CUDA (khoảng 2GB) để tách sub chạy bằng card NVIDIA. | — | Chỉ hiện khi máy có card NVIDIA mà thiếu thư viện. Gói cài đầy đủ đã có sẵn thư mục `cuda` cạnh `LVC Image Gen.exe`. |
 
-Nếu bạn hay dùng cùng một bộ cài đặt (phong cách, model, khung hình…), hãy lưu thành **mẫu**:
+Các ô Nhận dạng, Ngôn ngữ, Chỉ dùng CPU và dòng GPU chỉ hiện khi nguồn là âm thanh hoặc video.
 
-- Ô **Mẫu cài đặt** → link **Quản lý** → *Thêm mẫu từ cài đặt đang đặt*.
-- Lần sau chỉ cần chọn mẫu là mọi ô được điền sẵn. Mẫu không lưu file nguồn hay link.
-
-### Cài đặt nhận dạng chi tiết
-
-Bấm **Cài đặt nhận dạng chi tiết ▾** để mở. Khối này chỉ hiện khi nguồn là âm thanh hoặc video.
-
-| Ô | Ý nghĩa | Mặc định |
-| --- | --- | --- |
-| Tải về | Chất lượng khi tải từ link. Tool chỉ cần phần tiếng nên chọn nhẹ là đủ. | 480p · nhẹ |
-| Tải xong thì phân tích phong cách video | AI xem video gốc để gợi ý phong cách ảnh. Tốn thêm một lượt Gemini. | Tắt |
-| Nhận dạng | Bộ nghe chữ. Bộ lớn hơn nghe đúng hơn nhưng chậm và nặng hơn. Lần đầu dùng bộ nào thì tool tự tải bộ đó. | small (~485 MB) |
-| Ngôn ngữ | Ngôn ngữ của lời thoại. | Tự động nhận diện |
-| Chỉ dùng CPU | Bật khi tách sub bằng card đồ hoạ bị lỗi. | Tắt |
-
-<Aside>
-Máy có card NVIDIA thì tách sub nhanh hơn nhiều. Dòng trạng thái sẽ báo *“GPU sẵn sàng”* hoặc *“nhận dạng chạy bằng CPU”*. Card NVIDIA cần thư mục `cuda` nằm cạnh file `LVC Image Gen.exe` (có sẵn trong gói cài đầy đủ).
-</Aside>
-
-## 2 · Phân cảnh
+### 2 · Phân cảnh
 
 AI đọc lời thoại, chia thành từng cảnh và viết lời tả ảnh (prompt) cho mỗi cảnh.
 
-| Ô | Ý nghĩa |
-| --- | --- |
-| Mỗi cảnh | Độ dài một cảnh, 2–30 giây. Mặc định 5 giây. |
-| Model kịch bản | AI dùng để phân cảnh. Kịch bản dài nên dùng **Gemini 3.1 Pro** hoặc **ChatGPT** vì ít hỏng hơn bản Flash. |
-| Phong cách | Kiểu ảnh: 3D Pixar, ảnh thật điện ảnh, Anime, Ghibli, đồ hoạ tin tức… Bấm **Quản lý** để thêm phong cách riêng. |
-| Prompt | Cách AI chia cảnh. Có mẫu cho truyện cổ tích thiếu nhi và video kiến thức. |
-| Ngôn ngữ prompt | Nên để **English**: model ảnh hiểu tiếng Anh tốt nhất. |
-| Bối cảnh | Để trống thì AI tự chọn. Ghi vào nếu muốn mọi cảnh ở một nơi cụ thể. |
-| Ghi chú cho AI | Không bắt buộc. Dặn thêm AI điều bạn muốn. |
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **Mỗi cảnh** | Mỗi cảnh (một ảnh) dài bao nhiêu giây, từ 2 đến 30. | 5 giây | Càng nhỏ càng nhiều ảnh, chuyển cảnh dày hơn, tốn nhiều lượt vẽ hơn. |
+| Ô model kịch bản (cạnh Mỗi cảnh) | AI chia cảnh và viết prompt: *Gemini 3.8 Flash*, *Gemini 3.5 Flash-Lite*, *Gemini 3.1 Pro*, *Gemini 4 Argon*, các dòng *ChatGPT · …* và *OpenRouter · … (free)*. | Gemini 3.8 Flash | Gemini dùng tài khoản Google ở tab **Tài Khoản**; ChatGPT dùng **Tài Khoản → 💬 ChatGPT**; OpenRouter dùng API key ở tab **Cài Đặt**. Kịch bản dài nên dùng **Gemini 3.1 Pro** hoặc **ChatGPT** vì ít hỏng hơn bản Flash. Gemini 4 Argon cần tài khoản Pro/Ultra. Với Gemini, tool chia việc cho các tài khoản đang tích; xem [Gemini tự đổi tài khoản](#gemini-tự-đổi-tài-khoản-khi-phân-cảnh). |
+| **Phong cách** | Kiểu ảnh: 3D Pixar Animation, Cinematic Photorealistic, Anime / Manga, Studio Ghibli, tranh màu nước, truyện tranh, đồ hoạ tin tức, người que… Từ bản 1.1.65 có thêm *Người que - Explainer nền màu* (người que đầu tròn trắng trên nền tô màu, hợp kênh giải thích) và *Hoạt hình đầu tròn - Truyện tranh lịch sử* (nhân vật chibi đầu trứng trắng, kiểu truyện tranh lịch sử). | Mục đầu kho | Rê chuột lên một mục để đọc mô tả. Dòng cuối *“⚙ Tùy chỉnh…”* mở kho với form trống để thêm phong cách mới. Hai phong cách mới tự có trong kho sau khi cập nhật, không phải bấm gì. |
+| Link **Quản lý** (cạnh Phong cách) | Mở **Kho phong cách** để thêm, sửa, xoá. | — | Xem mục *Kho phong cách / Kho prompt tùy chỉnh* ở cuối trang. |
+| **Prompt** | Phần hướng dẫn thêm cho AI khi chia cảnh: *Mặc định hệ thống*, *Kể chuyện cổ tích cho trẻ em*, *Video kiến thức / giảng bài*, hoặc mẫu bạn tự viết. | Mặc định hệ thống | *Mặc định hệ thống* là không thêm gì. Link **Quản lý** cạnh ô này mở **Kho prompt tùy chỉnh**. |
+| **Ngôn ngữ prompt** | Ngôn ngữ AI dùng để viết prompt ảnh: English, Vietnamese, Chinese, Japanese. | English | Nên để English: model ảnh hiểu tiếng Anh tốt nhất. |
+| **Bối cảnh** | Nơi chốn / thời kỳ chung cho mọi cảnh. | Trống (*“Để trống = AI tự quyết”*) | Ghi vào khi muốn khoá bối cảnh, ví dụ “làng quê Việt Nam thập niên 1990”. |
+| **Ghi chú cho AI** | Dặn thêm AI điều bạn muốn. | Trống | Không bắt buộc. |
+| Dòng ước lượng | Sau khi có sub: *“N câu thoại · Xs (Y phút) → khoảng K cảnh / K ảnh”*. | *“Chưa có sub”* | Đổi **Mỗi cảnh** là số cảnh ước lượng đổi theo. |
 
-Model kịch bản Gemini dùng tài khoản Google ở tab **Tài Khoản**. ChatGPT dùng tài khoản ở **Tài Khoản → 💬 ChatGPT**. OpenRouter dùng API key ở tab **Cài Đặt**.
+#### Gemini tự đổi tài khoản khi phân cảnh
 
-## 3 · Tạo ảnh
+Khi model kịch bản là Gemini, lời thoại được chia thành nhiều **phần** và giao cho các tài khoản Google đang tích ở thẻ 3. Từ bản 1.1.66:
 
-| Ô | Ý nghĩa | Mặc định |
-| --- | --- | --- |
-| Model ảnh | Banana2, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana2 |
-| Tỉ lệ ảnh | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang |
-| Luồng | Số ảnh vẽ cùng lúc (1–10). Cao quá dễ bị Google chặn tốc độ. | 3 |
-| Upscale | Phóng ảnh lên 2K hoặc 4K. Chỉ Banana2, BananaPro, BananaLite làm được. Mỗi ảnh tốn thêm một lượt. | Không |
-| 🧍 Giữ nhân vật cố định | Vẽ trước bộ 9 góc cho mỗi nhân vật để nhân vật giống nhau ở mọi cảnh. | Tắt |
-| 🏞️ Giữ bối cảnh cố định | Vẽ trước ảnh từng địa điểm để bối cảnh không đổi giữa các cảnh. | Tắt |
-| Gỡ logo Gemini ở góc ảnh | Xoá logo nhỏ ở góc ảnh. Cần ít nhất 4 ảnh trong một lượt. | — |
-| Tài khoản xoay | Tích các tài khoản dùng để vẽ. ✓ là sẵn sàng, ✗ đỏ là chưa đăng nhập. | — |
+- **Một phần hỏng trên tài khoản này thì tự chuyển sang tài khoản khác** chưa thử phần đó, không dừng cả lượt. Log ghi *“🔀 Phần 3/8 hỏng trên … — chuyển sang tài khoản khác (2 tài khoản chưa thử phần này)”*. Phần đầu tiên cũng vậy: tài khoản đầu hỏng thì tài khoản kế tiếp nhận.
+- **Tài khoản Gemini gói thường không nhận model đã chọn** (ví dụ chọn Gemini 3.1 Pro): tool tự gửi lại bằng model mặc định của tài khoản đó thay vì báo lỗi HTTP 400. Log ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*.
+- Thử hết mà vẫn không ra cảnh nào, câu báo lỗi **liệt kê các tài khoản đã thử**, ví dụ *“Không đọc được cảnh nào hợp lệ từ Gemini (đã thử 3/3 tài khoản: …). Xem các dòng ❌ phía trên để biết lý do…”*. Mở từng tài khoản đó ở tab **Tài Khoản** kiểm tra đăng nhập Gemini.
 
-<Aside type="tip">
-Muốn tự chọn nhân vật, gắn ảnh nhân vật của riêng bạn hoặc xem trước dàn nhân vật, bấm <kbd>🎭 Nhân vật && bối cảnh…</kbd>. Xem trang [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/).
+Vì vậy tích **nhiều tài khoản** giúp cả bước phân cảnh chứ không chỉ bước vẽ ảnh.
+
+### 3 · Tạo ảnh
+
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **Model ảnh** | Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** là tên mới của *Banana2* từ bản 1.1.66 (cùng một model, chỉ đổi tên cho đúng model đang chạy). Muse AI dùng tài khoản ở **Tài Khoản → 🎭 Muse AI**; GPT Image dùng **Tài Khoản → 💬 ChatGPT**. ImageGen4 không nhận ảnh tham chiếu. |
+| **Tỉ lệ ảnh** | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang 16:9 | Ô này và ô **Khung hình** ở thẻ 4 **luôn cùng hướng**: đổi ô này sang Dọc thì Khung hình tự sang Dọc cùng độ nét (720p ↔ 720p dọc), và ngược lại. Không còn cảnh ảnh dọc nằm giữa video ngang. |
+| **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** | Ngay trước khi vẽ ảnh, tool đo video nguồn: video đứng (Shorts, TikTok, Reels) thì đặt ảnh 9:16 + khung dọc; video nằm thì ảnh 16:9 + khung ngang. Giữ độ nét đang chọn. Log ghi *“📐 Video nguồn dọc 9:16 → ảnh dọc 9:16, video 720x1280”*. | Bật | Nguồn là phụ đề hoặc âm thanh (không có hình) thì giữ tỉ lệ đang chọn. Dự án đã có ảnh thì không đổi nữa (tránh ảnh cũ một hướng, ảnh mới một hướng). Chế độ *Tạo lại ảnh còn thiếu* cũng không đổi. **Tắt** khi bạn cố ý đổi hướng, ví dụ làm video dọc TikTok từ video YouTube ngang. |
+| **Luồng / tài khoản** | Số ảnh vẽ cùng lúc **trên mỗi tài khoản**, 1–10. Tổng ảnh chạy cùng lúc = số này × số tài khoản đang tích. Ví dụ 2 luồng × 3 tài khoản = 6 ảnh cùng lúc. | 3 | Trước bản 1.1.65 ô này tên **Luồng** và là tổng chung. Muốn nhanh hơn, **tích thêm tài khoản** an toàn hơn là tăng số này: một tài khoản bắn dồn dập dễ bị Google báo “hoạt động bất thường”. |
+| **Upscale** | Phóng ảnh lên 2K hoặc 4K sau khi vẽ. | Không | Chỉ Banana 2.1, BananaPro, BananaLite làm được; model khác hiện cảnh báo và bỏ qua bước này. Mỗi ảnh thêm một lượt gọi nên chậm hơn. |
+| **🧍 Giữ nhân vật cố định (bộ 9 góc)** | Trước khi vẽ cảnh, vẽ cho mỗi nhân vật **một ảnh lưới 3x3** gồm 9 góc nhìn, rồi đính ảnh đó làm tham chiếu cho mọi cảnh có nhân vật ấy. | Tắt | Mỗi nhân vật tốn thêm một lượt (tối đa 12 nhân vật). Bị khoá khi model ảnh là ImageGen4. Bước này lỗi thì tool vẫn vẽ cảnh bình thường, chỉ không có tham chiếu. |
+| **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** | AI liệt kê các địa điểm; mỗi nơi được vẽ một ảnh nền không người rồi đính vào mọi cảnh diễn ra ở đó. | Tắt | Mỗi địa điểm tốn thêm một lượt. Bị khoá khi model ảnh là ImageGen4. |
+| **Số địa điểm** | Tối đa bao nhiêu địa điểm được vẽ ảnh nền, 0–8. | Tự động | Chỉ hiện khi bật Giữ bối cảnh. *Tự động* = AI tự đếm, tối đa 8. Đặt số thấp nếu chỉ cần vài nơi chính. |
+| <kbd>🎭 Nhân vật & bối cảnh…</kbd> | Mở trang **1. Nhân vật/cảnh** ở khung bên phải. Chữ trên nút cho biết đã khai bao nhiêu, ví dụ *“(2 nhân vật, 1 bối cảnh · 1 có ảnh)”*. | *“chưa khai — tool tự lo”* | Dòng có ảnh: tool dùng thẳng ảnh của bạn, không tốn lượt. Xem [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/). |
+| **Gỡ logo Gemini ở góc ảnh** | Xoá ngôi sao Gemini ở góc phải dưới sau khi vẽ. Từ bản 1.1.66 tool **kiểm từng ảnh**: ảnh có ngôi sao thì gỡ, kể cả khi chỉ vẽ lại 1–2 ảnh; ảnh không có logo (ảnh đi qua Flow / Banana 2.1) thì giữ nguyên. Log ghi kiểu *“🧽 Đã gỡ logo khỏi 5 ảnh · 3 ảnh không có logo — giữ nguyên”*. | Tắt (tool nhớ lựa chọn của bạn) | Không còn cần đủ 4 ảnh một lượt, và không còn in hằn ngôi sao tối lên ảnh sạch. Chỉ gỡ logo nhìn thấy được; dấu ẩn SynthID của Google không bị đụng tới. Chữ gợi ý khi rê chuột lên ô vẫn ghi *“Cần ít nhất 4 ảnh…”*: đó là chữ cũ, bỏ qua. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** | Bật thì tài khoản **chưa gán proxy riêng** được bốc ngẫu nhiên một proxy trong **Kho proxy** (mỗi tài khoản một IP nếu kho đủ). IP bị Google báo “hoạt động bất thường” thì tạm nghỉ, tài khoản tự đổi sang proxy khác. Chữ xám bên cạnh: *(kho trống)*, *(N proxy)* hoặc *(a/b sẵn sàng)*; chữ đỏ là đang bật mà không còn proxy dùng được. | Tắt | Tài khoản đã gán proxy riêng ở tab Tài Khoản vẫn giữ proxy của nó. Ảnh nhân vật / bối cảnh tham chiếu cũng đi qua kho. Ô này là **một** với ô cùng tên ở màn Hàng đợi: bật một chỗ, chỗ kia bật theo. Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
+| <kbd>Kho proxy…</kbd> | Mở hộp thêm / xoá / kiểm proxy trong kho dùng chung. | — | Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
+| **Tài khoản xoay** | Danh sách tài khoản Google. Tích ô nào thì tài khoản đó được dùng để vẽ. *✓* là sẵn sàng, *✗* chữ đỏ là chưa đăng nhập. | Theo tab Tài Khoản | Rê chuột lên một dòng để xem lỗi gần nhất. Lựa chọn tài khoản dùng chung cho mọi kịch bản, không lưu riêng theo từng dòng hàng đợi. |
+| Link **Chọn hết** / **Bỏ hết** | Tích / bỏ tích mọi tài khoản. | — | — |
+| Link **Làm mới** | Nạp lại danh sách và phiên đăng nhập từ tab **Tài Khoản**. | — | Bấm sau khi vừa đăng nhập thêm tài khoản. |
+| Dòng tóm tắt tài khoản | *“N/M tài khoản sẵn sàng đang được xoay.”* (xanh) hoặc cảnh báo khi chưa có tài khoản nào đăng nhập. | — | Thấy cảnh báo là bước tạo ảnh sẽ lỗi. |
+
+<Aside type="note" title="Ảnh bị vẽ thành nhiều ô truyện tranh thì tool tự vẽ lại">
+Với khổ dọc 9:16 và phong cách kiểu truyện tranh, model đôi khi vẽ một ảnh gồm 2–3 ô truyện xếp chồng, ngăn bởi khe đen hoặc trắng. Từ bản 1.1.65, tool soi mỗi ảnh vừa vẽ: thấy khe chia ô thì xoá ảnh đó và vẽ lại, tối đa 2 lần (lần cuối bỏ ảnh tham chiếu bộ 9 góc vì lưới 3×3 dễ kéo model chia ô). Log ghi *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh xếp chồng — vẽ lại (1/2)”*. Vẽ lại 2 lần vẫn chia ô thì tool giữ ảnh cuối và ghi *“⚠️ … nên xem lại cảnh”*: bạn tự xem, sửa prompt rồi vẽ lại cảnh đó.
 </Aside>
 
-## 4 · Video
+<Aside type="note" title="Tài khoản bị Google báo “bất thường” thì tự nghỉ">
+Một tài khoản bị siết sau một loạt ảnh thì **cả tài khoản nghỉ** 2 phút, bị lại thì 5 rồi 10 phút. Hết giờ nghỉ, tool gửi thử 1 ảnh, ra ảnh mới mở lại đủ luồng. Trong lúc đó ảnh được đẩy sang tài khoản khác đang rảnh. Log ghi *“😴 …: "bất thường" … — CẢ tài khoản nghỉ 2 phút…”*. Bạn không phải làm gì; tích nhiều tài khoản và bật Kho proxy để ít bị hơn.
+</Aside>
 
-| Ô | Ý nghĩa | Mặc định |
+### 4 · Video
+
+| Ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **Khung hình** | Hướng và độ phân giải video: *Ngang · YouTube 720p / 1080p / 2K / 4K*, *Dọc · TikTok 720p / 1080p / 2K*. | Ngang · YouTube 720p | 720p xuất nhanh nhất, file nhẹ nhất. 4K render chậm nhất. Đổi hướng ở đây thì **Tỉ lệ ảnh** ở thẻ 3 tự đổi theo. Dọc không có 4K: chuyển từ Ngang 4K sang dọc thì tool chọn mức dọc gần nhất. |
+| Ô FPS (cạnh Khung hình) | 24 / 25 / 30 / 60 khung hình mỗi giây. | 30 fps | — |
+| **Zoom mở cảnh** | Mỗi cảnh mở ra ở mức zoom này rồi phóng dần lên 100% trong lúc đọc thoại. 50–99%. | 80% | Số càng nhỏ thì zoom càng mạnh. |
+| Ô **trôi** | Độ lia của ảnh sang trái hoặc sang phải trong lúc zoom, 0–100%. | 85% | 0% là chỉ zoom, ảnh không lia. Từ bản 1.1.65 ảnh **chỉ lia ngang** (không còn lia dọc, lia chéo) và chuyển động được làm mượt, hết giật, hết rung các nét ngang như mái ngói, chân trời. Dự án cũ xuất lại sẽ dựng lại clip theo cách mới nên lần đầu lâu hơn một chút. |
+| <kbd>Chọn nhạc…</kbd> | Chọn file nhạc nền. Chọn xong nút đổi thành tên file. | Không có nhạc | Nhạc tự lặp cho đủ dài và nhỏ dần ở cuối. |
+| Link **Bỏ** | Bỏ nhạc nền. | — | Chỉ hiện khi đã chọn nhạc. |
+| Ô âm lượng nhạc | Âm lượng nhạc nền so với tiếng gốc, 0–200%. | 25% | Chỉ chỉnh được khi đã chọn nhạc. |
+| **Xuất ra** | *Video MP4*, *Bản nháp CapCut* (dự án CapCut khớp lời thoại, mở ra sửa tiếp được), *Cả hai* (làm bản nháp trước rồi render video). | Video MP4 | Hai chế độ chạy có chữ *“bản nháp CapCut”* luôn ra bản nháp, bất kể ô này. |
+| **Hoà tan (CapCut)** | Thời gian chuyển cảnh hoà tan trong bản nháp CapCut, 0–3 giây. | 0 | Chỉ tác dụng với bản nháp CapCut; video MP4 vẫn nối cứng. Nên để 0: CapCut có thể tự xếp lại các cảnh chồng mép làm lệch thời gian. Muốn hoà tan thì thêm ngay trong CapCut. |
+| **Thư mục CapCut** | Nơi CapCut lưu dự án (chỉ đọc). Rê chuột để xem đường dẫn đầy đủ. | Tự dò | — |
+| <kbd>Chọn…</kbd> | Tự chọn thư mục bản nháp của CapCut. | — | Dùng khi CapCut cài ở chỗ khác (bản Microsoft Store, ổ D…). Thư mục lạ thì tool hỏi lại trước khi nhận. |
+| <kbd>Tự dò</kbd> | Bỏ lựa chọn tay, quay lại tự dò. | — | Mờ khi đang ở chế độ tự dò. |
+| **Gắn phụ đề vào video** | Bật: chữ vẽ thẳng vào hình. Tắt: video sạch, kèm file `.srt` riêng. | Tắt | Đăng YouTube nên tắt và tải file `.srt` lên riêng. |
+| Ô cỡ chữ (cạnh Gắn phụ đề) | Cỡ chữ phụ đề, 12–72 px. | 24 px | Chỉ chỉnh được khi đã tích Gắn phụ đề. |
+| **Lưu tại: …** | Thư mục gốc chứa mọi dự án. | `output\sub_to_slide` cạnh app | Rê chuột để xem đường dẫn đầy đủ. |
+| Link **Đổi** | Chọn thư mục lưu khác. Tool nhớ cho các lần sau. | — | Dự án đang mở vẫn ở chỗ cũ; chỉ lượt chạy **mới** vào thư mục vừa chọn. |
+| **Dự án đang mở: …** | Thư mục của dự án đang làm. | — | Chỉ hiện khi đã có dự án. |
+
+### Chế độ chạy và nút Bắt đầu
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
-| Khung hình | Ngang (YouTube) hoặc dọc (TikTok), từ 720p tới 4K. 720p xuất nhanh nhất. | Ngang 720p |
-| FPS | 24 / 25 / 30 / 60 khung hình mỗi giây. | 30 |
-| Zoom mở cảnh / trôi | Mức phóng to lúc đầu cảnh và độ trôi của ảnh. Trôi 0% là chỉ zoom. | 80% / 85% |
-| Nhạc nền | Chọn file nhạc. Nhạc tự lặp cho đủ dài và nhỏ dần ở cuối. | Âm lượng 25% |
-| Xuất ra | *Video MP4*, *Bản nháp CapCut* hoặc *Cả hai*. | Video MP4 |
-| Gắn phụ đề vào video | Bật là chữ nằm trên video. Tắt là ra video sạch kèm file `.srt` (nên tắt khi đăng YouTube). | — |
-| Lưu tại | Thư mục lưu dự án. Bấm **Đổi** để chọn nơi khác. | — |
+| **Chế độ chạy** | Chọn chạy những bước nào (bảng dưới). | Rê chuột lên nút Bắt đầu để đọc nó sẽ làm gì với chế độ đang chọn. |
+| <kbd>Bắt đầu</kbd> | Chạy theo chế độ đang chọn. Trong lúc chạy, nút đổi thành *“Đang chạy…”* và bị khoá. | Thiếu dữ liệu cho bước đầu (chưa có sub, chưa phân cảnh) thì chế độ *chạy tới hết* tự lùi về bước còn thiếu; chế độ *Chỉ …* thì báo lỗi. |
+| <kbd>Dừng</kbd> | Dừng ngay bước đang chạy. Nút đổi thành *“Đang dừng…”* tới khi dừng hẳn. | Ảnh đã vẽ xong và các cảnh đã chia được giữ lại. Nếu hàng đợi đang chạy, nút này dừng **cả hàng đợi**. |
 
-Nếu xuất **Bản nháp CapCut**, nên để **Hoà tan (CapCut)** bằng 0. Bấm **Tự dò** để tool tìm thư mục CapCut trên máy.
+Cách đọc tên chế độ:
 
-## Chế độ chạy
-
-Đọc tên chế độ là biết nó làm gì:
-
-- Có chữ **“ra …”** hoặc **“tới …”**: chạy tới hết, ra video.
+- Có chữ **“ra …”** hoặc **“tới …”**: chạy từ bước đó tới hết.
 - Mở đầu bằng **“Chỉ”**: làm đúng một bước rồi dừng.
 
 <Tabs>
 <TabItem label="Chạy tới hết">
 
-| Chế độ | Khi nào dùng |
-| --- | --- |
-| Từ phụ đề ra video · chạy cả 4 bước | Lần đầu làm video. |
-| Từ phụ đề ra bản nháp CapCut | Muốn chỉnh tiếp trong CapCut. |
-| Tạo lại phân cảnh ra video | Không ưng cách chia cảnh, muốn AI chia lại. |
-| Tạo lại từ ảnh tới video | Giữ phân cảnh, vẽ lại toàn bộ ảnh. |
-| Tạo lại ảnh còn thiếu ra video | Một số cảnh vẽ lỗi: chỉ vẽ bù các cảnh đó rồi xuất video. |
+| Chế độ | Làm gì | Khi nào dùng |
+| --- | --- | --- |
+| Từ phụ đề ra video · chạy cả 4 bước | Tách sub → phân cảnh → tạo ảnh → xuất (theo ô **Xuất ra**). Tạo dự án mới. | Lần đầu làm video. |
+| Từ phụ đề ra bản nháp CapCut | Như trên nhưng luôn ra **bản nháp CapCut**. | Muốn chỉnh tiếp trong CapCut. |
+| Tạo lại phân cảnh ra video | Chia cảnh lại từ sub đang có, vẽ lại ảnh, xuất video. | Không ưng cách chia cảnh. |
+| Tạo lại từ ảnh tới video | Giữ phân cảnh, vẽ lại **toàn bộ** ảnh rồi xuất video. | Đổi phong cách hoặc model ảnh. Tốn lượt cho mọi cảnh. |
+| Tạo lại ảnh còn thiếu ra video | Chỉ vẽ các cảnh chưa có ảnh rồi xuất video. | Vài cảnh vẽ lỗi, hoặc bạn vừa đặt lại trạng thái vài cảnh. |
 
 </TabItem>
 <TabItem label="Chỉ một bước">
 
 | Chế độ | Làm gì |
 | --- | --- |
-| Chỉ tách sub | Chỉ nghe và viết phụ đề. |
-| Chỉ tạo prompt phân cảnh | Chỉ chia cảnh và viết lời tả ảnh. |
-| Chỉ tạo lại ảnh | Vẽ lại mọi ảnh, không xuất video. |
-| Tạo lại ảnh còn thiếu | Chỉ vẽ bù các cảnh thiếu ảnh. |
-| Chỉ xuất video | Ghép video từ ảnh đang có. |
-| Chỉ tạo bản nháp CapCut | Chỉ xuất bản nháp CapCut. |
+| Chỉ tách sub | Chỉ nghe và viết phụ đề (nguồn là `.srt` thì báo bỏ qua). Tạo dự án mới. |
+| Chỉ tạo prompt phân cảnh | Chỉ chia cảnh và viết prompt. Dùng để đọc soát prompt trước khi tốn lượt vẽ. |
+| Chỉ tạo lại ảnh | Vẽ lại **mọi** ảnh, không xuất video. |
+| Tạo lại ảnh còn thiếu | Chỉ vẽ bù các cảnh chưa có ảnh, không xuất video. |
+| Chỉ xuất video | Ghép video từ ảnh đang có (theo ô **Xuất ra**). |
+| Chỉ tạo bản nháp CapCut | Chỉ dựng bản nháp CapCut từ ảnh đang có. |
 
 </TabItem>
-<TabItem label="Ảnh tham chiếu">
+<TabItem label="Ảnh tham chiếu (ảnh của bạn)">
 
-Dùng khi bạn **đã có sẵn ảnh** và không muốn AI vẽ.
+Nhóm này dùng khi bạn **đã có sẵn ảnh** và không muốn AI vẽ.
 
-1. Chọn một trong hai chế độ ảnh tham chiếu.
-2. Tool hỏi *“Lấy ảnh từ đâu?”*: chọn **📁 Cả folder** hoặc **🖼️ Từng file**.
-3. Ảnh được chia cho các cảnh theo **thứ tự tên file**. Nên đặt tên `01.png`, `02.png`…
-4. Xong, chọn **Chỉ xuất video** để ghép.
+| Chế độ | Làm gì |
+| --- | --- |
+| Dùng ảnh tham chiếu tạo phụ đề, chỉ đính nhân vật tham chiếu | Tách sub → phân cảnh, rồi mở hộp chọn ảnh của bạn, chia cho các cảnh và **dừng** (không tự xuất video). |
+| Gắn ảnh tham chiếu vào prompt | Không chạy AI. Mở ngay hộp chọn ảnh cho các cảnh đã có. |
 
-Nhóm chế độ này không chạy được trong hàng đợi.
+1. Tool hỏi *“Lấy ảnh từ đâu?”*: chọn <kbd>📁 Cả folder</kbd> hoặc <kbd>🖼️ Từng file</kbd>.
+2. Ảnh được chia cho các cảnh theo **thứ tự tên file**: ảnh đầu cho cảnh 1, ảnh thứ hai cho cảnh 2… Nên đặt tên `01.png`, `02.png`…
+3. Thiếu ảnh thì các cảnh cuối để trống: chuột phải dòng đó → *🖼️ Chọn ảnh cho cảnh này…*.
+4. Xong, chọn **Chỉ xuất video** rồi bấm <kbd>Bắt đầu</kbd>.
+
+Nhóm chế độ này cần bạn chọn ảnh bằng tay nên **không chạy được trong hàng đợi**.
 
 </TabItem>
 </Tabs>
 
-Mỗi lần chạy từ bước đầu, tool tạo một **thư mục dự án mới** đặt tên theo ngày giờ, không ghi đè lần trước.
+### Hàng nút dưới Bắt đầu
 
-## Xem và sửa kết quả
+| Nút | Làm gì | Khi nào dùng · lưu ý |
+| --- | --- | --- |
+| **Dùng folder ảnh có sẵn** | Gán ảnh trong một thư mục cho các cảnh theo thứ tự tên file. Chọn đúng thư mục dự án thì tool tự lấy ảnh trong thư mục con `images`. | Bạn đã tự sửa / thay ảnh và chỉ muốn xuất lại video. Cảnh vượt quá số ảnh bị đánh *“Thiếu ảnh”*. Cần có phân cảnh trước. |
+| **Trích xuất nội dung** | Ghi lời thoại ra 2 file `.txt` trong thư mục dự án: một bản thuần chữ, một bản kèm số thứ tự và mốc thời gian. Tool hỏi có mở thư mục không. | Đem lời thoại đi dịch, viết lại hoặc đối chiếu. Đã phân cảnh thì lấy theo cảnh, chưa thì lấy theo sub. |
+| **▶ Xem video** / **▶ Mở CapCut** | Mở video vừa xuất bằng trình phát mặc định; nếu vừa dựng bản nháp thì mở CapCut. | Chỉ hiện khi video hoặc bản nháp đã có thật trên đĩa. Không tìm thấy CapCut thì tool mở thư mục bản nháp. |
+| **Mở dự án** | Mở thư mục dự án đang làm (ảnh, phụ đề, `scenes.json`, video). | Chưa chạy lần nào thì mở thư mục **Lưu tại**. |
+| **Xóa dự án** | Xoá **toàn bộ** thư mục dự án đang mở sau khi hỏi lại. | Không lấy lại được. |
+| **Xuất dự án** | Đóng gói cả dự án (ảnh, phụ đề, phân cảnh) thành một file `.lvcproj`. | Chuyển dự án sang máy khác. Cần chạy ít nhất bước phân cảnh trước. |
+| **Nhập dự án** | Nạp một file `.lvcproj`, tự sửa đường dẫn cho khớp máy này. | Việc đang mở trên màn hình bị thay (dự án cũ vẫn còn trên đĩa); tool hỏi trước. |
+| **Lưu mẫu cài đặt** | Lưu cả bộ cài đặt đang đặt thành một mẫu. | Giống *Quản lý → Thêm mẫu từ cài đặt đang đặt*. Trùng tên thì tool hỏi ghi đè. |
 
-Khung kết quả bên phải có hai trang: **1. Nhân vật/cảnh** (phím <kbd>Ctrl</kbd>+<kbd>1</kbd>) và **2. Phân cảnh & ảnh** (<kbd>Ctrl</kbd>+<kbd>2</kbd>).
+### Khung bên phải
 
-- **Dải bước** *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* bấm được. Bấm một bước là chạy riêng bước đó.
-- **Nhấp đúp** một cảnh để xem chi tiết và sửa prompt. Nhấn <kbd>F2</kbd> để sửa nhanh tại chỗ.
-- **Chuột phải** một cảnh:
-  - *🖼️ Chọn ảnh cho cảnh này…*: thay bằng ảnh của bạn.
-  - *Đặt lại trạng thái*: đánh dấu để vẽ lại. File ảnh cũ không bị xoá.
+#### Hàng trên cùng
 
-Đặt lại xong, chọn chế độ **Tạo lại ảnh còn thiếu ra video** rồi bấm <kbd>Bắt đầu</kbd>.
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| <kbd>1. Nhân vật/cảnh</kbd> (<kbd>Ctrl</kbd>+<kbd>1</kbd>) | Trang lập dàn nhân vật và bối cảnh, gắn ảnh của bạn. Số trong ngoặc là số dòng. | Xem [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/). |
+| <kbd>2. Phân cảnh & ảnh</kbd> (<kbd>Ctrl</kbd>+<kbd>2</kbd>) | Bảng cảnh. Số trong ngoặc là số cảnh. | Khi bước phân cảnh, tạo ảnh hay render chạy, tool tự chuyển sang trang này. |
+| <kbd>📂 Mở dự án</kbd> | Như link **Mở dự án** ở cột trái. | — |
+| <kbd>▶ Xem video</kbd> / <kbd>▶ Mở CapCut</kbd> | Như link cùng tên ở cột trái. | Chỉ hiện khi đã có video hoặc bản nháp. |
 
-Hàng link dưới nút Bắt đầu có thêm:
+#### Dải bước và thanh tiến độ
 
-- **Trích xuất nội dung**: xuất lời thoại ra file `.txt`, có hoặc không kèm thời gian.
-- **Xuất dự án / Nhập dự án**: đóng gói dự án thành file `.lvcproj` để chuyển sang máy khác.
-- **Xóa dự án**: xoá hẳn, không lấy lại được.
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* | Cho biết đang ở bước nào (bước xong đổi màu). **Bấm vào một bước là chạy riêng bước đó**, không chạy tiếp bước sau. | Bấm *3. Tạo ảnh* là vẽ lại **mọi** cảnh. Đang chạy thì bấm không có tác dụng, log báo *“⏳ Đang chạy — đợi xong rồi hãy bấm bước khác”*. |
+| Dòng trạng thái (bên phải) | Việc đang làm, ví dụ *“Phân cảnh 3/8 — đã có 40 cảnh”*, *“Ảnh: 58/60 — sẵn sàng render”*, *“Hoàn thành”*. | — |
+| Thanh tiến độ | Phần trăm của bước đang chạy. | Sang bước mới thì đếm lại từ 0. |
+
+#### Bảng cảnh (trang 2)
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| **#** | Số thứ tự cảnh. |
+| **Thời gian** | Mốc bắt đầu → kết thúc và độ dài cảnh. |
+| **Thoại** | Lời thoại của cảnh. |
+| **Prompt tạo ảnh** | Lời tả ảnh. Cột duy nhất sửa được. |
+| **Ảnh** | Ảnh nhỏ của cảnh. |
+| **Trạng thái** | *Chờ tạo ảnh*, *Xong* (xanh), hoặc câu báo lỗi ngắn (đỏ). Rê chuột để đọc lỗi đầy đủ. |
+| 🔍 | Bấm một lần để mở chi tiết cảnh. |
+
+Trước khi phân cảnh, bảng hiện từng câu sub với cột prompt *“(chưa phân cảnh)”* và trạng thái *“Sub gốc”*. Trong lúc phân cảnh, cảnh đổ vào bảng dần theo từng lô.
+
+| Thao tác | Làm gì |
+| --- | --- |
+| Nhấp đúp một dòng | Mở hộp chi tiết cảnh (xem ảnh lớn, sửa prompt). |
+| <kbd>F2</kbd> trên một dòng | Sửa nhanh prompt ngay trong bảng. Để trống thì tool trả lại prompt cũ. |
+| Giữ <kbd>Ctrl</kbd> / <kbd>Shift</kbd> rồi bấm | Chọn nhiều cảnh để chuột phải một lượt. |
+
+#### Menu chuột phải trên bảng cảnh
+
+| Mục | Làm gì | Lưu ý |
+| --- | --- | --- |
+| *Xem chi tiết cảnh N* | Mở hộp chi tiết của cảnh đầu tiên đang chọn. | — |
+| *Sửa prompt tại chỗ* | Như nhấn <kbd>F2</kbd>. | — |
+| *🖼️ Chọn ảnh cho cảnh này…* | Gán một ảnh của bạn cho cảnh. | Khi chọn nhiều dòng, mục đổi thành *🖼️ Chọn ảnh cho N cảnh đang chọn…*: chọn nhiều ảnh, chia theo thứ tự. |
+| *Đặt lại trạng thái (N cảnh)* | Tháo ảnh khỏi các cảnh đang chọn, đưa về *Chờ tạo ảnh*. | File ảnh cũ **không bị xoá**. Tool tự chuyển **Chế độ chạy** sang *Tạo lại ảnh còn thiếu*. |
+| *Đặt lại trạng thái TẤT CẢ cảnh* | Như trên cho mọi cảnh. | Lần vẽ sau sẽ vẽ lại toàn bộ. |
+
+<Aside type="tip" title="Vẽ lại một cảnh không ưng">
+Sửa prompt (nhấp đúp hoặc <kbd>F2</kbd>) → chuột phải → *Đặt lại trạng thái* → tool tự chọn chế độ *Tạo lại ảnh còn thiếu* → bấm <kbd>Bắt đầu</kbd>. Muốn ra luôn video thì đổi sang *Tạo lại ảnh còn thiếu ra video*. Chỉ sửa prompt mà không đặt lại trạng thái thì ảnh cũ vẫn giữ nguyên.
+</Aside>
+
+#### Hộp chi tiết cảnh
+
+| Nút / ô | Làm gì |
+| --- | --- |
+| Dòng đầu | Số cảnh, mốc thời gian, độ dài, nhân vật trong cảnh, trạng thái. |
+| **ẢNH ĐÃ TẠO** | Ảnh lớn của cảnh (*“Cảnh này chưa có ảnh”* nếu chưa vẽ). |
+| <kbd>Mở file ảnh</kbd> / <kbd>Mở thư mục</kbd> | Mở ảnh bằng trình xem ảnh / mở thư mục chứa ảnh. |
+| **THOẠI** | Lời thoại (chỉ đọc). |
+| **PROMPT TẠO ẢNH (sửa được)** | Ô sửa prompt nhiều dòng. |
+| <kbd>Copy prompt</kbd> | Chép prompt vào bộ nhớ tạm. |
+| <kbd>Lưu prompt</kbd> | Lưu prompt mới và đóng hộp. Lần vẽ sau dùng prompt mới. |
+| <kbd>Đóng</kbd> | Đóng, không lưu. |
+
+#### Log
+
+Khung **Log** ghi mọi việc tool làm, kèm giờ. Link **Xóa** làm trống khung (không ảnh hưởng dự án). Log này cũng hiện ở **Nhật ký chung** của màn Hàng đợi.
+
+### Hộp thoại con
+
+#### Kho phong cách / Kho prompt tùy chỉnh
+
+Mở bằng link **Quản lý** hoặc dòng *“⚙ Tùy chỉnh…”* cuối ô Phong cách / Prompt.
+
+| Nút / ô | Làm gì | Lưu ý |
+| --- | --- | --- |
+| Danh sách bên trái | Các mục trong kho. Bấm một mục để xem / sửa. | — |
+| <kbd>Thêm mới</kbd> | Mở form trống để tạo mục mới. | Vào bằng dòng *“⚙ Tùy chỉnh…”* thì form trống mở sẵn. |
+| <kbd>Xóa</kbd> | Xoá mục đang chọn. | — |
+| <kbd>Khôi phục mục mặc định</kbd> | Thêm lại các mục mặc định đã xoá. | Không xoá mục bạn tự tạo. |
+| <kbd>Trích xuất từ ảnh / video</kbd> | (Chỉ ở Kho phong cách.) Chọn ảnh hoặc video mẫu, Gemini đọc phong cách rồi tự điền tên và mô tả. | Video được cắt 4 khung để gửi đi. Đọc lại rồi mới lưu. |
+| **Tên phong cách** / **Tên prompt** | Tên hiện trong ô chọn. | — |
+| **Mô tả chi tiết** / **Nội dung hướng dẫn** | Phong cách: phần mô tả ghép thẳng vào prompt ảnh, nên viết tiếng Anh. Prompt: phần hướng dẫn thêm cho AI khi chia cảnh, mỗi dòng một yêu cầu. | Prompt mặc định của hệ thống luôn được giữ, nội dung ở đây chỉ là phần thêm. |
+| <kbd>Lưu mục này</kbd> | Lưu mục đang sửa. | — |
+| <kbd>Xong</kbd> | Đóng kho; ô chọn tự nạp lại và chọn mục vừa lưu. | — |
+
+#### Các hộp tool tự hiện
+
+| Hộp | Khi nào hiện | Nút |
+| --- | --- | --- |
+| **Phân cảnh chưa đủ** | AI bỏ sót một đoạn dài (video sẽ đứng hình ở đoạn đó). Hộp liệt kê các quãng thiếu. | <kbd>Dừng lại để sửa</kbd>: dừng, rồi chạy lại *Chỉ tạo prompt phân cảnh* (nên thêm tài khoản Google hoặc đợi 15–30 phút). <kbd>Vẫn tạo ảnh</kbd>: chạy tiếp. |
+| **Còn cảnh chưa có ảnh** | Bấm xuất video khi vài cảnh chưa có ảnh. | <kbd>Yes</kbd>: xuất với các cảnh đang có ảnh (cảnh liền trước giãn ra phủ chỗ trống). <kbd>No</kbd>: dừng để gán ảnh. |
+| **Lấy ảnh từ đâu?** | Chế độ nhóm Ảnh tham chiếu. | <kbd>📁 Cả folder</kbd>, <kbd>🖼️ Từng file</kbd>, <kbd>Hủy</kbd>. |
+| **Phong cách trích xuất được** | Sau khi phân tích phong cách video tải về. | <kbd>Dùng phong cách này</kbd> (lưu vào kho và chọn luôn; trùng tên với phong cách có sẵn thì tool thêm số, ví dụ *“… 2”*) hoặc <kbd>Giữ nguyên</kbd>. |
+| **Xong** (*“Đã xuất video.”*) | Xuất video xong. | <kbd>▶ Xem video</kbd>, <kbd>Mở thư mục</kbd>, <kbd>Đóng</kbd>. |
+| **Đã dựng bản nháp** | Dựng bản nháp CapCut xong. Ghi số cảnh, số dòng phụ đề, độ dài. | <kbd>▶ Mở CapCut</kbd>, <kbd>Mở thư mục</kbd>, <kbd>Đóng</kbd>. |
+| **Cài thư viện GPU** | Bấm link Cài thư viện GPU. | <kbd>Yes</kbd> để tải khoảng 2GB và cài. |
+
+Khi hàng đợi đang chạy, tool **không bật các hộp này** (để không chặn cả mẻ): lỗi và thông báo được ghi vào log và vào cột Trạng thái của dòng đó.
+
+## Đóng gói để đăng
+
+Bật khối **📦 Đóng gói để đăng** thì mỗi video ghép xong được tool làm tiếp thành **một thư mục sẵn để đăng**: video có thumbnail ở đầu, ảnh `thumbnail.jpg` có chữ tiêu đề nổi bật, và file `metadata.md` gồm tiêu đề, tiêu đề phụ, mô tả, hashtag, tag, bình luận ghim. Bạn (hoặc tool đăng bài của bạn) chỉ việc lấy thư mục đó đi đăng.
+
+<TutorialVideo id="publish-package" />
+
+### Bật ở đâu
+
+Khối **📦 Đóng gói để đăng** nằm ở **màn Hàng đợi** của mục 🎞️ Phụ đề/âm thanh → Video, ngay dưới hàng nút đầu trang (trang chi tiết không có khối này: bấm <kbd>← Hàng đợi</kbd> để ra). Bật một lần là áp cho **mọi video** của mục này: cả video chạy trong hàng đợi lẫn video bạn bấm <kbd>Bắt đầu</kbd> ở trang chi tiết. Tool nhớ các ô này cho lần sau.
+
+<Steps>
+
+1. Ở màn Hàng đợi, tích **📦 Đóng gói để đăng**.
+
+2. Bấm <kbd>Chọn…</kbd> cạnh **Thư mục xuất:** và chọn thư mục sẽ chứa các video chờ đăng (thư mục mà tool đăng bài của bạn quét, nếu có).
+
+3. Đặt **Giới hạn video trong thư mục: tối đa** (mặc định 10) và **Thumbnail ở đầu video** (mặc định 1 giây).
+
+4. Chạy hàng đợi hoặc bấm <kbd>Bắt đầu</kbd> như thường. Mỗi video xuất xong, tool đóng gói luôn: dòng trạng thái báo *“Đang đóng gói để đăng…”*, log ghi *“📦 Đóng gói để đăng → …”* rồi *“✅ Sẵn sàng đăng: …”*.
+
+</Steps>
+
+### Từng ô trong khối
+
+| Nút / ô | Làm gì | Mặc định | Lưu ý |
+| --- | --- | --- | --- |
+| **📦 Đóng gói để đăng** | Bật / tắt cả bước đóng gói. | Tắt | Chỉ chạy khi có **video MP4** (ô **Xuất ra** là *Video MP4* hoặc *Cả hai*). Chỉ ra bản nháp CapCut thì không đóng gói. |
+| **Thư mục xuất:** | Đường dẫn thư mục chứa các gói. Rê chuột để xem đủ. | *(chưa chọn)* | Bật mà chưa chọn thư mục: hàng đợi **dừng ngay** và hiện hộp **Chưa chọn thư mục xuất**; chạy lẻ ở trang chi tiết thì video vẫn nằm trong thư mục dự án, log báo ⚠️. |
+| <kbd>Chọn…</kbd> | Chọn thư mục xuất. | — | Nên là thư mục riêng, chỉ để chứa video chờ đăng. |
+| <kbd>Mở</kbd> | Mở thư mục xuất bằng Explorer. | — | Mờ khi chưa chọn thư mục hoặc thư mục không còn. |
+| **Giới hạn video trong thư mục: tối đa** … **video** | Số video tối đa được nằm chờ trong thư mục xuất, 0–999. Đủ số này thì **hàng đợi tự chờ**; khi bạn hay tool đăng bài lấy bớt video đi, hàng đợi **tự làm tiếp**. | 10 | Đặt 0 (ô hiện *không giới hạn*) để không giới hạn. Xem [Giữ tối đa N video chờ đăng](#giữ-tối-đa-n-video-chờ-đăng). |
+| **Thumbnail ở đầu video** | Thumbnail đứng ở đầu video bao lâu, 0–5 giây (bước 0,5). Lời thoại lùi lại đúng chừng ấy. | 1,0 giây | Đặt 0 (ô hiện *không gắn*) thì video không có đoạn thumbnail ở đầu, thumbnail chỉ làm ảnh bìa của tệp. |
+| **Xoá file trung gian sau khi đóng gói** | Đóng gói xong thì xoá ảnh, clip, video gốc đã tải và video ghép trong **thư mục dự án**. Giữ lại phân cảnh (`scenes.json`), phụ đề và các tệp chữ. | Bật | Chạy 100 video không đầy ổ. Đổi lại, dự án đó **không còn ảnh**: muốn sửa cảnh rồi xuất lại thì phải vẽ lại ảnh (tốn lượt). Muốn giữ để sửa thì bỏ tích. |
+| Chữ *Trong thư mục: x/N video* | Số video đang nằm chờ trong thư mục xuất / giới hạn. Tự đếm lại mỗi 15 giây. | — | Chỉ hiện khi đã bật và đã chọn thư mục. |
+
+### Tool làm gì khi đóng gói
+
+1. **Viết chữ**: AI (dùng **model kịch bản** đang chọn ở thẻ 2) đọc lời thoại rồi viết tiêu đề, 4 tiêu đề thay thế, mô tả, hashtag, tag, câu bình luận ghim và một dòng chữ hook ngắn để in lên thumbnail. Tất cả viết **bằng ngôn ngữ của phụ đề**. Log ghi *“✅ Tiêu đề: …”*.
+2. **Vẽ thumbnail** bằng đúng **model ảnh, phong cách, tài khoản và ảnh tham chiếu nhân vật** của video, nên nhân vật trên thumbnail giống trong video: một chủ thể lớn, nền rõ, chữ hook to viền đậm. Vẽ hỏng thì tool chờ 75 giây cho tài khoản nguội rồi vẽ lại, tối đa 3 lượt. Vẫn hỏng thì lấy **ảnh cảnh đầu tiên** và tự in chữ hook màu vàng viền đen lên.
+3. **Ghép video**: thumbnail đứng ở đầu video theo ô **Thumbnail ở đầu video**, rồi tới video chính. Tiêu đề, mô tả, tag được ghi luôn vào thông tin (metadata) của tệp `.mp4`, thumbnail làm ảnh bìa tệp.
+4. **Tạo thư mục gói** trong thư mục xuất, đặt tên theo tiêu đề. Tool làm trong một thư mục tạm (tên bắt đầu bằng dấu chấm) rồi mới đổi tên, nên tool đăng bài không bao giờ nhặt phải tệp đang ghi dở.
+5. **Dọn dự án** nếu đã tích ô **Xoá file trung gian sau khi đóng gói**.
+
+Mỗi video tốn thêm **1 lượt AI viết chữ** và **1 lượt vẽ ảnh** (thumbnail).
+
+### Thư mục ra trông thế nào
+
+```text
+Thư mục xuất\
+└─ <Tiêu đề video>\
+   ├─ <Tiêu đề video>.mp4
+   ├─ thumbnail.jpg
+   └─ metadata.md
+```
+
+- Tên thư mục và tên tệp `.mp4` **chính là tiêu đề**, giữ nguyên dấu tiếng Việt. Ký tự Windows cấm (`\ / : * ? " < > |`) được thay bằng khoảng trắng; tiêu đề dài quá 100 ký tự bị cắt ở chỗ hết một từ.
+- Hai video trùng tiêu đề thì thư mục sau thành `<Tiêu đề> (2)`.
+- Mỗi thư mục chỉ có **đúng một tệp video**.
+
+File `metadata.md` có bố cục như sau (tên mục bằng tiếng Anh, nội dung theo ngôn ngữ của phụ đề):
+
+```markdown
+# <Tiêu đề chính>
+
+Source: <link gốc — chỉ có khi dòng thêm từ link>
+
+## Titles
+1. <Tiêu đề chính>
+2. <Tiêu đề phụ>
+3. <Tiêu đề phụ>
+4. <Tiêu đề phụ>
+5. <Tiêu đề phụ>
+
+## Description
+<2–4 đoạn mô tả>
+
+#Hashtag1 #Hashtag2 #Hashtag3
+
+## Tags
+tag 1, tag 2, tag 3, …
+
+## Pinned comment
+<một câu hỏi mời người xem bình luận>
+
+## Thumbnail text
+<chữ hook đã in trên thumbnail>
+```
+
+### Dùng từng phần khi đăng
+
+| Phần | Dùng thế nào |
+| --- | --- |
+| Tệp `<Tiêu đề>.mp4` | Tải lên nền tảng. Video đã có thumbnail ở đầu, ảnh bìa và tiêu đề / mô tả / tag trong thông tin tệp. Tool đăng bài lấy tiêu đề từ tên tệp. |
+| `thumbnail.jpg` | Tải lên làm **ảnh thu nhỏ** (thumbnail) của video. Cạnh dài tối đa 1280 px, dưới 2 MB, đúng yêu cầu của YouTube. |
+| Mục **Titles** | Dòng 1 là tiêu đề chính (trùng tên tệp). Dòng 2–5 là tiêu đề phụ, mỗi dòng một góc khác nhau (câu hỏi, điều bất ngờ, kết quả…). Chọn dòng bạn thích, hoặc dùng để thử tiêu đề A/B. |
+| Mục **Description** | Dán vào ô mô tả video. Không chứa link hay hashtag. |
+| Dòng hashtag | Dán ở cuối mô tả (YouTube hiện hashtag phía trên tiêu đề). |
+| Mục **Tags** | Dán vào ô thẻ (tag) của YouTube Studio; các tag đã cách nhau bằng dấu phẩy. |
+| Mục **Pinned comment** | Đăng câu này làm bình luận đầu tiên rồi **ghim** lại để kéo tương tác. |
+| Mục **Thumbnail text** | Chữ hook đã in trên thumbnail, để bạn đối chiếu. |
+| Dòng **Source** | Link video gốc, để bạn tra lại nguồn. Không đăng dòng này. |
+
+### Giữ tối đa N video chờ đăng
+
+Tool đếm số **thư mục con có ít nhất một tệp video** trong thư mục xuất. Thư mục rỗng (đã lấy video đi mà chưa xoá thư mục) và thư mục tạm đang đóng gói không bị tính.
+
+- Đủ giới hạn thì hàng đợi **đứng chờ** trước khi sang dòng mới. Dòng tóm tắt của hàng đợi và log ghi *“⏸ Hàng đợi: Thư mục xuất đã đủ giới hạn 10/10 video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”*.
+- Cứ 30 giây tool kiểm lại một lần. Bạn xoá hoặc chuyển bớt video đi là log ghi *“▶ Hàng đợi: thư mục xuất đã có chỗ — làm tiếp”*.
+- Đang chờ mà bấm <kbd>⏹ Dừng</kbd> thì hàng đợi dừng luôn.
+
+### Lưu ý khác
+
+- Chạy lại một dòng **đã đóng gói** (ví dụ *Làm lại từ đầu*) thì gói cũ của chính dòng đó bị **thay** bằng gói mới, log ghi *“♻️ Đã thay gói cũ: …”*. Thư mục xuất không bao giờ có hai bản của cùng một video.
+- Đóng gói xong, tên dòng trong hàng đợi đổi thành **tiêu đề AI viết** (trừ khi bạn đã tự đổi tên dòng). Nút <kbd>▶ Video</kbd> của dòng mở bản đã đóng gói.
+- Đóng gói đang bật thì sau khi xuất video tool không hiện hộp *“Đã xuất video.”* nữa; xem kết quả ở log và thư mục xuất.
+
+## Thư mục dự án có gì
+
+Mỗi dự án là một thư mục trong **Lưu tại**, tên theo ngày giờ. Bên trong thường có:
+
+- `images\`: ảnh từng cảnh.
+- `scenes.json`: phân cảnh, prompt, trạng thái từng cảnh. Mở tool lại là tool đọc file này để làm tiếp.
+- File phụ đề `.srt` và video `tên-gốc_slideshow.mp4`.
+- `source\`: video tải từ link (nếu có). `clips\`: đoạn dựng sẵn để xuất video nhanh hơn.
+- File `tên-gốc_cut60-300.srt`: phụ đề đã cắt, khi bật **✂️ Chỉ lấy một đoạn** với nguồn là phụ đề.
+- `_thumbnail\`: ảnh thumbnail vẽ lúc đóng gói (khi bật **📦 Đóng gói để đăng**).
+
+Gói để đăng **không** nằm ở đây mà ở **Thư mục xuất** (xem [Đóng gói để đăng](#đóng-gói-để-đăng)). Nếu tích **Xoá file trung gian sau khi đóng gói**, sau khi đóng gói thư mục dự án chỉ còn `scenes.json`, phụ đề và các tệp chữ nhỏ; ảnh, clip và video đã bị xoá.
+
+Dòng hàng đợi thêm từ link được tải vào một thư mục dự án **riêng** ngay từ đầu, không lẫn vào dự án đang mở.
+
+Tắt tool rồi mở lại, tool tự mở lại dự án đang làm dở (log ghi *“📂 Đã mở lại việc dở…”*).
 
 <Aside type="note">
 Cảnh nào không có ảnh sẽ bị bỏ khỏi video. Cảnh liền trước kéo dài ra để không bị trống.
@@ -205,15 +501,32 @@ Cảnh nào không có ảnh sẽ bị bỏ khỏi video. Cảnh liền trước
 
 | Thông báo | Cách xử lý |
 | --- | --- |
-| **Chưa có tài khoản dùng được** | Tích chọn tài khoản ở thẻ *3 · Tạo ảnh*. Tài khoản có dấu ✗ thì vào tab **Tài Khoản** đăng nhập lại, rồi bấm **Làm mới**. |
-| **Thiếu ffmpeg** | Đặt `ffmpeg.exe` cạnh `LVC Image Gen.exe` (có sẵn trong gói cài đầy đủ) rồi mở lại tool. |
-| **Chưa có yt-dlp** | Đặt `yt-dlp.exe` cạnh `LVC Image Gen.exe`. Thiếu file này thì ô link bị khoá, các phần khác vẫn chạy. |
+| **Chưa có tài khoản dùng được** — *“Không có tài khoản nào vừa được tích chọn vừa đăng nhập.”* | Tích chọn tài khoản ở thẻ *3 · Tạo ảnh*. Tài khoản có dấu ✗ thì vào tab **Tài Khoản** đăng nhập lại, rồi bấm **Làm mới**. |
+| **Thiếu ffmpeg** | Đặt `ffmpeg.exe` cạnh `LVC Image Gen.exe` (có sẵn trong gói cài đầy đủ) rồi mở lại tool. Bản nháp CapCut không cần ffmpeg. |
+| **Chưa tách được sub** — *“Cần file transcribe_worker.exe đặt CẠNH file "LVC Image Gen.exe".”* | Chép file đó vào thư mục cài tool rồi mở lại. Trong lúc chờ, vẫn dùng được file `.srt` có sẵn. |
+| *“⚠️ Chưa có yt-dlp…”* | Đặt `yt-dlp.exe` cạnh `LVC Image Gen.exe`. Thiếu file này thì ô link bị khoá, các phần khác vẫn chạy. |
 | **Link không hợp lệ** | Dán link đầy đủ, bắt đầu bằng `http://` hoặc `https://`. |
+| Tải link lỗi (YouTube đòi đăng nhập, *“Sign in to confirm you're not a bot”*) | Để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** ở màn Hàng đợi (bật sẵn): tool tự lấy cookie YouTube từ tài khoản Google trong tool rồi tải lại. Vẫn lỗi thì bấm <kbd>Cookie</kbd> nạp `cookies.txt` rồi tải lại. Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
+| **Đoạn cắt sai** — *“Đoạn cắt sai: mốc "đến" (…) phải sau mốc "từ" (…)”* / *“Đoạn cắt bắt đầu ở … nhưng nguồn chỉ dài …”* / *“Không có câu thoại nào trong đoạn …”* | Sửa hai ô **Từ** / **đến** ở hàng **✂️ Chỉ lấy một đoạn**: mốc **đến** phải sau mốc **Từ** (hoặc để `00:00:00` = tới hết), mốc **Từ** phải nằm trong độ dài nguồn. |
+| **Chưa chọn thư mục xuất** — *“Đã bật "Đóng gói để đăng" nhưng chưa chọn thư mục xuất.”* | Ra màn Hàng đợi, bấm <kbd>Chọn…</kbd> ở khối **📦 Đóng gói để đăng**, rồi chạy lại hàng đợi. |
+| Hàng đợi đứng, log *“⏸ Hàng đợi: Thư mục xuất đã đủ giới hạn…”* | Không phải lỗi: thư mục xuất đã đủ số video chờ đăng. Lấy bớt video đi, hoặc tăng / đặt 0 ở ô **Giới hạn video trong thư mục**. |
+| Log *“⏳ Thumbnail chưa vẽ được (lượt 1/3) — chờ 75s…”* | Tài khoản vừa vẽ nhiều ảnh nên bị siết. Tool tự chờ và vẽ lại; hết lượt thì dùng ảnh cảnh đầu in chữ hook làm thumbnail. Không cần làm gì. |
+| **Không đọc được cảnh nào hợp lệ từ Gemini** *(đã thử N/M tài khoản: …)* | Đọc các dòng ❌ phía trên trong log để biết từng tài khoản lỗi gì. Thường là tài khoản chưa đăng nhập Gemini: mở tài khoản đó ở tab **Tài Khoản**, vào gemini.google.com kiểm tra rồi chạy lại *Chỉ tạo prompt phân cảnh*. |
+| Log *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác”* | Không phải lỗi: tool đang tự chuyển phần đó sang tài khoản khác. |
+| Log *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* | Tài khoản gói thường không có model kịch bản bạn chọn; tool tự dùng model mặc định. Muốn đúng model đã chọn thì dùng tài khoản gói cao hơn. |
+| Log *“🧩 Cảnh N: ảnh bị vẽ thành nhiều ô truyện tranh…”* | Không phải lỗi: tool tự vẽ lại cảnh đó. Nếu log báo *“vẽ lại 2 lần vẫn chia ô”*, xem lại cảnh đó, sửa prompt rồi vẽ lại. |
+| **Định dạng lạ** | Chỉ nhận file sub (`.srt`/`.vtt`), âm thanh hoặc video như bảng ở trên. |
 | **Sub rỗng** | File phụ đề không có câu thoại nào. Kiểm tra lại file. |
-| **Không tạo được ảnh** | Kiểm tra tài khoản và model ảnh. Xem log để biết lý do từng ảnh. |
-| **Phân cảnh chưa đủ** | AI bỏ sót một đoạn dài. Bấm *Dừng lại để sửa* rồi chạy lại phân cảnh; hoặc thêm tài khoản Google, đợi 15–30 phút. |
-| *Nội dung vi phạm chính sách — sửa lời tả* | Sửa prompt cảnh đó cho nhẹ nhàng hơn rồi vẽ lại. |
-| *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút* | Giảm ô **Luồng**, chờ vài phút rồi chạy *Tạo lại ảnh còn thiếu*. |
+| **Chưa có file** / **Chưa phân cảnh** | Chế độ đang chọn cần bước trước. Chọn file, hoặc chạy *Chỉ tạo prompt phân cảnh* trước. |
+| **Không có cảnh nào thiếu ảnh** | Mọi cảnh đã có ảnh. Muốn vẽ lại cảnh nào thì chuột phải → *Đặt lại trạng thái*. |
+| **Không tạo được ảnh** — *“Không tạo được ảnh nào (0/N)…”* | Kiểm tra tài khoản và model ảnh. Đọc log để biết lý do từng ảnh. |
+| **Phân cảnh chưa đủ** | Bấm *Dừng lại để sửa* rồi chạy lại *Chỉ tạo prompt phân cảnh*; hoặc thêm tài khoản Google, đợi 15–30 phút. Tích nhiều tài khoản thì phần hỏng tự chuyển sang tài khoản khác. |
+| **Cần chọn ảnh bằng tay** | Chế độ nhóm Ảnh tham chiếu không chạy trong hàng đợi. Đổi chế độ chạy của dòng đó. |
+| *⚠️ Đang chạy bước "…" — bấm Dừng trước rồi hãy chạy lại* | Đợi bước đang chạy xong, hoặc bấm <kbd>Dừng</kbd>. |
+| *Nội dung vi phạm chính sách — sửa lời tả* | Sửa prompt cảnh đó cho nhẹ nhàng hơn, đặt lại trạng thái rồi vẽ lại. |
+| *Dính người nổi tiếng — bỏ tên riêng* | Bỏ tên người thật khỏi prompt. |
+| *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút* | Giảm ô **Luồng / tài khoản**, chờ vài phút rồi chạy *Tạo lại ảnh còn thiếu*. Bật **🌐 Lấy proxy ngẫu nhiên từ kho** để mỗi tài khoản đi một IP. |
 | *Hết lượt hôm nay của model — đổi tài khoản* | Tích thêm tài khoản khác hoặc đổi model ảnh. |
+| *Tài khoản hết phiên — đăng nhập lại* | Vào tab **Tài Khoản** đăng nhập lại tài khoản đó. |
 
 Xem thêm: [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).

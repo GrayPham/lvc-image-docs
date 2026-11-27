@@ -8,77 +8,112 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Bạn đã có sẵn ảnh, clip, file tiếng và phụ đề. **Auto Cap** ghép chúng thành **dự án CapCut** để mở ra chỉnh tiếp, hoặc **xuất thẳng MP4** mà không cần CapCut.
+Bạn đã có sẵn ảnh, clip, file tiếng và phụ đề. **Auto Cap** ghép chúng thành **dự án CapCut** để mở ra chỉnh tiếp, hoặc **xuất thẳng MP4** mà không cần CapCut. Hai cách ra dùng chung một cách chia thời gian, nên dự án CapCut và file MP4 luôn cùng nhịp, cùng độ dài.
 
 <TutorialVideo id="auto-cap" />
 
-## Các bước
+## Làm nhanh
 
 <Steps>
 
 1. Ở thanh bên trái, bấm **✂️ Auto Cap**.
 
-2. **📁 Nguồn dữ liệu**:
-   - **Thư mục ảnh / video**: bấm 📂 để chọn. Bấm <kbd>➕ Thêm thư mục</kbd> nếu có nhiều thư mục.
-   - **File tiếng**: file lời đọc hoặc nhạc. Để trống thì mỗi ảnh dài 5 giây.
+2. Khung **📁 Nguồn dữ liệu**:
+   - **Thư mục ảnh / video**: bấm <kbd>📂</kbd> để chọn thư mục. Có nhiều thư mục thì bấm <kbd>➕ Thêm thư mục</kbd>.
+   - **File tiếng**: file lời đọc. Để trống thì mỗi ảnh dài 5 giây.
    - **File SRT**: phụ đề, không bắt buộc.
 
-3. **⚙️ Tùy chọn**: đặt **Tên dự án** (bắt buộc) và chọn **Độ phân giải**.
+3. Khung **⚙️ Tùy chọn**: gõ **Tên dự án** (bắt buộc) và chọn **Độ phân giải**.
 
-4. **🎞 Đầu ra**: kiểm tra ô **Draft CapCut**. Tool tự tìm thư mục bản nháp của CapCut.
+4. Khung **🎞 Đầu ra**: xem ô **Draft CapCut**. Tool tự tìm thư mục bản nháp của CapCut; thấy dòng ✅ là đúng.
 
-5. Bấm <kbd>⚡ Tạo dự án CapCut</kbd>, rồi mở CapCut lên là thấy dự án trong danh sách **Projects**.
-   Hoặc chọn **File MP4 xuất ra** rồi bấm <kbd>🎞 Kết xuất MP4</kbd>.
+5. Bấm <kbd>⚡ Tạo dự án CapCut</kbd>. Hiện hộp **Đã tạo dự án CapCut** là xong — mở CapCut lên, dự án nằm trong danh sách **Projects**.
+   Muốn ra luôn video: chọn **File MP4 xuất ra** rồi bấm <kbd>🎞 Kết xuất MP4</kbd>.
 
 </Steps>
 
 <Aside type="tip" title="Đặt tên file để đúng thứ tự">
-Ảnh và clip được trộn chung và **sắp theo tên file**. Đặt tên `001_…`, `002_…`, `003_…` là ra đúng thứ tự kịch bản. Clip giữ nguyên độ dài gốc và không bị zoom.
+Ảnh và clip được trộn chung một dãy và **sắp theo tên file** (2 đứng trước 10). Đặt tên `001_…`, `002_…`, `003_…` là ra đúng thứ tự kịch bản. Có nhiều thư mục thì tool đi hết thư mục thứ nhất rồi mới sang thư mục thứ hai. Tool không đọc thư mục con.
 </Aside>
 
-## Các tuỳ chọn
+Định dạng nhận: ảnh `.jpg .jpeg .png .webp .bmp` · video `.mp4 .mov .mkv .avi .webm .m4v` · tiếng `.wav .mp3 .m4a .aac .flac .ogg`.
 
-### Nguồn dữ liệu
+## Giải thích từng nút
 
-| Ô | Ý nghĩa | Mặc định |
+Trang chia ba khung từ trên xuống: **📁 Nguồn dữ liệu**, **⚙️ Tùy chọn**, **🎞 Đầu ra**. Dưới cùng là hàng nút chạy và ô nhật ký.
+
+### Khung 📁 Nguồn dữ liệu
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Thư mục ảnh / video** | Ô chứa đường dẫn thư mục có ảnh và/hoặc clip. Gõ hoặc dán đường dẫn vào cũng được. | Bắt buộc ít nhất một thư mục. Thư mục không tồn tại thì tool báo trước khi chạy. | Trống |
+| <kbd>📂</kbd> (cạnh mỗi ô) | Mở hộp chọn thư mục (hoặc chọn file, tuỳ ô). | Bấm thay vì gõ đường dẫn. | — |
+| <kbd>🗑</kbd> (cạnh mỗi dòng thư mục) | Bỏ dòng thư mục đó. | Dòng cuối cùng không bị xoá hẳn, chỉ được làm trống, để luôn còn chỗ chọn thư mục. | — |
+| <kbd>➕ Thêm thư mục</kbd> | Thêm một dòng thư mục mới bên dưới. | Khi cảnh nằm rải ở nhiều thư mục. Thứ tự các dòng là thứ tự cảnh. | — |
+| **Chia thời lượng theo** | Chọn cái gì làm chuẩn cho độ dài video. **Độ dài audio**: video dài đúng bằng file tiếng; clip giữ độ dài gốc, ảnh chia nhau phần thời gian còn lại. **Độ dài clip có sẵn**: video dài bằng tổng các clip cộng mỗi ảnh 5 giây. | Dùng *Độ dài clip có sẵn* khi clip đã mang sẵn lời thoại, hoặc khi clip dài hơn file tiếng. Không có file tiếng thì tool tự tính theo clip/ảnh. | Độ dài audio |
+| **Dùng tiếng có sẵn trong clip** | Giữ tiếng gốc của từng clip, đặt đúng chỗ clip đó trên timeline. Bật thì phần tự hạ nhạc cũng dò khoảng lặng ngay trong clip. | Tắt khi muốn clip câm, chỉ nghe file tiếng riêng. | Bật |
+| **Chọn cả thư mục audio** | Đổi ô **File tiếng** thành **Thư mục audio**: các file tiếng trong thư mục được nối lại theo thứ tự tên. | Khi lời đọc chia nhiều file (mỗi cảnh một file). Mỗi file tiếng có thể kèm một `.srt` **cùng tên** — tool tự dời mốc phụ đề về đúng chỗ file đó bắt đầu. Khi bật, ô **File SRT** bị khoá và làm trống. | Tắt |
+| **File tiếng** / **Thư mục audio** | File lời đọc (hoặc thư mục, nếu đã bật ô trên). | Để trống vẫn chạy được: mỗi ảnh dài 5 giây. | Trống |
+| **File SRT** / **File SRT (lấy .srt cùng tên)** | File phụ đề nạp vào dự án. Chữ trắng đậm, viền đen, nằm phía dưới khung hình. | Không bắt buộc. Ở chế độ thư mục audio, nhãn đổi thành *(lấy .srt cùng tên)* và ô bị khoá. | Trống |
+
+<Aside type="caution" title="Clip dài hơn file tiếng">
+Ở chế độ **Độ dài audio**, nếu tổng độ dài các clip đã vượt file tiếng thì không còn chỗ cho ảnh, tool báo lỗi. Đổi **Chia thời lượng theo** sang **Độ dài clip có sẵn**, hoặc dùng file tiếng dài hơn.
+</Aside>
+
+### Khung ⚙️ Tùy chọn
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Tên dự án \*** | Tên dự án hiện trong CapCut. | Bắt buộc. Tool tự bỏ dấu, emoji, ký tự Windows cấm và cắt còn tối đa 60 ký tự. **Trùng tên một dự án cũ thì dự án cũ bị thay bằng bản mới** — đổi tên nếu muốn giữ bản cũ. | Trống (gợi ý `NBK_tap01`) |
+| **Độ phân giải** | Khung hình: `1920 × 1080 · Ngang`, `1080 × 1920 · Dọc`, `1080 × 1080 · Vuông`, `2560 × 1440 · Ngang 2K`, `3840 × 2160 · Ngang 4K`. | Chọn *Dọc* cho Shorts/TikTok/Reels. Luôn 30 khung/giây. | 1920 × 1080 · Ngang |
+| **Chuyển động ảnh (Ken Burns)** | Ảnh tĩnh tự zoom/lia nhẹ, đổi luân phiên 4 kiểu giữa các ảnh liền nhau. | Không áp cho clip video (clip đã tự chuyển động). Tắt khi muốn ảnh đứng yên. | Bật |
+| **Chuyển cảnh hoà tan** | Hai cảnh liền nhau hoà vào nhau thay vì cắt thẳng. Tắt thì ô **Dài** và **Kiểu** bị khoá. | Tắt khi muốn cắt cảnh dứt khoát. | Bật |
+| **Dài** | Thời gian hoà tan mỗi lần chuyển cảnh, từ 0,2 đến 5 giây (bước 0,1). | Ảnh ngắn thì để nhỏ. | 1,0 giây |
+| **Kiểu** | **2 track + alpha · an toàn**: hai track ảnh so le, hoà bằng độ trong suốt — không dùng hiệu ứng nào của CapCut nên không bao giờ thiếu hiệu ứng, độ dài khớp tiếng tuyệt đối. **Transition của CapCut**: một track, gắn hiệu ứng chuyển cảnh có sẵn của CapCut — mở CapCut đổi kiểu chuyển cảnh được, nhưng phụ thuộc hiệu ứng đó có trên máy hay không. | Để *an toàn* nếu không chắc. Cách *2 track + alpha* đòi mỗi ảnh dài ít nhất **gấp đôi** thời gian hoà tan; vi phạm thì tool báo rõ chứ không dựng ra bản hỏng. | 2 track + alpha · an toàn |
+| **Logo** | File ảnh logo, gắn ở góc phải trên, phủ suốt video. <kbd>📂</kbd> mở hộp chọn ảnh. | Không bắt buộc. Dùng PNG nền trong suốt cho đẹp. | Trống |
+| **Thư mục nhạc nền** | Thư mục chứa nhạc. Các bài được nối theo thứ tự tên, lặp lại cho đủ độ dài video, có fade 2 giây ở đầu và cuối. | Không bắt buộc. Thư mục không có file tiếng nào thì tool bỏ qua và ghi chú vào nhật ký. | Trống |
+| **Tự hạ nhạc khi có tiếng** | Dò khoảng lặng thật trong giọng đọc: có lời thì nhạc nhỏ, im thì nhạc to lên, có dốc lên/xuống cho mượt. Tắt thì ô **Nhạc khi im** bị khoá và nhạc giữ một mức. | Cần ffmpeg (tool có sẵn). Không chạy được thì tool bỏ qua êm, nhạc giữ một mức. | Bật |
+| **Nhạc khi có tiếng** | Âm lượng nhạc nền lúc đang có lời (0 = tắt, 1 = to nhất, bước 0,05). | Lời bị nhạc lấn thì hạ xuống. Khi tắt tự hạ nhạc, đây là mức nhạc suốt video. | 0,15 |
+| **Nhạc khi im** | Âm lượng nhạc nền ở quãng lời đọc im. | Chỉ dùng khi bật **Tự hạ nhạc khi có tiếng**. | 0,55 |
+
+### Khung 🎞 Đầu ra
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
+| --- | --- | --- | --- |
+| **Draft CapCut \*** | Thư mục bản nháp của CapCut — nơi tool ghi dự án vào. <kbd>📂</kbd> mở hộp chọn thư mục. | Bắt buộc. Chọn sai thư mục thì CapCut không thấy dự án nào. | Tool tự dò |
+| Dòng **✅ Đã tự tìm thấy thư mục draft của CapCut.** | Tool đã tìm thấy thư mục bản nháp. | Không cần làm gì. | — |
+| Dòng **⚠️ Chưa thấy thư mục draft…** | Máy chưa cài CapCut, hoặc cài rồi mà chưa mở dự án nào lần nào. Vẫn dựng được. | Mở CapCut, tạo thử một dự án trống, rồi mở lại tool; hoặc tự chọn đúng thư mục. | — |
+| **File MP4 xuất ra** | Nơi lưu file MP4. <kbd>📂</kbd> mở hộp **lưu file** để đặt tên. | Chỉ cần khi bấm <kbd>🎞 Kết xuất MP4</kbd>. Chọn trùng file cũ thì file cũ bị ghi đè. | Trống |
+| **Chất lượng** | Chất lượng MP4: **Cao · chậm hơn**, **Vừa · cân bằng**, **Nhanh · file to hơn**. | Chỉ ảnh hưởng MP4, không ảnh hưởng dự án CapCut. Máy có card NVIDIA thì tool tự dùng card để xuất nhanh hơn. | Vừa · cân bằng |
+| **Nung phụ đề vào hình (khi xuất MP4)** | Phụ đề được in cứng vào hình MP4. | Đã nung thì không sửa chữ được nữa; muốn sửa phụ đề thì đi đường dự án CapCut. Tắt thì MP4 không có phụ đề. | Bật |
+
+### Hàng nút chạy và nhật ký
+
+| Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
-| Chia thời lượng theo | *Độ dài audio*: video dài bằng file tiếng, ảnh chia phần thời gian còn lại sau clip. *Độ dài clip có sẵn*: dùng khi clip đã có sẵn lời thoại. | Độ dài audio |
-| Dùng tiếng có sẵn trong clip | Giữ tiếng gốc của clip. | Bật |
-| Chọn cả thư mục audio | Nối nhiều file tiếng theo thứ tự tên. Mỗi file có thể kèm một `.srt` **cùng tên**. | Tắt |
+| <kbd>⚡ Tạo dự án CapCut</kbd> | Dựng dự án vào thư mục **Draft CapCut**. Xong hiện hộp **Đã tạo dự án CapCut**; mở CapCut là thấy trong **Projects**. | Nhanh (vài giây). Dự án mở ra sửa tiếp được: đổi chữ, đổi nhạc, đổi chuyển cảnh. |
+| <kbd>🎞 Kết xuất MP4</kbd> | Xuất thẳng file MP4, không cần mở CapCut. Xong hiện hộp **Xuất MP4 xong** kèm đường dẫn file. | Lâu hơn (tuỳ độ dài video và máy). Phải chọn **File MP4 xuất ra** trước. Tool tạm dùng thư mục `_lvc_render_tmp` cạnh file MP4 trong lúc xuất. |
+| Chữ trạng thái (bên phải) | Hiện **Sẵn sàng**, **Đang dựng bản nháp…**, **Đang kết xuất MP4…**, **Xong · …s**, **Xuất MP4 xong** hoặc **Có lỗi**. | Trong lúc chạy hai nút bị khoá. |
+| Ô nhật ký | Ghi từng bước: số ảnh/clip, độ dài timeline, nhạc nền, phụ đề, kết quả tự kiểm. Mỗi lần bấm chạy, nhật ký cũ được xoá. | Đọc khi có cảnh báo ⚠️. Dòng *0 tham chiếu treo — bản nháp lành* nghĩa là dự án mở được trong CapCut. |
 
-Định dạng nhận: ảnh `.jpg .jpeg .png .webp .bmp`, video `.mp4 .mov .mkv .avi .webm .m4v`, tiếng `.wav .mp3 .m4a .aac .flac .ogg`.
-
-### Tùy chọn
-
-| Ô | Ý nghĩa | Mặc định |
-| --- | --- | --- |
-| Độ phân giải | 1920×1080 ngang, 1080×1920 dọc, 1080×1080 vuông, 2K, 4K. Luôn 30 fps. | 1920×1080 |
-| Chuyển động ảnh (Ken Burns) | Ảnh tự zoom, lia nhẹ, đổi luân phiên 4 kiểu. | Bật |
-| Chuyển cảnh hoà tan | Hai cảnh hoà vào nhau. **Dài** 0,2–5 giây. | Bật, 1 giây |
-| Logo | Gắn logo lên video. | — |
-| Thư mục nhạc nền | Nhạc nền phát suốt video. | — |
-| Tự hạ nhạc khi có tiếng | Nhạc nhỏ đi khi có lời đọc, to lại khi im. | Bật |
-
-### Đầu ra
-
-| Ô | Ý nghĩa | Mặc định |
-| --- | --- | --- |
-| Draft CapCut | Thư mục bản nháp của CapCut. Tool tự dò. | Tự dò |
-| File MP4 xuất ra | Chỉ cần khi bấm *Kết xuất MP4*. | — |
-| Chất lượng | Cao (chậm), Vừa, Nhanh (file to hơn). | Vừa |
-| Nung phụ đề vào hình | Chữ nằm cố định trên video. Đã nung thì không sửa được. | Bật |
-
-<Aside type="caution" title="Chưa thấy thư mục CapCut?">
-Nếu tool báo *“Chưa thấy thư mục draft”*, có thể máy chưa cài CapCut, hoặc đã cài nhưng chưa từng tạo dự án nào. Mở CapCut, tạo thử một dự án trống rồi quay lại tool.
+<Aside type="note" title="Tool nhớ cài đặt">
+Sau mỗi lần **tạo dự án CapCut thành công**, tool nhớ các ô trên trang (tên, thư mục, tuỳ chọn) để lần sau mở lại là có sẵn. Riêng **File MP4 xuất ra**, **Chất lượng** và **Nung phụ đề** không được nhớ. Chỉ xuất MP4 (không tạo dự án) thì tool không lưu gì.
 </Aside>
 
 ## Lỗi hay gặp
 
-| Thông báo | Cách xử lý |
+| Thông báo | Nghĩa · cách xử lý |
 | --- | --- |
-| **Còn thiếu** | Tool liệt kê ô còn thiếu: tên dự án, thư mục ảnh, thư mục Draft CapCut… Điền đủ rồi bấm lại. |
-| Không tìm thấy ảnh hoặc video nào | Thư mục đã chọn không có file đúng định dạng. |
-| Các clip đã chiếm …s, dài hơn cả …s cần lấp | Clip dài hơn file tiếng. Đổi *Chia thời lượng theo* sang *Độ dài clip có sẵn*, hoặc dùng file tiếng dài hơn. |
-| Nguồn quá ngắn để hoà tan | Giảm độ dài chuyển cảnh, bớt số ảnh, hoặc dùng file tiếng dài hơn. |
-| Đường dẫn bản nháp quá dài | Chọn thư mục Draft CapCut gần ổ đĩa hơn, hoặc đặt tên dự án ngắn lại. |
-| Không tìm thấy ffmpeg | Đặt `ffmpeg.exe` cạnh tool, hoặc cài CapCut (tool dùng ffmpeg của CapCut). |
+| **Còn thiếu** — *Chưa chạy được:* … | Tool liệt kê đúng chỗ thiếu: *chưa đặt tên dự án*, *chưa chọn thư mục ảnh/video*, *thư mục không tồn tại*, *chưa chọn thư mục Draft CapCut*, *đường dẫn audio không hợp lệ*, *không thấy file SRT*. Điền/sửa rồi bấm lại. |
+| **Chưa chọn nơi lưu** — *Chọn "File MP4 xuất ra" trước khi kết xuất.* | Chọn nơi lưu MP4 trước khi bấm <kbd>🎞 Kết xuất MP4</kbd>. |
+| **Đang chạy** — *Đợi việc hiện tại xong đã.* | Đang dựng/xuất dở. Chờ chữ trạng thái báo xong. |
+| Không tìm thấy ảnh hoặc video nào trong các thư mục đã chọn | Thư mục không có file đúng định dạng (hoặc file nằm trong thư mục con). |
+| Không đọc được thời lượng của … clip | Clip hỏng hoặc định dạng lạ. Xuất lại clip ra MP4 rồi thử lại. |
+| Thư mục audio không có file nào | Đang bật **Chọn cả thư mục audio** mà thư mục không có file tiếng đúng định dạng. |
+| Các clip đã chiếm …s, dài hơn cả …s cần lấp — không còn chỗ cho … ảnh | Clip dài hơn file tiếng. Đổi **Chia thời lượng theo** sang **Độ dài clip có sẵn**, hoặc dùng file tiếng dài hơn. |
+| Nguồn quá ngắn để hoà tan: «…» chỉ được …s | Một ảnh/clip ngắn hơn gấp đôi thời gian hoà tan. Giảm **Dài**, bớt số ảnh, hoặc dùng file tiếng dài hơn. |
+| Đường dẫn bản nháp quá dài so với giới hạn của Windows | Chọn thư mục Draft CapCut gần ổ đĩa hơn, hoặc đặt tên dự án ngắn lại. |
+| Không tìm thấy ffmpeg | Chỉ gặp khi xuất MP4 trên máy thiếu ffmpeg. Cài CapCut (tool dùng ffmpeg của CapCut), hoặc cài ffmpeg và thêm vào PATH. |
+| ffmpeg lỗi (mã …) | Xuất MP4 hỏng giữa chừng. Kiểm ổ đĩa còn trống, thử **Chất lượng** khác, rồi gửi nhật ký cho hỗ trợ nếu vẫn lỗi. |
+| Nhật ký: *⚠️ … giây MỘT ảnh — quá dài* | Quá ít ảnh so với độ dài file tiếng, video gần như đứng hình. Thêm ảnh (khoảng 5 giây một ảnh). |
+| Nhật ký: *⚠️ … tham chiếu treo — CapCut có thể mở không lên* | Dự án có thể lỗi khi mở. Gửi nhật ký cho hỗ trợ. |

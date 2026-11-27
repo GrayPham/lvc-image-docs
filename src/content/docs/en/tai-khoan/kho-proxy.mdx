@@ -1,0 +1,226 @@
+---
+title: Proxy pool & YouTube cookies
+description: A proxy pool that gives each account its own IP and switches IP when Google blocks it; a YouTube cookie pool that stops link downloads being asked to prove you're not a bot.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+Two pools shared by the whole tool, available since version **1.1.65**:
+
+- **🌐 Kho proxy** (proxy pool): you paste a list of proxies once. While running, accounts that have no proxy of their own get a random IP from the pool. If Google blocks an IP, the tool switches to another one.
+- **🍪 Kho cookie YouTube** (YouTube cookie pool): when a YouTube link download is blocked with *“Sign in to confirm you're not a bot”*, the tool takes YouTube cookies from the Gmail accounts already in the tool and downloads again.
+
+## Proxy pool
+
+<TutorialVideo id="proxy-pool" />
+
+Running many accounts on your computer's single IP makes Google more likely to report **“hoạt động bất thường”** (unusual activity) and block image creation. One IP per account gets blocked far less. The proxy pool does that for you, without assigning a proxy to each account by hand.
+
+The proxy pool is used in:
+
+- The **🔥 Tạo Image** (Create Image) tab.
+- The **🎞️ Phụ đề/âm thanh → Video** (Subtitles/audio → Video) tab: scene images, and reference images on the **Nhân vật & bối cảnh** (Characters & settings) page.
+- Blocked link downloads in the **🎞️ Phụ đề/âm thanh → Video** tab (see [YouTube cookie pool](#youtube-cookie-pool)).
+
+Muse AI and ChatGPT accounts don't use this pool. They use the per-account proxy set in the Accounts tab.
+
+### Quick start
+
+<Steps>
+
+1. Open the **🌐 Kho proxy** window: click <kbd>Kho proxy…</kbd> in the **🔥 Tạo Image** tab (the **⚙️ Cài đặt** card) or the **🎞️ Phụ đề/âm thanh → Video** tab. In **⚙️ Cài Đặt → ④** (Settings) click <kbd>Mở kho proxy…</kbd> (Open proxy pool).
+2. Paste proxies into the box under **1. Dán proxy để thêm vào kho** (Paste proxies to add to the pool), one per line, then click <kbd>➕ Thêm vào kho</kbd> (Add to pool).
+3. Click <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> (Check IP, selected rows / all). Rows with a number in the **IP ra** (Exit IP) column work.
+4. Click <kbd>Đóng</kbd> (Close).
+5. In the tab you're about to run, tick **🌐 Lấy proxy ngẫu nhiên từ kho** (Pick a random proxy from the pool).
+6. Run as usual. At the start of the run the Log shows *“🌐 Kho proxy: N proxy, M dùng được ngay”* (Proxy pool: N proxies, M usable now).
+
+</Steps>
+
+Write each proxy in one of these forms, with or without `http://`:
+
+```text
+1.2.3.4:8080
+1.2.3.4:8080:user:pass
+user:pass@1.2.3.4:8080
+socks5://1.2.3.4:1080
+```
+
+Proxy passwords containing `#`, `/` or `?` work.
+
+<Aside type="tip" title="How many proxies do I need?">
+Have **at least one proxy per enabled account**, plus a few spares. The tool prefers giving each account an IP nobody else is using. With fewer proxies than accounts, some accounts share an IP and get blocked more easily.
+</Aside>
+
+### Which account uses which proxy
+
+A per-account proxy set in the **Tài Khoản** (Accounts) tab (right-click → **🔑 Đổi proxy…**) always **wins**. The pool only hands out IPs to accounts that **don't have** their own proxy.
+
+| Account | **🌐 Lấy proxy ngẫu nhiên từ kho** off (default) | Box on |
+| --- | --- | --- |
+| Has its own proxy | Uses its own proxy. | Still uses its own proxy. If Google reports unusual activity on that proxy, the tool moves the account to a pool proxy **until the end of the run**. The saved proxy is not changed. |
+| No proxy of its own | Connects directly with the computer's IP. | Gets a random proxy from the pool. The tool prefers a proxy no other account is holding. The account keeps that IP for the whole run and only changes it when the IP is blocked. |
+
+- Box on but pool empty: accounts without their own proxy use the computer's IP. The Log warns *“⚠️ Đã bật "Lấy proxy ngẫu nhiên từ kho" nhưng kho proxy trống — tài khoản không có proxy riêng sẽ chạy bằng IP máy.”* (Pool enabled but empty — accounts without a proxy will use the computer's IP.)
+- If a pool proxy can't fetch a verification code in the test at the start of the run, the tool flags it and tries up to 3 other pool proxies. An account's **own** proxy is never swapped automatically: the tool reports the error so you can fix it.
+- Proxies that are **⏸ Đã tắt** (Disabled) or **⛔ Bị chặn** (Blocked) are never picked.
+
+### When Google reports “unusual activity”
+
+Google returns the code `PUBLIC_ERROR_UNUSUAL_ACTIVITY` when an IP or account sends too much too fast. Since 1.1.65 the tool handles it in these steps. The **account rest** part works even if you **don't** turn on the proxy pool.
+
+<Steps>
+
+1. **First block**:
+   - Pool on: the tool **switches IP once** and resends straight away on the same account. The old IP (if it's in the pool) is flagged to rest for **5 minutes**; if that IP is blocked again within 1 hour it rests for **30 minutes**.
+   - Pool off: that image moves to another account.
+2. **Still blocked** (the new IP is blocked too, or it's the second block in a row, or the pool has no clean IP left): the problem is the account, not the IP. **The whole account rests**: all its threads stop sending.
+3. **Rest time grows**: 2 minutes → 5 minutes → 10 minutes. If the account then runs cleanly for more than 15 minutes after its last rest, the next rest goes back to 2 minutes.
+4. **While resting**: that account's waiting images move to other free accounts. If no account is free, the thread waits.
+5. **When the rest ends**: the tool **sends 1 test image**. If it comes out, all threads reopen. If it's blocked again, the account rests at the next level.
+
+</Steps>
+
+If an account has switched IP twice within 5 minutes and is still blocked, the tool **stops switching IP** for it and rests it straight away. That way one throttled account can't get the whole pool flagged.
+
+**Proxy pool lines in the Log** (in the Log panel of the running tab):
+
+| Log line | Meaning |
+| --- | --- |
+| *🌐 Kho proxy: N proxy, M dùng được ngay (K đang bị gắn cờ)* | Start of run: how many proxies the pool has, how many are usable now (K flagged). |
+| *🌐 account đi qua proxy kho 1.2.3.4:8080 (user)* | That account got this IP. Proxy passwords never appear in the log. |
+| *🌐 account: IP … không dùng được (…) → đổi sang …* | The IP was just blocked; the account moved to another IP. |
+| *⚠️ account: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* | Every proxy is disabled or blocked. Add proxies or click "Bỏ cờ" (Unflag). |
+| *🛑 account: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* | Two IPs in 5 minutes, still blocked: the account is being throttled. The tool stops switching IP and rests the account. |
+| *😴 account: "bất thường" … — CẢ tài khoản nghỉ 2 phút (bậc 1/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | The account starts resting (here 2 minutes, level 1 of 3). Minutes and level change with each rest. |
+| *⏳ account đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | No other account is free, so the thread waits. The tool is not frozen. |
+| *⏳ account: đang gửi thử 1 ảnh sau khi nghỉ — luồng này chờ kết quả rồi mới gửi.* | Sending the test image after resting. |
+| *✅ account: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* | The test image worked; the account runs normally again. |
+
+### Every button explained
+
+#### The “Lấy proxy ngẫu nhiên từ kho” row in the running tabs
+
+The row has three parts: a tick box, a counter and a **Kho proxy…** button.
+
+| Where | Exactly | Notes |
+| --- | --- | --- |
+| **🔥 Tạo Image** tab | The **⚙️ Cài đặt** (Settings) card, purple text. | The Tạo Image tab remembers its own choice. |
+| **🎞️ Phụ đề/âm thanh → Video** tab, queue page | The box right above the queue table, shared with the **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** row. | This tab's two boxes are **one setting**: tick it on the queue page and the box in the **3 · Tạo ảnh** card follows, and vice versa. |
+| **🎞️ Phụ đề/âm thanh → Video** tab, project detail page | The **3 · Tạo ảnh** (Create images) card, under **Gỡ logo Gemini ở góc ảnh**. | Covers both scene images and reference images on the **Nhân vật & bối cảnh** page. |
+| **⚙️ Cài Đặt → ④** | Only the <kbd>Mở kho proxy…</kbd> button, no tick box. | See [Settings tab](/en/cong-cu/cai-dat/). |
+
+| Button / field | What it does | Default · notes |
+| --- | --- | --- |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** box | On: accounts without their own proxy get an IP from the pool; blocked IPs are switched automatically. Off: accounts use their own proxy, or the computer's IP if they have none. | **Off.** Saved as soon as you click. Hover for a short explanation. |
+| Counter next to the box | **(kho trống)** (pool empty), **(N proxy)**, or **(a/b sẵn sàng)** (a of b ready) when some proxies are blocked. | Turns **red** when the box is on but no proxy in the pool is usable. |
+| <kbd>Kho proxy…</kbd> | Opens the **🌐 Kho proxy** window. | The counter updates when you close the window. |
+
+#### The 🌐 Kho proxy window
+
+Everything is on one screen, from top to bottom: help box, paste box, proxy table, button row.
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| Help box (yellow) | Reminds you of the proxy formats, how to turn the pool on in the running tabs, and the flag times (5 minutes the first time, 30 minutes if blocked again within 1 hour). Last line: *“Mỗi tài khoản nên có một IP riêng — kho càng nhiều proxy càng mượt.”* (One IP per account — the more proxies, the smoother.) | Read it once. |
+| Paste box (under **1. Dán proxy để thêm vào kho**) | Where you paste the list, one proxy per line. | Empty lines and lines starting with `#` are skipped. This box shows proxy passwords in plain text: **blur it when recording your screen**. |
+| <kbd>➕ Thêm vào kho</kbd> (Add to pool) | Reads the paste box and adds the new proxies. A message shows *“Đã thêm N proxy”* (Added N proxies), plus *“N dòng trùng (bỏ qua)”* (N duplicate lines, skipped) and *“N dòng sai dạng — cần ip:port hoặc ip:port:user:pass”* (N lines in the wrong format) when relevant. | When at least one proxy is added, the paste box empties itself. A proxy already in the pool is never added twice. A line without a port is in the wrong format. |
+| Counter (right of **2. Proxy trong kho**, Proxies in the pool) | *“N proxy · a sẵn sàng · b đang bị chặn”* (N proxies · a ready · b blocked). After an IP check it adds *“· kiểm xong x/y chạy được”* (checked, x of y work). | |
+| **Proxy** column | The proxy as `1.2.3.4:8080 (user)`. | **The password is never shown.** |
+| **Trạng thái** (Status) column | **✅ Sẵn sàng** (Ready) · **⛔ Bị chặn, nghỉ tới HH:MM** (Blocked, resting until HH:MM) · **⏸ Đã tắt** (Disabled). | A blocked proxy goes back to **✅ Sẵn sàng** by itself when its rest ends. |
+| **IP ra** (Exit IP) column | The IP websites see through this proxy, filled in after 🔎 Kiểm IP. | Empty = not checked yet, or the check found no IP. |
+| **Ghi chú** (Note) column | The latest failure reason: why it was blocked, or why the IP check failed. | Hover over the cell to read the whole line. |
+| <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> (Check IP, selected / all) | Tests each proxy and writes its exit IP into **IP ra**. If no IP comes back, the reason goes into **Ghi chú**. While running the button reads **🔎 Đang kiểm N proxy…** (Checking N proxies) and is locked. | With rows selected it checks only those; with none selected it checks **all**. No browser opens. Checking does **not** remove block flags. Closing the window stops the check. |
+| <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd> (Unflag, selected / all) | Removes the **⛔ Bị chặn** flag and the note, so the proxy can be used again now. | With nothing selected it unflags **all**. No confirmation. Use it when you're sure the IP is fine, or when the pool has run dry and you need to keep going. |
+| <kbd>⏯ Bật / tắt dòng chọn</kbd> (Enable / disable selected) | Flips the selected rows: enabled ones become **⏸ Đã tắt**, disabled ones become enabled. | A disabled proxy stays in the pool but is never picked. Handy for parking a proxy that's about to expire without deleting it. Does nothing if no row is selected. |
+| <kbd>🗑 Xoá dòng chọn</kbd> (Delete selected) | Removes the selected rows from the pool. | With nothing selected it says *“Chọn dòng cần xoá trước.”* (Select rows to delete first.) Deletes immediately, **no confirmation**. |
+| <kbd>Xoá hết</kbd> (Delete all) | Asks *“Xoá TOÀN BỘ proxy trong kho?”* (Delete ALL proxies in the pool?); **Yes** empties the pool. | Does nothing if the pool is already empty. Cannot be undone. |
+| <kbd>Đóng</kbd> (Close) | Closes the window. | Every change in the window is saved the moment you click; there's no Save button. |
+
+Click a row to select it. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several.
+
+<Aside type="note" title="Where did my old proxy list in Settings go?">
+Version 1.1.64 and earlier had a **Proxy dùng chung cho bể trình duyệt** (Shared proxies for the browser pool) box in **⚙️ Cài Đặt → ④**. The first time you open the new version, the tool **moves** that list into the proxy pool automatically and the Settings log shows *“🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy”* (Moved N proxies from Settings to the proxy pool). You don't need to paste them again.
+</Aside>
+
+## YouTube cookie pool
+
+<TutorialVideo id="youtube-cookie-pool" />
+
+YouTube link downloads are often blocked with *“Sign in to confirm you're not a bot”*. The Google accounts in the tool are all Gmail accounts, so they can sign in to YouTube. The tool takes the YouTube cookies of those accounts, one file per account, and downloads again with them.
+
+This pool is used when downloading links in the **🎞️ Phụ đề/âm thanh → Video** tab (the paste-link box and link rows in the queue).
+
+### Quick start
+
+<Steps>
+
+1. In **👤 Tài Khoản → 🎬 Google Flow**, switch **Dùng** (Use) on for at least one signed-in **🦊 FF Portable** account.
+2. On the queue page of **🎞️ Phụ đề/âm thanh → Video**, keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** (Blocked download: get YouTube cookies + proxy automatically) ticked. It's ticked by default.
+3. Paste the link and run as usual. If YouTube blocks it, the Log shows *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”* (YouTube blocked the download — getting fresh YouTube cookies from N accounts…) and the tool downloads again.
+4. To see which accounts have cookies, click <kbd>Kho cookie…</kbd> (Cookie pool).
+
+</Steps>
+
+### What the tool tries when blocked
+
+For each download, the tool tries these in order and stops as soon as one works:
+
+1. **Existing cookies**: the cookie file you loaded yourself in **⚙️ Cài Đặt → ② Tải video từ link**, then the files in the YouTube cookie pool (signed-in files, newest first). This step **always runs**, even with the box unticked.
+2. **Fresh cookies** (only with the box ticked): opens the Firefox profile of each account whose **Dùng** switch is on, visits youtube.com so Google signs in to YouTube, closes it, saves the cookies to the pool, then downloads again. The Firefox window opens **off-screen** so it doesn't cover your work. If an account's cookies were taken less than 30 minutes ago, they're reused without opening the profile again.
+3. **Through a proxy** (only with the box ticked and usable proxies in the proxy pool): tries the download through up to 3 random proxies from the proxy pool. This uses the pool even if **🌐 Lấy proxy ngẫu nhiên từ kho** is off.
+
+For errors that have nothing to do with cookies (video deleted, wrong link…), the tool stops immediately.
+
+<Aside type="caution" title="Only Firefox accounts work automatically">
+Chrome encrypts its cookies on disk, so the tool can't take them automatically yet. Chrome accounts are skipped and the Log says why. To use such an account, right-click → **🔁 Chuyển trình duyệt ▸ 🦊 Sang Firefox (mang cookie theo)** (Switch to Firefox, keeping cookies), or load YouTube cookies yourself in **⚙️ Cài Đặt → ②**.
+</Aside>
+
+<Aside type="tip">
+Use **secondary accounts**: YouTube may scrutinise accounts that download a lot.
+</Aside>
+
+### Every button explained
+
+#### The “Tải link bị chặn thì tự lấy cookie YouTube + proxy” row
+
+On the queue page of **🎞️ Phụ đề/âm thanh → Video**, just below the **🌐 Lấy proxy ngẫu nhiên từ kho** row.
+
+| Button / field | What it does | Default · notes |
+| --- | --- | --- |
+| **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** box | Ticked: when blocked, the tool gets fresh cookies from your accounts and tries through the proxy pool (steps 2 and 3 above). Unticked: only your own cookie file and cookies already in the pool are used. | **Ticked.** Saved as soon as you click. Usually there's nothing to change. |
+| Counter next to the box | **(N tài khoản có cookie YouTube)** (N accounts have YouTube cookies), or **(kho trống)** (pool empty). | Counts signed-in files only. Updates when the tab reloads or after closing the Cookie pool window. |
+| <kbd>Kho cookie…</kbd> (Cookie pool) | Opens the **🍪 Kho cookie YouTube** window. | Its tooltip says *“Xem / lấy / xoá…”* (view / get / delete), but the window only views and deletes: getting cookies is done automatically when a download is blocked. |
+
+#### The 🍪 Kho cookie YouTube window
+
+| Button / field | What it does | When to use · notes |
+| --- | --- | --- |
+| Help box (yellow) | Explains why the pool exists, what the tool tries, that only Firefox profiles work, and to use secondary accounts. | |
+| Counter | *“N tệp cookie · M tài khoản đã đăng nhập YouTube”* (N cookie files · M accounts signed in to YouTube). | |
+| **Tài khoản (hồ sơ)** (Account / profile) column | The account's profile name (not the email). | |
+| **Đăng nhập YouTube** (Signed in to YouTube) column | **✅ Có** (Yes): the file has sign-in cookies and can be used. **⛔ Chưa** (Not yet): guest cookies only; YouTube still blocks. | **⛔ Chưa** files are not used for downloads. Sign that account in again in the Accounts tab. |
+| **Số cookie** (Cookie count) column | Number of YouTube cookies in the file. | |
+| **Lấy lúc** (Taken) column | When it was last saved: *N phút trước*, *N giờ trước*, *N ngày trước* (N minutes / hours / days ago). | |
+| <kbd>🗑 Xoá dòng chọn</kbd> (Delete selected) | Deletes the cookie files of the selected rows. | Immediate, no confirmation. Does nothing if no row is selected. On the next blocked download the tool takes them again if the box is ticked. |
+| <kbd>📂 Mở thư mục</kbd> (Open folder) | Opens the `ytdlp_cookie_pool` folder next to the tool in Explorer. | These are sign-in cookies: **don't send them to anyone and don't record their contents**. |
+| <kbd>Đóng</kbd> (Close) | Closes the window. | |
+
+## Common errors
+
+| The tool says / you see | Meaning · fix |
+| --- | --- |
+| The counter next to the proxy pool box turns **red** | The box is on but no proxy is usable (pool empty, all disabled, or all blocked). Add proxies, or open the pool window and click <kbd>♻️ Bỏ cờ</kbd>. |
+| *“N dòng sai dạng — cần ip:port hoặc ip:port:user:pass”* (N lines in the wrong format) | Those lines couldn't be read (missing port, extra text…). Fix them and click <kbd>➕ Thêm vào kho</kbd>. |
+| **IP ra** empty with a reason in **Ghi chú** after checking | The proxy is dead, has the wrong port or password, or has expired. Read the reason in **Ghi chú** (same as the [Proxy](/en/ho-tro/loi-thuong-gap/#proxy) table on the Common errors page). Delete or disable it. |
+| *“⚠️ … kho proxy không còn IP sạch nào để đổi…”* (no clean IP left in the pool) | Every proxy is blocked or disabled. Add new proxies, wait for the rest to end, or click <kbd>♻️ Bỏ cờ</kbd>. |
+| *“🛑 … đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản…”* or *“😴 … CẢ tài khoản nghỉ …”* (the whole account rests) | Google is throttling that account, not the IP. Nothing to do: the tool rests it and tests again. If it happens often, lower **Luồng** (threads) or add accounts to spread the load. |
+| Box ticked but the Log says the pool is empty | The pool has no proxies yet. Click <kbd>Kho proxy…</kbd> and paste some. |
+| *“Sign in to confirm you're not a bot”* when downloading a link | Keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** ticked and switch **Dùng** on for at least one signed-in Firefox account. Still failing: load YouTube cookies by hand in **⚙️ Cài Đặt → ②**, or add proxies to the pool. |
+| Log: *“… hồ sơ Chrome — Chrome mã hoá cookie nên chưa lấy tự động được…”* (Chrome profile — cookies are encrypted) | That account uses Chrome. Switch it to Firefox, or use another Firefox account. |
+| Log: *“… cửa sổ Firefox của tài khoản đang mở — đóng nó (■) rồi lấy lại”* (the account's Firefox window is open) | The account's browser is open, so the tool can't open its profile. Click <kbd>■</kbd> in the Accounts tab and download again. |
+| Log: *“… YouTube chưa đăng nhập trong hồ sơ này…”* (YouTube is not signed in in this profile) | The profile was signed out. Sign the account in again in the Accounts tab and retry. |
+| **Đăng nhập YouTube** column shows **⛔ Chưa** | Same as above. Sign the account in again; the tool takes fresh cookies on the next download. |
