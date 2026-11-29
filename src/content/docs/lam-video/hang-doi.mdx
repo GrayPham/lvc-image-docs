@@ -100,7 +100,7 @@ Ngay dưới khối Đóng gói là một khung có hai hàng. Cài đặt ở �
 
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
-| **🌐 Lấy proxy ngẫu nhiên từ kho** | Bật thì mỗi tài khoản **chưa gán proxy riêng** bốc ngẫu nhiên một proxy trong kho để vẽ ảnh (cả ảnh nhân vật / bối cảnh tham chiếu). IP bị Google báo “hoạt động bất thường” thì tạm nghỉ, tài khoản tự đổi sang proxy khác. | Tắt | Chạy nhiều tài khoản qua đêm, hay bị báo “bất thường”. Tài khoản đã gán proxy riêng ở tab Tài Khoản vẫn giữ proxy của nó. Ô này là **một** với ô cùng tên ở thẻ *3 · Tạo ảnh* trang chi tiết. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** | Bật thì mỗi tài khoản **chưa gán proxy riêng** bốc ngẫu nhiên một proxy trong kho để vẽ ảnh (cả ảnh nhân vật / bối cảnh tham chiếu). IP bị Google báo “hoạt động bất thường” thì tạm nghỉ, tài khoản tự đổi sang proxy khác. | Tắt | Chạy nhiều tài khoản qua đêm, hay bị báo “bất thường”. Tài khoản đã gán proxy riêng ở tab Tài Khoản dùng proxy của nó trước; proxy đó bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt chạy (proxy đã gán không bị xoá). Ô này là **một** với ô cùng tên ở thẻ *3 · Tạo ảnh* trang chi tiết. |
 | Chữ xám cạnh ô proxy | *(kho trống)*, *(N proxy)*, hoặc *(a/b sẵn sàng)* khi có proxy đang nghỉ. | — | Chữ đỏ: đang bật mà không còn proxy nào dùng được. |
 | <kbd>Kho proxy…</kbd> | Mở hộp **Kho proxy** để dán, xoá, kiểm proxy. | — | Xem [Kho proxy & Kho cookie YouTube](/tai-khoan/kho-proxy/). |
 | **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** | Khi tải link YouTube bị *“xác minh không phải robot”*, tool tự: 1) thử cookie YouTube đã có trong kho; 2) mở hồ sơ Firefox của các tài khoản đang bật vào YouTube, lấy cookie mới rồi tải lại; 3) vẫn bị chặn thì thử qua proxy trong Kho proxy. | **Bật** | Cứ để bật, không phải bấm gì. Tắt thì chỉ dùng cookie bạn tự nạp và cookie đã có trong kho. |
@@ -244,6 +244,7 @@ Mở bằng chuột phải → *⚙ Cài đặt / chọn mẫu…*. Hộp hiện
 | --- | --- | --- |
 | **Mẫu cài đặt** | Áp cả bộ của một mẫu cho các dòng. | — |
 | Các ô Phong cách … Luồng, ô **📐 Dọc/ngang tự theo video nguồn**, hàng **✂️ Chỉ lấy một đoạn**, hai ô Giữ nhân vật / bối cảnh | Giống hộp Thêm nhanh. Giá trị trong hộp đè lên cài đặt của từng dòng. | Prompt, bối cảnh, ghi chú riêng của mỗi dòng **giữ nguyên**. Dàn nhân vật đã khai của từng dòng cũng giữ nguyên: sửa dàn ở trang chi tiết của dòng đó. |
+| <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Như ở hộp Thêm nhanh: Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu. Hộp này không có danh sách file nên bấm là **luôn mở hộp chọn file**. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn ở ô Phong cách của hộp, <kbd>Bỏ</kbd> là thôi. | Rê chuột: *“…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn.”* Phong cách chỉ ghi vào các dòng khi bấm <kbd>Áp cho N kịch bản</kbd>. Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. |
 | <kbd>Áp cho N kịch bản</kbd> (<kbd>Áp</kbd> khi chỉ một dòng) | Ghi cài đặt vào các dòng đã chọn. | Dòng đang chạy không bị đổi. |
 | <kbd>Huỷ</kbd> | Đóng, không đổi gì. | — |
 
@@ -272,5 +273,6 @@ Khi bấm <kbd>📂 Dự án</kbd>, tool ghi thêm file `thong_so_du_an.txt` và
 | Log *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* | Không phải lỗi: các link / file đó đã có trong hàng đợi nên tool không thêm lần hai. |
 | Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* | Tool tự sửa một dòng bị gắn nhầm thư mục dự án (lỗi của bản cũ). Không cần làm gì; dòng đó chạy lại từ file của chính nó. |
 | Mở tool lên thấy hàng đợi tự chạy | Lần trước tool tắt khi hàng đợi đang chạy. Không muốn chạy thì bấm <kbd>⏹ Dừng</kbd> trong 30 giây đầu. |
+| Hộp **Cài đặt cho kịch bản đã chọn**: bấm <kbd>🎨 Trích từ video</kbd> không có gì xảy ra | Lỗi của bản 1.1.65–1.1.66, đã sửa ở 1.1.67 (bấm là mở hộp chọn file video / ảnh mẫu). Cập nhật tool. Nút cùng tên ở hộp Thêm nhanh không bị lỗi này. |
 
 Lỗi trong từng bước (tách sub, phân cảnh, tạo ảnh, xuất video): xem [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/#lỗi-hay-gặp).

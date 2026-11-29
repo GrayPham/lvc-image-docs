@@ -2,7 +2,7 @@
 
 25 video cho trang [imagedocs.lvcmedia.vn](https://imagedocs.lvcmedia.vn). Mỗi video gắn với một **mã** trong `src/data/videos.ts`.
 
-**Yêu cầu chung: video phải giải thích TỪNG nút, từng ô, từng lựa chọn** — nó làm gì, khi nào dùng, mặc định là gì, bẫy nào hay gặp — và **bấm thử cho thấy tác dụng**, rồi mới làm một ví dụ trọn vẹn. Không dừng ở mức "bấm vậy là chạy được". Chữ trên nút trong kịch bản lấy đúng từ mã nguồn bản 1.1.66.
+**Yêu cầu chung: video phải giải thích TỪNG nút, từng ô, từng lựa chọn** — nó làm gì, khi nào dùng, mặc định là gì, bẫy nào hay gặp — và **bấm thử cho thấy tác dụng**, rồi mới làm một ví dụ trọn vẹn. Không dừng ở mức "bấm vậy là chạy được". Chữ trên nút trong kịch bản lấy đúng từ mã nguồn bản 1.1.67.
 
 Quay xong, dán link YouTube vào bảng theo dõi ở cuối file (hoặc ô Link YouTube trên trang artifact) rồi gửi lại. Link sẽ được nhúng đúng chỗ trên web.
 
@@ -10,11 +10,11 @@ Quay xong, dán link YouTube vào bảng theo dõi ở cuối file (hoặc ô Li
 
 ## 0. Đọc trước khi quay
 
-### 0.1 Quay trên bản 1.1.66
+### 0.1 Quay trên bản 1.1.67
 
-Quay mọi video trên **bản 1.1.66**. Trang web đã viết theo chữ của 1.1.66. Bản 1.1.62 → 1.1.66 đổi những chữ sau (quay bản cũ là lệch web):
+Quay mọi video trên **bản 1.1.67**. Trang web đã viết theo chữ của 1.1.67. Bản 1.1.62 → 1.1.67 đổi những chữ sau (quay bản cũ là lệch web):
 
-| Chỗ | Bản 1.1.62 | Bản 1.1.66 (khớp web) |
+| Chỗ | Bản 1.1.62 | Bản 1.1.67 (khớp web) |
 | --- | --- | --- |
 | Ô **🖼️ Model** (tab Tạo Image) và **🖼️ Model Ảnh** (tab Thay Thế) | Banana 2 | **Banana 2.1** (vẫn là lựa chọn đầu tiên, mặc định) |
 | Danh sách model tab Phụ đề/âm thanh → Video | Banana2 | **Banana 2.1** |
@@ -23,14 +23,27 @@ Quay mọi video trên **bản 1.1.66**. Trang web đã viết theo chữ của 
 | Tab Muse AI, rê chuột cột Proxy | *(chuột phải → 🛡 Sửa proxy… để đổi)* | *(chuột phải → 🛡 Đổi proxy… để đổi)* |
 | Tab Muse AI, sau khi đóng cửa sổ mở bằng nút ▶ | Nhật ký *🦊 Đã đóng Firefox … bấm 🔄 để cập nhật*, trạng thái **không** đổi | Nhật ký *🔄 Kiểm tra phiên Muse sau khi đóng cửa sổ…*, rồi trạng thái **tự đổi** (vd. ✅ Hoạt động) |
 | Khung 📋 Log tab Tạo Image khi bật 🧽 Gỡ logo | *⚠️ Lượt này chỉ có N ảnh nên chưa đủ mẫu… ẢNH VẪN CÒN LOGO* | Không còn câu này. Thay bằng *🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh)* hoặc *✅ Không thấy logo trên N ảnh — không đụng vào ảnh nào* |
-| Hộp **🎉 Có gì mới?** | *v1.1.62 - Không Còn Chrome Thừa Khi Chạy Hàng Đợi, Cài Đặt Lưu Chắc Hơn* | *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini* |
+| Hộp **🎉 Có gì mới?** | *v1.1.62 - Không Còn Chrome Thừa Khi Chạy Hàng Đợi, Cài Đặt Lưu Chắc Hơn* | *v1.1.67 - Sửa Nút Vẽ Ảnh Nhân Vật Tab Kịch Bản, Chữ Gợi Ý Đúng Bản Mới* |
 | Ô số ảnh vẽ cùng lúc ở trang chi tiết Phụ đề/âm thanh → Video, thẻ 3 | Luồng | **Luồng / tài khoản** |
 
-Bản 1.1.66 còn có thêm các ô, nút mới (giải thích trong kịch bản từng video): ô **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)**, hàng **✂️ Chỉ lấy một đoạn**, ô **🌐 Lấy proxy ngẫu nhiên từ kho**, khối **📦 Đóng gói để đăng**, ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, nút **🎨 Trích từ video** (hộp Thêm nhanh).
+So với 1.1.62, bản 1.1.67 còn có thêm các ô, nút mới (giải thích trong kịch bản từng video): ô **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)**, hàng **✂️ Chỉ lấy một đoạn**, ô **🌐 Lấy proxy ngẫu nhiên từ kho**, khối **📦 Đóng gói để đăng**, ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, nút **🎨 Trích từ video** (hộp Thêm nhanh và hộp Cài đặt cho kịch bản đã chọn).
 
-Lưu ý khi quay ô **🧽 Gỡ logo Gemini ở góc ảnh**: **không rê chuột cho hiện tooltip** của ô này. Tooltip trong mã 1.1.66 vẫn còn câu cũ *“Cần ít nhất 4 ảnh cùng cỡ trong một lượt…”*, trong khi tool đã kiểm từng ảnh. Chỉ chuột vào ô và đọc lời theo kịch bản.
+Riêng bản 1.1.66 → 1.1.67 sửa hai nút và đổi chữ gợi ý ở các chỗ sau. Quay trên 1.1.66 là lệch web đúng ở các chỗ này:
 
-Video **3 · Cập nhật tool** cần một bản **cũ** để quay cảnh tool báo có bản mới. Giải nén gói `release/LVC_Image_Gen_v1.1.65` (có sẵn trong repo, đủ `lvc_image_update.exe` và `data\certifi\cacert.pem`) ra một thư mục riêng, mở lên là tool mời cập nhật lên 1.1.66. **Chỉ quay được sau khi bản 1.1.66 đã phát hành lên máy chủ cập nhật** — trước đó nút Cập nhật của 1.1.65 sẽ báo *✅ Đã cập nhật*.
+| Chỗ | Bản 1.1.66 | Bản 1.1.67 (khớp web) |
+| --- | --- | --- |
+| Tab Kịch Bản → Video, trang **1. Nhân vật/cảnh**, nút **🎨 Tạo ảnh** (và chuột phải → *🎨 Vẽ (lại) ảnh…*) | Bấm không có gì xảy ra | Vẽ ảnh tham chiếu bình thường |
+| Hộp **Cài đặt cho kịch bản đã chọn** (hàng đợi Phụ đề/âm thanh → Video), nút **🎨 Trích từ video** | Bấm không có tác dụng | Bấm là mở hộp chọn file video / ảnh mẫu. Tooltip riêng: *…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn. Bấm là mở hộp chọn file.* |
+| Tooltip ô **🧽 Gỡ logo Gemini ở góc ảnh** (tab Tạo Image, Kịch Bản → Video, Phụ đề/âm thanh → Video) | *…Cần ít nhất 4 ảnh…* | *Tool kiểm TỪNG ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ tạo (lại) 1-2 ảnh; ảnh không có logo (ảnh Flow / Banana 2.1) giữ nguyên.* — rê chuột cho hiện được |
+| Câu báo, dòng cảnh báo, tooltip Upscale / Giữ nhân vật / Giữ bối cảnh ở tab Kịch Bản → Video và Phụ đề/âm thanh → Video | *Banana2 / BananaPro / BananaLite* | *Banana 2.1 / BananaPro / BananaLite* |
+| Tooltip ô **🖼️ Model** (tab Tạo Image) và **🖼️ Model Ảnh** (tab Thay Thế) | Có dòng *• Banana: Phiên bản cũ, KHÔNG hỗ trợ upscale* | Không còn dòng này |
+| Tooltip ô **🔍 Tự động Upscale** (tab Tạo Image) | *• Hỗ trợ model Banana 2 và Banana Pro* | *• Hỗ trợ model Banana 2.1, Banana Pro và Banana Lite* |
+| Ô **Kết quả** khi Google trả `PUBLIC_ERROR_UNUSUAL_ACTIVITY` | *Hỏng mã xác minh — bấm chạy lại task lỗi* | *Google chặn mã xác minh/IP — chạy lại task lỗi*; rê chuột đọc đủ câu (mã xác minh hỏng hoặc IP máy / proxy bị soi, đổi proxy hoặc bật Kho proxy, nghỉ 2 → 5 → 10 phút) |
+| Tooltip ô **📦 Đóng gói để đăng** | *…bên trong chỉ có đúng MỘT tệp <tiêu đề>.mp4…* | *…bên trong có <tiêu đề>.mp4, thumbnail.jpg và metadata.md (tiêu đề, mô tả, hashtag, tag, bình luận ghim) — mở là đăng.* |
+| Tooltip ô **🌐 Lấy proxy ngẫu nhiên từ kho** | *…Tài khoản đã gán proxy riêng vẫn giữ proxy của nó.* | *…Tài khoản đã gán proxy riêng dùng proxy của nó trước; proxy đó bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt chạy (proxy đã gán không bị xoá).* |
+| Hộp **🎉 Có gì mới?** | *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini* | *v1.1.67 - Sửa Nút Vẽ Ảnh Nhân Vật Tab Kịch Bản, Chữ Gợi Ý Đúng Bản Mới* |
+
+Video **3 · Cập nhật tool** cần một bản **cũ** để quay cảnh tool báo có bản mới. Giải nén gói `release/LVC_Image_Gen_v1.1.66` (có sẵn trong repo, đủ `lvc_image_update.exe` và `data\certifi\cacert.pem`) ra một thư mục riêng, mở lên là tool mời cập nhật lên 1.1.67. **Chỉ quay được sau khi bản 1.1.67 đã phát hành lên máy chủ cập nhật** — trước đó nút Cập nhật của 1.1.66 sẽ báo *✅ Đã cập nhật*.
 
 ### 0.2 Những thứ không được lộ trong video
 
@@ -79,8 +92,8 @@ Lời đọc trong các kịch bản dưới đây là **gợi ý**. Đọc theo
 
 | Thứ | Dùng cho video |
 | --- | --- |
-| Thư mục cài sạch `LVC_Image_Gen_v1.1.66.rar` (lấy ở `release/LVC_Image_Gen_v1.1.66.rar`) | V1 |
-| Một thư mục giải nén từ gói `release/LVC_Image_Gen_v1.1.65` | V3 |
+| Thư mục cài sạch `LVC_Image_Gen_v1.1.67.rar` (lấy ở `release/LVC_Image_Gen_v1.1.67.rar`) | V1 |
+| Một thư mục giải nén từ gói `release/LVC_Image_Gen_v1.1.66` | V3 |
 | 2–3 tài khoản Google demo có mật khẩu + khoá 2FA | V6, V7, V8, V9 |
 | File danh sách 3 tài khoản demo cho thêm hàng loạt | V9 |
 | 1 tài khoản Muse AI demo, 1 tài khoản ChatGPT demo | V10, V11 |
@@ -150,7 +163,7 @@ Video giới thiệu (V5) dùng cảnh của V15, V16, V17 và V23 (Kho proxy). 
 | 22 | V20 | `troubleshooting` | Tự xử lý các lỗi thường gặp |
 | 23 | V21 | `api-server` | Bật API Server và gọi API |
 | 24 | V22 | `ai-assistant` | Cho Claude, Cursor điều khiển tool |
-| 25 | V3 | `update` | Cập nhật tool: mở bản 1.1.65 cũ, quay cảnh nó mời lên 1.1.66 |
+| 25 | V3 | `update` | Cập nhật tool: mở bản 1.1.66 cũ, quay cảnh nó mời lên 1.1.67 |
 
 ---
 
@@ -166,7 +179,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Độ dài**: khoảng 7–8 phút (chia 8 chương)
 - **Chuẩn bị**:
   - Máy Windows 10/11 64-bit **sạch**: chưa từng chạy LVC Image Gen, chưa có thư mục `%LOCALAPPDATA%\LVC_Image_Gen`. Ổ `D:` trống chỗ.
-  - File `LVC_Image_Gen_v1.1.66.rar` (bộ cài đầy đủ) nằm trong thư mục **Tải về**. Biết sẵn mật khẩu giải nén (nếu gói có đặt mật khẩu) — **không** đọc mật khẩu thành tiếng, không quay ô gõ mật khẩu.
+  - File `LVC_Image_Gen_v1.1.67.rar` (bộ cài đầy đủ) nằm trong thư mục **Tải về**. Biết sẵn mật khẩu giải nén (nếu gói có đặt mật khẩu) — **không** đọc mật khẩu thành tiếng, không quay ô gõ mật khẩu.
   - Google Chrome đã cài sẵn (để quay câu "máy cần Chrome").
   - Một bản sao thứ hai của thư mục tool đã giải nén ở `D:\LVC_Demo_Loi\` để quay chương lỗi (đổi tên file trong bản sao này, không đụng bản chính).
   - Tài khoản tool demo và license key demo cho đoạn cuối (chỉ quay tới cửa sổ đăng nhập, không gõ).
@@ -177,7 +190,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Cửa sổ **LVC Image Gen - Đăng Nhập** vừa hiện ra trên máy sạch, góc dưới header ghi **Phiên bản 1.1.66**. | "Đây là cửa sổ đăng nhập của LVC Image Gen, hiện ra trên một máy vừa cài xong. Video này đi qua từng bước để bạn có được màn hình này, và giải thích từng file trong bộ cài." |
+| 1 | Cửa sổ **LVC Image Gen - Đăng Nhập** vừa hiện ra trên máy sạch, góc dưới header ghi **Phiên bản 1.1.67**. | "Đây là cửa sổ đăng nhập của LVC Image Gen, hiện ra trên một máy vừa cài xong. Video này đi qua từng bước để bạn có được màn hình này, và giải thích từng file trong bộ cài." |
 
 #### Chương 1 · Máy cần có
 
@@ -193,9 +206,9 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Thư mục Tải về, chỉ file `LVC_Image_Gen_v1.1.66.rar`. | "Đây là bộ cài đầy đủ, một file rar duy nhất." |
+| 1 | Thư mục Tải về, chỉ file `LVC_Image_Gen_v1.1.67.rar`. | "Đây là bộ cài đầy đủ, một file rar duy nhất." |
 | 2 | Chuột phải file → *Extract files…* → chọn `D:\`. Nếu WinRAR hỏi mật khẩu, **cắt cảnh** lúc gõ. | "Chuột phải, chọn giải nén, chọn một chỗ cố định, ví dụ ổ D. Nếu WinRAR hỏi mật khẩu, nhập mật khẩu LVC Media gửi kèm." |
-| 3 | Thanh tiến độ WinRAR (tua nhanh), xong mở `D:\LVC_Image_Gen_v1.1.66`. | "Giải nén cả thư mục, đừng chỉ kéo riêng file exe ra." |
+| 3 | Thanh tiến độ WinRAR (tua nhanh), xong mở `D:\LVC_Image_Gen_v1.1.67`. | "Giải nén cả thư mục, đừng chỉ kéo riêng file exe ra." |
 | 4 | Mở lại file `.rar` trong WinRAR, nhấp đúp `LVC Image Gen.exe` **bên trong** cửa sổ WinRAR; khi dựng chèn dấu gạch chéo đỏ. Đóng ngay, không chạy tiếp. | "Sai lầm hay gặp: chạy tool thẳng trong cửa sổ WinRAR, hoặc chép riêng file exe ra màn hình. Tool tìm ffmpeg, Firefox, extension ở ngay cạnh file exe, nên chạy chỗ khác là thiếu hết." |
 | 5 | Chuột phải `LVC Image Gen.exe` → *Send to → Desktop (create shortcut)*. Lối tắt hiện ra ngoài màn hình. | "Muốn mở nhanh từ màn hình, tạo lối tắt bằng Send to, Desktop. Lối tắt thì được, chép file exe thì không." |
 | 6 | (Sau chương 4, khi tool đang mở) chuột phải biểu tượng tool trên thanh tác vụ → *Pin to taskbar*. | "Ghim tool lên thanh tác vụ cũng được. Từ bản 1.1.64, mở từ biểu tượng ghim thì tool tự chuyển sang đúng file trong thư mục cài, nên nút Cập nhật không còn báo không tìm thấy file cập nhật." |
@@ -223,7 +236,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 2 | Cửa sổ **LVC Image Gen - Đăng Nhập** hiện ra. | "Cửa sổ đăng nhập hiện ra là cài xong." |
 | 3 | Quay lại thư mục tool, bấm F5, khoanh các mục mới: `data`, `profiles`, `output`, `logs`, `app_debug.log`. **Không mở** chúng. | "Tool tự tạo thêm các thư mục: data chứa phiên đăng nhập tool và license key đã lưu; profiles và profiles firefox chứa phiên đăng nhập Google của từng tài khoản; output chứa dự án và video; logs và app debug là nhật ký để gửi hỗ trợ. Khi bạn dùng kho proxy hay kho cookie YouTube, tool tạo thêm file proxy pool chấm json và thư mục ytdlp cookie pool." |
 | 4 | Khung chữ đỏ dựng thêm: *Không chia sẻ data, profiles, profiles_firefox, app_data.json, proxy_pool.json, ytdlp_cookie_pool*. | "Những mục này chứa mật khẩu, phiên đăng nhập và mật khẩu proxy của bạn. Khi gửi tool cho người khác, xoá chúng trước." |
-| 5 | Dán `%LOCALAPPDATA%\LVC_Image_Gen` vào thanh địa chỉ File Explorer, thấy thư mục `1.1.66`. | "Còn đây là chỗ tool bung chương trình trên ổ C. Mỗi phiên bản một thư mục, tool tự dọn bản cũ." |
+| 5 | Dán `%LOCALAPPDATA%\LVC_Image_Gen` vào thanh địa chỉ File Explorer, thấy thư mục `1.1.67`. | "Còn đây là chỗ tool bung chương trình trên ổ C. Mỗi phiên bản một thư mục, tool tự dọn bản cũ." |
 
 #### Chương 5 · Mở hai bản cùng lúc
 
@@ -238,7 +251,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Tắt tool. Xoá thư mục `D:\LVC_Image_Gen_v1.1.66` vừa quay. Bắt đầu lại từ file `.rar` (một mạch, tua nhanh phần chờ). | "Giờ làm lại một lượt liền mạch." |
+| 1 | Tắt tool. Xoá thư mục `D:\LVC_Image_Gen_v1.1.67` vừa quay. Bắt đầu lại từ file `.rar` (một mạch, tua nhanh phần chờ). | "Giờ làm lại một lượt liền mạch." |
 | 2 | Chuột phải `.rar` → giải nén ra `D:\` → mở thư mục → nhấp đúp `LVC Image Gen.exe`. | "Giải nén cả thư mục ra ổ D, mở thư mục, chạy LVC Image Gen chấm exe." |
 | 3 | Màn hình xanh → cửa sổ **LVC Image Gen - Đăng Nhập**. | "Cửa sổ đăng nhập hiện ra. Vậy là xong phần cài." |
 
@@ -258,7 +271,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Bắt đầu → Đăng nhập bản quyền
 - **Độ dài**: khoảng 8–9 phút (chia 9 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66 vừa cài theo V1, **chưa đăng nhập lần nào** (không có phiên đã lưu).
+  - Tool bản 1.1.67 vừa cài theo V1, **chưa đăng nhập lần nào** (không có phiên đã lưu).
   - Tài khoản tool demo (ví dụ `ten.demo`) và **license key demo** còn hạn, chép sẵn vào Notepad để dán. Không dùng key của khách.
   - Máy có mạng; chuẩn bị cách tắt mạng nhanh (rút cáp/tắt Wi-Fi) cho chương lỗi.
   - **Bảo mật**: làm mờ khi dựng **license key** (ô License Key, dòng *📋 Mã license* trong hộp thành công, Notepad), **tên đăng nhập tool**, dòng **Tên máy** và **Device ID** trong khung *Thông Tin Thiết Bị*, tên tài khoản ở thanh bên trái và thanh xanh dưới đáy. Mật khẩu hiện thành chấm nên không cần làm mờ, nhưng đừng quay bàn phím khi gõ.
@@ -275,7 +288,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
 | 1 | Cửa sổ **LVC Image Gen - Đăng Nhập**, chỉ tiêu đề **LVC Image Gen**, dòng *Công Cụ Tạo Ảnh AI Chuyên Nghiệp*. | "Lần đầu mở tool, cửa sổ đăng nhập hiện ra. Có hai bước: đăng nhập tài khoản tool, rồi kích hoạt license." |
-| 2 | Zoom dòng **Phiên bản 1.1.66**. | "Dòng nhỏ này là phiên bản đang chạy. Khi nhờ hỗ trợ, gửi kèm số này." |
+| 2 | Zoom dòng **Phiên bản 1.1.67**. | "Dòng nhỏ này là phiên bản đang chạy. Khi nhờ hỗ trợ, gửi kèm số này." |
 
 #### Chương 2 · Bước 1: Đăng Nhập Tài Khoản
 
@@ -357,28 +370,28 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Bắt đầu → Cập nhật tool
 - **Độ dài**: khoảng 9–10 phút (chia 8 chương)
 - **Chuẩn bị**:
-  - Giải nén **gói bản cũ 1.1.65** (`release/LVC_Image_Gen_v1.1.65`, bộ cài đầy đủ, có `lvc_image_update.exe` và `data\certifi\cacert.pem`) ra thư mục riêng `D:\LVC_Demo_Update\`. Mở một lần, đăng nhập và kích hoạt bằng tài khoản + key demo (quay phần này rồi cắt bỏ) để lần quay chính tool tự đăng nhập. Mở lên là tool 1.1.65 mời cập nhật lên **1.1.66**.
-  - Chỉ quay khi bản 1.1.66 **đã phát hành** lên máy chủ cập nhật. Thử trước: bấm 🔄 Cập nhật ở bản 1.1.65 phải ra hộp **🎉 Có phiên bản mới!**.
-  - Không bật hàng đợi hay việc gì đang chạy trong bản 1.1.65 này (kể cả hàng đợi Phụ đề → Video).
-  - Một gói `LVC_Image_Gen_v1.1.66.rar` để quay phần **chép đè**, và một thư mục tool 1.1.66 khác để chép đè lên (có thể dùng lại `D:\LVC_Demo_Update\` sau khi đã cập nhật).
+  - Giải nén **gói bản cũ 1.1.66** (`release/LVC_Image_Gen_v1.1.66`, bộ cài đầy đủ, có `lvc_image_update.exe` và `data\certifi\cacert.pem`) ra thư mục riêng `D:\LVC_Demo_Update\`. Mở một lần, đăng nhập và kích hoạt bằng tài khoản + key demo (quay phần này rồi cắt bỏ) để lần quay chính tool tự đăng nhập. Mở lên là tool 1.1.66 mời cập nhật lên **1.1.67**.
+  - Chỉ quay khi bản 1.1.67 **đã phát hành** lên máy chủ cập nhật. Thử trước: bấm 🔄 Cập nhật ở bản 1.1.66 phải ra hộp **🎉 Có phiên bản mới!**.
+  - Không bật hàng đợi hay việc gì đang chạy trong bản 1.1.66 này (kể cả hàng đợi Phụ đề → Video).
+  - Một gói `LVC_Image_Gen_v1.1.67.rar` để quay phần **chép đè**, và một thư mục tool 1.1.67 khác để chép đè lên (có thể dùng lại `D:\LVC_Demo_Update\` sau khi đã cập nhật).
   - Mạng ổn định; chuẩn bị cách tắt mạng nhanh để quay hộp **Lỗi kết nối**.
   - **Bảo mật**: làm mờ tên tài khoản tool ở thanh bên trái và thanh dưới đáy; đường dẫn có tên người dùng Windows. Nếu phải đăng nhập lại sau cập nhật thì làm mờ **license key**.
-  - Từ 1.1.62 số phiên bản ở góc dưới đã bấm được, nên bản 1.1.65 cũng bấm được — quay ở bản nào cũng đúng.
+  - Từ 1.1.62 số phiên bản ở góc dưới đã bấm được, nên bản 1.1.66 cũng bấm được — quay ở bản nào cũng đúng.
 - **Mốc chương (dán vào mô tả YouTube)**: 00:00 Kết quả · 00:15 Tool tự báo bản mới · 01:30 Nút Cập nhật · 02:15 Hộp Xác nhận thoát · 03:00 Cửa sổ đang cập nhật · 04:00 Hộp Có gì mới và số phiên bản · 05:15 Chép đè bộ cài đầy đủ · 06:45 Làm thật từ đầu đến cuối · 08:00 Lỗi hay gặp · 09:45 Kết (ước lượng)
 
 #### Chương 0 · Kết quả
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Hộp **🎉 Có gì mới?** của bản 1.1.66, tiêu đề *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini*. Góc dưới thanh bên trái ghi **v1.1.66**. | "Đây là tool vừa tự cập nhật từ bản 1.1.65 lên 1.1.66. Video này chỉ từng hộp, từng nút khi cập nhật, và cách chép đè bộ cài khi tự cập nhật lỗi." |
+| 1 | Hộp **🎉 Có gì mới?** của bản 1.1.67, tiêu đề *v1.1.67 - Sửa Nút Vẽ Ảnh Nhân Vật Tab Kịch Bản, Chữ Gợi Ý Đúng Bản Mới*. Góc dưới thanh bên trái ghi **v1.1.67**. | "Đây là tool vừa tự cập nhật từ bản 1.1.66 lên 1.1.67. Video này chỉ từng hộp, từng nút khi cập nhật, và cách chép đè bộ cài khi tự cập nhật lỗi." |
 
 #### Chương 1 · Tool tự báo bản mới
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Mở `LVC Image Gen.exe` trong `D:\LVC_Demo_Update\`. Màn hình xanh → cửa sổ chính, góc dưới ghi **v1.1.65**. | "Mở bản cũ 1.1.65. Góc dưới thanh bên trái ghi số phiên bản đang chạy." |
-| 2 | Hộp **🎉 Có gì mới?** của 1.1.65 (*v1.1.65 - Đóng Gói Video Để Đăng, Video Mượt Hơn*) hiện ra trước. Chỉ nó. | "Hộp Có gì mới hiện mỗi lần mở tool." |
-| 3 | Khoảng 2 giây sau, hộp **🎉 Có phiên bản mới!** hiện chồng lên. Zoom *Phiên bản hiện tại: v1.1.65*, *Phiên bản mới: v1.1.66*, dòng *Ứng dụng sẽ tự động đóng và cập nhật.* | "Khoảng hai giây sau khi mở, tool tự hỏi máy chủ. Có bản mới thì hộp này hiện ra, ghi bản đang dùng và bản mới. Hai hộp có thể chồng nhau, trả lời hộp nằm trên trước." |
+| 1 | Mở `LVC Image Gen.exe` trong `D:\LVC_Demo_Update\`. Màn hình xanh → cửa sổ chính, góc dưới ghi **v1.1.66**. | "Mở bản cũ 1.1.66. Góc dưới thanh bên trái ghi số phiên bản đang chạy." |
+| 2 | Hộp **🎉 Có gì mới?** của 1.1.66 (*v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini*) hiện ra trước. Chỉ nó. | "Hộp Có gì mới hiện mỗi lần mở tool." |
+| 3 | Khoảng 2 giây sau, hộp **🎉 Có phiên bản mới!** hiện chồng lên. Zoom *Phiên bản hiện tại: v1.1.66*, *Phiên bản mới: v1.1.67*, dòng *Ứng dụng sẽ tự động đóng và cập nhật.* | "Khoảng hai giây sau khi mở, tool tự hỏi máy chủ. Có bản mới thì hộp này hiện ra, ghi bản đang dùng và bản mới. Hai hộp có thể chồng nhau, trả lời hộp nằm trên trước." |
 | 4 | Chỉ nút **Yes** (nút mặc định, viền xanh) và **No**. Bấm **No**. Hộp đóng. Đóng tiếp hộp Có gì mới. | "Yes là cập nhật ngay. No là để sau, tool vẫn chạy bình thường, lần mở sau sẽ hỏi lại. Mình bấm No trước để xem nút Cập nhật." |
 
 #### Chương 2 · Nút Cập nhật
@@ -401,19 +414,19 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Cửa sổ **LVC Image Update - Đang cập nhật...**, chỉ tiêu đề **🔄 Đang cập nhật LVC Image Gen**, dòng **Phiên bản mới: v1.1.66**. | "Cửa sổ cập nhật hiện ra, ghi phiên bản đang được cài. Cửa sổ này luôn nổi trên cùng và không có nút tắt, để không ai tắt nhầm giữa chừng." |
+| 1 | Cửa sổ **LVC Image Update - Đang cập nhật...**, chỉ tiêu đề **🔄 Đang cập nhật LVC Image Gen**, dòng **Phiên bản mới: v1.1.67**. | "Cửa sổ cập nhật hiện ra, ghi phiên bản đang được cài. Cửa sổ này luôn nổi trên cùng và không có nút tắt, để không ai tắt nhầm giữa chừng." |
 | 2 | Zoom dòng trạng thái chạy: *Đang tải LVC Image Gen.exe… x MB/y MB*, thanh tiến độ xanh (tua nhanh). | "Dòng này báo đang tải file nào, được bao nhiêu MB. Mạng chập thì tool tự thử lại tối đa bốn lần, tải tiếp từ chỗ đang dở." |
-| 3 | Dòng chuyển *Đang kiểm tra…* → *Đang cài đặt files mới...* → *Đang dọn dẹp...* → *Hoàn thành!* → *✅ Cập nhật lên v1.1.66 thành công!* | "Tải xong, tool kiểm tra file có nguyên vẹn không, cài, dọn dẹp, rồi báo thành công." |
+| 3 | Dòng chuyển *Đang kiểm tra…* → *Đang cài đặt files mới...* → *Đang dọn dẹp...* → *Hoàn thành!* → *✅ Cập nhật lên v1.1.67 thành công!* | "Tải xong, tool kiểm tra file có nguyên vẹn không, cài, dọn dẹp, rồi báo thành công." |
 | 4 | Cửa sổ tự đóng, 2 giây sau tool tự mở lại: màn hình xanh (lần đầu bản mới hơi lâu) → cửa sổ chính. | "Hai giây sau tool tự mở lại. Lần đầu mở bản mới hơi lâu vì tool bung bản mới vào ổ C, từ lần sau sẽ nhanh." |
 
 #### Chương 5 · Hộp Có gì mới và số phiên bản
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Hộp **🎉 Có gì mới?** của 1.1.66: chỉ tiêu đề xanh *v1.1.66 - Sửa Lỗi Tab Muse Và Phân Cảnh Gemini*, từng dòng gạch đầu dòng, dòng *💡 Bấm số phiên bản ở góc dưới để xem lại bất cứ lúc nào*. | "Hộp Có gì mới liệt kê các điểm mới của bản này, mỗi dòng là một thứ bạn làm được." |
+| 1 | Hộp **🎉 Có gì mới?** của 1.1.67: chỉ tiêu đề xanh *v1.1.67 - Sửa Nút Vẽ Ảnh Nhân Vật Tab Kịch Bản, Chữ Gợi Ý Đúng Bản Mới*, từng dòng gạch đầu dòng, dòng *💡 Bấm số phiên bản ở góc dưới để xem lại bất cứ lúc nào*. | "Hộp Có gì mới liệt kê các điểm mới của bản này, mỗi dòng là một thứ bạn làm được." |
 | 2 | Bấm **👍 Bắt đầu sử dụng**. Hộp đóng. | "Bấm Bắt đầu sử dụng để đóng." |
-| 3 | Zoom góc dưới thanh bên trái: **v1.1.66**. Bấm vào. Hộp Có gì mới mở lại, nút giờ là **👍 Đã hiểu**. Bấm Đã hiểu. | "Muốn xem lại lúc nào cũng được: bấm vào số phiên bản ở góc dưới thanh bên trái." |
-| 4 | Rê chuột lên **🔖 v1.1.66** ở góc phải thanh xanh dưới đáy, tooltip *Phiên bản hiện tại: 1.1.66* và *Bấm để xem phiên bản này có gì mới*. Bấm, hộp mở, **👍 Đã hiểu**. | "Số phiên bản ở thanh xanh dưới đáy cũng bấm được. Nó luôn hiện, kể cả khi thanh bên trái đang thu gọn." |
+| 3 | Zoom góc dưới thanh bên trái: **v1.1.67**. Bấm vào. Hộp Có gì mới mở lại, nút giờ là **👍 Đã hiểu**. Bấm Đã hiểu. | "Muốn xem lại lúc nào cũng được: bấm vào số phiên bản ở góc dưới thanh bên trái." |
+| 4 | Rê chuột lên **🔖 v1.1.67** ở góc phải thanh xanh dưới đáy, tooltip *Phiên bản hiện tại: 1.1.67* và *Bấm để xem phiên bản này có gì mới*. Bấm, hộp mở, **👍 Đã hiểu**. | "Số phiên bản ở thanh xanh dưới đáy cũng bấm được. Nó luôn hiện, kể cả khi thanh bên trái đang thu gọn." |
 | 5 | Bấm **🔄 Cập nhật**. Hộp **✅ Đã cập nhật** *Bạn đang sử dụng phiên bản mới nhất*. | "Giờ bấm Cập nhật thì tool báo bạn đang dùng bản mới nhất." |
 
 #### Chương 6 · Chép đè bộ cài đầy đủ
@@ -421,7 +434,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
 | 1 | Trang web Cập nhật tool, thẻ **Chép đè bộ cài đầy đủ**. | "Cách thứ hai là chép đè bộ cài đầy đủ. Dùng khi tự cập nhật lỗi nhiều lần, hoặc bản của bạn thiếu file đi kèm như Firefox hay ffmpeg. Tự cập nhật chỉ thay file chương trình, không bù file đi kèm còn thiếu." |
-| 2 | Giải nén `LVC_Image_Gen_v1.1.66.rar` ra thư mục tạm. | "Giải nén bộ cài mới ra một thư mục tạm." |
+| 2 | Giải nén `LVC_Image_Gen_v1.1.67.rar` ra thư mục tạm. | "Giải nén bộ cài mới ra một thư mục tạm." |
 | 3 | Đóng tool (X → **Yes**). Mở Task Manager, chỉ không còn dòng **LVC Image Gen**. | "Tắt hẳn tool, rồi mở Task Manager kiểm tra không còn dòng LVC Image Gen nào." |
 | 4 | Chọn hết nội dung thư mục tạm (Ctrl+A), Ctrl+C, mở thư mục tool, Ctrl+V. Hộp Windows → **Replace the files in the destination**. | "Chép toàn bộ nội dung, dán đè lên thư mục tool cũ, chọn Replace." |
 | 5 | Chỉ `output`, `data`, `profiles` vẫn còn nguyên (không mở). Mở lại `LVC Image Gen.exe`, tool tự đăng nhập. | "Bộ cài không chứa tài khoản, cookie hay dự án, nên chép đè không mất dữ liệu. Mở lại tool là xong." |
@@ -430,8 +443,8 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | (Nếu còn bản 1.1.65 thứ hai) Mở bản cũ → hộp **🎉 Có phiên bản mới!** → **Yes** → **Xác nhận thoát** → **Yes** → cửa sổ cập nhật (tua nhanh) → tool tự mở lại → **👍 Bắt đầu sử dụng**. Nếu không còn bản cũ thứ hai, dựng lại bằng các cảnh đã quay, cắt liền mạch. | "Tóm lại một lượt: thấy hộp có bản mới, bấm Yes, Yes, chờ cửa sổ cập nhật chạy xong, tool tự mở lại." |
-| 2 | Zoom góc dưới: **v1.1.66**. | "Kiểm tra số phiên bản ở góc dưới đã đổi là xong." |
+| 1 | (Nếu còn bản 1.1.66 thứ hai) Mở bản cũ → hộp **🎉 Có phiên bản mới!** → **Yes** → **Xác nhận thoát** → **Yes** → cửa sổ cập nhật (tua nhanh) → tool tự mở lại → **👍 Bắt đầu sử dụng**. Nếu không còn bản cũ thứ hai, dựng lại bằng các cảnh đã quay, cắt liền mạch. | "Tóm lại một lượt: thấy hộp có bản mới, bấm Yes, Yes, chờ cửa sổ cập nhật chạy xong, tool tự mở lại." |
+| 2 | Zoom góc dưới: **v1.1.67**. | "Kiểm tra số phiên bản ở góc dưới đã đổi là xong." |
 
 #### Chương 8 · Lỗi hay gặp
 
@@ -440,7 +453,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 1 | Tắt mạng, bấm **🔄 Cập nhật**. Hộp **Lỗi kết nối** *Không thể kết nối đến server cập nhật. Vui lòng kiểm tra kết nối internet.* Bật mạng lại. | "Lỗi một: Lỗi kết nối. Không vào được máy chủ cập nhật. Kiểm tra mạng, tắt VPN rồi bấm Cập nhật lại." |
 | 2 | Ảnh dựng cửa sổ cập nhật thanh đỏ, dòng *❌ Lỗi tải file … sau 4 lần thử…* và nút **Đóng**. | "Lỗi hai: tải file thất bại sau bốn lần thử. Mạng chập liên tục. Bấm Đóng, thử lại sau ít phút, hoặc chép đè bộ cài đầy đủ." |
 | 3 | Ảnh dựng *File … bị lỗi (hash không khớp)* và *Không thể xóa file cũ…* | "File bị lỗi hash không khớp là file tải về hỏng, cập nhật lại. Không thể xóa file cũ là tool cũ còn chạy, tắt hẳn rồi thử lại." |
-| 4 | Ảnh dựng hộp **Lỗi** *Không tìm thấy file cập nhật…* với đường dẫn **cạnh thư mục cài** (vd. `D:\LVC_Image_Gen_v1.1.66\lvc_image_update.exe`). | "Báo không tìm thấy file cập nhật mà đường dẫn nằm trong thư mục cài là thiếu file lvc image update, thường do phần mềm diệt virus xoá. Chép đè bộ cài đầy đủ, và thêm thư mục tool vào danh sách loại trừ của phần mềm diệt virus." |
+| 4 | Ảnh dựng hộp **Lỗi** *Không tìm thấy file cập nhật…* với đường dẫn **cạnh thư mục cài** (vd. `D:\LVC_Image_Gen_v1.1.67\lvc_image_update.exe`). | "Báo không tìm thấy file cập nhật mà đường dẫn nằm trong thư mục cài là thiếu file lvc image update, thường do phần mềm diệt virus xoá. Chép đè bộ cài đầy đủ, và thêm thư mục tool vào danh sách loại trừ của phần mềm diệt virus." |
 | 5 | Ảnh dựng cùng hộp **Lỗi** nhưng đường dẫn nằm trong `…AppData\Local\LVC_Image_Gen\1.1.61\lvc_image_update.exe` (khoanh đỏ chữ `AppData\Local`). Cắt sang thanh tác vụ có biểu tượng tool đang ghim. | "Còn nếu đường dẫn nằm trong AppData Local, là bạn đã mở tool từ biểu tượng ghim trên thanh tác vụ ở bản 1.1.63 trở về trước. Tắt tool, mở file LVC Image Gen chấm exe trong thư mục cài rồi bấm Cập nhật lại. Từ bản 1.1.64 lỗi này đã được sửa: mở từ biểu tượng ghim, tool tự chuyển sang đúng file trong thư mục cài. Nên bỏ ghim biểu tượng cũ và ghim lại." |
 | 6 | Màn kết. | "Hướng dẫn chi tiết có trên trang imagedocs.lvcmedia.vn. Cần hỗ trợ, nhắn Fanpage LVC Media." |
 
@@ -451,7 +464,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Bắt đầu → Làm video đầu tiên
 - **Độ dài**: khoảng 10–12 phút (chia 7 chương, tua nhanh các đoạn chờ)
 - **Chuẩn bị**:
-  - Tool 1.1.66 đã đăng nhập bản quyền. Tab **👤 Tài Khoản → 🎬 Google Flow** **chưa** có tài khoản nào (để quay bước thêm), và một tài khoản Google demo `ten.demo@gmail.com` có mật khẩu (và khoá 2FA nếu có) sẵn trong Notepad.
+  - Tool 1.1.67 đã đăng nhập bản quyền. Tab **👤 Tài Khoản → 🎬 Google Flow** **chưa** có tài khoản nào (để quay bước thêm), và một tài khoản Google demo `ten.demo@gmail.com` có mật khẩu (và khoá 2FA nếu có) sẵn trong Notepad.
   - Bộ nghe chữ đã tải sẵn từ trước (chạy *Chỉ tách sub* một lần trên máy quay), để không phải chờ ~485 MB.
   - Một link YouTube ngắn 1–2 phút (video của LVC Media) và một file `D:\LVC_Demo\mau.srt` ngắn.
   - Màn **🎞️ Phụ đề/âm thanh → Video** có một dự án trống. Mọi ô để mặc định.
@@ -532,7 +545,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Trang chủ
 - **Độ dài**: khoảng 4–5 phút (chia 5 chương)
 - **Chuẩn bị**:
-  - Quay riêng phần **tham quan cửa sổ chính** (chương 2–4) trên tool **1.1.66** đã đăng nhập, mục **👤 Tài Khoản** đang mở, tài khoản demo đã có.
+  - Quay riêng phần **tham quan cửa sổ chính** (chương 2–4) trên tool **1.1.67** đã đăng nhập, mục **👤 Tài Khoản** đang mở, tài khoản demo đã có.
   - Phần giới thiệu tính năng (chương 1) **dựng sau cùng** từ cảnh đẹp nhất của V4, V12, V14, V15, V16, V17 và video Kho proxy, kèm nhạc nền.
   - **Bảo mật**: làm mờ tên tài khoản tool (thanh bên trái, thanh dưới đáy), email tài khoản Google trong bảng, mọi khoá API ở các tab API Server / Trợ lý AI / Cài Đặt nếu lướt qua.
 - **Mốc chương (dán vào mô tả YouTube)**: 00:00 Tool làm được gì · 01:40 Các mục trên thanh bên trái · 03:10 Phần dưới thanh bên trái và thanh dưới đáy · 03:55 Mỗi lần mở và đóng tool · 04:55 Bắt đầu từ đâu (ước lượng)
@@ -554,7 +567,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Cửa sổ chính, tiêu đề **LVC Image Gen Tool v1.1.66**, khoanh ba phần. | "Cửa sổ chính có thanh bên trái để chọn mục, vùng giữa là nội dung, và thanh xanh dưới đáy." |
+| 1 | Cửa sổ chính, tiêu đề **LVC Image Gen Tool v1.1.67**, khoanh ba phần. | "Cửa sổ chính có thanh bên trái để chọn mục, vùng giữa là nội dung, và thanh xanh dưới đáy." |
 | 2 | Bấm **👤 Tài Khoản**: ba thẻ **🎬 Google Flow**, **🎭 Muse AI**, **💬 ChatGPT**. | "Tài Khoản: thêm, kiểm tra, bật tắt tài khoản tạo ảnh, chia ba thẻ Google Flow, Muse AI và ChatGPT. Mục này mở sẵn khi vào tool." |
 | 3 | Bấm **🔥 Tạo Image**. | "Tạo Image: tạo ảnh hàng loạt từ danh sách prompt." |
 | 4 | Bấm **🔄 Thay Thế**. | "Thay Thế: thay nhân vật trong một loạt ảnh có sẵn." |
@@ -572,10 +585,10 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | --- | --- | --- |
 | 1 | Bấm **💬 Hỗ trợ** ở thanh bên trái: trình duyệt mở Fanpage LVC Media. Đóng trình duyệt. | "Nút Hỗ trợ mở Fanpage LVC Media để nhắn hỗ trợ." |
 | 2 | Bấm **🔄 Cập nhật**: hộp **✅ Đã cập nhật**. Bấm OK. | "Nút Cập nhật kiểm tra bản mới ngay." |
-| 3 | Bấm **v1.1.66**: hộp **🎉 Có gì mới?** → **👍 Đã hiểu**. | "Bấm số phiên bản để xem lại bản này có gì mới." |
+| 3 | Bấm **v1.1.67**: hộp **🎉 Có gì mới?** → **👍 Đã hiểu**. | "Bấm số phiên bản để xem lại bản này có gì mới." |
 | 4 | Chỉ tên tài khoản (mờ) và **License: Hợp lệ**. | "Dưới đó là tài khoản tool đang đăng nhập và tình trạng bản quyền." |
 | 5 | Bấm **« Thu gọn**: thanh chỉ còn biểu tượng, rê chuột lên một biểu tượng thấy tên mục. Bấm **»** mở lại. | "Thu gọn để thanh bên trái chỉ còn biểu tượng, nhường chỗ cho vùng giữa. Rê chuột lên biểu tượng để thấy tên mục." |
-| 6 | Zoom thanh xanh dưới đáy lần lượt: **👤 tên** (mờ), **📋 Hết hạn: … (còn N ngày)**, **💬 Hỗ trợ**, **🚪 Đăng xuất** (không bấm), **🔖 v1.1.66**. | "Thanh xanh dưới đáy: tên tài khoản, ngày hết hạn bản quyền, nút Hỗ trợ, nút Đăng xuất, và số phiên bản cũng bấm được để xem có gì mới." |
+| 6 | Zoom thanh xanh dưới đáy lần lượt: **👤 tên** (mờ), **📋 Hết hạn: … (còn N ngày)**, **💬 Hỗ trợ**, **🚪 Đăng xuất** (không bấm), **🔖 v1.1.67**. | "Thanh xanh dưới đáy: tên tài khoản, ngày hết hạn bản quyền, nút Hỗ trợ, nút Đăng xuất, và số phiên bản cũng bấm được để xem có gì mới." |
 
 #### Chương 4 · Mỗi lần mở và đóng tool
 
@@ -599,7 +612,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → Tổng quan tài khoản (và phần "Giải thích từng nút" của trang Tài khoản Google Flow)
 - **Độ dài**: khoảng 17–19 phút (chia 13 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66. Tab **👤 Tài Khoản → 🎬 Google Flow** có sẵn **5 tài khoản demo** (`ten.demo1@gmail.com` … `ten.demo5@gmail.com`): 3 tài khoản ✅ Hoạt động có credit (2 Firefox Portable, 1 Chrome), 1 tài khoản đã tắt, 1 tài khoản báo ⚠️ Hết hạn hoặc 🔒 Cần đăng nhập. Gán sẵn 2 tài khoản vào nhóm `Nhom A`, 1 tài khoản có proxy test `1.2.3.4:8080` (proxy demo, chạy thử được càng tốt).
+  - Tool bản 1.1.67. Tab **👤 Tài Khoản → 🎬 Google Flow** có sẵn **5 tài khoản demo** (`ten.demo1@gmail.com` … `ten.demo5@gmail.com`): 3 tài khoản ✅ Hoạt động có credit (2 Firefox Portable, 1 Chrome), 1 tài khoản đã tắt, 1 tài khoản báo ⚠️ Hết hạn hoặc 🔒 Cần đăng nhập. Gán sẵn 2 tài khoản vào nhóm `Nhom A`, 1 tài khoản có proxy test `1.2.3.4:8080` (proxy demo, chạy thử được càng tốt).
   - Một tệp `D:\LVC_Demo\emails.txt` chứa 2 email demo, mỗi dòng một email (để quay đoạn dán lọc).
   - Muốn quay đoạn **Quét Thư Mục**: chép sẵn một thư mục hồ sơ lạ vào thư mục `profiles` của tool (ví dụ hồ sơ của một tài khoản demo đã xoá khỏi bảng). Không có thì chỉ quay câu báo “khớp nhau”.
   - Khung Nhật ký trống, thu gọn.
@@ -772,7 +785,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → Google Flow → tab Tự động (và mục "Hộp 🤖 Thêm Tài Khoản Tự Động")
 - **Độ dài**: khoảng 7–8 phút (chia 6 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66, tab **🎬 Google Flow** có 1–2 tài khoản sẵn để bảng không trống.
+  - Tool bản 1.1.67, tab **🎬 Google Flow** có 1–2 tài khoản sẵn để bảng không trống.
   - 1 tài khoản Google demo `ten.demo@gmail.com` có mật khẩu và **khoá 2FA** (chuỗi `ABCD EFGH IJKL MNOP`, lấy lúc bật xác minh 2 bước). Nên đăng nhập thử trước một lần trên máy quay để Google ít hỏi xác minh.
   - Một proxy demo `1.2.3.4:8080` (không bắt buộc).
   - Cài đặt tab Tài khoản: **Mặc định cho tài khoản mới** = 🦊 Firefox Portable.
@@ -843,7 +856,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → Google Flow → tab Thủ công (và mục "Hộp ➕ Thêm Tài Khoản Thủ Công", "Hộp 👤 Chi tiết tài khoản", "Hộp ✏️ Chỉnh Sửa Tài Khoản")
 - **Độ dài**: khoảng 8–9 phút (chia 7 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66. 2 tài khoản Google demo `ten.demo3@gmail.com` (quay phần Firefox) và `ten.demo4@gmail.com` (quay phần Chrome). Chrome đã cài trên máy.
+  - Tool bản 1.1.67. 2 tài khoản Google demo `ten.demo3@gmail.com` (quay phần Firefox) và `ten.demo4@gmail.com` (quay phần Chrome). Chrome đã cài trên máy.
   - **Bảo mật**: làm mờ email, mật khẩu, mọi trang Google có email/số điện thoại. Chương về **hộp Chi tiết** và **hộp Chỉnh Sửa**: hai hộp này **hiện mật khẩu và khoá 2FA rõ chữ** — dùng tài khoản demo vứt đi, và **làm mờ toàn bộ vùng giá trị** (khối CHÉP NHANH, MÃ 2FA, TOÀN BỘ THÔNG TIN, các ô của hộp Chỉnh Sửa) khi dựng. Nếu không chắc làm mờ được, bỏ chương 4–5 và chèn ảnh chụp đã che từ trang web. Không quay tab Cài Đặt có license key.
 - **Mốc chương (dán vào mô tả YouTube)**: 00:00 Kết quả · 00:15 Hộp thêm thủ công · 01:30 Làm thật với Firefox Portable · 03:30 Làm thật với Chrome · 05:00 Hộp Chi tiết · 06:30 Hộp Chỉnh Sửa · 07:30 Lỗi hay gặp (ước lượng)
 
@@ -917,7 +930,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → Google Flow → tab Hàng loạt (và mục "Hộp Thêm hàng loạt tài khoản", "Hộp Copy tuỳ chọn trường")
 - **Độ dài**: khoảng 9–10 phút (chia 7 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66.
+  - Tool bản 1.1.67.
   - Tệp `D:\LVC_Demo\tai_khoan_demo.xlsx` (hoặc `.txt`) với **3 tài khoản demo**, cột: email | mật khẩu | mail khôi phục | khoá 2FA | proxy. Một dòng chỉ có email (để thấy tài khoản không tự đăng nhập). Thêm sẵn 2 dòng lỗi để quay báo lỗi: một dòng email sai `ten.demo@gmail` và một dòng trùng email đã có trong bảng.
   - Một tệp thứ hai đảo thứ tự cột (proxy trước, email sau) để quay đoạn tool tự nhận cột.
   - **Bảo mật**: làm mờ **toàn bộ danh sách dán** (ô dán, bảng xem trước, khung lỗi đỏ/vàng có nguyên văn dòng), email trong bảng, hộp tổng kết. Không mở hộp Chi tiết. Không quay tab Cài Đặt có license key.
@@ -997,7 +1010,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → Muse AI
 - **Độ dài**: khoảng 11–12 phút (chia 9 chương)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. 2 tài khoản Muse AI demo: `ten.muse1@gmail.com` (đăng nhập tay, có mật khẩu và mã mời demo `MAMOI-DEMO`), `ten.muse2@gmail.com` đã đăng nhập sẵn trên một trình duyệt khác để lấy cookie `hatch_sess` (xuất bằng Cookie-Editor ra `D:\LVC_Demo\muse2_cookie.json`). Thêm tài khoản thứ ba `ten.muse3@gmail.com` có mật khẩu để quay đăng nhập qua nút ▶.
+  - Tool bản **1.1.67**. 2 tài khoản Muse AI demo: `ten.muse1@gmail.com` (đăng nhập tay, có mật khẩu và mã mời demo `MAMOI-DEMO`), `ten.muse2@gmail.com` đã đăng nhập sẵn trên một trình duyệt khác để lấy cookie `hatch_sess` (xuất bằng Cookie-Editor ra `D:\LVC_Demo\muse2_cookie.json`). Thêm tài khoản thứ ba `ten.muse3@gmail.com` có mật khẩu để quay đăng nhập qua nút ▶.
   - Tệp `D:\LVC_Demo\muse_hang_loat.txt` có 2 dòng, cột ngăn bằng `|`:
     - dòng 1: `ten.muse3@gmail.com|<mật khẩu>|<mã mời>` (không cookie);
     - dòng 2: `<email>|<mật khẩu>|<mã mời>|<cookie hatch_sess=…>` (cookie demo, có thể là cookie đã hết hạn để quay đường báo lỗi).
@@ -1102,7 +1115,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 3 | Trạng thái **❌ Cookie không hợp lệ**. | "Cookie không hợp lệ: dán cookie khác, hoặc đăng nhập tay." |
 | 4 | Hộp *“Tài khoản '…' chưa có profile Firefox.”* | "Chưa có profile: bấm nút nạp lại để đăng nhập, hoặc dán cookie." |
 | 5 | Nhật ký *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* (quay bằng cách tự đóng cửa sổ đăng nhập tay quá sớm). | "Báo hồ sơ chỉ có phiên cũ: bạn đóng cửa sổ trước khi Muse kịp lưu phiên. Đăng nhập lại, tới khi vào hẳn trang Muse rồi chờ tool tự đóng cửa sổ." |
-| 6 | Ảnh dựng chữ *'charmap' codec can't encode character …* (không tái hiện được trên 1.1.66). | "Bản cũ trước 1.1.66 có thể báo lỗi charmap codec khi kiểm tra hoặc tạo ảnh, trên máy có tên người dùng Windows có dấu như Thảo, Hải, hoặc cài tool vào thư mục có dấu. Lỗi này đã sửa ở 1.1.66, chỉ cần cập nhật." |
+| 6 | Ảnh dựng chữ *'charmap' codec can't encode character …* (không tái hiện được trên 1.1.67). | "Bản cũ trước 1.1.66 có thể báo lỗi charmap codec khi kiểm tra hoặc tạo ảnh, trên máy có tên người dùng Windows có dấu như Thảo, Hải, hoặc cài tool vào thư mục có dấu. Lỗi này đã sửa ở 1.1.66, chỉ cần cập nhật." |
 | 7 | Ảnh dựng chữ *No module named 'websockets.asyncio'*. | "Báo No module named websockets asyncio là lỗi của bản 1.1.62 trở về trước. Cập nhật rồi bấm nút làm mới ở dòng đó để đăng nhập lại." |
 | 8 | Chú thích trên màn hình: Muse không upscale được, tối đa 6 ảnh tham chiếu mỗi lượt, số ảnh cùng lúc không vượt số tài khoản Muse đang bật. | "Lưu ý: Muse không upscale được, mỗi lượt gửi kèm tối đa sáu ảnh tham chiếu, và số ảnh chạy cùng lúc không vượt quá số tài khoản Muse đang bật." |
 | 9 | Màn hình kết. | "Hướng dẫn chi tiết có trên trang imagedocs.lvcmedia.vn. Cần hỗ trợ, nhắn Fanpage LVC Media." |
@@ -1114,7 +1127,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tài khoản → ChatGPT
 - **Độ dài**: khoảng 11–12 phút (chia 9 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66. 2 tài khoản ChatGPT demo: `ten.gpt1@gmail.com` **đang đăng nhập** trên một trình duyệt riêng (để lấy trang session), `ten.gpt2@gmail.com` có email, mật khẩu, khoá 2FA demo để quay đăng nhập tay.
+  - Tool bản 1.1.67. 2 tài khoản ChatGPT demo: `ten.gpt1@gmail.com` **đang đăng nhập** trên một trình duyệt riêng (để lấy trang session), `ten.gpt2@gmail.com` có email, mật khẩu, khoá 2FA demo để quay đăng nhập tay.
   - Tệp `D:\LVC_Demo\gpt_hang_loat.txt`: 2 dòng `email|mật khẩu|2FA` (không token) để quay hàng loạt.
   - **Cảnh báo**: trang `chatgpt.com/api/auth/session` hiện **email và token đăng nhập**. **Làm mờ toàn bộ nội dung trang và ô 🍪 Cookie / token**, hộp *Token cho …*. Quay xong nên đăng xuất ChatGPT trên tài khoản demo để token cũ hết hiệu lực.
   - **Bảo mật khác**: làm mờ email, mật khẩu, khoá 2FA, proxy. Hộp **Chi tiết** che mật khẩu sẵn — **không bấm 👁** và làm mờ dòng **Mã 2FA**. Khung **🔐 Thông tin đăng nhập** cạnh Firefox: làm mờ. Không quay tab Cài Đặt có license key.
@@ -1212,7 +1225,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 4 | Trạng thái **📭 Hết lượt hôm nay**. | "Hết lượt hôm nay: đợi hồi lượt hoặc dùng tài khoản khác." |
 | 5 | Trạng thái **🚫 Bị chặn**. | "Bị chặn thường do Cloudflare: đổi proxy hoặc đăng nhập tay một lần." |
 | 6 | Chú thích: tài khoản hết phiên giữa lúc tạo ảnh bị tự tắt. | "Tài khoản hết phiên giữa lúc tạo ảnh sẽ bị tự tắt. Đăng nhập lại xong nhớ bật lại công tắc Dùng." |
-| 7 | Ảnh dựng chữ *'charmap' codec can't encode character …* (không tái hiện được trên 1.1.66). | "Bản cũ trước 1.1.66 có thể báo lỗi charmap codec khi kiểm tra, đăng nhập hay tạo ảnh, trên máy có tên người dùng Windows có dấu hoặc cài tool vào thư mục có dấu. Cùng lỗi với tab Muse, đã sửa ở 1.1.66, chỉ cần cập nhật." |
+| 7 | Ảnh dựng chữ *'charmap' codec can't encode character …* (không tái hiện được trên 1.1.67). | "Bản cũ trước 1.1.66 có thể báo lỗi charmap codec khi kiểm tra, đăng nhập hay tạo ảnh, trên máy có tên người dùng Windows có dấu hoặc cài tool vào thư mục có dấu. Cùng lỗi với tab Muse, đã sửa ở 1.1.66, chỉ cần cập nhật." |
 | 8 | Màn hình kết. | "Hướng dẫn chi tiết có trên trang imagedocs.lvcmedia.vn. Cần hỗ trợ, nhắn Fanpage LVC Media." |
 
 ---
@@ -1222,7 +1235,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 - **Trang web**: Tạo ảnh → Tạo Image
 - **Độ dài**: khoảng 18–20 phút (chia 13 chương, khách tua theo mốc)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. Ít nhất **2 tài khoản Google demo** (ví dụ `ten.demo@gmail.com`, `ten.demo2@gmail.com`) đã đăng nhập và **đang bật** ở tab **Tài Khoản → 🎬 Google Flow**. Nếu muốn quay đoạn đổi model: 1 tài khoản Muse AI và 1 tài khoản ChatGPT demo đã bật (không bắt buộc).
+  - Tool bản **1.1.67**. Ít nhất **2 tài khoản Google demo** (ví dụ `ten.demo@gmail.com`, `ten.demo2@gmail.com`) đã đăng nhập và **đang bật** ở tab **Tài Khoản → 🎬 Google Flow**. Nếu muốn quay đoạn đổi model: 1 tài khoản Muse AI và 1 tài khoản ChatGPT demo đã bật (không bắt buộc).
   - Kho proxy có 1–2 proxy demo (thêm qua Cài Đặt → **Mở kho proxy…**) để chữ đếm cạnh ô proxy hiện `(N proxy)`. Khi dựng **làm mờ** địa chỉ proxy nếu hộp Kho proxy lộ ra.
   - Thư mục `D:\LVC_Demo\` có sẵn:
     - `prompts_10.txt`: 10 prompt tiếng Anh ngắn, mỗi dòng một prompt, cùng chủ đề "Mimi và Bao đi chơi", ví dụ *Mimi the orange cat drinking coffee in a cozy cafe*, *Bao the black dog reading a book with Mimi*… (có 6–8 prompt nhắc tên Mimi hoặc Bao).
@@ -1272,7 +1285,7 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 2 | Chỉ ô **Số luồng tối đa mỗi tài khoản** = 3. | "Số luồng tối đa mỗi tài khoản, mặc định ba. Một tài khoản không bao giờ nhận quá số ảnh này cùng lúc, để khỏi bị Google siết tốc độ." |
 | 3 | Chỉ ô **Nghỉ giữa hai tác vụ (giây)** = 30. | "Nghỉ giữa hai tác vụ, mặc định ba mươi giây, cho giống người dùng thật." |
 | 4 | Chỉ ô tích **Tự chuyển sang tác vụ tiếp theo khi tác vụ hiện tại xong**. | "Ô này bật thì xong tác vụ này tool tự sang tác vụ kế. Tắt đi thì giống bấm tạm dừng hàng đợi." |
-| 5 | Chỉ lần lượt **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong**, **Mở lại app thì chạy tiếp hàng đợi còn dở**. Chú thích chữ: "Bản 1.1.66: mới lưu, chưa áp khi chạy". | "Bốn ô này tới bản 1.1.66 vẫn mới lưu lựa chọn, tool chưa áp khi chạy. Dòng lỗi vẫn giữ dấu đỏ để bạn tự chạy lại, mình chỉ cách ở phần sau." |
+| 5 | Chỉ lần lượt **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong**, **Mở lại app thì chạy tiếp hàng đợi còn dở**. Chú thích chữ: "Bản 1.1.67: mới lưu, chưa áp khi chạy". | "Bốn ô này tới bản 1.1.67 vẫn mới lưu lựa chọn, tool chưa áp khi chạy. Dòng lỗi vẫn giữ dấu đỏ để bạn tự chạy lại, mình chỉ cách ở phần sau." |
 | 6 | Chỉ danh sách **Tác vụ đang có**, chọn một dòng, bấm **↓ Xuống** → dòng đổi chỗ. | "Đây là danh sách tác vụ. Hàng đợi chạy đúng thứ tự từ trên xuống. Chọn một dòng rồi bấm Lên hoặc Xuống để đổi thứ tự." |
 | 7 | Bấm **Lưu cài đặt** → Log ghi *⚙️ Đã lưu cài đặt hàng đợi*. | "Bấm Lưu cài đặt." |
 
@@ -1335,10 +1348,10 @@ Ký hiệu trong bảng: **Màn hình** là thứ đang quay và bấm vào, **L
 | 4 | Xổ ô **🖼️ Model**: Banana 2.1, Banana Pro, Banana Lite, ImageGen4 (không ref), 🎭 Muse AI, 💬 GPT Image (ChatGPT). Rê chuột hiện tooltip. | "Model: Banana 2.1 là mặc định. Ba bản Banana chạy bằng tài khoản Google, nhận ảnh tham chiếu và upscale được. ImageGen4 không nhận ảnh tham chiếu." |
 | 5 | Chọn **🎭 Muse AI** → hai ô **🔍 Tự động Upscale** và **🧽 Gỡ logo Gemini ở góc ảnh** mờ đi. Rê chuột hiện *Không dùng được với Muse AI*. | "Muse AI dùng tài khoản Muse riêng, chậm hơn, không upscale, không gỡ logo nên hai ô này mờ đi." |
 | 6 | Chọn **💬 GPT Image (ChatGPT)**. Trở lại **Banana 2.1** → hai ô sáng lại. | "GPT Image dùng tài khoản ChatGPT, khoảng bảy mươi giây một ảnh. Số ảnh chạy cùng lúc theo ô Luồng trên tài khoản ở tab ChatGPT. Đổi về Banana là hai ô kia dùng lại được." |
-| 7 | Chỉ ô **🌐 Lấy proxy ngẫu nhiên từ kho**, rê chuột hiện tooltip. Chỉ chữ đếm bên cạnh `(2 proxy)`. | "Ô này tắt thì mỗi tài khoản đi qua proxy riêng gán ở tab Tài Khoản, chưa gán thì đi bằng IP máy. Bật lên thì tài khoản chưa có proxy riêng được bốc ngẫu nhiên một proxy trong kho. IP nào bị Google báo hoạt động bất thường thì tạm nghỉ, tài khoản tự đổi sang proxy khác. Chữ bên cạnh đếm số proxy trong kho; chữ đỏ nghĩa là đã bật mà kho không còn proxy dùng được." |
+| 7 | Chỉ ô **🌐 Lấy proxy ngẫu nhiên từ kho**, rê chuột hiện tooltip. Chỉ chữ đếm bên cạnh `(2 proxy)`. | "Ô này tắt thì mỗi tài khoản đi qua proxy riêng gán ở tab Tài Khoản, chưa gán thì đi bằng IP máy. Bật lên thì tài khoản chưa có proxy riêng được bốc ngẫu nhiên một proxy trong kho. IP nào bị Google báo hoạt động bất thường thì tạm nghỉ, tài khoản tự đổi sang proxy khác. Tài khoản đã có proxy riêng thì dùng proxy đó trước; proxy riêng bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt, proxy đã gán không bị xoá. Chữ bên cạnh đếm số proxy trong kho; chữ đỏ nghĩa là đã bật mà kho không còn proxy dùng được." |
 | 8 | Bấm **Kho proxy…** → hộp **🌐 Kho proxy** mở (làm mờ địa chỉ). Đóng ngay. | "Nút Kho proxy mở kho dùng chung để dán, xoá, kiểm tra proxy. Cách dùng kho có ở video riêng." |
 | 9 | Tích **🔍 Tự động Upscale** → hai nút **2K** / **4K** sáng, **4K** đang chọn. | "Tự động Upscale phóng ảnh lên 2K hoặc 4K ngay khi tạo xong. Upscale lỗi thì vẫn giữ ảnh gốc. Ảnh sẽ lâu xong hơn." |
-| 10 | Chỉ ô **🧽 Gỡ logo Gemini ở góc ảnh** (**không** rê chuột hiện tooltip — xem mục 0.1). | "Gỡ logo Gemini kiểm từng ảnh sau khi tải về: ảnh có ngôi sao Gemini ở góc thì gỡ, kể cả chỉ có một ảnh; ảnh không có logo thì giữ nguyên. Ảnh Banana 2.1 hiện thường không có logo nên tích ô này cũng không sao. Tool ghi đè lên file gốc." |
+| 10 | Chỉ ô **🧽 Gỡ logo Gemini ở góc ảnh**, rê chuột cho tooltip hiện (*Tool kiểm TỪNG ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ tạo 1-2 ảnh…*). | "Gỡ logo Gemini kiểm từng ảnh sau khi tải về: ảnh có ngôi sao Gemini ở góc thì gỡ, kể cả chỉ có một ảnh; ảnh không có logo thì giữ nguyên. Ảnh Banana 2.1 hiện thường không có logo nên tích ô này cũng không sao. Tool ghi đè lên file gốc." |
 | 11 | Xổ ô **🖼️ Định dạng**: *Tự động (như bản gốc)*, PNG, JPG, WEBP. | "Định dạng: Tự động giữ nguyên bản gốc, không mất chất lượng. JPG nhẹ hợp ghép video. WEBP nhẹ nhất nhưng vài phần mềm cũ không mở được." |
 | 12 | Bỏ tích Upscale (giữ cài đặt mặc định cho đoạn làm thật). | "Phần làm thật mình để mặc định." |
 
@@ -1417,7 +1430,7 @@ Vẫn ở **Mẻ mẫu**.
 | 4 | Dòng lỗi *Dính người nổi tiếng — bỏ tên riêng* / *Nội dung vi phạm chính sách — sửa lời tả*. | "Lỗi về nội dung thì phải sửa prompt. Chạy lại y nguyên sẽ bị chặn tiếp." |
 | 5 | Dòng lỗi *Hết lượt hôm nay của model — đổi tài khoản*. | "Hết lượt hôm nay của model: đổi tài khoản, đổi model, hoặc chờ sang ngày mới." |
 | 6 | Dòng lỗi *Tài khoản hết phiên — đăng nhập lại* → tab **Tài Khoản**, chuột phải tài khoản → **🔄 Reload cookie (Flow + Gemini)** (làm mờ email). | "Tài khoản hết phiên: vào tab Tài Khoản, chuột phải tài khoản, chọn Reload cookie." |
-| 7 | Dòng lỗi *Hỏng mã xác minh — bấm chạy lại task lỗi*. | "Hỏng mã xác minh thường chỉ cần chạy lại. Nếu cả loạt đều dính thì giảm Luồng." |
+| 7 | Dòng lỗi *Google chặn mã xác minh/IP — chạy lại task lỗi*. Rê chuột cho câu đầy đủ hiện. | "Google chặn mã xác minh hoặc IP: mã xác minh hỏng, hoặc IP của máy hay proxy đang bị Google soi. Không phải lỗi prompt, thường chỉ cần chạy lại. Nhiều tài khoản cùng dính thì đổi proxy hoặc bật Kho proxy, tool tự đổi IP và cho tài khoản nghỉ hai, năm, rồi mười phút. Cả loạt đều dính thì giảm Luồng." |
 | 8 | Chọn Model **🎭 Muse AI** khi chưa có tài khoản Muse, bấm chạy → hộp **Chưa có tài khoản Muse**. | "Chọn Muse AI mà chưa có tài khoản Muse thì tool báo ngay. Thêm tài khoản ở Tài Khoản, mục Muse AI." |
 | 9 | Log có dòng *🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh) · K ảnh không gỡ được* (ảnh dựng nếu không gặp thật). | "Báo có ảnh không gỡ được logo: file ảnh hỏng hoặc đang mở ở phần mềm khác. Đóng phần mềm đó, tạo lại ảnh. Còn ảnh bị in ngôi sao tối ở góc khi chạy bản cũ trước 1.1.66 thì không sửa ngược được, tạo lại ảnh đó." |
 | 10 | Chọn 2 dòng cách nhau, chuột phải → **📦 Gom nhóm 2 dòng** → hộp *Chỉ gom nhóm các dòng LIÊN TIẾP nhau!* | "Gom nhóm chỉ được các dòng liền nhau." |
@@ -1584,7 +1597,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Làm video → Phụ đề/âm thanh → Video
 - **Độ dài**: khoảng 25–28 phút (chia 14 chương, khách tua theo mốc)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓. CapCut đã cài.
+  - Tool bản **1.1.67**. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓. CapCut đã cài.
   - Thư mục `D:\LVC_Demo\PhuDe\` có sẵn:
     - `truyen_mimi.srt`: phụ đề tiếng Việt khoảng 60–90 giây, kể chuyện chú mèo Mimi (15–20 câu). Dùng cho phần "Làm thật" để chạy nhanh.
     - `truyen_mimi.mp3`: bản đọc cùng nội dung, khoảng 1 phút (để quay tách sub).
@@ -1696,7 +1709,7 @@ Vẫn ở **Mẻ mẫu**.
 | 7 | Tích **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)**. Ô **Số địa điểm** hiện ra, đang *Tự động*. | "Ô này vẽ mỗi địa điểm một ảnh nền rồi dùng lại cho mọi cảnh ở đó. Số địa điểm để Tự động thì tối đa tám nơi; đặt thấp nếu chỉ cần vài nơi chính." |
 | 8 | Đổi Model ảnh sang ImageGen4: hai ô bị bỏ tích và khoá, dòng cảnh báo *Model "ImageGen4" không nhận ảnh tham chiếu…*. Đổi lại Banana 2.1, tích lại ô nhân vật. | "ImageGen4 không nhận ảnh tham chiếu nên hai ô này bị khoá. Banana, Muse và GPT Image thì dùng được." |
 | 9 | Chỉ nút **🎭 Nhân vật & bối cảnh…  (chưa khai — tool tự lo)**. Bấm: khung phải chuyển sang trang **1. Nhân vật/cảnh**. Bấm **2. Phân cảnh & ảnh** để quay lại. | "Nút Nhân vật và bối cảnh mở trang một bên phải, nơi bạn khai nhân vật và gắn ảnh của riêng mình. Có video riêng về trang này." |
-| 10 | Chỉ ô **Gỡ logo Gemini ở góc ảnh** (không rê chuột: tooltip còn chữ cũ). | "Gỡ logo Gemini xoá ngôi sao ở góc phải dưới sau khi vẽ. Bản mới kiểm từng ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ vẽ lại một, hai ảnh; ảnh không có logo thì giữ nguyên. Tool nhớ lựa chọn này cho lần sau." |
+| 10 | Chỉ ô **Gỡ logo Gemini ở góc ảnh**, rê chuột cho tooltip hiện (*Tool kiểm TỪNG ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ tạo lại 1-2 ảnh…*). | "Gỡ logo Gemini xoá ngôi sao ở góc phải dưới sau khi vẽ. Bản mới kiểm từng ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ vẽ lại một, hai ảnh; ảnh không có logo thì giữ nguyên. Tool nhớ lựa chọn này cho lần sau." |
 | 11 | Chỉ hàng **🌐 Lấy proxy ngẫu nhiên từ kho  (kho trống)** và nút **Kho proxy…**. Bấm **Kho proxy…**, hộp mở (kho trống hoặc làm mờ), đóng lại. | "Ô Lấy proxy từ kho: bật thì tài khoản chưa có proxy riêng được bốc ngẫu nhiên một IP trong kho, IP bị Google báo bất thường thì tự đổi. Ô này cũng có ở màn hàng đợi, bật một chỗ là chỗ kia bật theo. Kho proxy có video riêng." |
 | 12 | Chỉ danh sách **Tài khoản xoay** (email đã làm mờ), một dòng ✓ và một dòng ✗ chữ đỏ. | "Tài khoản xoay là các tài khoản Google dùng để vẽ. Dấu tích là sẵn sàng, dấu chéo đỏ là chưa đăng nhập. Lựa chọn này dùng chung cho mọi kịch bản." |
 | 13 | Bấm **Bỏ hết**: dòng tóm tắt chuyển sang cảnh báo. Bấm **Chọn hết**: dòng đổi xanh *N/M tài khoản sẵn sàng đang được xoay.* | "Chọn hết, Bỏ hết để tích nhanh. Dòng dưới cùng báo đang có mấy tài khoản sẵn sàng." |
@@ -1795,9 +1808,9 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Làm video → Hàng đợi kịch bản
 - **Độ dài**: khoảng 18–20 phút (chia 12 chương)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓ và được tích ở thẻ *3 · Tạo ảnh*.
+  - Tool bản **1.1.67**. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓ và được tích ở thẻ *3 · Tạo ảnh*.
   - Thư mục `D:\LVC_Demo\HangDoi\` có 3 file phụ đề ngắn (`tap01.srt`, `tap02.srt`, `tap03.srt`, mỗi file 30–45 giây) để chạy nhanh, và 1 file `tap04.mp3` ngắn. Một thư mục con `cu\` có 1 file `bo_qua.srt` (để thấy tool không vào thư mục con).
-  - Một file video mẫu ngắn `mau_phong_cach.mp4` trong `D:\LVC_Demo\HangDoi\` (để quay nút **🎨 Trích từ video**).
+  - Một file video mẫu ngắn `mau_phong_cach.mp4` trong `D:\LVC_Demo\HangDoi\` (để quay nút **🎨 Trích từ video**), và một ảnh mẫu khác `D:\LVC_Demo\mau_phong_cach_2.jpg` (nằm ngoài thư mục HangDoi, để quay nút này ở hộp Cài đặt cho kịch bản đã chọn mà không trùng phong cách vừa lưu).
   - 2 link YouTube ngắn công khai dán sẵn trong Notepad, kèm một dòng chữ rác `abc` (để quay việc tool bỏ dòng không phải link).
   - Notepad có thêm: **cùng một video YouTube ở hai dạng link** (`https://www.youtube.com/watch?v=…` và `https://youtu.be/…`) để quay việc bỏ dòng trùng; một link **Shorts**.
   - Một **Mẫu cài đặt** đã lưu tên `Kênh Mimi`.
@@ -1904,6 +1917,7 @@ Vẫn ở **Mẻ mẫu**.
 | 6 | Chỉ nhóm *👁 Xem chi tiết*, *📂 Mở thư mục dự án*, *🎬 Mở video đã xuất*, *📁 Mở thư mục chứa file nguồn*, *📋 Chép đường dẫn nguồn*, *✎ Đổi tên*. | "Nhóm giữa để xem chi tiết, mở thư mục dự án, mở video, mở chỗ chứa file gốc, chép đường dẫn, đổi tên. Mục nào mờ là dòng đó chưa có thứ để mở." |
 | 7 | Bấm *☑ Chọn tất cả*, chuột phải lần nữa: mục có thêm *(5 kịch bản)*. Bấm *⚙ Cài đặt / chọn mẫu… (5 kịch bản)*. | "Chọn tất cả rồi mở Cài đặt, chọn mẫu để đổi cài đặt cho nhiều dòng một lúc." |
 | 8 | (Bấm **⏹ Dừng** trước nếu hàng đợi đang chạy.) Hộp **Cài đặt cho 5 kịch bản**: ô Mẫu cài đặt, các ô như Thêm nhanh. Đổi Upscale sang 2K, bấm **Áp cho 5 kịch bản**. Log *đổi cài đặt cho 5 dòng*. | "Hộp này hiện cài đặt của dòng đầu tiên. Đổi ô nào là ô đó đè lên mọi dòng đã chọn; prompt, bối cảnh, ghi chú riêng từng dòng giữ nguyên. Dòng đang chạy không bị đổi." |
+| 8b | Mở lại *⚙ Cài đặt / chọn mẫu… (5 kịch bản)*. Rê chuột lên **🎨 Trích từ video** cạnh ô Phong cách: tooltip *…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn. Bấm là mở hộp chọn file.* Bấm: hộp chọn file mở, chọn `mau_phong_cach_2.jpg`. Nút đổi thành *Đang đọc phong cách…* (tua nhanh 20–60 giây). Hộp **Phong cách trích xuất được** → **Lưu và dùng cho mẻ này**: ô Phong cách đổi sang mục mới, dòng *✅ Đã lưu phong cách "…" vào kho và chọn cho cả mẻ.* Bấm **Áp cho 5 kịch bản**. | "Nút Trích từ video cũng có trong hộp này. Hộp không có danh sách file nên bấm là mở hộp chọn file luôn, chọn video hoặc ảnh mẫu. Lưu xong, phong cách mới được chọn sẵn trong hộp; bấm Áp là cả năm kịch bản dùng phong cách đó." |
 | 9 | Chỉ *↑ Đưa lên trước*, *↓ Đưa xuống sau*, *✖ Bỏ khỏi hàng đợi* (mờ khi đang chạy). | "Cuối menu là đổi thứ tự và bỏ dòng, bị mờ khi hàng đợi đang chạy." |
 
 #### Chương 7 · Trang chi tiết từ hàng đợi
@@ -1966,7 +1980,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Làm video → Kịch Bản → Video
 - **Độ dài**: khoảng 15–17 phút (chia 13 chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66, đã đăng nhập **2 tài khoản Google demo** (ví dụ `ten.demo@gmail.com`, `ten.demo2@gmail.com`) ở tab Tài Khoản. Một tài khoản ChatGPT demo (chỉ cần nếu quay cảnh chọn model ChatGPT).
+  - Tool bản 1.1.67, đã đăng nhập **2 tài khoản Google demo** (ví dụ `ten.demo@gmail.com`, `ten.demo2@gmail.com`) ở tab Tài Khoản. Một tài khoản ChatGPT demo (chỉ cần nếu quay cảnh chọn model ChatGPT).
   - Một câu ý tưởng ngắn, có 2 nhân vật rõ tên và 1–2 địa điểm, ví dụ: *“Chú chó Bao và cô mèo Mimi cùng cứu khu vườn của bà trong đêm trăng”*.
   - Một đoạn truyện có sẵn khoảng 150 từ (để quay chế độ *Đã có sẵn truyện*).
   - Một file nhạc nền ngắn (`nhac-nen.mp3`, khoảng 60 giây).
@@ -2059,11 +2073,11 @@ Vẫn ở **Mẻ mẫu**.
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
 | 1 | Mở ô **Model ảnh**: Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT) | "Model ảnh chọn ai vẽ. Banana 2.1 là mặc định, tên mới của Banana2. Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản." |
-| 2 | Chọn *ImageGen4*: dòng cảnh báo hiện *"ImageGen4" không nhận ảnh tham chiếu nhân vật — đổi sang Banana2 / BananaPro / BananaLite* | "Chọn ImageGen4 thì tool cảnh báo ngay: model này không nhận ảnh tham chiếu, nhân vật sẽ không giữ được mặt. Chữ cảnh báo còn ghi Banana2, chính là Banana 2.1. Mình đổi lại Banana 2.1." |
+| 2 | Chọn *ImageGen4*: dòng cảnh báo hiện *"ImageGen4" không nhận ảnh tham chiếu nhân vật — đổi sang Banana 2.1 / BananaPro / BananaLite* | "Chọn ImageGen4 thì tool cảnh báo ngay: model này không nhận ảnh tham chiếu, nhân vật sẽ không giữ được mặt. Mình đổi lại Banana 2.1." |
 | 3 | Mở ô **Tỉ lệ ảnh**: *Ngang 16:9 · YouTube*, *Dọc 9:16 · TikTok* | "Tỉ lệ ảnh: ngang cho YouTube, dọc cho TikTok. Nhớ chọn khớp với khung hình ở thẻ năm." |
 | 4 | Ô **Luồng**: chỉ số 3 | "Luồng ở tab này là tổng số ảnh vẽ cùng lúc, không nhân theo số tài khoản. Ba là vừa. Để cao quá dễ bị Google siết." |
 | 5 | Mở ô **Upscale**: Không, 2K, 4K | "Upscale nâng độ phân giải ảnh sau khi vẽ. Chỉ Banana 2.1, BananaPro, BananaLite làm được." |
-| 6 | Tích **Gỡ logo Gemini ở góc ảnh** (không rê chuột: tooltip còn chữ cũ *Cần ít nhất 4 ảnh*) | "Ô này gỡ ngôi sao Gemini ở góc ảnh. Bản mới kiểm từng ảnh: ảnh có logo thì gỡ, kể cả khi chỉ vẽ lại một ảnh; ảnh không có logo thì giữ nguyên. Tool nhớ lựa chọn này cho lần sau." |
+| 6 | Tích **Gỡ logo Gemini ở góc ảnh**, rê chuột cho tooltip hiện (*Tool kiểm TỪNG ảnh: ảnh có ngôi sao thì gỡ, kể cả khi chỉ tạo lại 1-2 ảnh…*) | "Ô này gỡ ngôi sao Gemini ở góc ảnh. Bản mới kiểm từng ảnh: ảnh có logo thì gỡ, kể cả khi chỉ vẽ lại một ảnh; ảnh không có logo thì giữ nguyên. Tool nhớ lựa chọn này cho lần sau." |
 | 7 | Danh sách **Tài khoản xoay**: dòng ✓ màu thường, dòng ✗ chữ đỏ (email làm mờ nếu không phải tài khoản demo) | "Tài khoản xoay là danh sách tài khoản Google. Dấu tích xanh là đã đăng nhập, dấu chéo đỏ là chưa. Tích ở đây cũng là tích ở tab Tài Khoản." |
 | 8 | Bấm **Bỏ hết**: dòng tóm tắt đổi thành cảnh báo *Không tài khoản nào đang chọn đã đăng nhập → tạo ảnh sẽ lỗi.* | "Bỏ hết thì dòng dưới báo đỏ ngay: không tài khoản nào dùng được." |
 | 9 | Bấm **Chọn hết**: dòng tóm tắt *2/2 tài khoản sẵn sàng đang được xoay.* | "Chọn hết thì tool báo số tài khoản sẵn sàng." |
@@ -2153,8 +2167,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Làm video → Nhân vật & bối cảnh
 - **Độ dài**: khoảng 11–13 phút (chia 12 chương)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**, đã đăng nhập ít nhất 1 tài khoản Google demo. Model ảnh để **Banana 2.1**, phong cách **3D Pixar Animation**, ô **Vẽ bộ 9 góc thay vì một ảnh chân dung** đang tích.
-  - **Lưu ý trước khi quay (chương 8, 9, 11 cần nút 🎨 Tạo ảnh)**: Bản 1.1.66 còn lỗi nút vẽ ảnh tham chiếu ở tab Kịch Bản → Video (đã sửa, có ở bản sau). Quay chương này trên bản mới hơn 1.1.66, hoặc quay tạm trên tab Phụ đề/âm thanh → Video.
+  - Tool bản **1.1.67**, đã đăng nhập ít nhất 1 tài khoản Google demo. Model ảnh để **Banana 2.1**, phong cách **3D Pixar Animation**, ô **Vẽ bộ 9 góc thay vì một ảnh chân dung** đang tích.
   - Tab Kịch Bản → Video đã có lời dẫn (chạy *Chỉ tạo lời dẫn* từ trước) với truyện có 3 nhân vật: hai con vật (**Bao** – chú chó, **Mimi** – cô mèo) và một người (**Bà Tư**), 2 địa điểm (*khu vườn*, *căn bếp*).
   - Ảnh `Mimi.png` (trùng tên nhân vật trong truyện), thêm 2 ảnh bối cảnh `khu vuon.png`, `can bep.png` để thử thêm nhiều ảnh.
   - Kho nhân vật trống lúc bắt đầu (để quay cảnh lưu vào kho rồi lấy ra).
@@ -2277,10 +2290,11 @@ Vẫn ở **Mẻ mẫu**.
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
 | 1 | Dự án mới chưa có lời dẫn, bấm **✨ Phân tích nhân vật**: hộp **Chưa có nội dung** | "Chưa có nội dung: viết hoặc dán lời dẫn trước, ở tab Phụ đề thì tách sub trước. Hoặc tự thêm bằng nút Thêm." |
-| 2 | Đổi **Model ảnh** sang ImageGen4, bấm **🎨 Tạo ảnh**: hộp **Model này không dùng được ảnh tham chiếu** (chữ trong hộp còn ghi *Banana2*) | "Model này không dùng được ảnh tham chiếu: đổi model ảnh sang Banana 2.1, Muse hoặc GPT Image. Chữ trong hộp còn ghi Banana2, chính là Banana 2.1." |
+| 2 | Đổi **Model ảnh** sang ImageGen4, bấm **🎨 Tạo ảnh**: hộp **Model này không dùng được ảnh tham chiếu** (*…Đổi sang Banana 2.1 / BananaPro / BananaLite, Muse hoặc GPT Image rồi bấm lại.*) | "Model này không dùng được ảnh tham chiếu: đổi model ảnh sang Banana 2.1, BananaPro, BananaLite, Muse hoặc GPT Image rồi bấm lại." |
 | 3 | Bỏ tích mọi tài khoản ở **Tài khoản xoay**, bấm **🎨 Tạo ảnh**: hộp **Chưa có tài khoản dùng được** | "Chưa có tài khoản dùng được: tích một tài khoản đã đăng nhập ở thẻ Tạo ảnh." |
 | 4 | Chữ trên màn hình: hộp **Không phân tích được nhân vật** | "Không phân tích được nhân vật: AI trả về nội dung không đọc được. Bấm lại, hoặc đổi model viết kịch bản." |
-| 5 | Màn kết: logo + địa chỉ web | "Hướng dẫn chi tiết có trên trang imagedocs.lvcmedia.vn. Cần hỗ trợ, nhắn Fanpage LVC Media." |
+| 5 | Chữ chú thích: *Bản 1.1.65–1.1.66: tab Kịch Bản → Video bấm 🎨 Tạo ảnh không có gì xảy ra → cập nhật lên 1.1.67*. | "Nếu bạn còn dùng bản một chấm một chấm sáu lăm hoặc sáu sáu, nút Tạo ảnh ở trang này của tab Kịch Bản bấm không chạy. Lỗi đã sửa ở bản một chấm một chấm sáu bảy, chỉ cần cập nhật." |
+| 6 | Màn kết: logo + địa chỉ web | "Hướng dẫn chi tiết có trên trang imagedocs.lvcmedia.vn. Cần hỗ trợ, nhắn Fanpage LVC Media." |
 
 ---
 
@@ -2289,7 +2303,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Công cụ → Auto Cap
 - **Độ dài**: khoảng 11–13 phút (chia chương)
 - **Chuẩn bị**:
-  - Bản LVC Image Gen 1.1.66. CapCut đã cài và đã mở ít nhất một dự án (để tool tự tìm thư mục draft).
+  - Bản LVC Image Gen 1.1.67. CapCut đã cài và đã mở ít nhất một dự án (để tool tự tìm thư mục draft).
   - Thư mục `D:\demo_autocap\canh\` gồm `001.png` … `010.png` và một clip có tiếng `005_clip.mp4` (~6 giây) — đặt tên theo thứ tự kịch bản.
   - Thư mục thứ hai `D:\demo_autocap\canh_ket\` gồm `011.png`, `012.png`.
   - File lời đọc `D:\demo_autocap\loi_doc.mp3` (~70 giây) và phụ đề cùng nội dung `loi_doc.srt`.
@@ -2394,7 +2408,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Công cụ → Tab Cài Đặt
 - **Độ dài**: khoảng 10–12 phút (chia chương)
 - **Chuẩn bị**:
-  - Bản LVC Image Gen 1.1.66, đã có ít nhất một tài khoản Chrome trong tab Tài Khoản. Chrome cài trên máy.
+  - Bản LVC Image Gen 1.1.67, đã có ít nhất một tài khoản Chrome trong tab Tài Khoản. Chrome cài trên máy.
   - Một Gemini API key thử (`AIzaSy…`) và một OpenRouter API key thử (`sk-or-v1-…`) của tài khoản demo — **làm mờ khi dựng** (ô Gemini key hiện rõ chữ).
   - Một file `cookies_youtube.txt` xuất bằng Cookie-Editor từ tài khoản YouTube demo — **làm mờ** mọi cảnh lộ nội dung cookie.
   - Kho proxy có sẵn 2 proxy thử (thêm trước ở hộp **🌐 Kho proxy**) để số đếm ở ④ không phải **0 proxy**. Không cần quay hộp kho chi tiết (đã có V23); nếu mở hộp thì làm mờ cột **Proxy**, **IP ra**.
@@ -2505,7 +2519,7 @@ Vẫn ở **Mẻ mẫu**.
 - **Trang web**: Hỗ trợ → Lỗi thường gặp
 - **Độ dài**: khoảng 18–20 phút (chia 13 chương, mỗi nhóm lỗi một chương để khách tua)
 - **Chuẩn bị**:
-  - Máy test riêng, tool 1.1.66 đã đăng nhập. Một **bản sao** thư mục tool ở `D:\LVC_Demo_Loi\` để đổi tên file gây lỗi (không đụng bản chính).
+  - Máy test riêng, tool 1.1.67 đã đăng nhập. Một **bản sao** thư mục tool ở `D:\LVC_Demo_Loi\` để đổi tên file gây lỗi (không đụng bản chính).
   - Tài khoản Google demo: một tài khoản **✅ Hoạt động** (`ten.demo@gmail.com`), một tài khoản đã **hết phiên** (đăng xuất Google trong hồ sơ của nó từ trước, để cột Trạng thái báo *🔒 Cần đăng nhập* hoặc *⚠️ Hết hạn*).
   - Một proxy chết, ví dụ `1.2.3.4:9999`, và nếu có: một proxy thật nhưng **sai mật khẩu** để ra mã 407.
   - Tab **🔥 Tạo Image** với 3 prompt: một prompt bình thường, một prompt cố ý vi phạm nhẹ (ví dụ có tên một người nổi tiếng thật), một prompt tiếng Việt (nếu model đòi tiếng Anh).
@@ -2593,7 +2607,7 @@ Vẫn ở **Mẻ mẫu**.
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Trang web, bảng *Lỗi khi tạo ảnh*, chỉ dòng *Hỏng mã xác minh — bấm chạy lại task lỗi* (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`). | "Hỏng mã xác minh nghĩa là Google báo hoạt động bất thường: mã xác minh hỏng, hoặc IP, tài khoản đang bị soi vì gửi quá dồn. Không phải lỗi prompt. Từ bản một chấm một chấm sáu lăm, tool tự đổi IP nếu bật Kho proxy, chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ. Ảnh vẫn lỗi khi hết lượt thì bấm Chạy lại tất cả task lỗi rồi Bắt đầu." |
+| 1 | Trang web, bảng *Lỗi khi tạo ảnh*, chỉ dòng *Google chặn mã xác minh/IP — chạy lại task lỗi* (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`). | "Google chặn mã xác minh hoặc IP nghĩa là Google báo hoạt động bất thường: mã xác minh hỏng, hoặc IP của máy hay proxy, tài khoản đang bị soi vì gửi quá dồn. Không phải lỗi prompt. Từ bản một chấm một chấm sáu lăm, tool tự đổi IP nếu bật Kho proxy, chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ. Nhiều tài khoản cùng dính thì đổi proxy hoặc bật Kho proxy. Ảnh vẫn lỗi khi hết lượt thì bấm Chạy lại tất cả task lỗi rồi Bắt đầu." |
 | 1b | Ảnh chụp Nhật ký dòng *😴 demo: "bất thường" … — CẢ tài khoản nghỉ 2 phút (bậc 1/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | "Thấy dòng này là tài khoản đang tự nghỉ: hai phút, bị lại thì năm, rồi mười. Hết giờ tool gửi thử một ảnh, ra ảnh thì chạy lại đủ luồng. Bạn không cần làm gì." |
 | 1c | Ảnh chụp dòng *⏳ demo đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | "Dòng này nghĩa là mọi tài khoản khác đều bận, luồng đang chờ chứ tool không treo. Hay gặp thì giảm Luồng, thêm tài khoản, hoặc bật Kho proxy." |
 | 2 | Tab Tạo Image, chỉ ô **⚡ Luồng:**, giảm từ 3 xuống 2. | "Cả loạt đều dính, hoặc báo Bắn quá nhiều cùng lúc, thì giảm Luồng và chờ vài phút." |
@@ -2657,7 +2671,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 - **Trang web**: Công cụ → API Server
 - **Độ dài**: khoảng 11–13 phút (chia chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66, ít nhất 2 tài khoản Google demo (ví dụ `ten.demo@gmail.com`) đã đăng nhập và **đang tích** ở tab **Tài Khoản**. Nếu quay cảnh Tài Khoản thì làm mờ email.
+  - Tool bản 1.1.67, ít nhất 2 tài khoản Google demo (ví dụ `ten.demo@gmail.com`) đã đăng nhập và **đang tích** ở tab **Tài Khoản**. Nếu quay cảnh Tài Khoản thì làm mờ email.
   - Máy đã cài Python, đã chạy `pip install requests`. Một thư mục trống `D:\demo-api\` có sẵn file ảnh `mau.png` (ảnh một nhân vật bất kỳ, tự chụp hoặc tự tạo).
   - Mở sẵn **cmd** (Command Prompt, không phải PowerShell) và Notepad hoặc VS Code.
   - Trước khi quay: tab API Server ở trạng thái mới (ô khoá trống, cổng 5199, luồng 2, model `banana2`, tỉ lệ `1:1`, bỏ tích **Tự bật khi mở tool**). Thư mục `api_output` trống.
@@ -2778,7 +2792,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 - **Trang web**: Công cụ → Trợ lý AI (MCP)
 - **Độ dài**: khoảng 10–12 phút (chia chương)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66, ít nhất 1 tài khoản Google demo đã đăng nhập và đang tích ở tab **Tài Khoản**. Tab **Tạo Image** để trống bảng prompt.
+  - Tool bản 1.1.67, ít nhất 1 tài khoản Google demo đã đăng nhập và đang tích ở tab **Tài Khoản**. Tab **Tạo Image** để trống bảng prompt.
   - **Cursor** đã cài (trợ lý dùng để quay chính). Máy có Claude Desktop và/hoặc Claude Code để quay cảnh nút **Cài** và **Chép lệnh Claude Code**. *Quay thử trước*: sau khi bấm Cài, mở trợ lý xem đã thấy `lvc-image-gen` với 14 tool chưa. Trợ lý nào không nhận thì không đưa vào cảnh "làm thật".
   - Một file `5-prompt.txt` có 5 prompt đánh số `1.` … `5.` (prompt tả cảnh đơn giản, không tên người thật).
   - Trước khi quay: tab Trợ lý AI ở trạng thái mới (ô khoá trống, cổng 5200, bỏ tích **Tự bật khi mở tool**), các dòng trợ lý đều **chưa cài** (bấm **Gỡ** nếu cần).
@@ -2856,7 +2870,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
 | 1 | Cursor → bấm **Reload Window**. Mở Cursor Settings → MCP: thấy `lvc-image-gen` chấm xanh, 14 tools. | "Sang Cursor, Reload Window. Trong phần MCP đã thấy lvc image gen với mười bốn công cụ." |
-| 2 | Chat Cursor: *"Tool đang thế nào?"*. Cursor gọi `lvc_status`, trả về phiên bản 1.1.66 và tài khoản đang bật (**LÀM MỜ** email). Tab Trợ lý AI: nhật ký `🔌 lvc_status ✓`, *đã gọi 1*. | "Hỏi thử: tool đang thế nào. Trợ lý gọi công cụ xem tình trạng, nhật ký bên tool ghi lại ngay." |
+| 2 | Chat Cursor: *"Tool đang thế nào?"*. Cursor gọi `lvc_status`, trả về phiên bản 1.1.67 và tài khoản đang bật (**LÀM MỜ** email). Tab Trợ lý AI: nhật ký `🔌 lvc_status ✓`, *đã gọi 1*. | "Hỏi thử: tool đang thế nào. Trợ lý gọi công cụ xem tình trạng, nhật ký bên tool ghi lại ngay." |
 | 3 | Dán nội dung `5-prompt.txt` vào chat: *"Thêm 5 prompt này vào tab Tạo Image, đặt tỉ lệ 16:9"*. Cursor gọi `image_add_prompts` rồi `image_set_settings`. Cắt sang tool: tab **Tạo Image** hiện 5 dòng, tỉ lệ đổi sang 16:9. | "Giao việc thật: thêm năm prompt, đặt tỉ lệ mười sáu chín. Bên tool, bảng Tạo Image có ngay năm dòng, tỉ lệ đã đổi." |
 | 4 | Chat: *"Chạy đi"*. Cursor hỏi xác nhận trước khi gọi `image_start` (khung **Run tool**). Khoanh. | "Bảo chạy. Lệnh này tiêu credit thật, nên trợ lý hỏi bạn trước. Bấm đồng ý." |
 | 5 | Bấm chạy. Tab Tạo Image bắt đầu tạo ảnh. Nhật ký `🔌 image_start ✓`. | "Tool bắt đầu tạo ảnh, đúng như bạn tự bấm nút." |
@@ -2882,7 +2896,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 - **Trang web**: Tài khoản → Kho proxy & cookie YouTube (phần Kho proxy)
 - **Độ dài**: khoảng 13–15 phút (chương 0–13)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. Tab **👤 Tài Khoản → 🎬 Google Flow** có **3 tài khoản demo** ✅ Hoạt động, bật **Dùng** (`ten.demo1@gmail.com` … `ten.demo3@gmail.com`). Tài khoản `demo3` gán sẵn **proxy riêng** (chuột phải → **🔑 Đổi proxy…**), hai tài khoản kia để trống proxy.
+  - Tool bản **1.1.67**. Tab **👤 Tài Khoản → 🎬 Google Flow** có **3 tài khoản demo** ✅ Hoạt động, bật **Dùng** (`ten.demo1@gmail.com` … `ten.demo3@gmail.com`). Tài khoản `demo3` gán sẵn **proxy riêng** (chuột phải → **🔑 Đổi proxy…**), hai tài khoản kia để trống proxy.
   - **4 proxy thật** mua để quay (2 dạng `ip:port`, 2 dạng `ip:port:user:pass`) chép sẵn vào Notepad. Thêm vào cuối danh sách: **một dòng trùng** (chép lại proxy thứ nhất), **một dòng rác** `abc`, **một proxy chết** `1.2.3.4:9999`.
   - Kho proxy **trống** lúc bắt đầu (nếu có sẵn thì mở kho → **Xoá hết** trước khi quay).
   - Tab **🔥 Tạo Image** có một tác vụ 10–20 prompt ngắn (dùng lại bộ prompt của V12).
@@ -3020,7 +3034,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 - **Trang web**: Tài khoản → Kho proxy & cookie YouTube (phần Kho cookie YouTube)
 - **Độ dài**: khoảng 7–9 phút (chương 0–8)
 - **Chuẩn bị**:
-  - Tool bản **1.1.66**. Tab **👤 Tài Khoản → 🎬 Google Flow** có **2 tài khoản Firefox demo** (🦊 FF Portable) đã đăng nhập, bật **Dùng**; **1 tài khoản Chrome demo** bật **Dùng** (để quay cảnh bị bỏ qua). Tài khoản demo nên là **tài khoản phụ** đã từng vào YouTube.
+  - Tool bản **1.1.67**. Tab **👤 Tài Khoản → 🎬 Google Flow** có **2 tài khoản Firefox demo** (🦊 FF Portable) đã đăng nhập, bật **Dùng**; **1 tài khoản Chrome demo** bật **Dùng** (để quay cảnh bị bỏ qua). Tài khoản demo nên là **tài khoản phụ** đã từng vào YouTube.
   - Kho cookie YouTube **trống** lúc đầu: mở **Kho cookie…**, chọn hết, **🗑 Xoá dòng chọn**.
   - **⚙️ Cài Đặt → ② Tải video từ link**: **bỏ hết** cookie YouTube đã nạp (nút **Xoá…** → **Bỏ cookie YouTube**) để cảnh bị chặn hiện ra.
   - Một link YouTube ngắn của LVC. Lỗi *“Sign in to confirm you're not a bot”* **không chủ động gây ra được** trên mọi máy: dễ gặp nhất khi tải từ VPS/máy chủ hoặc tải nhiều link liên tục. Không gặp thì dựng ảnh chụp Nhật ký đúng chữ ở chương 3.
@@ -3107,7 +3121,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 - **Trang web**: Làm video → Phụ đề/âm thanh → Video, mục *Đóng gói để đăng* (và Làm video → Hàng đợi kịch bản, mục *Khối Đóng gói để đăng*)
 - **Độ dài**: khoảng 13–15 phút (chia 11 chương, tua nhanh đoạn chờ AI và render)
 - **Chuẩn bị**:
-  - Tool bản 1.1.66. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓ và được tích ở thẻ *3 · Tạo ảnh*.
+  - Tool bản 1.1.67. Ít nhất **2 tài khoản Google demo** đã đăng nhập, có dấu ✓ và được tích ở thẻ *3 · Tạo ảnh*.
   - Thư mục **rỗng** `D:\LVC_Demo\DangBai\` làm thư mục xuất.
   - Thư mục `D:\LVC_Demo\HangDoi\` có 3 file phụ đề ngắn tiếng Việt (`tap01.srt`, `tap02.srt`, `tap03.srt`, mỗi file 30–45 giây) để chạy nhanh.
   - 2 link YouTube ngắn của LVC Media trong Notepad: **một Shorts** (dọc) và **một video ngang** dưới 2 phút.
@@ -3137,7 +3151,7 @@ Nếu trong lượt chạy thật có dòng 😴 hoặc 🌐 đổi IP thì zoom
 
 | # | Màn hình (bấm/chỉ vào đâu) | Lời đọc |
 | --- | --- | --- |
-| 1 | Rê chuột lên ô **📦 Đóng gói để đăng** cho tooltip hiện. Tích ô. | "Ô Đóng gói để đăng bật cả bước đóng gói. Mặc định tắt. Tool nhớ lựa chọn này cho lần sau." |
+| 1 | Rê chuột lên ô **📦 Đóng gói để đăng** cho tooltip hiện: bốn việc tool làm, dòng cuối *…bên trong có <tiêu đề>.mp4, thumbnail.jpg và metadata.md (tiêu đề, mô tả, hashtag, tag, bình luận ghim) — mở là đăng.* Tích ô. | "Ô Đóng gói để đăng bật cả bước đóng gói. Rê chuột để đọc tool sẽ làm gì: viết tiêu đề, mô tả, tag, vẽ thumbnail, và tạo một thư mục có video, ảnh thumbnail và file metadata. Mặc định tắt. Tool nhớ lựa chọn này cho lần sau." |
 | 2 | Chỉ dòng **Thư mục xuất:** đang ghi *(chưa chọn)*, nút **Mở** đang mờ. | "Thư mục xuất là nơi chứa các video chờ đăng. Chưa chọn thì nút Mở mờ đi." |
 | 3 | (Để dành chương 3 — chưa bấm Chọn.) Chỉ nút **Chọn…**. | "Nút Chọn để chọn thư mục. Nên dùng một thư mục riêng, chỉ chứa video chờ đăng. Nếu bạn có tool đăng bài tự động, chọn đúng thư mục mà tool đó quét." |
 | 4 | Ô **Giới hạn video trong thư mục: tối đa** đang **10** **video**. Hạ về 0: ô hiện chữ *không giới hạn*. Đặt lại 10. | "Giới hạn video trong thư mục: đủ số này thì hàng đợi tự dừng chờ, bạn lấy bớt video đi là tự làm tiếp. Mặc định mười. Đặt không là không giới hạn." |

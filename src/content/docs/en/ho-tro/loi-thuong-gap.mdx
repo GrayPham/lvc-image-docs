@@ -16,7 +16,7 @@ Search quickly with <kbd>Ctrl</kbd>+<kbd>F</kbd>, or click the **Search** box at
 
 | Place | What it shows | Tip |
 | --- | --- | --- |
-| **Trạng thái** (Status) / **Kết quả** (Result) column in tables | A short line: *what is wrong — what to do*, e.g. *Hỏng mã xác minh — bấm chạy lại task lỗi*. | **Hover** over the cell to see the error code and the full instructions. |
+| **Trạng thái** (Status) / **Kết quả** (Result) column in tables | A short line: *what is wrong — what to do*, e.g. *Google chặn mã xác minh/IP — chạy lại task lỗi*. | **Hover** over the cell to see the error code and the full instructions. |
 | **Nhật ký** / **Log** panel of each tab | Every step the tool takes, errors marked ❌ or ⚠️. | In the Accounts tab, the **Nhật ký** panel opens by itself on new errors and has a <kbd>Chép toàn bộ</kbd> (Copy all) button. |
 | Pop-up boxes | Errors that block the current task (missing file, no account…). | Read the box title and look it up on this page. |
 
@@ -151,7 +151,7 @@ The **Kết quả** (Result) cell shows a short line; hover to see the code. The
 
 | Line in the cell (error code) | Meaning | Fix |
 | --- | --- | --- |
-| Hỏng mã xác minh — bấm chạy lại task lỗi (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`) | Google reports **“hoạt động bất thường”** (unusual activity): the verification code (reCAPTCHA token) was bad, or the IP / account is being watched for sending too much too fast. **Not a prompt problem**. | Since 1.1.65 the tool handles it during the run: switches IP (if the proxy pool is on), moves the image to another account, or rests the account (see just below). Images still failing at the end: click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Retry all failed tasks) then <kbd>▶ Bắt đầu</kbd> (Start). If it happens often: turn on the [proxy pool](/en/tai-khoan/kho-proxy/), lower **Luồng** (threads), add accounts. |
+| Google chặn mã xác minh/IP — chạy lại task lỗi (Google blocked the verification code/IP — retry failed tasks) (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`) | Google reports **“hoạt động bất thường”** (unusual activity) and blocks the request: the verification code (reCAPTCHA token) was bad / expired, or the IP of your computer / proxy is being watched for sending too much too fast. **Not a prompt problem**; editing the prompt does not help. Version 1.1.66 and earlier show *“Hỏng mã xác minh — bấm chạy lại task lỗi”* in this cell. | Since 1.1.65 the tool handles it during the run: switches IP (if the proxy pool is on), moves the image to another account, or rests the account 2 → 5 → 10 minutes and then sends a test image (see just below). Images still failing at the end: click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Retry all failed tasks) then <kbd>▶ Bắt đầu</kbd> (Start). Many accounts hit at once: change proxy or turn on the [proxy pool](/en/tai-khoan/kho-proxy/). The whole batch hit: lower **Luồng** (threads), add accounts. |
 | Mã xác minh đã dùng rồi — bấm chạy lại (`ERROR_3`) | A verification code works only once. | Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> then <kbd>▶ Bắt đầu</kbd>. |
 | Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (`…TOO_MUCH_TRAFFIC`, `HTTP 429`) | Too many requests at once. | Lower **Luồng**, wait a few minutes. Editing the prompt does not help. |
 | Google đang quá tải — chờ vài phút (`PUBLIC_ERROR_HIGH_TRAFFIC`) | Google's servers are overloaded. | Wait, then re-run. |
