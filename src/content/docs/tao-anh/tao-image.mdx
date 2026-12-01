@@ -88,7 +88,7 @@ Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết q
 | <kbd>Lưu cài đặt</kbd> / <kbd>Huỷ</kbd> | Lưu hoặc bỏ thay đổi. | |
 
 <Aside type="note">
-Đến bản 1.1.67, bốn ô **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** và **Mở lại app thì chạy tiếp hàng đợi còn dở** mới được lưu lại, tool chưa áp chúng khi chạy. Dòng lỗi vẫn giữ ❌ để bạn tự chạy lại (xem [Chạy, dừng và chạy lại ảnh lỗi](#chạy-dừng-và-chạy-lại-ảnh-lỗi)).
+Đến bản 1.1.68, bốn ô **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** và **Mở lại app thì chạy tiếp hàng đợi còn dở** mới được lưu lại, tool chưa áp chúng khi chạy. Dòng lỗi vẫn giữ ❌ để bạn tự chạy lại (xem [Chạy, dừng và chạy lại ảnh lỗi](#chạy-dừng-và-chạy-lại-ảnh-lỗi)).
 </Aside>
 
 ### 2. Thanh nút của tác vụ
@@ -371,6 +371,7 @@ Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Từ bản 1.1.66, tool **kiểm
 - Ảnh **có** ngôi sao Gemini: tool gỡ, kể cả khi lượt đó chỉ có 1 ảnh (vd. bạn chạy lại 1–2 dòng lỗi).
 - Ảnh **không có** logo: tool giữ nguyên, không đụng vào. Ảnh tạo qua Google Flow hiện nay (vd. **Banana 2.1**) thường không đóng logo, nên để ô này tích cũng không sao.
 - Một lượt có cả ảnh có logo lẫn ảnh sạch (nhiều tài khoản khác nhau) vẫn xử lý đúng từng ảnh.
+- Từ bản 1.1.68: ngôi sao nằm **lệch** khỏi chỗ quen (hay gặp ở ảnh ngang) vẫn được gỡ — tool tự dò khắp góc phải dưới, kể cả ảnh 2K/4K. Bản 1.1.66–1.1.67 bỏ sót loại ảnh này, ngôi sao trắng vẫn còn.
 
 Lưu ý:
 

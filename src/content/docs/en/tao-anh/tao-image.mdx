@@ -88,7 +88,7 @@ Each task keeps its own prompts, reference images, settings and results. You can
 | <kbd>Lưu cài đặt</kbd> / <kbd>Huỷ</kbd> (Save / Cancel) | Saves or discards your changes. | |
 
 <Aside type="note">
-Up to version 1.1.67, the four fields **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** and **Mở lại app thì chạy tiếp hàng đợi còn dở** are only saved; the tool does not apply them yet while running. Failed rows still keep their ❌ so you can rerun them yourself (see [Run, stop and rerun failed images](#run-stop-and-rerun-failed-images)).
+Up to version 1.1.68, the four fields **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** and **Mở lại app thì chạy tiếp hàng đợi còn dở** are only saved; the tool does not apply them yet while running. Failed rows still keep their ❌ so you can rerun them yourself (see [Run, stop and rerun failed images](#run-stop-and-rerun-failed-images)).
 </Aside>
 
 ### 2. Task button bar
@@ -371,6 +371,7 @@ Tick **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the cor
 - Images **with** the Gemini star are cleaned, even if the run has only 1 image (for example when you rerun 1–2 failed rows).
 - Images **without** a logo are left untouched. Images made through Google Flow today (e.g. **Banana 2.1**) usually carry no logo, so leaving the box ticked is harmless.
 - A run that mixes images with and without the logo (several different accounts) is still handled image by image.
+- Since version 1.1.68, a star sitting **off** its usual spot (common on landscape images) is also removed — the tool searches the whole bottom-right corner, 2K/4K images included. Versions 1.1.66–1.1.67 missed these images and left the white star in place.
 
 Notes:
 
