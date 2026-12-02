@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Bạn chỉ cần **một câu ý tưởng**, AI sẽ viết lời dẫn. Hoặc bạn **dán truyện có sẵn**. Tool lập nhân vật, chia cảnh, vẽ ảnh rồi xuất video slideshow có hiệu ứng zoom, kèm file phụ đề `.srt`.
 
@@ -16,30 +17,88 @@ Khác tab [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/): ở đ
 
 <TutorialVideo id="video-from-script" />
 
-## Làm video từ ý tưởng
+## Làm từng bước (có ảnh)
 
-<Steps>
+Ở thanh bên trái, bấm **📖 Kịch Bản → Video**. Màn hình chia hai cột:
 
-1. Ở thanh bên trái, bấm **📖 Kịch Bản → Video**.
+<Shot src="/shots/kich-ban/kb-tong-quan.png" alt="Bố cục tab Kịch Bản → Video: cột trái 5 thẻ cài đặt, thanh chạy, cột phải kết quả và Log — LVC Image Gen" caption="① 5 thẻ cài đặt, làm lần lượt từ trên xuống · ② Chế độ chạy và nút Bắt đầu · ③ Kết quả: 2 trang, thanh 5 bước, bảng cảnh · ④ Log" />
 
-2. **Thẻ 1 · Kịch bản**:
-   - **Chế độ**: chọn *Từ ý tưởng (AI viết)* rồi gõ ý tưởng vào ô ngay dưới, ví dụ một câu tóm tắt câu chuyện.
-   - Hoặc chọn *Đã có sẵn truyện* rồi dán truyện vào ô **Lời dẫn**.
-   - Chọn **Thời lượng** (giây), ngôn ngữ lời dẫn (ô bên cạnh) và **Lĩnh vực (giọng kể)**.
+Làm lần lượt **thẻ 1 → thẻ 5** ở cột trái (cuộn xuống để thấy thẻ dưới), rồi bấm **Bắt đầu**. Ảnh dưới đây chụp từ một lượt chạy thật: dán một đoạn kịch bản phiên toà, tool ra video 95 giây.
 
-3. **Thẻ 2 · Nhân vật**: để mặc định. Tool tự vẽ ảnh từng nhân vật rồi dùng làm ảnh tham chiếu, nhờ đó nhân vật giống nhau ở mọi cảnh.
+<Aside type="tip" title="Cột trái hẹp, ô bị cắt mép?">
+Rê chuột vào đường chia giữa hai cột rồi kéo sang phải để cột cài đặt rộng ra.
+</Aside>
 
-4. **Thẻ 3 · Phân cảnh (Gemini web)**: chọn **Mỗi cảnh** dài bao nhiêu giây, model viết kịch bản (ô bên cạnh) và **Phong cách (ảnh)**.
+### Bước 1 · Thẻ 1 Kịch bản: đưa nội dung vào
 
-5. **Thẻ 4 · Tạo ảnh**: chọn **Model ảnh**, **Tỉ lệ ảnh** và tích tài khoản ở danh sách **Tài khoản xoay**.
+<Shot src="/shots/kich-ban/kb-buoc-1.png" alt="Thẻ 1 Kịch bản: chế độ, lời dẫn, thời lượng, lĩnh vực — LVC Image Gen" caption="① Chế độ · ② Lời dẫn · ③ Thời lượng + ngôn ngữ · ④ Lĩnh vực (giọng kể) · ⑤ Dòng ước tính" />
 
-6. **Thẻ 5 · Video**: chọn **Khung hình**. Có nhạc nền hoặc file lời đọc thì bấm <kbd>Chọn nhạc…</kbd>.
+1. **Chế độ**: chọn *Từ ý tưởng (AI viết)* nếu bạn chỉ có một câu ý tưởng (ô ý tưởng hiện ngay dưới, gõ vào đó). Chọn *Đã có sẵn truyện* nếu bạn đã có truyện hoặc kịch bản.
+2. **Lời dẫn**: ở chế độ *Đã có sẵn truyện*, dán truyện vào đây. Tool dùng **nguyên văn**, không viết lại. Kịch bản dạng hội thoại (*THẨM PHÁN: …*, *BẠN GÁI: …*) dán thẳng được; tên người nói cũng hiện trong phụ đề.
+3. **Thời lượng**: tổng độ dài video (giây). Ô bên cạnh là ngôn ngữ của lời dẫn.
+4. **Lĩnh vực (giọng kể)**: chỉ đổi giọng kể khi AI viết lời dẫn, không đổi kiểu ảnh.
+5. **Dòng ước tính**: cho biết cần bao nhiêu chữ, ra khoảng bao nhiêu cảnh, và lời dẫn bạn dán **đọc hết mất bao lâu**. Đặt **Thời lượng** gần con số *≈ …s khi đọc* này. Muốn video dài hơn nhiều so với lời dẫn, hãy dùng chế độ *Từ ý tưởng (AI viết)* để AI viết dài ra (từ 12 phút trở lên AI viết theo từng chương).
 
-7. Ở **Chế độ chạy**, chọn *Từ ý tưởng ra video · chạy cả 5 bước* rồi bấm <kbd>Bắt đầu</kbd>.
+### Bước 2 · Thẻ 2 Nhân vật: giữ mặt nhân vật
 
-8. Xong, tool hiện hộp **Xong** kèm đường dẫn video. Bấm <kbd>Mở dự án</kbd> để mở thư mục.
+<Shot src="/shots/kich-ban/kb-buoc-2.png" alt="Thẻ 2 Nhân vật — LVC Image Gen" caption="① Tạo ảnh nhân vật làm tham chiếu · ② Bộ 9 góc · ③ Giữ bối cảnh cố định + Số địa điểm · ④ Nút Nhân vật & bối cảnh… · ⑤ Số nhân vật" />
 
-</Steps>
+1. **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu**: để **bật**. Tool vẽ chân dung từng nhân vật rồi đính vào mọi cảnh có người đó, nên mặt nhân vật giữ nguyên suốt video.
+2. **Vẽ bộ 9 góc thay vì một ảnh chân dung**: bật khi truyện có nhiều cảnh quay nghiêng, sau lưng. Vẫn chỉ tốn 1 lượt mỗi nhân vật.
+3. **Giữ bối cảnh cố định**: bật khi truyện diễn ra ở ít nơi (ví dụ cả truyện trong một phòng xử án). Mỗi địa điểm được vẽ một ảnh nền rồi dùng lại. **Số địa điểm** để *Tự động*.
+4. <kbd>🎭 Nhân vật & bối cảnh…</kbd>: mở trang **1. Nhân vật/cảnh** để tự khai nhân vật trước (tên, mô tả, ảnh của bạn). Không khai thì tool tự lo.
+5. **Số nhân vật**: để *Tự động*, hoặc đặt đúng số người trong truyện (ví dụ 3).
+
+### Bước 3 · Thẻ 3 Phân cảnh: chọn kiểu ảnh
+
+<Shot src="/shots/kich-ban/kb-buoc-3.png" alt="Thẻ 3 Phân cảnh — LVC Image Gen" caption="① Mỗi cảnh + AI viết kịch bản · ② Phong cách (ảnh) · ③ Prompt · ④ Ngôn ngữ prompt · ⑤ Bối cảnh, Ghi chú cho AI" />
+
+1. **Mỗi cảnh**: một cảnh dài bao nhiêu giây (mặc định 5). Ô bên cạnh chọn AI chia cảnh: *Gemini 3.8 Flash* hợp hầu hết video; kịch bản dài nên chọn *Gemini 3.1 Pro*.
+2. **Phong cách (ảnh)**: kiểu ảnh của cả video. Lượt chạy mẫu chọn *Cinematic Photorealistic* (ảnh như phim). <kbd>Quản lý</kbd> để thêm phong cách riêng.
+3. **Prompt**: để *Mặc định hệ thống*, trừ khi bạn có mẫu riêng.
+4. **Ngôn ngữ prompt**: để *English*, model vẽ hiểu tốt nhất.
+5. **Bối cảnh** và **Ghi chú cho AI**: không bắt buộc. Gõ bối cảnh khi ảnh hay ra sai nơi chốn, sai thời kỳ.
+
+### Bước 4 · Thẻ 4 Tạo ảnh: chọn model và tài khoản
+
+<Shot src="/shots/kich-ban/kb-buoc-4.png" alt="Thẻ 4 Tạo ảnh — LVC Image Gen" caption="① Model ảnh · ② Tỉ lệ ảnh + Luồng · ③ Upscale · ④ Gỡ logo Gemini · ⑤ Tài khoản xoay" />
+
+1. **Model ảnh**: *Banana 2.1* (mặc định), BananaPro, BananaLite, **🎭 Muse AI** hoặc **💬 GPT Image**. Muse AI và GPT Image dùng tài khoản riêng ở tab **Tài Khoản** (phải đang đăng nhập). Tránh *ImageGen4* nếu cần giữ mặt nhân vật: model này không nhận ảnh tham chiếu.
+2. **Tỉ lệ ảnh**: *Ngang 16:9* cho YouTube, *Dọc 9:16* cho TikTok. **Luồng**: số ảnh vẽ cùng lúc, để 3.
+3. **Upscale**: *Không*, hoặc 2K/4K nếu cần ảnh nét (chỉ dòng Banana).
+4. **Gỡ logo Gemini ở góc ảnh**: bật nếu ảnh có ngôi sao Gemini ở góc.
+5. **Tài khoản xoay**: tích các tài khoản Google dùng để chia cảnh và vẽ. Dòng ✓ là đã đăng nhập, dòng ✗ đỏ là chưa. Dòng xanh dưới cùng cho biết bao nhiêu tài khoản sẵn sàng.
+
+### Bước 5 · Thẻ 5 Video: khung hình, nhạc, phụ đề
+
+<Shot src="/shots/kich-ban/kb-buoc-5.png" alt="Thẻ 5 Video — LVC Image Gen" caption="① Khung hình + fps · ② Zoom mở cảnh + trôi · ③ Âm thanh (nhạc hoặc lời đọc) · ④ Gắn phụ đề + cỡ chữ · ⑤ Nơi lưu" />
+
+1. **Khung hình**: *Ngang · YouTube 720p* nhanh nhất; chọn 1080p/2K/4K nếu cần nét hơn. Ô bên cạnh là fps (30 là đủ).
+2. **Zoom mở cảnh** và **trôi**: độ mạnh của hiệu ứng zoom và lia ngang. Để mặc định.
+3. **Âm thanh**: <kbd>Chọn nhạc…</kbd> để nạp nhạc nền **hoặc file lời đọc**. Tab này không tự đọc lời: không chọn file thì video im lặng. Có file lời đọc thì đặt **Thời lượng** ở thẻ 1 bằng đúng độ dài file.
+4. **Gắn phụ đề vào video**: bật thì chữ in thẳng lên hình. Tắt vẫn có file `.srt` riêng.
+5. **Lưu tại**: thư mục chứa dự án. Bấm **Đổi** để chọn chỗ khác.
+
+### Bước 6 · Chọn chế độ chạy và bấm Bắt đầu
+
+<Shot src="/shots/kich-ban/kb-buoc-6.png" alt="Thanh chạy: Chế độ chạy, Bắt đầu, Dừng và các nút dự án — LVC Image Gen" caption="① Chế độ chạy · ② Bắt đầu · ③ Dừng · ④ Các nút dự án" />
+
+1. **Chế độ chạy**: chọn *Từ ý tưởng ra video · chạy cả 5 bước* để làm video mới.
+2. Bấm <kbd>Bắt đầu</kbd>. Nút đổi thành *Đang chạy…*.
+3. <kbd>Dừng</kbd> khi muốn ngừng giữa chừng. Ảnh đã vẽ được giữ lại.
+4. <kbd>Mở dự án</kbd> mở thư mục chứa ảnh và video. Các nút còn lại xem [Thanh chạy](#thanh-chạy-dưới-cùng-cột-trái).
+
+### Bước 7 · Theo dõi lúc tool chạy
+
+<Shot src="/shots/kich-ban/kb-dang-chay-nhan-vat.png" alt="Đang chạy: trang Nhân vật/cảnh với 3 chân dung nhân vật đã vẽ — LVC Image Gen" caption="① Thanh 5 bước: bước đang chạy tô xanh · ② Chân dung từng nhân vật, cột Trạng thái báo Đã có ảnh · ③ Nút trang 1. Nhân vật/cảnh" />
+
+Tool tự chuyển trang theo bước: bước Nhân vật mở trang **1. Nhân vật/cảnh** (chân dung từng người, cột *Trạng thái* báo *Đã có ảnh*), từ bước Phân cảnh trở đi mở trang **2. Phân cảnh & ảnh**.
+
+<Shot src="/shots/kich-ban/kb-dang-chay-anh.png" alt="Đang chạy: bảng Phân cảnh & ảnh đang vẽ ảnh từng cảnh — LVC Image Gen" caption="① Trang 2. Phân cảnh & ảnh · ② Mỗi dòng một cảnh: thời gian, lời dẫn, prompt; ảnh hiện vào cột Ảnh khi vẽ xong · ③ Thanh bước, trạng thái, tiến độ" />
+
+### Bước 8 · Xong: mở video
+
+Xong, tool báo đường dẫn video. Bấm <kbd>Mở dự án</kbd> để mở thư mục: có file video `.mp4`, phụ đề `.srt` và thư mục ảnh. Cảnh nào ảnh chưa ưng: chuột phải dòng đó → *Đặt lại trạng thái*, chọn chế độ *Tạo lại ảnh còn thiếu ra video* rồi bấm <kbd>Bắt đầu</kbd>. Tool chỉ vẽ lại các cảnh đó và xuất lại video.
 
 <Aside type="tip" title="Cách làm chắc tay nhất">
 1. Chọn chế độ chạy **Chỉ tạo lời dẫn** rồi bấm <kbd>Bắt đầu</kbd>. Đọc lại, sửa trong ô **Lời dẫn** cho ưng.

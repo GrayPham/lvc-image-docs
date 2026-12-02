@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 All you need is **a one-sentence idea**, and AI writes the narration. Or you can **paste an existing story**. The tool builds the characters, splits scenes, draws images, then exports a slideshow video with a zoom effect and a `.srt` subtitle file.
 
@@ -16,30 +17,88 @@ Unlike the [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/) tab, ther
 
 <TutorialVideo id="video-from-script" />
 
-## Make a video from an idea
+## Step by step (with pictures)
 
-<Steps>
+In the left sidebar, click **📖 Kịch Bản → Video**. The screen has two columns:
 
-1. In the left sidebar, click **📖 Kịch Bản → Video** (Script → Video).
+<Shot src="/shots/kich-ban/kb-tong-quan.png" alt="Kịch Bản → Video tab layout: 5 setting cards on the left, run bar, results and Log on the right — LVC Image Gen" caption="① 5 setting cards, top to bottom · ② Run mode and the Start button · ③ Results: 2 pages, the 5-step bar, the scene table · ④ Log" />
 
-2. **Card 1 · Kịch bản** (Script):
-   - **Chế độ** (Mode): choose *Từ ý tưởng (AI viết)* (From an idea (AI writes)) and type your idea in the box right below, for example a one-sentence summary of the story.
-   - Or choose *Đã có sẵn truyện* (I already have a story) and paste the story into the **Lời dẫn** (Narration) box.
-   - Choose the **Thời lượng** (Duration) in seconds, the narration language (box next to it) and the **Lĩnh vực (giọng kể)** (Genre (narration voice)).
+Work through **card 1 → card 5** in the left column (scroll down for the lower cards), then click **Bắt đầu** (Start). The pictures below come from a real run: a courtroom dialogue pasted in, a 95-second video out.
 
-3. **Card 2 · Nhân vật** (Characters): keep the defaults. The tool draws an image of each character and uses it as a reference, so characters look the same in every scene.
+<Aside type="tip" title="Left column too narrow, boxes cut off?">
+Hover the divider between the two columns and drag it to the right to widen the settings column.
+</Aside>
 
-4. **Card 3 · Phân cảnh (Gemini web)** (Scenes): choose how many seconds **Mỗi cảnh** (Each scene) lasts, the script-writing model (box next to it) and the **Phong cách (ảnh)** (Style (images)).
+### Step 1 · Card 1 Kịch bản (Script): put your content in
 
-5. **Card 4 · Tạo ảnh** (Images): choose the **Model ảnh** (Image model), the **Tỉ lệ ảnh** (Aspect ratio) and tick accounts in the **Tài khoản xoay** (Rotating accounts) list.
+<Shot src="/shots/kich-ban/kb-buoc-1.png" alt="Card 1 Script: mode, narration, duration, field — LVC Image Gen" caption="① Chế độ (Mode) · ② Lời dẫn (Narration) · ③ Thời lượng (Duration) + language · ④ Lĩnh vực (Field / narrative voice) · ⑤ Estimate line" />
 
-6. **Card 5 · Video**: choose the **Khung hình** (Frame). If you have background music or a voice-over file, click <kbd>Chọn nhạc…</kbd> (Choose music).
+1. **Chế độ** (Mode): pick *Từ ý tưởng (AI viết)* (From an idea, AI writes) if you only have a one-line idea — the idea box appears right below, type into it. Pick *Đã có sẵn truyện* (I already have a story) if you have a story or script.
+2. **Lời dẫn** (Narration): in *Đã có sẵn truyện* mode, paste your story here. The tool uses it **word for word**. Dialogue scripts (*THẨM PHÁN: …*, *BẠN GÁI: …*) paste in as they are; the speaker names also show in the subtitles.
+3. **Thời lượng** (Duration): total video length in seconds. The box next to it is the narration language.
+4. **Lĩnh vực (giọng kể)** (Field / narrative voice): only changes the voice when the AI writes the narration, not the image style.
+5. **Estimate line**: how many words are needed, about how many scenes, and how long **your pasted narration takes to read**. Set **Thời lượng** close to that *≈ …s khi đọc* figure. For a video much longer than your narration, use *Từ ý tưởng (AI viết)* so the AI writes more (from 12 minutes up it writes chapter by chapter).
 
-7. In **Chế độ chạy** (Run mode), choose *Từ ý tưởng ra video · chạy cả 5 bước* (Idea to video · run all 5 steps) and click <kbd>Bắt đầu</kbd> (Start).
+### Step 2 · Card 2 Nhân vật (Characters): keep faces consistent
 
-8. When done, the tool shows a **Xong** (Done) box with the video's path. Click <kbd>Mở dự án</kbd> (Open project) to open the folder.
+<Shot src="/shots/kich-ban/kb-buoc-2.png" alt="Card 2 Characters — LVC Image Gen" caption="① Character images as references · ② 9-angle sheet · ③ Keep settings fixed + Number of locations · ④ Characters & settings… button · ⑤ Number of characters" />
 
-</Steps>
+1. **Tạo ảnh nhân vật và dùng làm ảnh tham chiếu** (Draw characters and use them as references): keep it **on**. The tool draws each character's portrait and attaches it to every scene with that person, so faces stay the same.
+2. **Vẽ bộ 9 góc thay vì một ảnh chân dung** (Draw a 9-angle sheet instead of one portrait): turn on when many scenes show people from the side or back. Still one draw per character.
+3. **Giữ bối cảnh cố định** (Keep settings fixed): turn on when the story happens in few places (e.g. one courtroom). Each location gets one background image, reused. Leave **Số địa điểm** (Number of locations) on *Tự động* (Auto).
+4. <kbd>🎭 Nhân vật & bối cảnh…</kbd> (Characters & settings…): opens page **1. Nhân vật/cảnh** to declare characters yourself (name, description, your own image). Skip it and the tool handles it.
+5. **Số nhân vật** (Number of characters): *Tự động*, or the exact number of people in the story (e.g. 3).
+
+### Step 3 · Card 3 Phân cảnh (Scenes): choose the image style
+
+<Shot src="/shots/kich-ban/kb-buoc-3.png" alt="Card 3 Scenes — LVC Image Gen" caption="① Seconds per scene + script AI · ② Phong cách (Image style) · ③ Prompt · ④ Prompt language · ⑤ Setting, Notes for AI" />
+
+1. **Mỗi cảnh** (Per scene): seconds per scene (default 5). The box beside it picks the AI that splits scenes: *Gemini 3.8 Flash* suits most videos; long scripts do better with *Gemini 3.1 Pro*.
+2. **Phong cách (ảnh)** (Image style): the look of the whole video. The sample run used *Cinematic Photorealistic*. <kbd>Quản lý</kbd> (Manage) adds your own styles.
+3. **Prompt**: leave on *Mặc định hệ thống* (System default) unless you have your own template.
+4. **Ngôn ngữ prompt** (Prompt language): leave on *English*; image models understand it best.
+5. **Bối cảnh** (Setting) and **Ghi chú cho AI** (Notes for AI): optional. Fill in a setting when images keep landing in the wrong place or era.
+
+### Step 4 · Card 4 Tạo ảnh (Images): model and accounts
+
+<Shot src="/shots/kich-ban/kb-buoc-4.png" alt="Card 4 Images — LVC Image Gen" caption="① Image model · ② Aspect ratio + Threads · ③ Upscale · ④ Remove Gemini logo · ⑤ Rotating accounts" />
+
+1. **Model ảnh** (Image model): *Banana 2.1* (default), BananaPro, BananaLite, **🎭 Muse AI** or **💬 GPT Image**. Muse AI and GPT Image use their own accounts in the **Tài Khoản** tab (must be signed in). Avoid *ImageGen4* when you need consistent faces: it takes no reference images.
+2. **Tỉ lệ ảnh** (Aspect ratio): *Ngang 16:9* for YouTube, *Dọc 9:16* for TikTok. **Luồng** (Threads): images drawn at once, keep 3.
+3. **Upscale**: *Không* (None), or 2K/4K for sharper images (Banana models only).
+4. **Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo): turn on if images have the Gemini star in the corner.
+5. **Tài khoản xoay** (Rotating accounts): tick the Google accounts used to split scenes and draw. ✓ rows are signed in, red ✗ rows are not. The green line below says how many are ready.
+
+### Step 5 · Card 5 Video: frame, music, subtitles
+
+<Shot src="/shots/kich-ban/kb-buoc-5.png" alt="Card 5 Video — LVC Image Gen" caption="① Frame + fps · ② Opening zoom + drift · ③ Audio (music or voice-over) · ④ Burn subtitles + font size · ⑤ Save location" />
+
+1. **Khung hình** (Frame): *Ngang · YouTube 720p* is fastest; pick 1080p/2K/4K for sharper output. The box beside it is fps (30 is enough).
+2. **Zoom mở cảnh** (Opening zoom) and **trôi** (drift): strength of the zoom and side pan. Leave the defaults.
+3. **Âm thanh** (Audio): <kbd>Chọn nhạc…</kbd> loads background music **or a voice-over file**. This tab does not read the narration aloud: with no file the video is silent. With a voice-over, set **Thời lượng** in card 1 to the file's exact length.
+4. **Gắn phụ đề vào video** (Burn subtitles): on prints the text onto the picture. Off still gives a separate `.srt` file.
+5. **Lưu tại** (Save to): the project folder. Click **Đổi** (Change) to pick another place.
+
+### Step 6 · Pick a run mode and click Start
+
+<Shot src="/shots/kich-ban/kb-buoc-6.png" alt="Run bar: run mode, Start, Stop and project buttons — LVC Image Gen" caption="① Run mode · ② Start · ③ Stop · ④ Project buttons" />
+
+1. **Chế độ chạy** (Run mode): pick *Từ ý tưởng ra video · chạy cả 5 bước* (Idea to video · all 5 steps) for a new video.
+2. Click <kbd>Bắt đầu</kbd> (Start). The button turns into *Đang chạy…* (Running…).
+3. <kbd>Dừng</kbd> (Stop) to halt mid-way. Images already drawn are kept.
+4. <kbd>Mở dự án</kbd> (Open project) opens the folder with the images and video. For the other buttons see [Run bar](#run-bar-bottom-of-the-left-column).
+
+### Step 7 · Watch it run
+
+<Shot src="/shots/kich-ban/kb-dang-chay-nhan-vat.png" alt="Running: Characters page with 3 portraits drawn — LVC Image Gen" caption="① 5-step bar: the running step is blue · ② Each character's portrait, Status says Đã có ảnh (has image) · ③ Page button 1. Nhân vật/cảnh" />
+
+The tool switches pages by itself: the Characters step opens page **1. Nhân vật/cảnh** (each person's portrait, *Trạng thái* says *Đã có ảnh* / has image); from the Scenes step on it opens page **2. Phân cảnh & ảnh**.
+
+<Shot src="/shots/kich-ban/kb-dang-chay-anh.png" alt="Running: Scenes & images table drawing each scene — LVC Image Gen" caption="① Page 2. Phân cảnh & ảnh · ② One row per scene: time, narration, prompt; the image lands in the Ảnh column when drawn · ③ Step bar, status, progress" />
+
+### Step 8 · Done: open the video
+
+When it finishes, the tool shows the video path. Click <kbd>Mở dự án</kbd> to open the folder: the `.mp4` video, the `.srt` subtitles and the image folder. Not happy with a scene's image: right-click its row → *Đặt lại trạng thái* (Reset status), pick *Tạo lại ảnh còn thiếu ra video* (Redraw missing images to video) and click <kbd>Bắt đầu</kbd>. Only those scenes are redrawn and the video is exported again.
 
 <Aside type="tip" title="The safest way to work">
 1. Choose the **Chỉ tạo lời dẫn** (Narration only) run mode and click <kbd>Bắt đầu</kbd>. Read it through and edit it in the **Lời dẫn** box until you're happy.
