@@ -11,13 +11,17 @@
  *
  * `title` là dòng chú thích dưới video (tiếng Việt), `en` là bản tiếng Anh. Đừng đổi tên mã bên trái
  * (ví dụ `install`): các trang tài liệu gọi video bằng mã đó.
+ *
+ * `old: true` = video quay ở bản cũ, dùng tạm. Trang hiện nhãn OLD và dòng
+ * "giao diện có thể khác bản hiện tại". Quay video mới xong thì dán link mới
+ * vào `url` và XOÁ `old: true`.
  */
 export const videos = {
 	// ── Trang chủ ──
 	intro: { url: '', title: 'Giới thiệu LVC Image Gen', en: 'Introducing LVC Image Gen' },
 
 	// ── Bắt đầu ──
-	install: { url: '', title: 'Cài đặt tool lần đầu', en: 'Installing the tool' },
+	install: { url: 'https://youtu.be/q7AVFJbNqIU', old: true, title: 'Cài đặt tool lần đầu', en: 'Installing the tool' },
 	'license-login': { url: '', title: 'Đăng nhập và kích hoạt bản quyền', en: 'Signing in and activating your license' },
 	update: { url: '', title: 'Cập nhật tool', en: 'Updating the tool' },
 	'quick-start': { url: '', title: 'Làm video đầu tiên trong 10 phút', en: 'Your first video in 10 minutes' },
@@ -33,8 +37,9 @@ export const videos = {
 	'youtube-cookie-pool': { url: '', title: "Kho cookie YouTube: hết lỗi Sign in to confirm you're not a bot", en: "YouTube cookie pool: fixing Sign in to confirm you're not a bot" },
 
 	// ── Tạo ảnh ──
-	'create-image': { url: '', title: 'Tạo ảnh hàng loạt', en: 'Creating images in bulk' },
-	'replace-character': { url: '', title: 'Thay thế nhân vật trong ảnh', en: 'Replacing characters in images' },
+	'create-image': { url: 'https://youtu.be/om-96tQcfDU', old: true, title: 'Tạo ảnh hàng loạt', en: 'Creating images in bulk' },
+	'image-group': { url: 'https://youtu.be/RddQzL-rlCs', old: true, title: 'Gom nhóm: tạo chuỗi ảnh lần lượt', en: 'Grouping: creating an image chain one by one' },
+	'replace-character': { url: 'https://youtu.be/cnq99hdO3eo', old: true, title: 'Thay thế nhân vật trong ảnh', en: 'Replacing characters in images' },
 
 	// ── Làm video ──
 	'video-from-subtitle': { url: '', title: 'Làm video từ phụ đề, âm thanh hoặc link', en: 'Making a video from subtitles, audio or a link' },
@@ -51,4 +56,4 @@ export const videos = {
 
 	// ── Hỗ trợ ──
 	troubleshooting: { url: '', title: 'Tự xử lý các lỗi thường gặp', en: 'Fixing common errors yourself' },
-} satisfies Record<string, { url: string; title: string; en: string }>;
+} satisfies Record<string, { url: string; old?: boolean; title: string; en: string }>;

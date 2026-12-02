@@ -31,6 +31,10 @@ const isEnglish = Astro.locals.starlightRoute?.locale === 'en';
 const youtubeId = toYoutubeId(entry.url);
 const caption = title ?? (isEnglish ? entry.en : entry.title);
 const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng dẫn đang được cập nhật';
+const isOld = Boolean(youtubeId && 'old' in entry && entry.old);
+const oldNote = isEnglish
+	? 'Recorded on an older version — the interface may look different from the current one. A new video is on the way.'
+	: 'Video quay ở bản cũ — giao diện có thể khác bản hiện tại. Video mới đang được quay.';
 ---
 
 <figure class="tutorial-video">
@@ -53,7 +57,11 @@ const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng d�
 			</div>
 		)
 	}
-	<figcaption>🎬 {caption}</figcaption>
+	<figcaption>
+		🎬 {caption}
+		{isOld && <span class="tutorial-video__old">OLD</span>}
+		{isOld && <span class="tutorial-video__old-note">{oldNote}</span>}
+	</figcaption>
 </figure>
 
 <style>
@@ -99,5 +107,22 @@ const comingSoon = isEnglish ? 'Tutorial video coming soon' : 'Video hướng d�
 		margin-top: 0.5rem;
 		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-3);
+	}
+	.tutorial-video__old {
+		display: inline-block;
+		margin-left: 0.5rem;
+		padding: 0 0.45rem;
+		border-radius: 0.3rem;
+		background: #c2410c;
+		color: #fff;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		vertical-align: middle;
+	}
+	.tutorial-video__old-note {
+		display: block;
+		margin-top: 0.25rem;
+		font-style: italic;
 	}
 </style>
