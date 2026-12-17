@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Bạn có sẵn một loạt ảnh và muốn đổi nhân vật trong đó thành một nhân vật khác. Tool dùng AI (Google Flow) sửa từng ảnh theo **một ảnh mẫu** và **một câu mô tả**. Bối cảnh, ánh sáng, góc máy của ảnh gốc được giữ lại, chỉ nhân vật được thay.
 
 Tab này cũng **xoá** được một vật hay một người khỏi ảnh: bỏ tích cột **Dùng ảnh thay thế** ở dòng đó (xem [bảng kết quả](#bảng-kết-quả-cột-phải)).
 
 <TutorialVideo id="replace-character" />
+
+<Shot src="/shots/tao-anh/thay-the.png" alt="Bố cục tab Thay Thế: 3 bước ở cột trái, bảng kết quả ảnh gốc và ảnh sau thay thế — LVC Image Gen" caption="① Bước 1: Import ảnh · ② Bước 2: Chọn ảnh thay thế · ③ Bước 3: Mô tả + 📋 Áp dụng cho tất cả · ④ ⚙️ Cài đặt · ⑤ Bảng kết quả (Ảnh gốc / Ảnh sau / Dùng ảnh thay thế)" />
 
 ## Làm nhanh
 
@@ -61,6 +64,8 @@ Màn hình chia hai cột: **cột trái** là các bước và cài đặt, **c
 | Tên file dưới khung | Tên file ảnh mẫu. | Nếu ô Bước 3 đang trống, tool tự điền câu *Thay thế nhân vật trong ảnh bằng &lt;tên file&gt;*. Tên file ngắn hơn 3 ký tự thì câu là *…bằng nhân vật có trong ảnh được upload*. Đặt tên file có nghĩa để câu tự điền dễ dùng. |
 
 #### Hộp thoại 🖼️ Chọn ảnh thay thế
+
+<Shot src="/shots/tao-anh/chon-anh-thay-the.png" alt="Hộp Chọn ảnh thay thế với ba thẻ Kho, Upload, AI — LVC Image Gen" caption="① Thẻ 📚 Kho · ② Thẻ 📤 Upload · ③ Thẻ 🤖 AI · ④ Nút ✅ Chọn" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |

@@ -7,10 +7,13 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 **API Server** biến tool thành máy chủ tạo ảnh. Chương trình khác (script Python, website, n8n, Make…) gửi lệnh HTTP vào, nhận ảnh về. Ảnh được tạo bằng chính các tài khoản trong tool, nên mỗi ảnh tiêu credit thật của bạn.
 
 <TutorialVideo id="api-server" />
+
+<Shot src="/shots/cong-cu/api-server.png" alt="Tab API Server: máy chủ đang chạy, khoá API, mặc định, cách gọi và nhật ký — LVC Image Gen" caption="① 1 · MÁY CHỦ (Nghe ở, Cổng) · ② 2 · KHOÁ API · ③ 3 · MẶC ĐỊNH · ④ Nút Bật/tắt + trạng thái 🟢 · ⑤ Cột phải: cách gọi + Nhật ký" />
 
 ## Bật máy chủ
 

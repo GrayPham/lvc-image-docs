@@ -7,8 +7,11 @@ sidebar:
 
 import { Steps, Aside, FileTree } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 <TutorialVideo id="install" />
+
+<Shot src="/shots/bat-dau/cai-dat-thu-muc.png" alt="Thư mục đã giải nén của LVC Image Gen trong File Explorer — LVC Image Gen" caption="① LVC Image Gen.exe · ② lvc_image_update.exe · ③ ffmpeg.exe + ffprobe.exe · ④ data\\firefox-portable · ⑤ extension" />
 
 ## Làm nhanh
 
@@ -83,6 +86,10 @@ Không mở `LVC Image Gen.exe` từ bên trong cửa sổ WinRAR, và không t�
 | `.camoufox_runtime\` | Trình duyệt riêng cho tài khoản Muse AI. | Không nên. Thiếu thì lần đầu dùng Muse AI tool phải tải về khoảng 470 MB. |
 | `extension\` | Tiện ích **LVC Image Helper** cho Chrome và Firefox. Bình thường tool tự cài; file `CACH_CAI.txt` hướng dẫn cài bằng tay. | Không. |
 | `browser133\` | Thành phần đi kèm bộ cài. | Để nguyên, không cần đụng tới. |
+
+<Aside type="tip" title="Tài khoản Firefox tạo ảnh bị kẹt?">
+Nếu tạo ảnh bằng tài khoản 🦊 Firefox bị kẹt ở “Thử xưởng token… Firefox”, hãy chuyển tài khoản đó sang **chế độ Chrome** để tạo ảnh. Xem [Lỗi thường gặp → Xưởng token Firefox bị kẹt](/ho-tro/loi-thuong-gap/#xưởng-token-firefox-bị-kẹt--không-tạo-được-ảnh).
+</Aside>
 
 ## Thư mục tool tự tạo
 

@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Hai kho dùng chung cho cả tool, có từ bản **1.1.65**:
 
@@ -16,6 +17,8 @@ Hai kho dùng chung cho cả tool, có từ bản **1.1.65**:
 ## Kho proxy
 
 <TutorialVideo id="proxy-pool" />
+
+<Shot src="/shots/tai-khoan/kho-proxy.png" alt="Hộp Kho proxy: ô dán proxy, nút Kiểm IP, cột Ghi chú — LVC Image Gen" caption="① Ô dán proxy (ip:port:user:pass) · ② Nút 🔎 Kiểm IP · ③ Cột Ghi chú (IP ra, lỗi) · ④ Nút ♻️ Bỏ cờ · ⑤ Nút Lưu/Đóng" />
 
 Chạy nhiều tài khoản trên cùng một IP máy thì Google dễ báo **“hoạt động bất thường”** và chặn tạo ảnh. Mỗi tài khoản một IP riêng thì đỡ bị chặn hơn nhiều. Kho proxy làm việc đó cho bạn: không phải gán proxy tay cho từng tài khoản.
 
@@ -149,6 +152,8 @@ Bản 1.1.64 trở về trước có ô **Proxy dùng chung cho bể trình duy�
 ## Kho cookie YouTube
 
 <TutorialVideo id="youtube-cookie-pool" />
+
+<Shot src="/shots/tai-khoan/cookie-youtube.png" alt="Hộp Kho cookie YouTube với danh sách tài khoản có cookie — LVC Image Gen" caption="① Danh sách tài khoản có cookie · ② Nút lấy cookie · ③ Dòng trạng thái" />
 
 Tải link YouTube hay bị chặn bằng câu *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Tài khoản Google trong tool đều là Gmail nên vào được YouTube. Tool lấy cookie YouTube của chính các tài khoản đó, mỗi tài khoản một tệp, rồi tải lại bằng cookie đó.
 

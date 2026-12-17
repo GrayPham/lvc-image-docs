@@ -7,10 +7,13 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Bạn dán nhiều prompt (lời tả ảnh) cùng lúc. Tool chia việc cho các tài khoản, tạo ảnh hàng loạt và tự lưu ảnh về máy.
 
 <TutorialVideo id="create-image" />
+
+<Shot src="/shots/tao-anh/tao-image-tong-quan.png" alt="Bố cục tab Tạo Image: dải tác vụ, thanh nút, cột trái cài đặt, bảng kết quả và Log — LVC Image Gen" caption="① Dải tác vụ · ② Thanh nút (Thêm Prompts, Bắt đầu, Dừng, 🗑️) · ③ Cột trái: Ảnh tham chiếu, Cài đặt, Tải xuống · ④ Bảng Xem Trước & Chỉnh Sửa · ⑤ Khung Log" />
 
 ## Tạo ảnh nhanh
 
@@ -107,6 +110,8 @@ Khi tác vụ đang chạy, các ô **🎨 Ảnh/prompt**, **📐 Tỷ lệ**, *
 
 ### 3. Hộp 📝 Quản lý Prompts
 
+<Shot src="/shots/tao-anh/them-prompts.png" alt="Hộp Quản lý Prompts: chế độ cắt, ô nhập, danh sách sẽ tạo ra, prompt cố định — LVC Image Gen" caption="① Chế độ thêm prompt · ② Ô Nhập prompt · ③ Danh sách Sẽ tạo ra · ④ Prompt cố định + Ghép vào · ⑤ Import từ file / OK" />
+
 Mở bằng <kbd>➕ Thêm Prompts</kbd>. Bên trái là ô **Nhập prompt**, bên phải là danh sách **Sẽ tạo ra**.
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
@@ -144,6 +149,8 @@ Mở bằng <kbd>➕ Thêm Prompts</kbd>. Bên trái là ô **Nhập prompt**, b
 **JSON nhận được các dạng:** mảng đối tượng `[{"prompt": "..."}]`, mảng chuỗi `["...", "..."]`, cả file có khoá `scenes` / `prompts` / `items` / `data`, mỗi dòng một đối tượng, và cả khi dán từ chatbot còn dính rào code. Tool tìm câu prompt theo các khoá `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`…
 
 ### 4. Khung 🖼️ Ảnh tham chiếu — Reference (Tối đa 10)
+
+<Shot src="/shots/tao-anh/anh-tham-chieu.png" alt="Khung Ảnh tham chiếu với các ô ảnh và nút thêm nhân vật — LVC Image Gen" caption="① Tự động áp dụng · ② Ô ảnh #1 #2 #3 · ③ ➕ Thêm · ④ 👥 Thêm nhân vật hàng loạt · ⑤ 📚 Gán từ kho" />
 
 Ảnh tham chiếu giúp ảnh tạo ra giữ đúng khuôn mặt nhân vật, sản phẩm hay phong cách. Khung này chứa **ảnh chung** cho cả tác vụ.
 
@@ -200,6 +207,8 @@ Hiện sau khi chọn ảnh ở <kbd>👥 Thêm nhân vật hàng loạt</kbd>.
 </Steps>
 
 ### 5. Khung ⚙️ Cài đặt
+
+<Shot src="/shots/tao-anh/cai-dat.png" alt="Khung Cài đặt: Tỷ lệ, Ảnh/prompt, Luồng, Model, proxy, gỡ logo, upscale — LVC Image Gen" caption="① 📐 Tỷ lệ · ② 🎨 Ảnh/prompt · ③ ⚡ Luồng · ④ 🖼️ Model · ⑤ 🌐 Lấy proxy + 🧽 Gỡ logo + 🔍 Upscale" />
 
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
@@ -260,6 +269,8 @@ Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 | <kbd>📁</kbd> | Chọn thư mục lưu ảnh khác. | | |
 
 ### 7. Bảng Xem Trước & Chỉnh Sửa
+
+<Shot src="/shots/tao-anh/bang-ket-qua.png" alt="Bảng kết quả có dòng thành công và dòng lỗi, thanh nút dưới bảng — LVC Image Gen" caption="① Cột Trạng thái · ② Cột Kết quả (ảnh nhỏ) · ③ Thanh dưới: Lọc, 🔄 Chạy lại task lỗi, Xuất prompt, 📁 Mở" />
 
 Thanh tiến độ trên bảng đếm `số ảnh xong / tổng ảnh (%)` của mẻ đang chạy.
 

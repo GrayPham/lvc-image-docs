@@ -103,6 +103,22 @@ The message contains *“Cannot find an appropriate cached snapshot”*, *“HF_
 | Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (AutoConfig)… (Firefox opened but the tool's control did not load) | Firefox just updated itself, or antivirus blocks writes to the Firefox folder. | Reopen the tool and try again. Still failing: choose the Firefox path again in the Accounts tab's Settings, and add the tool folder to your antivirus exclusions. |
 | Firefox không mở được trang … trong … giây. (Firefox could not open the page in time) | The network or the account's proxy cannot reach the page. | Check the network and the proxy (see Proxy below). |
 
+### The Firefox token workshop hangs / no images are produced
+
+<Aside type="caution" title="Image creation stuck at “Thử xưởng token… Firefox”">
+Happens on **🦊 Firefox** accounts. **Switching the account to Chrome mode gets image creation working again right away.**
+</Aside>
+
+**Symptom:** When creating images with a Firefox account, the tool gets stuck at **“Thử xưởng token… Firefox”** (the verification-token step). No token ever appears, so **no image is produced**.
+
+**Immediate fix — switch to Chrome mode:** In the **👤 Accounts** tab, right-click the stuck account → **🔁 Switch browser ▸ → To Chrome (carry cookies over)** (the machine needs Google Chrome). A Chrome account fetches the verification token a different way; it is stable and does not depend on the Firefox token workshop, so image creation runs normally.
+
+**Quick self-check:** Still in **👤 Accounts**, click **Open browser** (the ▶ button in the Actions column) for that account. If Firefox **still opens normally** but **image creation is still stuck** at “Thử xưởng token… Firefox”, take a screenshot (the stuck line and the Log panel) and **send it to LVC Media** for support. Open browser does not go through the token workshop, so it opening does **not** mean image creation works.
+
+<Aside type="note">
+While LVC looks into it, keep using **Chrome mode** to create images.
+</Aside>
+
 ## Google accounts: the Status column
 
 | Status | Meaning | Fix |

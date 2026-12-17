@@ -7,10 +7,13 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Bạn đưa vào **file phụ đề, file âm thanh, video hoặc link video**. Tool tự tách lời thoại, chia cảnh khớp từng câu, cho AI vẽ ảnh cho từng cảnh rồi ghép thành video có hiệu ứng zoom và lia ngang. Bạn cũng có thể xuất ra **bản nháp CapCut** để chỉnh tiếp, hoặc bật [📦 Đóng gói để đăng](#đóng-gói-để-đăng) để mỗi video ra một thư mục có sẵn thumbnail, tiêu đề, mô tả, tag.
 
 <TutorialVideo id="video-from-subtitle" />
+
+<Shot src="/shots/lam-video/phu-de-tong-quan.png" alt="Bố cục tab Phụ đề/âm thanh → Video: 4 khối cài đặt, nút Bắt đầu, bảng cảnh — LVC Image Gen" caption="① Dải vị trí trong hàng đợi · ② 1 · Nguồn đầu vào · ③ 2 · Phân cảnh · ④ 3 · Tạo ảnh + 4 · Video · ⑤ Chế độ chạy + Bắt đầu · ⑥ Khung bên phải (bảng cảnh)" />
 
 Mục này có hai màn hình:
 
@@ -66,6 +69,8 @@ Trang chi tiết chia làm hai phần: **cột trái** là các thẻ cài đặ
 | <kbd>‹ Trước</kbd> / <kbd>Sau ›</kbd> | Mở kịch bản liền trước / liền sau trong hàng đợi. | Mờ đi khi đang ở đầu hoặc cuối danh sách. |
 
 ### 1 · Nguồn đầu vào
+
+<Shot src="/shots/lam-video/nguon-dau-vao.png" alt="Khối Nguồn đầu vào: ô link, nút Tải về, chọn file SRT/âm thanh — LVC Image Gen" caption="① Ô dán link · ② Nút Tải về · ③ Chọn file SRT/âm thanh · ④ 🍪 Tự lấy cookie YouTube" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -139,6 +144,8 @@ Khi model kịch bản là Gemini, lời thoại được chia thành nhiều **
 Vì vậy tích **nhiều tài khoản** giúp cả bước phân cảnh chứ không chỉ bước vẽ ảnh.
 
 ### 3 · Tạo ảnh
+
+<Shot src="/shots/lam-video/tao-anh.png" alt="Khối Tạo ảnh: model, tỷ lệ, luồng/tài khoản, upscale, gỡ logo — LVC Image Gen" caption="① Model · ② Tỷ lệ · ③ Luồng/tài khoản · ④ Upscale · ⑤ Gỡ logo" />
 
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
@@ -365,6 +372,8 @@ Khi hàng đợi đang chạy, tool **không bật các hộp này** (để khô
 Bật khối **📦 Đóng gói để đăng** thì mỗi video ghép xong được tool làm tiếp thành **một thư mục sẵn để đăng**: video có thumbnail ở đầu, ảnh `thumbnail.jpg` có chữ tiêu đề nổi bật, và file `metadata.md` gồm tiêu đề, tiêu đề phụ, mô tả, hashtag, tag, bình luận ghim. Bạn (hoặc tool đăng bài của bạn) chỉ việc lấy thư mục đó đi đăng.
 
 <TutorialVideo id="publish-package" />
+
+<Shot src="/shots/lam-video/dong-goi-dang.png" alt="Khối Đóng gói để đăng: bật đóng gói, số video giữ lại, titles, description, tags — LVC Image Gen" caption="① Ô tích bật đóng gói · ② Số video giữ lại · ③ Titles / Description / Tags / Thumbnail" />
 
 ### Bật ở đâu
 

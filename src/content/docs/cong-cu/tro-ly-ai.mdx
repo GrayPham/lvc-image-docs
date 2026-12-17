@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Mục **🧩 Trợ lý AI** cho các trợ lý AI như **Claude, Cursor, Antigravity** điều khiển tool ngay trong khung chat. Ví dụ: thêm prompt, đổi cài đặt, bấm chạy, hỏi tiến độ. Kỹ thuật này gọi là **MCP**, nên tiêu đề trong tool ghi *Trợ lý AI điều khiển tool (MCP)*.
 
 Khác với [API Server](/cong-cu/api-server/) (lệnh vào, ảnh ra), Trợ lý AI điều khiển chính **các tab** của tool: nó thêm prompt vào đúng bảng bạn đang nhìn và bấm đúng nút bạn vẫn bấm. Hai tính năng bật tắt độc lập, dùng cổng và khoá khác nhau.
 
 <TutorialVideo id="ai-assistant" />
+
+<Shot src="/shots/cong-cu/tro-ly-ai.png" alt="Tab Trợ lý AI: máy chủ đang chạy, khoá kết nối, cài vào trợ lý — LVC Image Gen" caption="① 1 · MÁY CHỦ · ② 2 · KHOÁ KẾT NỐI + Tạo khoá mới · ③ Nút Bật/tắt + trạng thái 🟢 · ④ 3 · CÀI VÀO TRỢ LÝ · ⑤ Cột phải: Cách nối + Nhật ký" />
 
 ## Cài đặt
 

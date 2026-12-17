@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Màn đầu tiên của **🎞️ Phụ đề/âm thanh → Video** là **Hàng đợi**. Bạn thêm nhiều kịch bản (file hoặc link), bấm chạy một lần, tool làm **lần lượt từng cái**. Kịch bản nào lỗi được đánh dấu đỏ kèm lý do, tool vẫn chạy tiếp cái sau. Hết mẻ, tool tự chạy lại dòng lỗi một lần; tool lỡ tắt ngang thì mở lại sẽ tự chạy tiếp.
 
 Ngay dưới hàng nút đầu trang có khối **📦 Đóng gói để đăng** (mỗi video ra một thư mục sẵn để đăng, giữ tối đa N video chờ đăng) và hàng **🌐 Kho proxy / 🍪 Kho cookie YouTube**. Cả hai được giải thích ở [phần dưới](#khối-đóng-gói-để-đăng).
 
 <TutorialVideo id="video-queue" />
+
+<Shot src="/shots/lam-video/hang-doi.png" alt="Trang Hàng đợi kịch bản với bảng nhiều kịch bản, có dòng đang chạy — LVC Image Gen" caption="① Đầu trang · ② Khối Đóng gói để đăng · ③ Hàng Kho proxy + cookie YouTube · ④ Thẻ tiến độ · ⑤ Bảng kịch bản (cột + trạng thái)" />
 
 ## Thêm nhiều video một lúc
 
