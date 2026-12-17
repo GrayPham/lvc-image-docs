@@ -13,21 +13,33 @@ Mở bằng **⚙️ Cài Đặt** ở cuối thanh bên trái. Mọi cài đặ
 
 <TutorialVideo id="settings" />
 
-<Shot src="/shots/cong-cu/cai-dat.png" alt="Tab Cài Đặt với 5 khối cài đặt bày hết trên một trang — LVC Image Gen" caption="① Khoá API · ② Tải video từ link (yt-dlp) · ③ Lấy mã xác minh (token reCAPTCHA) · ④ User-Agent & proxy dùng chung · ⑤ Chung + Nhật ký" />
+<Shot src="/shots/cong-cu/cai-dat.png" alt="Tab Cài Đặt với 5 khối cài đặt bày hết trên một trang — LVC Image Gen" caption="① Khoá API · ② Tải video từ link · ③ Lấy mã xác minh (token reCAPTCHA) · ④ User-Agent & proxy dùng chung · ⑤ Chung · ⑥ Thanh trên cùng · ⑦ Nhật ký" />
 
 ## Làm nhanh
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **⚙️ Cài Đặt**.
+1. Ở thanh bên trái, bấm **Cài Đặt**.
+
+   <Shot src="/shots/cong-cu/cai-dat/b01-mo-tab.png" alt="Bước 1: bấm Cài Đặt ở thanh bên trái" />
 
 2. Cần viết kịch bản bằng AI: dán **Gemini API key** vào mục **① Khoá API**, mỗi dòng một key.
 
+   <Shot src="/shots/cong-cu/cai-dat/b02-gemini-key.png" alt="Bước 2: ô Gemini API key" />
+
 3. Cần tải video từ link: ở mục **② Tải video từ link**, bấm <kbd>Cập nhật</kbd> cho yt-dlp và nạp cookie nếu trang đòi đăng nhập.
+
+   <Shot src="/shots/cong-cu/cai-dat/b03-tai-video.png" alt="Bước 3: dòng yt-dlp với nút Cập nhật và dòng Cookie tải video" />
 
 4. Các mục còn lại để mặc định, trừ khi bên hỗ trợ hướng dẫn đổi.
 
+   <Shot src="/shots/cong-cu/cai-dat/b04-mac-dinh.png" alt="Bước 4: mục ③ và ④ để mặc định" />
+
 5. Sửa xong không cần bấm gì: tool **tự lưu** sau khoảng 0,8 giây, nhật ký hiện **💾 Đã tự lưu cài đặt**. Bấm <kbd>💾 Lưu cài đặt</kbd> nếu muốn lưu ngay và thấy hộp xác nhận.
+
+   <Shot src="/shots/cong-cu/cai-dat/b05-luu.png" alt="Bước 5: nút Lưu cài đặt, ô Tự động lưu khi thay đổi và Nhật ký" />
 
 </Steps>
 
@@ -41,6 +53,8 @@ Trang gồm thanh trên cùng (ba nút), năm thẻ đánh số ①–⑤ chia h
 
 ### Thanh trên cùng
 
+<Shot src="/shots/cong-cu/cai-dat-thanh-tren.png" alt="Thanh trên cùng tab Cài Đặt" caption="① Khôi phục mặc định · ② Kiểm tra kết nối · ③ 💾 Lưu cài đặt" />
+
 | Nút | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | <kbd>Khôi phục mặc định</kbd> | Hỏi xác nhận (*Bạn có chắc muốn reset tất cả cài đặt về mặc định? ⚠️ Tất cả API keys sẽ bị xóa! (Accounts sẽ được giữ lại)*). Chọn **Yes** thì xoá Gemini key, OpenRouter key, User-Agent; đưa cách lấy mã về **Theo profile tài khoản**, bật lại ô API mới và ô tự lưu. Ghi ngay, hiện hộp *✅ Đã reset về cài đặt mặc định!* | Khi cài đặt rối, muốn làm lại từ đầu. **Không** xoá tài khoản, **không** xoá cookie tải video, yt-dlp và **Kho proxy** (muốn xoá kho thì mở kho, bấm <kbd>Xoá hết</kbd>). Chép key ra chỗ khác trước khi bấm. |
@@ -48,6 +62,8 @@ Trang gồm thanh trên cùng (ba nút), năm thẻ đánh số ①–⑤ chia h
 | <kbd>💾 Lưu cài đặt</kbd> | Lưu ngay mọi ô của trang, hiện hộp *✅ Đã lưu cài đặt thành công!*, nhật ký ghi số Gemini key đã lưu. | Bắt buộc bấm khi đã tắt **Tự động lưu khi thay đổi**. Bật tự lưu thì bấm hay không cũng được. |
 
 ### ① Khoá API
+
+<Shot src="/shots/cong-cu/cai-dat-khoa-api.png" alt="Thẻ ① Khoá API" caption="① Gemini API key · ② Số key · ③ OpenRouter API key · ④ Kiểm tra key" />
 
 Dùng cho bước viết kịch bản, phân cảnh, câu chuyện. **Tạo ảnh không cần khoá** — chạy bằng tài khoản.
 
@@ -58,6 +74,8 @@ Dùng cho bước viết kịch bản, phân cảnh, câu chuyện. **Tạo ản
 | <kbd>Kiểm tra key</kbd> | Hỏi OpenRouter xem key còn dùng được không (**không tốn lượt**), rồi tải danh sách model miễn phí mới nhất. Kết quả hiện ngay dưới ô: *✅ Key hợp lệ · đã dùng $… · N model free (mở lại app để thấy trong tab Phụ đề/âm thanh → Video)*. | Báo đỏ: *❌ Chưa nhập key*, *❌ Key không hợp lệ hoặc đã bị thu hồi*, *❌ Không kết nối được: …*. Có model mới thì **mở lại tool** mới thấy trong danh sách. Cửa sổ có thể đứng vài giây trong lúc hỏi. | — |
 
 ### ② Tải video từ link
+
+<Shot src="/shots/cong-cu/cai-dat-tai-video.png" alt="Thẻ ② Tải video từ link" caption="① Công cụ tải (yt-dlp) · ② Cập nhật · ③ Cookie tải video · ④ Nạp file… · ⑤ Dán cookie… · ⑥ Xoá…" />
 
 Cho ô "dán link" và hàng đợi của tab **Phụ đề/âm thanh → Video**.
 
@@ -71,6 +89,8 @@ Cho ô "dán link" và hàng đợi của tab **Phụ đề/âm thanh → Video*
 | <kbd>Xoá…</kbd> | Mở menu: **Bỏ cookie *nền tảng* (số)** cho từng nền tảng, và **Bỏ hết cookie**. Hỏi xác nhận: *Link cần đăng nhập sẽ tải lỗi cho tới khi nạp lại.* | Mờ đi khi chưa có cookie nào. |
 
 **Hộp “Dán cookie tải video”**
+
+<Shot src="/shots/cong-cu/cai-dat-hop-dan-cookie.png" alt="Hộp Dán cookie tải video" caption="① Nền tảng · ② Ô dán cookie · ③ Lưu, dán tiếp · ④ Lưu · ⑤ Đóng" />
 
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -86,6 +106,8 @@ Gần như luôn do yt-dlp đã cũ. Bấm <kbd>Cập nhật</kbd> ở mục ②
 
 ### ③ Lấy mã xác minh (token reCAPTCHA)
 
+<Shot src="/shots/cong-cu/cai-dat-token.png" alt="Thẻ ③ Lấy mã xác minh" caption="① Theo profile tài khoản · ② Chrome · hồ sơ khách · ③ Firefox riêng tư (Camoufox) · ④ Dùng API mới của flow.google.com" />
+
 Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **trình duyệt tool dùng để lấy mã**. Bấm vào đâu trên thẻ cũng chọn được; thẻ đang chọn có viền xanh.
 
 | Thẻ / ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
@@ -97,6 +119,8 @@ Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **tr�
 | **Dùng API mới của flow.google.com (batchexecute)** | Cả bốn tab tạo ảnh gọi Flow bằng đường API mới của Google. | Đường mới hỏng thì tool tự lùi về đường cũ, không làm hỏng lượt chạy. Prompt có ảnh tham chiếu vẫn đi đường cũ. Bỏ tích là về hẳn đường cũ — chỉ làm khi bên hỗ trợ yêu cầu. | Bật |
 
 ### ④ User-Agent & proxy dùng chung
+
+<Shot src="/shots/cong-cu/cai-dat-ua-proxy.png" alt="Thẻ ④ User-Agent & proxy dùng chung" caption="① User-Agent gửi kèm API · ② Lấy UA Chrome · ③ Lấy UA Firefox · ④ Xoá · ⑤ Số proxy · ⑥ Mở kho proxy… · ⑦ Dòng gợi ý" />
 
 Ít khi phải đổi. Để trống là tool tự chọn đúng.
 
@@ -115,6 +139,8 @@ Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **tr�
 - Proxy riêng cho từng tài khoản thì đặt ở tab **Tài Khoản** (chuột phải → **🔑 Đổi proxy…**), và luôn được ưu tiên hơn kho. Xem [Proxy](/tai-khoan/tong-quan/#proxy).
 
 ### ⑤ Chung
+
+<Shot src="/shots/cong-cu/cai-dat-chung-nhat-ky.png" alt="Thẻ ⑤ Chung và Nhật ký" caption="① Tự động lưu khi thay đổi · ② Ô Nhật ký · ③ Xoá nhật ký" />
 
 | Ô | Làm gì | Khi nào dùng · lưu ý | Mặc định |
 | --- | --- | --- | --- |

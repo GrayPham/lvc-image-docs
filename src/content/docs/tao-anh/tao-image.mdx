@@ -17,19 +17,49 @@ Bạn dán nhiều prompt (lời tả ảnh) cùng lúc. Tool chia việc cho c�
 
 ## Tạo ảnh nhanh
 
+Số trong vòng đỏ trên mỗi ảnh là số bước. Khung đỏ là chỗ cần bấm hoặc cần điền.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **🔥 Tạo Image**.
+1. **Mở tab.** Ở thanh bên trái, bấm **🔥 Tạo Image**.
 
-2. Bấm <kbd>➕ Thêm Prompts</kbd>, dán prompt vào ô (mặc định **mỗi dòng một prompt**) rồi bấm **OK**.
+   <Shot src="/shots/tao-anh/tao-image/b01-mo-tab.png" alt="Bấm Tạo Image ở thanh bên trái — LVC Image Gen" />
 
-3. Ở khung **⚙️ Cài đặt**, chọn **📐 Tỷ lệ**, **🎨 Ảnh/prompt** (số ảnh mỗi prompt) và **🖼️ Model**.
+2. **Mở hộp nhập prompt.** Bấm <kbd>➕ Thêm Prompts</kbd>.
 
-4. Ở khung **💾 Tải xuống**, kiểm tra thư mục lưu ảnh. Bấm <kbd>📁</kbd> để đổi.
+   <Shot src="/shots/tao-anh/tao-image/b02-them-prompts.png" alt="Nút Thêm Prompts trên thanh nút — LVC Image Gen" />
 
-5. Bấm <kbd>▶ Bắt đầu</kbd>.
+3. **Chọn cách cắt prompt.** Để mặc định **➕ Thêm hàng loạt — mỗi dòng một prompt**. Dán cả kịch bản nhiều cảnh thì chọn **📑 Tách theo mốc**.
 
-6. Xong, bấm <kbd>📁 Mở</kbd> (dưới bảng) để mở thư mục ảnh.
+   <Shot src="/shots/tao-anh/tao-image/b03-che-do.png" alt="Ô Chế độ thêm prompt trong hộp Quản lý Prompts — LVC Image Gen" />
+
+4. **Dán prompt.** Dán vào ô **Nhập prompt**, mỗi dòng một prompt. Danh sách **Sẽ tạo ra** bên phải hiện các prompt tool cắt được.
+
+   <Shot src="/shots/tao-anh/tao-image/b04-dan-prompt.png" alt="Dán prompt vào ô Nhập prompt, danh sách Sẽ tạo ra hiện bên phải — LVC Image Gen" />
+
+5. **Thêm vào bảng.** Bấm <kbd>OK</kbd>.
+
+   <Shot src="/shots/tao-anh/tao-image/b05-ok.png" alt="Nút OK của hộp Quản lý Prompts — LVC Image Gen" />
+
+6. **Chọn tỷ lệ, số ảnh, model.** Ở khung **⚙️ Cài đặt**, chọn **📐 Tỷ lệ**, **🎨 Ảnh/prompt** (số ảnh mỗi prompt), **⚡ Luồng** và **🖼️ Model**.
+
+   <Shot src="/shots/tao-anh/tao-image/b06-ty-le-model.png" alt="Các ô Tỷ lệ, Ảnh/prompt, Luồng, Model trong khung Cài đặt — LVC Image Gen" />
+
+7. **Kiểm tra thư mục lưu.** Ở khung **💾 Tải xuống**, xem đường dẫn. Bấm <kbd>📁</kbd> để chọn thư mục khác.
+
+   <Shot src="/shots/tao-anh/tao-image/b07-thu-muc.png" alt="Ô thư mục lưu ảnh và nút chọn thư mục — LVC Image Gen" />
+
+8. **Chạy.** Bấm <kbd>▶ Bắt đầu</kbd>.
+
+   <Shot src="/shots/tao-anh/tao-image/b08-bat-dau.png" alt="Nút Bắt đầu — LVC Image Gen" />
+
+9. **Theo dõi.** Xem cột **Trạng thái**: `✅ Hoàn thành` là xong, `❌` là lỗi (rê chuột để xem lý do).
+
+   <Shot src="/shots/tao-anh/tao-image/b09-trang-thai.png" alt="Cột Trạng thái trong bảng: Hoàn thành, Đang xử lý, lỗi, Chờ — LVC Image Gen" />
+
+10. **Mở ảnh.** Bấm <kbd>📁 Mở</kbd> dưới bảng để mở thư mục ảnh.
+
+    <Shot src="/shots/tao-anh/tao-image/b10-mo-thu-muc.png" alt="Nút Mở thư mục ảnh dưới bảng — LVC Image Gen" />
 
 </Steps>
 
@@ -51,6 +81,8 @@ Kéo thanh chia giữa hai cột để nới cột nào rộng hơn.
 ## Giải thích từng nút
 
 ### 1. Dải tác vụ
+
+<Shot src="/shots/tao-anh/dai-tac-vu.png" alt="Dải tác vụ: ô tác vụ, nút thêm, tạm dừng hàng đợi, Cài đặt hàng đợi — LVC Image Gen" caption="① Ô tác vụ · ② ＋ thêm tác vụ · ③ ⏸ / ▶ tạm dừng / chạy tiếp hàng đợi · ④ ⚙ Cài đặt hàng đợi" />
 
 Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết quả. Bạn chuẩn bị được nhiều mẻ rồi để chúng chạy lần lượt.
 
@@ -77,6 +109,8 @@ Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết q
 
 #### Hộp ⚙️ Cài đặt hàng đợi
 
+<Shot src="/shots/tao-anh/cai-dat-hang-doi.png" width={560} alt="Hộp Cài đặt hàng đợi — LVC Image Gen" caption="① Số luồng tối đa mỗi tài khoản · ② Nghỉ giữa hai tác vụ · ③ Tự chuyển sang tác vụ tiếp theo · ④ Khi một dòng lỗi / Khi mọi tài khoản hết credit · ⑤ Thông báo + Mở lại app thì chạy tiếp · ⑥ Tác vụ đang có + ↑ Lên / ↓ Xuống · ⑦ Lưu cài đặt" />
+
 | Ô | Làm gì | Mặc định |
 | --- | --- | --- |
 | **Số luồng tối đa mỗi tài khoản** (1–12) | Một tài khoản không nhận quá số ảnh này cùng lúc, dù ô **⚡ Luồng** đặt cao hơn. Dồn quá nhiều vào một tài khoản dễ bị siết tốc độ. | 3 |
@@ -98,6 +132,8 @@ Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết q
 
 Bốn nút này chỉ tác động lên **tác vụ đang mở**.
 
+<Shot src="/shots/tao-anh/thanh-nut.png" alt="Thanh nút của tác vụ — LVC Image Gen" caption="① Dòng đếm ảnh · ② ➕ Thêm Prompts · ③ ▶ Bắt đầu · ④ ⏹️ Dừng · ⑤ 🗑️ Xoá sạch" />
+
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | Dòng đếm `10 prompts × 2 = 20 ảnh` | Số prompt × số ảnh mỗi prompt = tổng số ảnh. Có từ 2 tác vụ trở lên thì kèm tên tác vụ đang mở. | Nhìn để biết sắp tạo bao nhiêu ảnh. |
@@ -110,7 +146,7 @@ Khi tác vụ đang chạy, các ô **🎨 Ảnh/prompt**, **📐 Tỷ lệ**, *
 
 ### 3. Hộp 📝 Quản lý Prompts
 
-<Shot src="/shots/tao-anh/them-prompts.png" alt="Hộp Quản lý Prompts: chế độ cắt, ô nhập, danh sách sẽ tạo ra, prompt cố định — LVC Image Gen" caption="① Chế độ thêm prompt · ② Ô Nhập prompt · ③ Danh sách Sẽ tạo ra · ④ Prompt cố định + Ghép vào · ⑤ Import từ file / OK" />
+<Shot src="/shots/tao-anh/them-prompts.png" alt="Hộp Quản lý Prompts: chế độ cắt, ô nhập, danh sách sẽ tạo ra, prompt cố định — LVC Image Gen" caption="① Chế độ thêm prompt · ② Ô Nhập prompt · ③ Danh sách Sẽ tạo ra · ④ Prompt cố định + Ghép vào · ⑤ Import từ file, Xóa tất cả, OK / Cancel" />
 
 Mở bằng <kbd>➕ Thêm Prompts</kbd>. Bên trái là ô **Nhập prompt**, bên phải là danh sách **Sẽ tạo ra**.
 
@@ -150,7 +186,7 @@ Mở bằng <kbd>➕ Thêm Prompts</kbd>. Bên trái là ô **Nhập prompt**, b
 
 ### 4. Khung 🖼️ Ảnh tham chiếu — Reference (Tối đa 10)
 
-<Shot src="/shots/tao-anh/anh-tham-chieu.png" alt="Khung Ảnh tham chiếu với các ô ảnh và nút thêm nhân vật — LVC Image Gen" caption="① Tự động áp dụng · ② Ô ảnh #1 #2 #3 · ③ ➕ Thêm · ④ 👥 Thêm nhân vật hàng loạt · ⑤ 📚 Gán từ kho" />
+<Shot src="/shots/tao-anh/anh-tham-chieu.png" alt="Khung Ảnh tham chiếu với các ô ảnh và nút thêm nhân vật — LVC Image Gen" width={460} caption="① 🔄 Tự động áp dụng · ② Ô ảnh #1 #2 #3 (📁 chọn, ❌ bỏ) · ③ ➕ Thêm · ④ 👥 Thêm nhân vật hàng loạt · ⑤ 📚 Gán từ kho" />
 
 Ảnh tham chiếu giúp ảnh tạo ra giữ đúng khuôn mặt nhân vật, sản phẩm hay phong cách. Khung này chứa **ảnh chung** cho cả tác vụ.
 
@@ -208,18 +244,18 @@ Hiện sau khi chọn ảnh ở <kbd>👥 Thêm nhân vật hàng loạt</kbd>.
 
 ### 5. Khung ⚙️ Cài đặt
 
-<Shot src="/shots/tao-anh/cai-dat.png" alt="Khung Cài đặt: Tỷ lệ, Ảnh/prompt, Luồng, Model, proxy, gỡ logo, upscale — LVC Image Gen" caption="① 📐 Tỷ lệ · ② 🎨 Ảnh/prompt · ③ ⚡ Luồng · ④ 🖼️ Model · ⑤ 🌐 Lấy proxy + 🧽 Gỡ logo + 🔍 Upscale" />
+<Shot src="/shots/tao-anh/cai-dat.png" width={460} alt="Khung Cài đặt: Tỷ lệ, Ảnh/prompt, Luồng, Model, proxy, upscale, gỡ logo, định dạng — LVC Image Gen" caption="① 📐 Tỷ lệ · ② 🎨 Ảnh/prompt · ③ ⚡ Luồng · ④ 🖼️ Model · ⑤ 🌐 Lấy proxy ngẫu nhiên từ kho + Kho proxy… · ⑥ 🔍 Tự động Upscale + 2K / 4K · ⑦ 🧽 Gỡ logo Gemini · ⑧ 🖼️ Định dạng" />
 
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
 | **📐 Tỷ lệ** | `Portrait (9:16)` dọc, `Landscape (16:9)` ngang, `Square (1:1)` vuông. | Portrait (9:16) | Khoá khi đang chạy. |
 | **🎨 Ảnh/prompt** | Số ảnh cho mỗi prompt, 1–4. | 2 | Dòng thuộc nhóm (📦) luôn 1 ảnh. |
 | **⚡ Luồng** | **Tổng** số ảnh vẽ cùng lúc, 1–10. Không nhân theo số tài khoản. | 3 | Không vượt quá *số tài khoản × Số luồng tối đa mỗi tài khoản* (⚙ Cài đặt hàng đợi). Bị báo *Bắn quá nhiều cùng lúc* thì giảm ô này. Ô **Luồng / tài khoản** nhân theo số tài khoản (2 luồng × 3 tài khoản = 6 ảnh) là của tab **Phụ đề → Video**, không phải ô này. |
-| **🖼️ Model** | Banana 2.1 · Banana Pro · Banana Lite · ImageGen4 (không ref) · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 2.1 | Xem phần *Chọn model* bên dưới. |
+| **🖼️ Model** | Banana 3 · Banana 2.1 · Banana Lite · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 3 | Xem phần *Chọn model* bên dưới. |
 | **🌐 Lấy proxy ngẫu nhiên từ kho** | Tắt: tài khoản đi qua proxy riêng gán ở tab **Tài Khoản**, chưa gán thì đi thẳng bằng IP máy. Bật: tài khoản **chưa có proxy riêng** được bốc ngẫu nhiên một proxy trong **Kho proxy** (mỗi tài khoản một IP nếu kho đủ). IP bị Google báo *hoạt động bất thường* thì tạm nghỉ, tài khoản tự đổi sang proxy khác rồi thử lại. | Tắt | Tài khoản đã gán proxy riêng dùng proxy của nó trước; proxy đó bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt chạy (proxy đã gán không bị xoá). Mỗi tác vụ nhớ lựa chọn riêng. Thay cho ô *🌐 Sử dụng Proxy* của bản cũ. Xem [Kho proxy](/tai-khoan/kho-proxy/). |
 | Chữ cạnh ô (vd. `(5 proxy)`) | Số proxy trong kho: `(N proxy)`, `(a/b sẵn sàng)` khi có proxy đang bị tạm nghỉ, `(kho trống)` khi chưa có proxy nào. | | Chữ chuyển **đỏ** khi đã bật ô mà kho không còn proxy nào dùng được. Lúc đó tài khoản chưa có proxy riêng chạy bằng IP máy. |
 | <kbd>Kho proxy…</kbd> | Mở hộp **🌐 Kho proxy** để dán, xoá, kiểm tra proxy dùng chung. | | Kho dùng chung với tab Phụ đề → Video và tab Cài Đặt. |
-| **🔍 Tự động Upscale** | Phóng ảnh lên **2K** hoặc **4K** ngay khi tạo xong. Upscale lỗi thì vẫn giữ ảnh gốc. | Tắt | Dùng với Banana 2.1 / Pro / Lite. Ảnh lâu xong hơn. |
+| **🔍 Tự động Upscale** | Phóng ảnh lên **2K** hoặc **4K** ngay khi tạo xong. Upscale lỗi thì vẫn giữ ảnh gốc. | Tắt | Dùng với Banana 3 / 2.1 / Lite. Ảnh lâu xong hơn. |
 | **2K** / **4K** | Độ phân giải upscale. | 4K | Chỉ bấm được khi đã tích *Tự động Upscale*. |
 | **🧽 Gỡ logo Gemini ở góc ảnh** | Sau khi ảnh tải về, kiểm **từng ảnh**: ảnh có ngôi sao Gemini ở góc thì gỡ, ảnh không có thì giữ nguyên. | Tắt | Xem phần [Gỡ logo Gemini](#gỡ-logo-gemini). |
 | **🖼️ Định dạng** | `Tự động (như bản gốc)` · `PNG` · `JPG` · `WEBP`. | Tự động | *Tự động* giữ nguyên bản server trả về, không mất chất lượng. *PNG* nặng hơn nhiều nếu bản gốc là JPG. *JPG* nhẹ, hợp ghép video. *WEBP* nhẹ nhất, vài phần mềm cũ không mở được. |
@@ -233,10 +269,11 @@ Khi chọn **🎭 Muse AI** hoặc **💬 GPT Image**, hai ô *Gỡ logo* và *T
 
 Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 
-- **Banana 2.1**: mặc định, nhận ảnh tham chiếu, upscale 2K/4K.
-- **Banana Pro**: chất lượng cao, nhận ảnh tham chiếu, upscale 2K/4K.
+- **Banana 3**: mặc định, mới nhất, nhận ảnh tham chiếu, upscale 2K/4K.
+- **Banana 2.1**: nhận ảnh tham chiếu, upscale 2K/4K.
 - **Banana Lite**: nhẹ và nhanh, nhận ảnh tham chiếu, upscale 2K/4K.
-- **ImageGen4 (không ref)**: **không** nhận ảnh tham chiếu.
+
+Từ bản 1.1.70, **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. Tác vụ cũ đang chọn hai model này tự chuyển sang Banana 2.1.
 
 </TabItem>
 <TabItem label="🎭 Muse AI">
@@ -262,6 +299,8 @@ Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 
 ### 6. Khung 💾 Tải xuống
 
+<Shot src="/shots/tao-anh/tai-xuong.png" width={460} alt="Khung Tải xuống — LVC Image Gen" caption="① Tự động tải về · ② Ô đường dẫn · ③ 📁 Chọn thư mục" />
+
 | Nút / ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
 | **Tự động tải về** | Tải ảnh về máy ngay khi có kết quả. | Bật | Tắt thì ảnh chỉ nằm trên server, phải bấm <kbd>⬇️ Tải tất cả</kbd> sau. Gỡ logo cần ô này bật. |
@@ -270,7 +309,7 @@ Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 
 ### 7. Bảng Xem Trước & Chỉnh Sửa
 
-<Shot src="/shots/tao-anh/bang-ket-qua.png" alt="Bảng kết quả có dòng thành công và dòng lỗi, thanh nút dưới bảng — LVC Image Gen" caption="① Cột Trạng thái · ② Cột Kết quả (ảnh nhỏ) · ③ Thanh dưới: Lọc, 🔄 Chạy lại task lỗi, Xuất prompt, 📁 Mở" />
+<Shot src="/shots/tao-anh/bang-ket-qua.png" alt="Bảng kết quả có dòng thành công và dòng lỗi, thanh nút dưới bảng — LVC Image Gen" caption="① Thanh tiến độ cả mẻ · ② Cột Trạng thái · ③ Cột Kết quả (bấm ảnh để xem to) · ④ 🔍 Lọc trạng thái · ⑤ 🔄 Chạy lại tất cả task lỗi · ⑥ 💾 JSON, 📁 Mở" />
 
 Thanh tiến độ trên bảng đếm `số ảnh xong / tổng ảnh (%)` của mẻ đang chạy.
 
@@ -304,6 +343,8 @@ Kéo mép tiêu đề cột **Trạng thái** và **Kết quả** để nới r�
 #### Menu chuột phải trong bảng
 
 Chọn một hoặc nhiều dòng rồi bấm chuột phải. Các mục hiện tuỳ theo dòng đang chọn.
+
+<Shot src="/shots/tao-anh/menu-chuot-phai-bang.png" width={420} alt="Menu chuột phải khi chọn 3 dòng — LVC Image Gen" caption="Chọn 3 dòng rồi chuột phải: ① Sửa prompt · ② 📦 Gom nhóm · ③ 🔄 Chạy lại · ④ 🔍 Xem chi tiết" />
 
 | Mục | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -344,6 +385,8 @@ Chọn một hoặc nhiều dòng rồi bấm chuột phải. Các mục hiện 
 
 Ghi lại từng bước: thêm prompt, bắt đầu, ảnh nào xong, ảnh nào lỗi, tải về, gỡ logo, upscale.
 
+<Shot src="/shots/tao-anh/log.png" alt="Khung Log và nút Mở rộng — LVC Image Gen" caption="① ▼ Mở rộng / ▲ Thu nhỏ khung Log" />
+
 | Nút | Làm gì |
 | --- | --- |
 | <kbd>▼ Mở rộng</kbd> / <kbd>▲ Thu nhỏ</kbd> | Nới khung Log cao ra để đọc, hoặc thu lại. Mặc định thu nhỏ. |
@@ -358,11 +401,24 @@ Khi cần hỗ trợ, chụp khung Log gửi kèm.
 <Aside type="caution" title="Tool không tự chạy lại dòng lỗi">
 Khi bấm Bắt đầu, tool bỏ qua các dòng đã ✅ xong, ❌ lỗi hoặc 🚫 bị bỏ. Muốn chạy lại dòng lỗi:
 
-- Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> → **Yes**, rồi bấm <kbd>▶ Bắt đầu</kbd>.
-- Hoặc chọn các dòng, chuột phải → *🔄 Chạy lại N dòng đã chọn*, rồi bấm <kbd>▶ Bắt đầu</kbd>.
-
 Lỗi do nội dung (vi phạm chính sách, người nổi tiếng…) thì phải **sửa prompt** trước, chạy lại y nguyên sẽ bị chặn tiếp.
 </Aside>
+
+**Chạy lại các dòng lỗi:**
+
+<Steps>
+
+1. Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> → **Yes**. Các dòng ❌ trở về **⏳ Chờ...**.
+
+   <Shot src="/shots/tao-anh/tao-image/r01-chay-lai-loi.png" alt="Nút Chạy lại tất cả task lỗi — LVC Image Gen" />
+
+2. Bấm <kbd>▶ Bắt đầu</kbd>.
+
+   <Shot src="/shots/tao-anh/tao-image/r02-bat-dau.png" alt="Nút Bắt đầu — LVC Image Gen" />
+
+</Steps>
+
+Muốn chạy lại vài dòng: chọn các dòng, chuột phải → *🔄 Chạy lại N dòng đã chọn*, rồi bấm <kbd>▶ Bắt đầu</kbd>.
 
 ## Gom nhóm (chuỗi ảnh liền mạch)
 
@@ -388,7 +444,7 @@ Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Từ bản 1.1.66, tool **kiểm
 
 Lưu ý:
 
-- Chỉ áp cho ảnh Google Flow (Banana, ImageGen4).
+- Chỉ áp cho ảnh Google Flow (Banana 3, Banana 2.1, Banana Lite).
 - Phải bật **Tự động tải về** và có thư mục lưu. Tool gỡ khi các ảnh trong mẻ đã tải xong.
 - Tool **ghi đè lên file gốc**. Cần giữ bản có logo thì sao lưu trước.
 - Chỉ gỡ logo nhìn thấy được, không gỡ dấu ẩn SynthID.

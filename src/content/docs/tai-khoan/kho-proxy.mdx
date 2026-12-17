@@ -18,7 +18,7 @@ Hai kho dùng chung cho cả tool, có từ bản **1.1.65**:
 
 <TutorialVideo id="proxy-pool" />
 
-<Shot src="/shots/tai-khoan/kho-proxy.png" alt="Hộp Kho proxy: ô dán proxy, nút Kiểm IP, cột Ghi chú — LVC Image Gen" caption="① Ô dán proxy (ip:port:user:pass) · ② Nút 🔎 Kiểm IP · ③ Cột Ghi chú (IP ra, lỗi) · ④ Nút ♻️ Bỏ cờ · ⑤ Nút Lưu/Đóng" />
+<Shot src="/shots/tai-khoan/kho-proxy.png" alt="Hộp Kho proxy: ô dán proxy, nút Kiểm IP, cột Ghi chú — LVC Image Gen" caption="① Ô dán proxy · ② ➕ Thêm vào kho · ③ Bảng Proxy trong kho (Trạng thái, IP ra, Ghi chú) · ④ 🔎 Kiểm IP · ⑤ ♻️ Bỏ cờ · ⑥ ⏯ Bật / tắt dòng chọn · ⑦ 🗑 Xoá dòng chọn / Xoá hết · ⑧ Đóng" />
 
 Chạy nhiều tài khoản trên cùng một IP máy thì Google dễ báo **“hoạt động bất thường”** và chặn tạo ảnh. Mỗi tài khoản một IP riêng thì đỡ bị chặn hơn nhiều. Kho proxy làm việc đó cho bạn: không phải gán proxy tay cho từng tài khoản.
 
@@ -32,13 +32,30 @@ Tài khoản Muse AI và ChatGPT không dùng kho này. Chúng đi theo proxy ri
 
 ### Làm nhanh
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
 1. Mở hộp **🌐 Kho proxy**: bấm nút <kbd>Kho proxy…</kbd> ở tab **🔥 Tạo Image** (thẻ **⚙️ Cài đặt**) hoặc tab **🎞️ Phụ đề/âm thanh → Video**. Ở **⚙️ Cài Đặt → ④** thì bấm <kbd>Mở kho proxy…</kbd>.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b01-mo-kho.png" alt="Nút Kho proxy… ở thẻ Cài đặt tab Tạo Image — LVC Image Gen" />
+
 2. Dán proxy vào ô dưới chữ **1. Dán proxy để thêm vào kho**, mỗi dòng một proxy, rồi bấm <kbd>➕ Thêm vào kho</kbd>.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b02-dan-them.png" alt="Ô dán proxy và nút Thêm vào kho — LVC Image Gen" />
+
 3. Bấm <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd>. Dòng nào có số ở cột **IP ra** là proxy chạy được.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b03-kiem-ip.png" alt="Nút Kiểm IP và cột IP ra — LVC Image Gen" />
+
 4. Bấm <kbd>Đóng</kbd>.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b04-dong.png" alt="Nút Đóng của hộp Kho proxy — LVC Image Gen" />
+
 5. Ở tab sắp chạy, tích ô **🌐 Lấy proxy ngẫu nhiên từ kho**.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b05-tich-lay-proxy.png" alt="Ô Lấy proxy ngẫu nhiên từ kho ở thẻ Cài đặt — LVC Image Gen" />
+
 6. Chạy như bình thường. Đầu lượt chạy, Nhật ký ghi *“🌐 Kho proxy: N proxy, M dùng được ngay”*.
 
 </Steps>
@@ -153,7 +170,7 @@ Bản 1.1.64 trở về trước có ô **Proxy dùng chung cho bể trình duy�
 
 <TutorialVideo id="youtube-cookie-pool" />
 
-<Shot src="/shots/tai-khoan/cookie-youtube.png" alt="Hộp Kho cookie YouTube với danh sách tài khoản có cookie — LVC Image Gen" caption="① Danh sách tài khoản có cookie · ② Nút lấy cookie · ③ Dòng trạng thái" />
+<Shot src="/shots/tai-khoan/cookie-youtube.png" alt="Hộp Kho cookie YouTube với danh sách tài khoản có cookie — LVC Image Gen" caption="① Chữ đếm tệp cookie · ② Bảng tài khoản (Đăng nhập YouTube, Số cookie, Lấy lúc) · ③ 🗑 Xoá dòng chọn · ④ 📂 Mở thư mục · ⑤ Đóng" />
 
 Tải link YouTube hay bị chặn bằng câu *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Tài khoản Google trong tool đều là Gmail nên vào được YouTube. Tool lấy cookie YouTube của chính các tài khoản đó, mỗi tài khoản một tệp, rồi tải lại bằng cookie đó.
 
@@ -164,9 +181,17 @@ Kho này dùng khi tải link ở tab **🎞️ Phụ đề/âm thanh → Video*
 <Steps>
 
 1. Ở tab **👤 Tài Khoản → 🎬 Google Flow**, bật công tắc **Dùng** cho ít nhất một tài khoản **🦊 FF Portable** đã đăng nhập.
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b01-bat-dung.png" alt="Công tắc Bật ở cột Dùng, cột Trình duyệt ghi FF Portable — LVC Image Gen" />
+
 2. Ở trang hàng đợi tab **🎞️ Phụ đề/âm thanh → Video**, để ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** được tích (mặc định đã tích).
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b02-tich-tu-lay.png" alt="Ô Tải link bị chặn thì tự lấy cookie YouTube + proxy trên trang hàng đợi — LVC Image Gen" />
+
 3. Dán link và chạy như bình thường. Bị YouTube chặn thì Nhật ký ghi *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”* rồi tool tự tải lại.
 4. Muốn xem tài khoản nào đã có cookie, bấm <kbd>Kho cookie…</kbd>.
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b04-mo-kho.png" alt="Nút Kho cookie… cuối hàng — LVC Image Gen" />
 
 </Steps>
 
@@ -193,6 +218,8 @@ Nên dùng **tài khoản phụ**: YouTube có thể soi tài khoản tải quá
 #### Hàng “Tải link bị chặn thì tự lấy cookie YouTube + proxy”
 
 Nằm ở trang hàng đợi tab **🎞️ Phụ đề/âm thanh → Video**, ngay dưới hàng **🌐 Lấy proxy ngẫu nhiên từ kho**.
+
+<Shot src="/shots/tai-khoan/cookie-youtube-hang.png" alt="Khung hai hàng kho proxy và kho cookie trên trang hàng đợi — LVC Image Gen" caption="① Hàng 🌐 Lấy proxy ngẫu nhiên từ kho · ② Hàng 🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy" />
 
 | Nút / ô | Làm gì | Mặc định · lưu ý |
 | --- | --- | --- |

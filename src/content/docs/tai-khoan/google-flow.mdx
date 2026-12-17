@@ -9,11 +9,11 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 import Shot from '../../../components/Shot.astro';
 
-Tài khoản Google dùng cho các model **Banana 2.1, Banana Pro, Banana Lite, ImageGen4** và cho AI **Gemini** viết kịch bản. Vào **👤 Tài Khoản → 🎬 Google Flow**.
+Tài khoản Google dùng cho các model **Banana 3, Banana 2.1, Banana Lite** và cho AI **Gemini** viết kịch bản. Vào **👤 Tài Khoản → 🎬 Google Flow**.
 
 Mỗi tài khoản chạy trong trình duyệt riêng, với hồ sơ (profile) riêng: **🦊 Firefox Portable** (đi kèm tool, mặc định cho tài khoản mới) hoặc **🌐 Chrome** cài trên máy.
 
-<Shot src="/shots/tai-khoan/google-flow.png" alt="Tab con Google Flow: hàng nút, thanh lọc, bảng tài khoản, cột Trạng thái và Hành động — LVC Image Gen" caption="① Hàng ⚡ Thực Tác Nhanh · ② Hàng ⚙️ Quản Lý · ③ Thanh lọc · ④ Bảng tài khoản · ⑤ Cột Trạng thái + Hành động" />
+<Shot src="/shots/tai-khoan/google-flow.png" alt="Tab con Google Flow: hàng nút, thanh lọc, bảng tài khoản, cột Trạng thái và Hành động — LVC Image Gen" caption="① Hàng ⚡ Thực Tác Nhanh · ② Hàng ⚙️ Quản Lý · ③ Thanh lọc · ④ Bảng tài khoản · ⑤ Cột Trạng thái · ⑥ Cột Hành động" />
 
 ## Thêm tài khoản
 
@@ -22,17 +22,29 @@ Mỗi tài khoản chạy trong trình duyệt riêng, với hồ sơ (profile) 
 
 <TutorialVideo id="accounts-google-auto" />
 
-<Shot src="/shots/tai-khoan/them-tu-dong.png" alt="Hộp Thêm Tài Khoản Tự Động với các ô Email, Mật khẩu, 2FA, mail khôi phục — LVC Image Gen" caption="① Ô Email · ② Ô Mật khẩu · ③ Ô 2FA (khoá bí mật) · ④ Ô Mail khôi phục · ⑤ Nút Thêm" />
-
 Tool tự đăng nhập bằng email, mật khẩu và tự điền mã 2FA.
 
 <Steps>
 
 1. Bấm <kbd>🤖 Thêm Tài Khoản Tự Động</kbd>.
-2. Chọn **🧭 Trình duyệt** (🦊 Firefox Portable hoặc 🌐 Chrome).
-3. Điền **📧 Email**, **🔑 Password**. Nếu tài khoản bật xác minh 2 bước, dán **🔐 Khoá 2FA**.
+
+   <Shot src="/shots/tai-khoan/google-flow/a01-bam-tu-dong.png" alt="Nút Thêm Tài Khoản Tự Động — LVC Image Gen" />
+
+2. Chọn **🧭 Trình duyệt**: 🦊 Firefox Portable hoặc 🌐 Chrome.
+
+   <Shot src="/shots/tai-khoan/google-flow/a02-trinh-duyet.png" width={480} alt="Ô Trình duyệt trong hộp Thêm Tài Khoản Tự Động — LVC Image Gen" />
+
+3. Điền **📧 Email**, **🔑 Password**. Tài khoản bật xác minh 2 bước thì dán **🔐 Khoá 2FA**.
+
+   <Shot src="/shots/tai-khoan/google-flow/a03-email-mat-khau.png" width={480} alt="Các ô Email, Password, Khoá 2FA — LVC Image Gen" />
+
 4. Điền **🌐 Proxy** nếu có, rồi bấm **OK**.
-5. Nếu Google đòi xác minh thêm (captcha, quét QR, bấm “Có” trên điện thoại…), cửa sổ Firefox **chờ bạn làm tay** ngay trên đó (tối đa 10 phút). Làm xong, tool tự đi tiếp và tự lưu.
+
+   <Shot src="/shots/tai-khoan/google-flow/a04-proxy-ok.png" width={480} alt="Ô Proxy và nút OK — LVC Image Gen" />
+
+5. Google đòi xác minh thêm (captcha, quét QR, bấm “Có” trên điện thoại…) thì cửa sổ Firefox **chờ bạn làm tay** ngay trên đó (tối đa 10 phút). Làm xong, tool tự đi tiếp và tự lưu. Dòng tài khoản hiện trong bảng, cột **Trạng thái** báo **✅ Hoạt động**.
+
+   <Shot src="/shots/tai-khoan/tong-quan/b04-trang-thai.png" alt="Cột Trạng thái báo Hoạt động — LVC Image Gen" />
 
 </Steps>
 
@@ -52,7 +64,13 @@ Dùng khi bạn muốn tự đăng nhập trên cửa sổ trình duyệt.
 <Steps>
 
 1. Bấm <kbd>➕ Thêm Tài Khoản Thủ Công</kbd>.
+
+   <Shot src="/shots/tai-khoan/google-flow/m01-bam-thu-cong.png" alt="Nút Thêm Tài Khoản Thủ Công — LVC Image Gen" />
+
 2. Chọn trình duyệt, điền Email (mật khẩu không bắt buộc, điền để lưu lại), Proxy nếu có. Bấm **OK**.
+
+   <Shot src="/shots/tai-khoan/google-flow/m02-dien-email.png" width={480} alt="Hộp Thêm Tài Khoản Thủ Công và nút OK — LVC Image Gen" />
+
 3. Tool mở trang đăng nhập Google trong hồ sơ mới. Bạn đăng nhập như bình thường.
 4. Đăng nhập xong, **đóng cửa sổ trình duyệt**.
 
@@ -69,10 +87,24 @@ Dùng khi bạn muốn tự đăng nhập trên cửa sổ trình duyệt.
 <Steps>
 
 1. Bấm <kbd>📋 Thêm Hàng Loạt</kbd>.
+
+   <Shot src="/shots/tai-khoan/google-flow/k01-bam-hang-loat.png" alt="Nút Thêm Hàng Loạt — LVC Image Gen" />
+
 2. Chọn **🧭 Trình duyệt cho cả mẻ**.
+
+   <Shot src="/shots/tai-khoan/google-flow/k02-trinh-duyet.png" alt="Ô Trình duyệt cho cả mẻ — LVC Image Gen" />
+
 3. Dán danh sách, **mỗi dòng một tài khoản**. Chỉ email là bắt buộc. Các cột cách nhau bằng `|`, Tab (chép từ Excel) hoặc `:`, thứ tự tuỳ ý.
-4. Xem bảng xem trước. Nếu tool đoán sai loại cột, chọn lại loại ở ô đầu cột.
+
+   <Shot src="/shots/tai-khoan/google-flow/k03-dan-danh-sach.png" alt="Ô dán danh sách tài khoản — LVC Image Gen" />
+
+4. Xem bảng xem trước. Tool đoán sai loại cột thì chọn lại loại ở ô đầu cột.
+
+   <Shot src="/shots/tai-khoan/google-flow/k04-xem-truoc.png" alt="Bảng xem trước, ô chọn loại cột ở đầu mỗi cột — LVC Image Gen" />
+
 5. Bấm <kbd>Thêm N tài khoản</kbd>.
+
+   <Shot src="/shots/tai-khoan/google-flow/k05-them.png" alt="Nút Thêm 3 tài khoản — LVC Image Gen" />
 
 </Steps>
 
@@ -89,7 +121,17 @@ Dòng trống hoặc bắt đầu bằng `#` bị bỏ qua. Dòng lỗi hiện n
 
 ## Kiểm tra credit
 
-Tích các tài khoản rồi bấm <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. Tool kiểm tối đa **3 tài khoản cùng lúc**.
+<Steps>
+
+1. Tích ô ✓ của các tài khoản cần kiểm.
+
+   <Shot src="/shots/tai-khoan/google-flow/c01-tich-dong.png" alt="Tích ô chọn ở đầu dòng — LVC Image Gen" />
+
+2. Bấm <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd>. Tool kiểm tối đa **3 tài khoản cùng lúc**.
+
+   <Shot src="/shots/tai-khoan/google-flow/c02-kiem-tra-credit.png" alt="Nút Kiểm Tra Credit Đã Chọn — LVC Image Gen" />
+
+</Steps>
 
 - Tool hỏi credit bằng cookie đang lưu. Không được thì tool tự mở hồ sơ (ẩn) lấy cookie mới rồi hỏi lại một lần.
 - **Hết credit**: tài khoản tự **tắt**, cột Trạng thái ghi **⛔ Hết credit · đã tắt**.
@@ -113,6 +155,8 @@ Trạng thái nghỉ chỉ hiện trong **Nhật ký** của tab đang chạy (d
 
 ### Hàng ⚡ Thực Tác Nhanh
 
+<Shot src="/shots/tai-khoan/hang-thao-tac-nhanh.png" alt="Hàng nút Thực Tác Nhanh — LVC Image Gen" caption="① 🤖 Thêm Tài Khoản Tự Động · ② ➕ Thêm Tài Khoản Thủ Công · ③ 📋 Thêm Hàng Loạt · ④ 🔎 Quét Thư Mục · ⑤ 📁 Profiles Đã Lưu" />
+
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | **🔌 Tài khoản đang dùng — a / b** (bên phải dải tiêu đề) | Số tài khoản đang bật ở cột **Dùng** trên tổng số tài khoản. | Không phải số dòng đang tích. |
@@ -126,6 +170,8 @@ Mọi nút bấm vào là đổi chữ thành ⏳ và khoá lại một lúc, đ
 
 ### Hàng ⚙️ Quản Lý
 
+<Shot src="/shots/tai-khoan/hang-quan-ly.png" width={720} alt="Hàng nút Quản Lý — LVC Image Gen" caption="① 💰 Kiểm Tra Credit Đã Chọn · ② 🗑️ Xoá Đã Chọn · ③ ▶ Mở Đã Chọn · ④ ■ Đóng Đã Chọn · ⑤ 🚫 Đóng Trình Duyệt" />
+
 | Nút | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> | Kiểm credit các dòng đã chọn, 3 tài khoản cùng lúc. Trong lúc chạy nút ghi **⏳ Đang kiểm tra...**. | Trước mỗi mẻ tạo ảnh lớn. Tài khoản hết credit hoặc hết phiên tự tắt. |
@@ -135,6 +181,8 @@ Mọi nút bấm vào là đổi chữ thành ⏳ và khoá lại một lúc, đ
 | <kbd>🚫 Đóng Trình Duyệt</kbd> | Đóng **mọi** trình duyệt do tool bật, kể cả cửa sổ lấy mã xác minh (cửa sổ Google Flow). | Hỏi xác nhận trước. Chrome cá nhân của bạn không bị ảnh hưởng. |
 
 ### Thanh lọc
+
+<Shot src="/shots/tai-khoan/thanh-loc.png" alt="Thanh lọc bảng tài khoản — LVC Image Gen" caption="① Ô tìm · ② Tất cả nhóm · ③ Tất cả trạng thái · ④ Tất cả loại TK · ⑤ Cả hai trình duyệt · ⑥ Đang dùng & đã tắt · ⑦ ⚙️ Cài đặt" />
 
 | Ô / nút | Làm gì | Mặc định · lưu ý |
 | --- | --- | --- |
@@ -179,6 +227,8 @@ Thứ tự cột từ trái sang phải. Cột có dấu * mặc định ẩn, b
 
 ### Cột Hành động
 
+<Shot src="/shots/tai-khoan/cot-hanh-dong.png" width={320} alt="Ba nút cột Hành động và công tắc Dùng — LVC Image Gen" caption="① ▶ / ■ · ② 🔄 · ③ 🔍 · ④ công tắc Dùng" />
+
 | Nút | Làm gì | Lưu ý |
 | --- | --- | --- |
 | <kbd>▶</kbd> (xanh) | Mở trình duyệt với hồ sơ của tài khoản. | Dùng để đăng nhập tay, xác minh, xem tài khoản. |
@@ -211,7 +261,7 @@ Dải xanh ghi: **📊 Tổng** · **🔌 Đang dùng a / b** · **✅ Đã đă
 
 Các mục theo đúng thứ tự trong menu.
 
-<Shot src="/shots/tai-khoan/menu-chuot-phai.png" alt="Menu chuột phải của một tài khoản Google Flow với đủ nhóm lệnh — LVC Image Gen" caption="① 🔐 Đăng nhập tự động · ② 🔄 Reload cookie (Flow + Gemini) · ③ 🔑 Đổi proxy · ④ 🔁 Chuyển trình duyệt · ⑤ 🔍 Kiểm tra" />
+<Shot src="/shots/tai-khoan/menu-chuot-phai.png" alt="Menu chuột phải của một tài khoản Google Flow với đủ nhóm lệnh — LVC Image Gen" width={340} caption="① 🔄 Reload cookie (Flow + Gemini) · ② 🔍 Kiểm tra ▸ · ③ 🔐 Đăng nhập tự động · ④ 🔑 Đổi proxy… · ⑤ 🔁 Chuyển trình duyệt ▸. Mục mờ là chưa làm được với tài khoản đó (rê chuột để xem lý do)." />
 
 | Mục | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -251,6 +301,8 @@ Các mục theo đúng thứ tự trong menu.
 
 ### Hộp 🤖 Thêm Tài Khoản Tự Động
 
+<Shot src="/shots/tai-khoan/them-tu-dong.png" width={480} alt="Hộp Thêm Tài Khoản Tự Động — LVC Image Gen" caption="① 🧭 Trình duyệt · ② 📧 Email · ③ 🔑 Password (👁️ để hiện) · ④ 🔐 Khoá 2FA · ⑤ 🌐 Proxy (? xem cách ghi) · ⑥ OK" />
+
 | Ô / nút | Làm gì | Mặc định · lưu ý |
 | --- | --- | --- |
 | Khung lời dặn (nền xanh) | Nói trước tool sẽ làm gì, đổi theo trình duyệt đang chọn. | |
@@ -274,6 +326,8 @@ Email đã có trong bảng nhưng đang chạy trình duyệt khác thì tool k
 | **OK** / **Cancel** | Tạo hồ sơ và mở trình duyệt / huỷ. | |
 
 ### Hộp Thêm hàng loạt tài khoản
+
+<Shot src="/shots/tai-khoan/google-flow/k04-xem-truoc.png" alt="Hộp Thêm hàng loạt tài khoản với bảng xem trước — LVC Image Gen" caption="④ Bảng xem trước: mỗi cột có ô chọn loại (Email, Mật khẩu, Email khôi phục, 2FA, Proxy…)" />
 
 | Ô / nút | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -332,6 +386,8 @@ Hộp Chi tiết và hộp Chỉnh Sửa có thể hiện mật khẩu, khoá 2F
 
 ### Hộp ⚙️ Cài đặt tab Tài khoản
 
+<Shot src="/shots/tai-khoan/cai-dat-tab-tai-khoan.png" width={560} alt="Hộp Cài đặt tab Tài khoản — LVC Image Gen" caption="① Chrome · ② Firefox Portable · ③ Mặc định cho tài khoản mới · ④ Số trình duyệt mở cùng lúc · ⑤ Hiện mật khẩu trong bảng · ⑥ Cột hiển thị · ⑦ Lưu" />
+
 Mọi thứ trong hộp này **được nhớ** qua lần mở tool. Bấm <kbd>Lưu</kbd> mới ghi, <kbd>Huỷ</kbd> là không đổi gì.
 
 | Mục | Làm gì | Mặc định |
@@ -348,6 +404,8 @@ Mọi thứ trong hộp này **được nhớ** qua lần mở tool. Bấm <kbd>
 
 ### Hộp Quét thư mục hồ sơ
 
+<Shot src="/shots/tai-khoan/quet-thu-muc.png" width={560} alt="Hộp Quét thư mục hồ sơ — LVC Image Gen" caption="① Thư mục có trên đĩa mà chưa có tài khoản · ② Tài khoản không còn thư mục hồ sơ (chỉ đánh dấu) · ③ Tích hết / Bỏ tích hết · ④ Áp dụng" />
+
 Mở bằng <kbd>🔎 Quét Thư Mục</kbd>. Nếu đĩa và danh sách khớp nhau, tool chỉ báo *“Kho tài khoản và thư mục hồ sơ trên đĩa khớp nhau.”*
 
 | Vùng / nút | Làm gì | Lưu ý |
@@ -360,6 +418,8 @@ Mở bằng <kbd>🔎 Quét Thư Mục</kbd>. Nếu đĩa và danh sách khớp 
 | <kbd>Huỷ</kbd> / <kbd>Áp dụng</kbd> | Không ghi gì / ghi theo các dòng đã tích. | |
 
 ### Hộp 📁 Profiles Đã Lưu
+
+<Shot src="/shots/tai-khoan/profiles-da-luu.png" width={560} alt="Hộp Profiles Đã Lưu — LVC Image Gen" caption="① Hiện: lọc theo trình duyệt · ② Danh sách hồ sơ · ③ 🌐 Mở Chrome · ④ 🔐 Lấy Token · ⑤ 🗑️ Xóa Profile" />
 
 | Vùng / nút | Làm gì | Lưu ý |
 | --- | --- | --- |

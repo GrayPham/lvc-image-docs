@@ -15,23 +15,57 @@ Tab này cũng **xoá** được một vật hay một người khỏi ảnh: b�
 
 <TutorialVideo id="replace-character" />
 
-<Shot src="/shots/tao-anh/thay-the.png" alt="Bố cục tab Thay Thế: 3 bước ở cột trái, bảng kết quả ảnh gốc và ảnh sau thay thế — LVC Image Gen" caption="① Bước 1: Import ảnh · ② Bước 2: Chọn ảnh thay thế · ③ Bước 3: Mô tả + 📋 Áp dụng cho tất cả · ④ ⚙️ Cài đặt · ⑤ Bảng kết quả (Ảnh gốc / Ảnh sau / Dùng ảnh thay thế)" />
+<Shot src="/shots/tao-anh/thay-the.png" alt="Bố cục tab Thay Thế: 3 bước ở cột trái, bảng kết quả ảnh gốc và ảnh sau thay thế — LVC Image Gen" caption="① Bước 1: Import ảnh · ② Bước 2: Chọn ảnh thay thế · ③ Bước 3: Mô tả + 📋 Áp dụng cho tất cả · ④ 🚀 Bắt đầu / ⏹️ Dừng · ⑤ Bảng kết quả · ⑥ Thống kê, lọc, chạy lại lỗi, mở thư mục, xoá" />
 
 ## Làm nhanh
 
+Số trong vòng đỏ trên mỗi ảnh là số bước. Khung đỏ là chỗ cần bấm hoặc cần điền.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **🔄 Thay Thế**.
+1. **Mở tab.** Ở thanh bên trái, bấm **🔄 Thay Thế**.
 
-2. **Bước 1: Import ảnh**: bấm <kbd>📁 Chọn ảnh (File)</kbd> hoặc <kbd>📂 Chọn ảnh (Thư mục)</kbd>. Nhận `.png`, `.jpg`, `.jpeg`, `.webp`. Mỗi ảnh thành một dòng trong bảng bên phải.
+   <Shot src="/shots/tao-anh/thay-the/b01-mo-tab.png" alt="Bấm Thay Thế ở thanh bên trái — LVC Image Gen" />
 
-3. **Bước 2: Chọn ảnh thay thế**: bấm <kbd>🖼️ Chọn ảnh thay thế</kbd>, chọn ảnh nhân vật mới ở thẻ **📚 Kho** hoặc **📤 Upload**, rồi bấm <kbd>✅ Chọn</kbd>. Tool tự điền một câu mẫu vào ô Bước 3 và vào cột **Prompt** của mọi dòng.
+2. **Nạp ảnh gốc.** Ở **Bước 1: Import ảnh**, bấm <kbd>📁 Chọn ảnh (File)</kbd> hoặc <kbd>📂 Chọn ảnh (Thư mục)</kbd>. Nhận `.png`, `.jpg`, `.jpeg`, `.webp`. Mỗi ảnh thành một dòng trong bảng bên phải.
 
-4. **Bước 3: Yêu cầu thay thế**: sửa câu trong ô **Mô tả yêu cầu thay thế** cho đúng ý, ví dụ nói rõ thay ai trong ảnh. Sửa xong, bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> → **Yes**.
+   <Shot src="/shots/tao-anh/thay-the/b02-nap-anh.png" alt="Hai nút Chọn ảnh (File) và Chọn ảnh (Thư mục) — LVC Image Gen" />
 
-5. Ở khung **⚙️ Cài đặt**, chọn **📐 Tỷ lệ** giống khổ ảnh gốc và **🖼️ Model Ảnh** (để *Banana 2.1* là được).
+3. **Mở hộp chọn ảnh mẫu.** Ở **Bước 2**, bấm <kbd>🖼️ Chọn ảnh thay thế</kbd>.
 
-6. Bấm <kbd>🚀 Bắt đầu thay thế</kbd>. Xong, bấm <kbd>📁 Mở thư mục</kbd> để xem ảnh.
+   <Shot src="/shots/tao-anh/thay-the/b03-chon-anh-mau.png" alt="Nút Chọn ảnh thay thế — LVC Image Gen" />
+
+4. **Chọn nhân vật mới.** Ở thẻ **📚 Kho**, bấm vào nhân vật. Ảnh chưa có trong kho thì sang thẻ **📤 Upload** → <kbd>📤 Chọn ảnh</kbd>.
+
+   <Shot src="/shots/tao-anh/thay-the/b04-chon-trong-kho.png" width={560} alt="Chọn nhân vật trong thẻ Kho — LVC Image Gen" />
+
+5. **Xác nhận.** Bấm <kbd>✅ Chọn</kbd>. Tool tự điền một câu mẫu vào ô Bước 3 và vào cột **Prompt** của mọi dòng.
+
+   <Shot src="/shots/tao-anh/thay-the/b05-bam-chon.png" width={560} alt="Nút Chọn trong hộp Chọn ảnh thay thế — LVC Image Gen" />
+
+6. **Sửa câu mô tả.** Ở ô **Mô tả yêu cầu thay thế**, nói rõ thay ai, ví dụ *Thay cô gái áo đỏ bằng nhân vật trong ảnh mẫu*.
+
+   <Shot src="/shots/tao-anh/thay-the/b06-mo-ta.png" alt="Ô Mô tả yêu cầu thay thế — LVC Image Gen" />
+
+7. **Áp câu cho mọi dòng.** Bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> → **Yes**.
+
+   <Shot src="/shots/tao-anh/thay-the/b07-ap-dung.png" alt="Nút Áp dụng prompt cho tất cả dòng — LVC Image Gen" />
+
+8. **Chọn tỷ lệ và model.** Kéo cột trái xuống khung **⚙️ Cài đặt**. Chọn **📐 Tỷ lệ** giống khổ ảnh gốc và **🖼️ Model Ảnh** (để *Banana 3* là được).
+
+   <Shot src="/shots/tao-anh/thay-the/b08-ty-le-model.png" alt="Ô Tỷ lệ và Model Ảnh — LVC Image Gen" />
+
+9. **Chạy.** Bấm <kbd>🚀 Bắt đầu thay thế</kbd>.
+
+   <Shot src="/shots/tao-anh/thay-the/b09-bat-dau.png" alt="Nút Bắt đầu thay thế — LVC Image Gen" />
+
+10. **Xem kết quả.** Cột **Ảnh sau thay thế** hiện ảnh mới, cột **Trạng thái** báo `✅ Thành công`.
+
+    <Shot src="/shots/tao-anh/thay-the/b10-ket-qua.png" alt="Bảng kết quả: ảnh gốc và ảnh sau thay thế — LVC Image Gen" />
+
+11. **Mở thư mục ảnh.** Bấm <kbd>📁 Mở thư mục</kbd>.
+
+    <Shot src="/shots/tao-anh/thay-the/b11-mo-thu-muc.png" alt="Nút Mở thư mục — LVC Image Gen" />
 
 </Steps>
 
@@ -65,7 +99,7 @@ Màn hình chia hai cột: **cột trái** là các bước và cài đặt, **c
 
 #### Hộp thoại 🖼️ Chọn ảnh thay thế
 
-<Shot src="/shots/tao-anh/chon-anh-thay-the.png" alt="Hộp Chọn ảnh thay thế với ba thẻ Kho, Upload, AI — LVC Image Gen" caption="① Thẻ 📚 Kho · ② Thẻ 📤 Upload · ③ Thẻ 🤖 AI · ④ Nút ✅ Chọn" />
+<Shot src="/shots/tao-anh/chon-anh-thay-the.png" width={560} alt="Hộp Chọn ảnh thay thế với thẻ Kho và Upload — LVC Image Gen" caption="① Thẻ 📚 Kho · ② Thẻ 📤 Upload · ③ Nút ✅ Chọn. Thẻ 🤖 AI chỉ hiện trên một số máy." />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -88,10 +122,12 @@ Câu trong ô Bước 3 chỉ **tự** chép vào những dòng chưa có prompt
 
 ### ⚙️ Cài đặt
 
+<Shot src="/shots/tao-anh/thay-the-cai-dat.png" width={460} alt="Khung Cài đặt của tab Thay Thế — LVC Image Gen" caption="① 📐 Tỷ lệ · ② 🖼️ Model Ảnh · ③ ⚙️ Số luồng · ④ 🔄 Số lần retry · ⑤ 🌐 Proxy" />
+
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
 | **📐 Tỷ lệ** | Khổ ảnh kết quả: *16:9 (Ngang - Youtube)*, *9:16 (Dọc - Tiktok/Shorts)*, *1:1 (Vuông - Instagram)*. | 16:9 | Chọn **giống khổ ảnh gốc**. Chọn khác thì AI phải dựng lại khung hình, bố cục dễ lệch. |
-| **🖼️ Model Ảnh** | Model vẽ: *Banana 2.1*, *Banana Pro*, *Banana Lite*, *ImageGen4 (Imagen 3.5)*. | Banana 2.1 | *Banana Pro* đẹp hơn nhưng chậm hơn. *Banana Lite* nhanh, nhẹ. **Đừng chọn ImageGen4** ở tab này: model đó không nhận ảnh đầu vào nên vẽ ra ảnh mới hoàn toàn, không dựa trên ảnh gốc hay ảnh mẫu. |
+| **🖼️ Model Ảnh** | Model vẽ: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* mới nhất, nét nhất. *Banana Lite* nhanh, nhẹ. Từ bản 1.1.70, Banana Pro và ImageGen4 đã ẩn vì ngừng chạy. |
 | **⚙️ Số luồng** | Số ảnh xử lý cùng lúc (1–10), chữ *concurrent* bên cạnh. | 3 | Tăng khi có nhiều tài khoản. Để cao mà ít tài khoản thì dễ bị Google chặn tạm (lỗi 429). |
 | **🔄 Số lần retry** | Số lần tự thử lại mỗi bước (tải ảnh lên, vẽ ảnh) khi lỗi (0–50). Mỗi lần thử cách nhau 15 giây. | 30 | **Đừng đặt 0**: đặt 0 thì tool không thử lần nào, dòng báo lỗi ngay. Lỗi do tài khoản (hết lượt, hết phiên) thì tool tự đổi sang tài khoản khác. |
 | **🌐 Proxy** → ô **Sử dụng Proxy** | Gửi yêu cầu qua các proxy **đang bật** trong [Kho proxy](/tai-khoan/kho-proxy/) (mở ở [tab Cài Đặt](/cong-cu/cai-dat/) → *Mở kho proxy…*, hoặc nút *Kho proxy…* ở tab Tạo Image). Bên cạnh hiện *(N proxy)* màu xanh, hoặc *(Chưa cấu hình)* màu đỏ khi kho không có proxy nào đang bật. | Tắt | Chỉ bật khi mạng của bạn bị chặn hoặc bị giới hạn. Tích mà kho không có proxy đang bật thì không có tác dụng. Từ bản 1.1.65 ô dán danh sách proxy ở tab Cài Đặt đã chuyển thành Kho proxy; proxy cũ được tự chuyển sang kho. |
@@ -165,7 +201,7 @@ Bấm chuột phải vào một dòng (hoặc vào nhóm dòng đã chọn). Men
 | *👁️ Xem ảnh sau thay thế* | Mở ảnh kết quả cỡ lớn, giống nút 👁️ Xem. | Chỉ tìm trong thư mục của lượt chạy gần nhất (xem [Kết quả lưu ở đâu](#kết-quả-lưu-ở-đâu)). |
 | *🔄 Đặt lại trạng thái* | Đưa dòng về ⏳ Chờ, xoá ảnh kết quả trên bảng. Có hỏi xác nhận. | Dùng để vẽ lại dòng đã ✅, ❌ hay ⏸️. Sau đó bấm <kbd>🚀 Bắt đầu thay thế</kbd>. |
 | *🔄 Đặt lại trạng thái N dòng đã chọn* / *🔄 Đặt lại trạng thái dòng này* | Như trên, khi đang chọn nhiều dòng: đặt lại cả nhóm hoặc chỉ dòng vừa bấm chuột phải. | |
-| *🔍 Upscale (N ảnh)* → *🔍 Upscale 1K* / *2K* / *4K* | Phóng to ảnh kết quả lên 1K, 2K hoặc 4K. File mới tên `<tên ảnh gốc>_upscale_2K.jpg`, lưu cạnh ảnh kết quả. | Chỉ hiện với dòng **vừa tạo thành công trong lần mở tool này**; tắt tool mở lại thì mất mục này. Model *Banana 2.1*, *Banana Pro*, *Banana Lite* phóng được 2K/4K. |
+| *🔍 Upscale (N ảnh)* → *🔍 Upscale 1K* / *2K* / *4K* | Phóng to ảnh kết quả lên 1K, 2K hoặc 4K. File mới tên `<tên ảnh gốc>_upscale_2K.jpg`, lưu cạnh ảnh kết quả. | Chỉ hiện với dòng **vừa tạo thành công trong lần mở tool này**; tắt tool mở lại thì mất mục này. Model *Banana 3*, *Banana 2.1*, *Banana Lite* phóng được 2K/4K. |
 | *🗑️ Xóa dòng đã chọn* (hoặc *🗑️ Xóa N dòng đã chọn*) | Gỡ các dòng đã chọn khỏi bảng. Có hỏi xác nhận. | Không xoá file trên máy. |
 | *🗑️ Xóa tất cả* | Giống nút 🗑️ Xóa tất cả dưới bảng. | |
 

@@ -15,32 +15,44 @@ Ngay dưới hàng nút đầu trang có khối **📦 Đóng gói để đăng*
 
 <TutorialVideo id="video-queue" />
 
-<Shot src="/shots/lam-video/hang-doi.png" alt="Trang Hàng đợi kịch bản với bảng nhiều kịch bản, có dòng đang chạy — LVC Image Gen" caption="① Đầu trang · ② Khối Đóng gói để đăng · ③ Hàng Kho proxy + cookie YouTube · ④ Thẻ tiến độ · ⑤ Bảng kịch bản (cột + trạng thái)" />
+<Shot src="/shots/lam-video/hang-doi.png" alt="Trang Hàng đợi kịch bản với bảng nhiều kịch bản, có dòng đang chạy — LVC Image Gen" caption="① Hàng nút đầu trang · ② Khối Đóng gói để đăng · ③ Hàng Kho proxy + Kho cookie YouTube · ④ Thẻ tiến độ · ⑤ Thẻ Kịch bản (nút + bảng) · ⑥ Nhật ký chung" />
 
 ## Thêm nhiều video một lúc
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
-1. Bấm <kbd>➕ Thêm nhanh</kbd>.
+1. Bấm <kbd>➕ Thêm kịch bản</kbd> ở góc trên bên phải.
+
+   <Shot src="/shots/lam-video/hang-doi/b01-them-kich-ban.png" alt="Nút Thêm kịch bản ở đầu trang Hàng đợi — LVC Image Gen" />
 
 2. Chọn **Nguồn**:
    - *Từ video có sẵn trên máy*: bấm <kbd>Chọn video…</kbd> hoặc <kbd>Chọn cả thư mục…</kbd>. Tool chỉ lấy file nằm thẳng trong thư mục, không vào thư mục con.
    - *Từ link video*: dán link, **mỗi dòng một link**, rồi bấm <kbd>Thêm link</kbd>. Link chỉ được tải khi tới lượt chạy. Video cần đăng nhập thì nạp cookie ngay ở hàng **🍪 Cookie tải video** bên dưới. Dán lại cả danh sách cũ cũng không sao: link **đã có trong hàng đợi** (kể cả dạng khác của cùng video YouTube như `youtu.be/…`, `shorts/…`, link có `&t=`) bị bỏ qua, log ghi *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”*.
 
+   <Shot src="/shots/lam-video/hang-doi/b02-nguon.png" alt="Cột nguồn của hộp Thêm kịch bản vào hàng đợi: ô Nguồn, nút chọn file, danh sách — LVC Image Gen" />
+
 3. Ở cột **Áp cho cả mẻ**, chọn **Mẫu cài đặt** của kênh (nên dùng), rồi chỉnh phong cách, model kịch bản, model ảnh, tỉ lệ, khung hình, chế độ chạy… nếu cần. Mẻ trộn Shorts với video thường thì để ô **📐 Dọc/ngang tự theo video nguồn** bật. Chỉ cần một đoạn của mỗi video thì tích **✂️ Chỉ lấy một đoạn**. Muốn lấy phong cách từ một video mẫu thì bấm <kbd>🎨 Trích từ video</kbd>.
+
+   <Shot src="/shots/lam-video/hang-doi/b03-ap-ca-me.png" alt="Cột Áp cho cả mẻ: Mẫu cài đặt, Phong cách, model, tỉ lệ, chế độ chạy — LVC Image Gen" />
 
 4. Đọc dòng xem trước *“Sẽ thêm N kịch bản — hàng đợi A → B…”*, rồi bấm <kbd>Thêm N kịch bản</kbd>.
 
+   <Shot src="/shots/lam-video/hang-doi/b04-them.png" alt="Dòng xem trước và nút Thêm 4 kịch bản — LVC Image Gen" />
+
 5. Bấm <kbd>▶ Chạy hàng đợi</kbd>.
+
+   <Shot src="/shots/lam-video/hang-doi/b05-chay.png" alt="Nút Chạy hàng đợi màu xanh lá — LVC Image Gen" />
 
 </Steps>
 
 <Aside type="note">
-Trong hộp **Thêm nhanh**, hai ô *🧍 Giữ nhân vật cố định* và *🏞️ Giữ bối cảnh cố định* **được bật sẵn** (mỗi nhân vật / địa điểm tốn thêm một lượt vẽ). Ở trang chi tiết thì hai ô này mặc định tắt.
+Trong hộp **Thêm kịch bản vào hàng đợi**, hai ô *🧍 Giữ nhân vật cố định* và *🏞️ Giữ bối cảnh cố định* **được bật sẵn** (mỗi nhân vật / địa điểm tốn thêm một lượt vẽ). Ở trang chi tiết thì hai ô này mặc định tắt.
 </Aside>
 
 <Aside type="tip">
-Thêm xong, hàng đợi **chưa chạy** cho tới khi bạn bấm *Chạy hàng đợi*. Khi hàng đợi đang chạy, bạn vẫn thêm được kịch bản mới bằng <kbd>➕ Thêm nhanh</kbd>; kịch bản mới xếp cuối hàng và tự tới lượt.
+Thêm xong, hàng đợi **chưa chạy** cho tới khi bạn bấm *Chạy hàng đợi*. Khi hàng đợi đang chạy, bạn vẫn thêm được kịch bản mới bằng <kbd>➕ Thêm kịch bản</kbd>; kịch bản mới xếp cuối hàng và tự tới lượt.
 </Aside>
 
 ## Để máy chạy qua đêm
@@ -78,7 +90,7 @@ Hai chế độ nhóm **Ảnh tham chiếu** cần bạn chọn ảnh bằng tay
 
 | Nút | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
-| <kbd>➕ Thêm nhanh</kbd> | Mở hộp chọn một loạt file / link và một bộ cài đặt chung cho cả mẻ. | Bấm được cả khi hàng đợi đang chạy; dòng mới xếp cuối. |
+| <kbd>➕ Thêm kịch bản</kbd> | Mở hộp chọn một loạt file / link và một bộ cài đặt chung cho cả mẻ. | Bấm được cả khi hàng đợi đang chạy; dòng mới xếp cuối. |
 | <kbd>🔄 Nạp dự án có sẵn</kbd> | Quét thư mục **Lưu tại**, đưa vào hàng đợi mọi dự án **đã phân cảnh** chưa có trong danh sách (mới nhất trước). Mỗi dòng mới nhận cài đặt đang đặt ở trang chi tiết. | Có sẵn nhiều dự án làm dở, muốn chạy tiếp hàng loạt. Bị khoá khi hàng đợi đang chạy. |
 | <kbd>Mở dự án đang làm →</kbd> | Vào trang chi tiết của dự án đang mở (bảng thoại, prompt, ảnh và toàn bộ cài đặt). | Làm một video lẻ, không qua hàng đợi. |
 
@@ -112,16 +124,20 @@ Ngay dưới khối Đóng gói là một khung có hai hàng. Cài đặt ở �
 
 ### Thẻ tiến độ
 
+<Shot src="/shots/lam-video/hang-doi-tien-do.png" alt="Thẻ tiến độ: số kịch bản xong, bốn ô đếm, nút Chạy hàng đợi, nút Dừng, thanh màu — LVC Image Gen" caption="① Số lớn X / Y và dòng tóm tắt · ② Bốn ô đếm Xong / Đang chạy / Lỗi / Chờ · ③ ▶ Chạy hàng đợi · ④ ⏹ Dừng · ⑤ Thanh màu" />
+
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
 | Số lớn *“X / Y”* | Số kịch bản xong / tổng số dòng. | — |
-| Dòng dưới số lớn | *“kịch bản xong · còn ~N phút”*. | Chưa xong kịch bản nào thì chưa ước tính. Hàng đợi rỗng thì hiện hướng dẫn bấm Thêm nhanh / Nạp dự án có sẵn. Đang chờ thư mục xuất có chỗ thì hiện *“⏸ Thư mục xuất đã đủ giới hạn…”*. Vừa mở lại tool khi hàng đợi còn dở thì hiện *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây…”*. |
+| Dòng dưới số lớn | *“kịch bản xong · còn ~N phút”*. | Chưa xong kịch bản nào thì chưa ước tính. Hàng đợi rỗng thì hiện hướng dẫn bấm Thêm kịch bản / Nạp dự án có sẵn. Đang chờ thư mục xuất có chỗ thì hiện *“⏸ Thư mục xuất đã đủ giới hạn…”*. Vừa mở lại tool khi hàng đợi còn dở thì hiện *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây…”*. |
 | Bốn ô đếm **Xong / Đang chạy / Lỗi / Chờ** | Đếm số dòng theo trạng thái. | Dòng *⏸ Đã dừng* không nằm trong bốn ô này. |
 | <kbd>▶ Chạy hàng đợi</kbd> | Chạy lần lượt mọi dòng đang **⏳ Chờ**. | Dòng Xong, Đã dừng không được chạy lại tự động. Dòng Lỗi chưa có ảnh nào được tự chạy lại **một lần** khi hết mẻ. Mờ đi khi đang chạy. |
 | <kbd>⏹ Dừng</kbd> | Dừng **ngay** kịch bản đang chạy và cả hàng đợi, một lần bấm. | Dòng đang chạy thành *⏸ Đã dừng*; ảnh đã vẽ xong được giữ. Chạy lại dòng đó là làm tiếp. Nút <kbd>Dừng</kbd> ở trang chi tiết cũng dừng cả hàng đợi. Đang chờ thư mục xuất có chỗ thì bấm là dừng luôn. Vừa mở lại tool mà hàng đợi đang đếm 30 giây để tự chạy tiếp thì bấm là **huỷ** việc tự chạy tiếp. |
 | Thanh màu | Xanh lá = xong, xanh dương = đang chạy, đỏ = lỗi. | Liếc là biết trong mẻ có bao nhiêu dòng hỏng. |
 
 ### Thẻ Kịch bản: các nút trên bảng
+
+<Shot src="/shots/lam-video/hang-doi-nut-bang.png" alt="Hàng nút trên bảng kịch bản — LVC Image Gen" caption="① ↻ Chạy lại dòng lỗi · ② 🧹 Dọn dòng xong · ③ ✎ Đổi tên · ④ ✖ Bỏ dòng · ⑤ ↑ / ↓" />
 
 | Nút | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -141,6 +157,9 @@ Ngay dưới khối Đóng gói là một khung có hai hàng. Cài đặt ở �
 | **Cảnh / Ảnh** | *“số cảnh / số ảnh đã có”*, hoặc *chưa tải* (dòng link), *chưa phân cảnh* (dòng file chưa chạy). |
 | **Trạng thái** | Trạng thái dòng (xem bảng dưới). Rê chuột lên dòng lỗi để đọc lý do đầy đủ. |
 | **Chi tiết** | Ba nút: <kbd>📂 Dự án</kbd>, <kbd>▶ Video</kbd>, <kbd>Xem →</kbd>. |
+
+
+<Shot src="/shots/lam-video/hang-doi-chi-tiet.png" alt="Ba nút ở cột Chi tiết của mỗi dòng — LVC Image Gen" caption="① 📂 Dự án · ② ▶ Video (chỉ hiện khi đã có video) · ③ Xem →" />
 
 | Nút ở cột Chi tiết | Làm gì |
 | --- | --- |
@@ -164,6 +183,8 @@ Hàng đợi được lưu lại khi tắt tool. Mở lại, dòng đang chạy 
 
 Chọn một hoặc nhiều dòng (giữ <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) rồi bấm chuột phải. Bấm chuột phải vào dòng nằm ngoài vùng chọn thì menu chỉ áp cho dòng đó. Chọn nhiều dòng thì mục có thêm *“(N kịch bản)”*.
 
+<Shot src="/shots/lam-video/hang-doi-menu.png" alt="Menu chuột phải khi chọn 2 dòng trong bảng hàng đợi — LVC Image Gen" />
+
 | Mục | Làm gì | Lưu ý |
 | --- | --- | --- |
 | *▶ Chạy đã chọn* | Đưa các dòng về Chờ rồi chạy **chỉ** các dòng này; các dòng Chờ khác để yên. | Hàng đợi đang chạy thì các dòng này được xếp vào lượt kế tiếp. |
@@ -186,7 +207,9 @@ Chọn một hoặc nhiều dòng (giữ <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) r�
 
 Khung **NHẬT KÝ CHUNG** dưới bảng ghi mọi việc của cả mẻ: dòng nào bắt đầu (*“📋 [2/5] tên”*), xong hay lỗi kèm lý do, và log chi tiết của từng bước. Link **Xóa** làm trống khung. Sáng ra đọc khung này để biết đêm qua chuyện gì xảy ra.
 
-## Hộp “Thêm nhanh vào hàng đợi”
+## Hộp “Thêm kịch bản vào hàng đợi”
+
+<Shot src="/shots/lam-video/them-nhanh.png" alt="Hộp Thêm kịch bản vào hàng đợi, nguồn từ video trên máy — LVC Image Gen" caption="① Nguồn · ② Bỏ dòng chọn / Bỏ hết · ③ Chọn video… / Chọn cả thư mục… · ④ Danh sách file · ⑤ Mẫu cài đặt · ⑥ 🎨 Trích từ video · ⑦ Giữ nhân vật / bối cảnh cố định · ⑧ 🎭 Nhân vật & bối cảnh… · ⑨ Dòng xem trước · ⑩ Thêm N kịch bản / Huỷ" />
 
 ### Cột trái: nguồn
 
@@ -197,13 +220,17 @@ Khung **NHẬT KÝ CHUNG** dưới bảng ghi mọi việc của cả mẻ: dòn
 | <kbd>Bỏ hết</kbd> | Xoá sạch danh sách. | — |
 | <kbd>Chọn video…</kbd> | Chọn nhiều file video, âm thanh hoặc phụ đề. Mỗi file là một kịch bản. | File trùng bị bỏ qua; file sai đuôi bị bỏ và tool báo số file bỏ. |
 | <kbd>Chọn cả thư mục…</kbd> | Lấy mọi video / âm thanh / phụ đề nằm thẳng trong một thư mục. | Không vào thư mục con. |
-| Ô dán link | Dán link, **mỗi dòng một link**. | — |
+| Ô dán link | Dán link, **mỗi dòng một link**. Chỉ hiện khi **Nguồn** là *Từ link video*. | — |
 | <kbd>Thêm link</kbd> | Đưa các link trong ô vào danh sách (dòng có *🔗 … link · tải lúc chạy*). | Dòng không phải link (không bắt đầu bằng `http://` / `https://`) và link trùng bị bỏ, tool báo gộp một lần. Link trùng với dòng **đã có trong hàng đợi** (kể cả link đã tải xong, hay dạng khác của cùng video YouTube) cũng bị bỏ lúc đẩy vào hàng đợi. Chất lượng tải theo ô **Tải về** ở trang chi tiết. |
 | Hàng **🍪 Cookie tải video** | Trạng thái cookie theo nền tảng (ví dụ *“✓ đã nạp: YouTube 23 · TikTok 12”*). | Chưa nạp thì hiện *“chưa nạp — YouTube hay đòi cookie…”*. |
 | <kbd>Nạp file…</kbd> | Nạp một hay nhiều file `cookies.txt` / JSON xuất từ extension (Cookie-Editor, EditThisCookie…). | Mỗi file một nền tảng cũng được. |
 | <kbd>Dán cookie…</kbd> | Dán cookie theo từng nền tảng. | Nạp nền tảng mới không làm mất nền tảng khác. |
 | <kbd>Xoá…</kbd> | Bỏ cookie của một nền tảng, hoặc *Bỏ hết cookie*. | Tool hỏi lại trước khi bỏ. |
 | Danh sách | Các file / link sẽ thêm, kèm đuôi file và dung lượng. | — |
+
+Chọn **Nguồn** là *Từ link video* thì phần trên đổi thành ô dán link:
+
+<Shot src="/shots/lam-video/them-nhanh-link.png" alt="Hộp Thêm kịch bản vào hàng đợi, nguồn từ link video — LVC Image Gen" caption="① Ô dán link, mỗi dòng một link · ② Thêm link · ③ Hàng 🍪 Cookie tải video (Nạp file… / Dán cookie… / Xoá…)" />
 
 ### Cột phải: Áp cho cả mẻ
 
@@ -213,9 +240,9 @@ Khung **NHẬT KÝ CHUNG** dưới bảng ghi mọi việc của cả mẻ: dòn
 | **Phong cách** | Phong cách ảnh. | Lấy sẵn theo trang chi tiết. |
 | <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu, rồi hỏi có lưu không. Đang chọn một **file video** trong danh sách bên trái thì dùng file đó; không chọn thì mở hộp chọn file. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn cho cả mẻ, <kbd>Bỏ</kbd> là thôi. | Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. Dòng link chưa tải không dùng được (chưa có file). Trùng tên với phong cách có sẵn thì tool thêm số. Phong cách đã lưu dùng lại được ở mọi lần sau. |
 | **Model kịch bản** | AI chia cảnh và viết prompt (bước 2). | Kịch bản dài nên dùng Gemini 3.1 Pro hoặc ChatGPT. |
-| **Model ảnh** | Model vẽ ảnh (bước 3). | ImageGen4 làm hai ô Giữ nhân vật / bối cảnh bị khoá kèm cảnh báo. Model mặc định nay tên **Banana 2.1** (trước là Banana2). |
+| **Model ảnh** | Model vẽ ảnh (bước 3). | Banana 3 (mặc định), Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). Từ bản 1.1.70 có thêm **Banana 3** (mặc định); **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. |
 | **Tỉ lệ ảnh** | Ngang 16:9 hoặc Dọc 9:16. | Luôn cùng hướng với **Khung hình**: đổi ô này thì ô kia đổi theo, và ngược lại. |
-| **Upscale** | Không / 2K / 4K. | Chỉ Banana 2.1, BananaPro, BananaLite. |
+| **Upscale** | Không / 2K / 4K. | Chỉ Banana 3, Banana 2.1, Banana Lite. |
 | **Khung hình** | Hướng và độ phân giải video xuất ra. | Mỗi dòng giữ khung riêng. |
 | **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** | Bật thì **mỗi dòng** tự đo video nguồn của chính nó trước khi vẽ ảnh: video đứng ra ảnh 9:16 + video dọc, video nằm ra ảnh 16:9 + video ngang. Hai ô Tỉ lệ ảnh / Khung hình ở trên chỉ còn dùng cho nguồn phụ đề / âm thanh. | **Bật sẵn.** Mẻ trộn Shorts với video thường thì cứ để bật. Tắt khi muốn cố ý đổi hướng (ví dụ làm TikTok dọc từ video ngang). |
 | **FPS** | 24 / 25 / 30 / 60. | — |
@@ -236,18 +263,20 @@ Khung **NHẬT KÝ CHUNG** dưới bảng ghi mọi việc của cả mẻ: dòn
 | <kbd>Huỷ</kbd> | Đóng, không thêm gì. |
 
 <Aside type="caution" title="Không chọn mẫu thì các ô còn lại lấy theo trang chi tiết">
-Hộp Thêm nhanh chỉ có một phần số ô. Nếu không chọn **Mẫu cài đặt**, các ô không có trong hộp (Prompt, Bối cảnh, Ghi chú cho AI, zoom, nhạc nền, phụ đề, Xuất ra, cài đặt nhận dạng…) sẽ dùng giá trị **đang hiện ở trang chi tiết lúc dòng đó chạy**. Muốn cả mẻ chạy đúng một bộ cài đặt, hãy lưu mẫu cho kênh rồi chọn mẫu trong hộp này.
+Hộp Thêm kịch bản chỉ có một phần số ô. Nếu không chọn **Mẫu cài đặt**, các ô không có trong hộp (Prompt, Bối cảnh, Ghi chú cho AI, zoom, nhạc nền, phụ đề, Xuất ra, cài đặt nhận dạng…) sẽ dùng giá trị **đang hiện ở trang chi tiết lúc dòng đó chạy**. Muốn cả mẻ chạy đúng một bộ cài đặt, hãy lưu mẫu cho kênh rồi chọn mẫu trong hộp này.
 </Aside>
 
 ## Hộp “Cài đặt cho kịch bản đã chọn”
 
-Mở bằng chuột phải → *⚙ Cài đặt / chọn mẫu…*. Hộp hiện sẵn cài đặt của dòng **đầu tiên** đã chọn.
+Mở bằng chuột phải → *⚙ Cài đặt / chọn mẫu…*. Hộp hiện sẵn cài đặt của dòng **đầu tiên** đã chọn. Tiêu đề hộp ghi số dòng đã chọn, ví dụ *“Cài đặt cho 2 kịch bản”*.
+
+<Shot src="/shots/lam-video/hang-doi-cai-dat-dong.png" alt="Hộp Cài đặt cho 2 kịch bản, nút Áp cho 2 kịch bản — LVC Image Gen" caption="① Áp cho N kịch bản: ghi cài đặt vào các dòng đã chọn" />
 
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
 | **Mẫu cài đặt** | Áp cả bộ của một mẫu cho các dòng. | — |
-| Các ô Phong cách … Luồng, ô **📐 Dọc/ngang tự theo video nguồn**, hàng **✂️ Chỉ lấy một đoạn**, hai ô Giữ nhân vật / bối cảnh | Giống hộp Thêm nhanh. Giá trị trong hộp đè lên cài đặt của từng dòng. | Prompt, bối cảnh, ghi chú riêng của mỗi dòng **giữ nguyên**. Dàn nhân vật đã khai của từng dòng cũng giữ nguyên: sửa dàn ở trang chi tiết của dòng đó. |
-| <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Như ở hộp Thêm nhanh: Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu. Hộp này không có danh sách file nên bấm là **luôn mở hộp chọn file**. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn ở ô Phong cách của hộp, <kbd>Bỏ</kbd> là thôi. | Rê chuột: *“…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn.”* Phong cách chỉ ghi vào các dòng khi bấm <kbd>Áp cho N kịch bản</kbd>. Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. |
+| Các ô Phong cách … Luồng, ô **📐 Dọc/ngang tự theo video nguồn**, hàng **✂️ Chỉ lấy một đoạn**, hai ô Giữ nhân vật / bối cảnh | Giống hộp Thêm kịch bản. Giá trị trong hộp đè lên cài đặt của từng dòng. | Prompt, bối cảnh, ghi chú riêng của mỗi dòng **giữ nguyên**. Dàn nhân vật đã khai của từng dòng cũng giữ nguyên: sửa dàn ở trang chi tiết của dòng đó. |
+| <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Như ở hộp Thêm kịch bản: Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu. Hộp này không có danh sách file nên bấm là **luôn mở hộp chọn file**. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn ở ô Phong cách của hộp, <kbd>Bỏ</kbd> là thôi. | Rê chuột: *“…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn.”* Phong cách chỉ ghi vào các dòng khi bấm <kbd>Áp cho N kịch bản</kbd>. Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. |
 | <kbd>Áp cho N kịch bản</kbd> (<kbd>Áp</kbd> khi chỉ một dòng) | Ghi cài đặt vào các dòng đã chọn. | Dòng đang chạy không bị đổi. |
 | <kbd>Huỷ</kbd> | Đóng, không đổi gì. | — |
 
@@ -272,10 +301,10 @@ Khi bấm <kbd>📂 Dự án</kbd>, tool ghi thêm file `thong_so_du_an.txt` và
 | --- | --- |
 | Hộp **Chưa chọn thư mục xuất** khi bấm chạy, log *“❌ Đã bật "Đóng gói để đăng" nhưng chưa chọn thư mục xuất. Hàng đợi đã dừng.”* | Bấm <kbd>Chọn…</kbd> ở khối **📦 Đóng gói để đăng**, rồi bấm <kbd>▶ Chạy hàng đợi</kbd> lại. Hoặc bỏ tích ô Đóng gói. |
 | Hàng đợi đứng yên, dòng tóm tắt *“⏸ Thư mục xuất đã đủ giới hạn N/N video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”* | Không phải lỗi. Lấy bớt video khỏi thư mục xuất, hoặc tăng ô **Giới hạn video trong thư mục** (0 = không giới hạn). Tool tự kiểm lại mỗi 30 giây. |
-| Dòng link *❌ Lỗi — không tải được video từ link* | Để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, bấm <kbd>Kho cookie…</kbd> xem đã có tài khoản nào lấy được cookie chưa. Vẫn lỗi thì nạp cookie ở hộp Thêm nhanh hoặc nút <kbd>Cookie</kbd> ở trang chi tiết, rồi <kbd>↻ Chạy lại dòng lỗi</kbd>. |
+| Dòng link *❌ Lỗi — không tải được video từ link* | Để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, bấm <kbd>Kho cookie…</kbd> xem đã có tài khoản nào lấy được cookie chưa. Vẫn lỗi thì nạp cookie ở hộp Thêm kịch bản hoặc nút <kbd>Cookie</kbd> ở trang chi tiết, rồi <kbd>↻ Chạy lại dòng lỗi</kbd>. |
 | Log *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* | Không phải lỗi: các link / file đó đã có trong hàng đợi nên tool không thêm lần hai. |
 | Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* | Tool tự sửa một dòng bị gắn nhầm thư mục dự án (lỗi của bản cũ). Không cần làm gì; dòng đó chạy lại từ file của chính nó. |
 | Mở tool lên thấy hàng đợi tự chạy | Lần trước tool tắt khi hàng đợi đang chạy. Không muốn chạy thì bấm <kbd>⏹ Dừng</kbd> trong 30 giây đầu. |
-| Hộp **Cài đặt cho kịch bản đã chọn**: bấm <kbd>🎨 Trích từ video</kbd> không có gì xảy ra | Lỗi của bản 1.1.65–1.1.66, đã sửa ở 1.1.67 (bấm là mở hộp chọn file video / ảnh mẫu). Cập nhật tool. Nút cùng tên ở hộp Thêm nhanh không bị lỗi này. |
+| Hộp **Cài đặt cho kịch bản đã chọn**: bấm <kbd>🎨 Trích từ video</kbd> không có gì xảy ra | Lỗi của bản 1.1.65–1.1.66, đã sửa ở 1.1.67 (bấm là mở hộp chọn file video / ảnh mẫu). Cập nhật tool. Nút cùng tên ở hộp Thêm kịch bản không bị lỗi này. |
 
 Lỗi trong từng bước (tách sub, phân cảnh, tạo ảnh, xuất video): xem [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/#lỗi-hay-gặp).

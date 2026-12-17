@@ -9,11 +9,13 @@ interface Props {
 	src: string;
 	alt: string;
 	caption?: string;
+	/** Bề rộng tối đa (px) — cho ảnh nhỏ như hộp thoại, khỏi bị phóng to mờ. */
+	width?: number;
 }
-const { src, alt, caption } = Astro.props;
+const { src, alt, caption, width } = Astro.props;
 ---
 
-<figure class="shot">
+<figure class="shot" style={width ? `max-width:${width}px` : undefined}>
 	<div class="shot__frame">
 		<div class="shot__bar">
 			<span></span><span></span><span></span>

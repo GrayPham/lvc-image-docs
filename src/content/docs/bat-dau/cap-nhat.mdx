@@ -11,7 +11,7 @@ import Shot from '../../../components/Shot.astro';
 
 <TutorialVideo id="update" />
 
-<Shot src="/shots/bat-dau/cap-nhat.png" alt="Hộp Có phiên bản mới với số bản mới và nút Cập nhật — LVC Image Gen" caption="① Số bản mới · ② Nút 🔄 Cập nhật · ③ Nút Để sau" />
+<Shot src="/shots/bat-dau/cap-nhat.png" alt="Hộp Có phiên bản mới với số bản mới và nút Cập nhật — LVC Image Gen" caption="① Yes: cập nhật ngay · ② No: để sau" />
 
 ## Làm nhanh
 
@@ -20,12 +20,22 @@ import Shot from '../../../components/Shot.astro';
 
 Khoảng 2 giây sau khi cửa sổ chính mở, tool tự hỏi máy chủ có bản mới không. Không có thì im lặng.
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
 1. Có bản mới, hộp **🎉 Có phiên bản mới!** hiện ra, ghi phiên bản hiện tại và phiên bản mới. Bấm <kbd>Yes</kbd>.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b01-co-ban-moi.png" alt="Bước 1: hộp Có phiên bản mới, nút Yes" />
 2. Hộp **Xác nhận thoát** hỏi *“Bạn có chắc muốn đóng ứng dụng?”*. Bấm <kbd>Yes</kbd>.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b02-xac-nhan-thoat.png" alt="Bước 2: hộp Xác nhận thoát, nút Yes" />
 3. Cửa sổ **🔄 Đang cập nhật LVC Image Gen** tải bản mới. Xong, nó ghi *✅ Cập nhật lên vX.Y.Z thành công!* và tự mở lại tool sau 2 giây.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b03-dang-tai.png" alt="Bước 3: cửa sổ Đang cập nhật LVC Image Gen với thanh tiến độ" />
 4. Tool tự đăng nhập, rồi hiện hộp **🎉 Có gì mới?** của bản mới. Bấm <kbd>👍 Bắt đầu sử dụng</kbd>.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b04-co-gi-moi.png" alt="Bước 4: hộp Có gì mới, nút Bắt đầu sử dụng" />
 
 </Steps>
 
@@ -54,6 +64,10 @@ Bộ cài không chứa tài khoản, cookie, dự án hay cài đặt, nên ch�
 
 ### Nút và nhãn phiên bản trong cửa sổ chính
 
+<Shot src="/shots/bat-dau/cap-nhat-nut.png" alt="Nút Cập nhật và số phiên bản ở thanh bên trái" caption="① 🔄 Cập nhật · ② Số phiên bản" />
+
+<Shot src="/shots/bat-dau/cap-nhat-nhan-day.png" alt="Số phiên bản ở góc phải thanh xanh dưới đáy" caption="① 🔖 Số phiên bản ở thanh xanh dưới đáy" />
+
 | Nút / nhãn | Ở đâu | Làm gì | Lưu ý |
 | --- | --- | --- | --- |
 | <kbd>🔄 Cập nhật</kbd> | Góc dưới thanh bên trái (thu gọn thì chỉ còn 🔄). | Hỏi máy chủ ngay. Có bản mới: hiện hộp **🎉 Có phiên bản mới!**. Đã mới nhất: hiện hộp **✅ Đã cập nhật**. Không kết nối được: hộp **Lỗi kết nối**. | Khác với lần tự kiểm lúc mở tool: bấm nút thì luôn có câu trả lời. |
@@ -78,6 +92,10 @@ Hiện ra ngay sau khi bấm <kbd>Yes</kbd> ở trên.
 | <kbd>No</kbd> | Giữ tool mở. | Trình cập nhật **đã chạy rồi** và vẫn tải bản mới. Bấm No thì xong nó mở thêm một bản tool, gặp hộp *LVC Image Gen đang mở rồi*. Lỡ bấm No thì tự tắt tool đang mở. |
 
 ### Cửa sổ Đang cập nhật LVC Image Gen
+
+<Shot src="/shots/bat-dau/cap-nhat-xong.png" alt="Cửa sổ cập nhật báo thành công, thanh tiến độ xanh 100%" caption="① Dòng trạng thái báo thành công, thanh tiến độ xanh" />
+
+<Shot src="/shots/bat-dau/cap-nhat-loi.png" alt="Cửa sổ cập nhật báo lỗi, thanh tiến độ đỏ và nút Đóng" caption="① Dòng lỗi · ② Đóng" />
 
 Tiêu đề cửa sổ: **LVC Image Update - Đang cập nhật...**. Cửa sổ luôn nổi trên cùng và không có nút X để tránh tắt nhầm giữa chừng.
 

@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
+import Shot from '../../../components/Shot.astro';
 
 Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới video đầu tiên. Mỗi bước chỉ dùng đúng những nút cần thiết. Giải thích đầy đủ từng nút nằm ở trang riêng của từng mục.
 
@@ -14,25 +15,43 @@ Trang này dẫn bạn đi một vòng ngắn nhất: từ tool vừa cài tới
 
 ## Làm nhanh
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
 1. **Cài tool và đăng nhập bản quyền**.
    Xem [Cài đặt tool](/bat-dau/cai-dat/) và [Đăng nhập bản quyền](/bat-dau/dang-nhap/).
 
+   <Shot src="/shots/bat-dau/dang-nhap/b01-dang-nhap.png" alt="Bước 1: đăng nhập tài khoản tool" />
+
 2. **Thêm ít nhất một tài khoản Google**.
    Vào **👤 Tài Khoản → 🎬 Google Flow** → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd>. Chờ cột **Trạng thái** báo **✅ Hoạt động** và công tắc **Dùng** đang bật.
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b02-them-tai-khoan.png" alt="Bước 2: nút Thêm Tài Khoản Tự Động, cột Dùng và cột Trạng thái" />
 
 3. **Chuẩn bị nguồn**: một file phụ đề `.srt`, file âm thanh, video ngắn, hoặc một link YouTube/TikTok.
 
 4. **Mở 🎞️ Phụ đề/âm thanh → Video** → <kbd>Mở dự án đang làm →</kbd>.
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b04-mo-du-an.png" alt="Bước 4: nút Mở dự án đang làm" />
+
 5. Ở mục **1 · Nguồn đầu vào**: bấm <kbd>Chọn file…</kbd> để chọn file trên máy, hoặc dán link vào ô *…hoặc dán link video vào đây* rồi bấm <kbd>Tải về</kbd>.
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b05-nguon.png" alt="Bước 5: nút Chọn file và ô dán link" />
 
 6. Ở mục **2 · Phân cảnh**, chọn **Phong cách** ảnh. Ở mục **3 · Tạo ảnh**, chọn **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok) và xem tài khoản Google đã được tích trong danh sách. Nguồn là video thì không cần chọn tỉ lệ: ô **📐 Dọc/ngang tự theo video nguồn** bật sẵn, Shorts tự ra video dọc, video thường ra video ngang. Các ô khác để mặc định.
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b06-phong-cach.png" alt="Bước 6: Phong cách ở mục 2 · Phân cảnh" />
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b06-ti-le.png" alt="Bước 6: Tỉ lệ ảnh ở mục 3 · Tạo ảnh" />
+
 7. Ô **Chế độ chạy** chọn *Từ phụ đề ra video · chạy cả 4 bước*, rồi bấm <kbd>Bắt đầu</kbd>. Tool lần lượt: tách sub → phân cảnh → tạo ảnh → xuất video.
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b07-bat-dau.png" alt="Bước 7: Chế độ chạy và nút Bắt đầu" />
+
 8. Bấm <kbd>▶ Xem video</kbd> để xem thành quả.
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b08-xem-video.png" alt="Bước 8: nút Xem video trong hộp Đã xuất video" />
 
 </Steps>
 

@@ -13,7 +13,7 @@ Bạn đưa vào **file phụ đề, file âm thanh, video hoặc link video**. 
 
 <TutorialVideo id="video-from-subtitle" />
 
-<Shot src="/shots/lam-video/phu-de-tong-quan.png" alt="Bố cục tab Phụ đề/âm thanh → Video: 4 khối cài đặt, nút Bắt đầu, bảng cảnh — LVC Image Gen" caption="① Dải vị trí trong hàng đợi · ② 1 · Nguồn đầu vào · ③ 2 · Phân cảnh · ④ 3 · Tạo ảnh + 4 · Video · ⑤ Chế độ chạy + Bắt đầu · ⑥ Khung bên phải (bảng cảnh)" />
+<Shot src="/shots/lam-video/phu-de-tong-quan.png" alt="Bố cục tab Phụ đề/âm thanh → Video: 4 khối cài đặt, nút Bắt đầu, bảng cảnh — LVC Image Gen" caption="① Dải hàng đợi (← Hàng đợi, ‹ Trước, Sau ›) · ② Cột cài đặt: thẻ 1 → 4, cuộn xuống để thấy hết · ③ Chế độ chạy + Bắt đầu · ④ Bảng cảnh · ⑤ Log" />
 
 Mục này có hai màn hình:
 
@@ -24,31 +24,70 @@ Mọi việc đi qua **4 bước**: *1. Tách sub › 2. Phân cảnh › 3. T�
 
 ## Làm một video từ đầu tới cuối
 
+Số trong vòng đỏ trên mỗi ảnh là số bước. Khung đỏ là chỗ cần bấm hoặc cần điền.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **🎞️ Phụ đề/âm thanh → Video**, rồi bấm <kbd>Mở dự án đang làm →</kbd>.
+1. **Mở mục.** Ở thanh bên trái, bấm **🎞️ Phụ đề/âm thanh → Video**. Màn **Hàng đợi** hiện ra.
 
-2. **Thẻ 1 · Nguồn đầu vào**: bấm <kbd>Chọn file…</kbd> để chọn file phụ đề, âm thanh hoặc video.
-   Hoặc dán link vào ô *“…hoặc dán link video vào đây”* rồi bấm <kbd>Tải về</kbd>.
-   Video dài mà chỉ cần một đoạn thì tích **✂️ Chỉ lấy một đoạn** rồi gõ mốc **Từ** … **đến** ….
+   <Shot src="/shots/lam-video/phu-de/b01-mo-tab.png" alt="Bước 1: bấm Phụ đề/âm thanh → Video ở thanh bên trái — LVC Image Gen" />
 
-3. Nếu đã lưu mẫu cho kênh của bạn, chọn nó ở ô **Mẫu cài đặt**: các ô bên dưới tự điền theo mẫu.
+2. **Mở trang cài đặt.** Bấm <kbd>Mở dự án đang làm →</kbd> ở góc trên bên phải.
 
-4. **Thẻ 2 · Phân cảnh**: chọn **Mỗi cảnh** dài bao nhiêu giây (mặc định 5), model kịch bản (ô ngay bên phải) và **Phong cách** ảnh.
+   <Shot src="/shots/lam-video/phu-de/b02-mo-du-an.png" alt="Bước 2: bấm Mở dự án đang làm — LVC Image Gen" />
 
-5. **Thẻ 3 · Tạo ảnh**: chọn **Model ảnh**, **Tỉ lệ ảnh** (ngang cho YouTube, dọc cho TikTok) và tích các tài khoản ở **Tài khoản xoay**. Nguồn là video thì cứ để ô **📐 Dọc/ngang tự theo video nguồn** bật sẵn: Shorts ra video dọc, video thường ra video ngang. Muốn nhân vật giống nhau ở mọi cảnh, tích **🧍 Giữ nhân vật cố định**.
+3. **Đưa nguồn vào.** Bấm <kbd>Chọn file…</kbd> rồi chọn file phụ đề, âm thanh hoặc video.
+   Có link video thì dán vào ô *“…hoặc dán link video vào đây”* (khung đỏ thứ hai) rồi bấm <kbd>Tải về</kbd>.
+   Xong: dòng dưới nút báo tên file và dung lượng, ví dụ *“Video: abc.mp4 (52.3MB)”*.
 
-6. **Thẻ 4 · Video**: chọn **Khung hình**, nhạc nền, **Xuất ra** và xem lại dòng **Lưu tại**.
+   <Shot src="/shots/lam-video/phu-de/b03-chon-file.png" alt="Bước 3: bấm Chọn file hoặc dán link rồi bấm Tải về — LVC Image Gen" />
 
-7. Ở ô **Chế độ chạy**, để *“Từ phụ đề ra video · chạy cả 4 bước”* rồi bấm <kbd>Bắt đầu</kbd>.
+4. **(Không bắt buộc) Chỉ lấy một đoạn.** Video dài mà chỉ cần một đoạn: tích **✂️ Chỉ lấy một đoạn**, gõ mốc **Từ** và **đến** (giờ:phút:giây). Làm cả video thì bỏ qua bước này.
 
-8. Chạy xong, tool hiện hộp *“Đã xuất video.”*. Bấm <kbd>▶ Xem video</kbd> để xem, hoặc <kbd>📂 Mở dự án</kbd> để mở thư mục chứa ảnh và video.
-   Nếu đang bật **📦 Đóng gói để đăng**, tool không hiện hộp này mà đóng gói luôn. Dòng trạng thái báo *“Đã đóng gói: tiêu đề”*, log ghi *“✅ Sẵn sàng đăng: …”*.
+   <Shot src="/shots/lam-video/phu-de/b04-mot-doan.png" alt="Bước 4: tích Chỉ lấy một đoạn và gõ mốc thời gian — LVC Image Gen" />
+
+5. **Chọn mẫu cài đặt.** Đã lưu mẫu cho kênh thì chọn ở ô **Mẫu cài đặt**: mọi ô bên dưới tự điền theo mẫu. Chưa có mẫu thì để *“— Không dùng mẫu —”* rồi làm tiếp.
+
+   <Shot src="/shots/lam-video/phu-de/b05-mau-cai-dat.png" alt="Bước 5: chọn Mẫu cài đặt — LVC Image Gen" />
+
+6. **Chọn độ dài cảnh và phong cách.** Ở thẻ **2 · Phân cảnh**: chọn **Mỗi cảnh** bao nhiêu giây (mặc định 5), model chia cảnh ở ô bên phải (để *Gemini 3.8 Flash*), và **Phong cách** ảnh.
+
+   <Shot src="/shots/lam-video/phu-de/b06-phan-canh.png" alt="Bước 6: chọn Mỗi cảnh, model và Phong cách — LVC Image Gen" />
+
+7. **Chọn model ảnh và tỉ lệ.** Ở thẻ **3 · Tạo ảnh**: chọn **Model ảnh** và **Tỉ lệ ảnh** (*Ngang 16:9* cho YouTube, *Dọc 9:16* cho TikTok). Nguồn là video thì để ô **📐 Dọc/ngang tự theo video nguồn** bật sẵn.
+
+   <Shot src="/shots/lam-video/phu-de/b07-tao-anh.png" alt="Bước 7: chọn Model ảnh, Tỉ lệ ảnh — LVC Image Gen" />
+
+8. **Tích tài khoản vẽ ảnh.** Ở **Tài khoản xoay**, tích các tài khoản có dấu **✓** (đã đăng nhập). Dòng xanh dưới danh sách phải báo *“… tài khoản sẵn sàng đang được xoay.”*. Dòng **✗** chữ đỏ là chưa đăng nhập: vào tab **Tài Khoản** đăng nhập trước.
+
+   <Shot src="/shots/lam-video/phu-de/b08-tai-khoan.png" alt="Bước 8: tích tài khoản ở Tài khoản xoay — LVC Image Gen" />
+
+9. **(Không bắt buộc) Giữ mặt nhân vật.** Muốn nhân vật giống nhau ở mọi cảnh: tích **🧍 Giữ nhân vật cố định (bộ 9 góc)**.
+
+   <Shot src="/shots/lam-video/phu-de/b09-giu-nhan-vat.png" alt="Bước 9: tích Giữ nhân vật cố định — LVC Image Gen" />
+
+10. **Chọn kiểu video.** Ở thẻ **4 · Video**: chọn **Khung hình**, nhạc nền (<kbd>Chọn nhạc…</kbd>, không bắt buộc) và **Xuất ra** (*Video MP4* hoặc *Bản nháp CapCut*). Khung đỏ nhỏ bên dưới là thư mục lưu video (**Lưu tại**).
+
+    <Shot src="/shots/lam-video/phu-de/b10-video.png" alt="Bước 10: chọn Khung hình, nhạc nền, Xuất ra — LVC Image Gen" />
+
+11. **Chọn chế độ chạy.** Ở ô **Chế độ chạy**, để *“Từ phụ đề ra video · chạy cả 4 bước”*.
+
+    <Shot src="/shots/lam-video/phu-de/b11-che-do-chay.png" alt="Bước 11: chọn Chế độ chạy — LVC Image Gen" />
+
+12. **Bấm <kbd>Bắt đầu</kbd>.** Nút đổi thành *“Đang chạy…”*. Bảng bên phải đổ dần từng cảnh; cột **Trạng thái** chuyển *Xong* (xanh) khi cảnh có ảnh. Đừng tắt tool khi đang chạy.
+
+    <Shot src="/shots/lam-video/phu-de/b12-bat-dau.png" alt="Bước 12: bấm Bắt đầu — LVC Image Gen" />
+
+13. **Xem video.** Chạy xong, tool hiện hộp *“Đã xuất video.”*. Bấm <kbd>▶ Xem video</kbd> để xem, hoặc <kbd>Mở thư mục</kbd> để mở thư mục chứa ảnh và video.
+
+    <Shot src="/shots/lam-video/phu-de/b13-xong.png" alt="Bước 13: hộp Đã xuất video, bấm Xem video — LVC Image Gen" width={420} />
+
+    Nếu đang bật **📦 Đóng gói để đăng**, tool không hiện hộp này mà đóng gói luôn: dòng trạng thái báo *“Đã đóng gói: tiêu đề”*, log ghi *“✅ Sẵn sàng đăng: …”*.
 
 </Steps>
 
 <Aside type="tip" title="Muốn làm nhiều video một lúc?">
-Dùng <kbd>➕ Thêm nhanh</kbd> ở màn Hàng đợi để thêm cả thư mục video hoặc nhiều link cùng lúc, rồi để máy chạy qua đêm. Xem [Hàng đợi kịch bản](/lam-video/hang-doi/).
+Dùng <kbd>➕ Thêm kịch bản</kbd> ở màn Hàng đợi để thêm cả thư mục video hoặc nhiều link cùng lúc, rồi để máy chạy qua đêm. Xem [Hàng đợi kịch bản](/lam-video/hang-doi/).
 </Aside>
 
 <Aside type="caution" title="Mỗi lần chạy từ bước đầu là một dự án mới">
@@ -65,12 +104,12 @@ Trang chi tiết chia làm hai phần: **cột trái** là các thẻ cài đặ
 | --- | --- | --- |
 | <kbd>← Hàng đợi</kbd> | Quay lại màn Hàng đợi. | Nếu kịch bản đang xem nằm trong hàng đợi, cài đặt bạn vừa sửa được **tự ghi vào dòng đó** khi quay ra. |
 | Dòng chữ vị trí | *“Kịch bản 2 / 5 · tên”* khi đang xem một dòng của hàng đợi; *“Dự án đang mở · tên file”* khi đang làm một dự án lẻ. | Nhìn để biết mình đang sửa kịch bản nào. |
-| <kbd>＋ Đưa vào hàng đợi</kbd> | Đẩy dự án đang mở vào hàng đợi, kèm đúng cài đặt trên màn hình. | Đã phân cảnh rồi thì hàng đợi chạy tiếp từ chỗ dở. Mới chọn file thì hàng đợi chạy từ đầu. Khi hàng đợi đang chạy, nút này báo chưa thêm được (dùng <kbd>➕ Thêm nhanh</kbd>). |
+| <kbd>＋ Đưa vào hàng đợi</kbd> | Đẩy dự án đang mở vào hàng đợi, kèm đúng cài đặt trên màn hình. | Đã phân cảnh rồi thì hàng đợi chạy tiếp từ chỗ dở. Mới chọn file thì hàng đợi chạy từ đầu. Khi hàng đợi đang chạy, nút này báo chưa thêm được (dùng <kbd>➕ Thêm kịch bản</kbd>). |
 | <kbd>‹ Trước</kbd> / <kbd>Sau ›</kbd> | Mở kịch bản liền trước / liền sau trong hàng đợi. | Mờ đi khi đang ở đầu hoặc cuối danh sách. |
 
 ### 1 · Nguồn đầu vào
 
-<Shot src="/shots/lam-video/nguon-dau-vao.png" alt="Khối Nguồn đầu vào: ô link, nút Tải về, chọn file SRT/âm thanh — LVC Image Gen" caption="① Ô dán link · ② Nút Tải về · ③ Chọn file SRT/âm thanh · ④ 🍪 Tự lấy cookie YouTube" />
+<Shot src="/shots/lam-video/nguon-dau-vao.png" alt="Khối Nguồn đầu vào: ô link, nút Tải về, chọn file SRT/âm thanh — LVC Image Gen" caption="① Chọn file… · ② Ô dán link + Tải về · ③ Cookie · ④ Mẫu cài đặt · ⑤ Chỉ lấy một đoạn + mốc Từ / đến" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -145,15 +184,15 @@ Vì vậy tích **nhiều tài khoản** giúp cả bước phân cảnh chứ k
 
 ### 3 · Tạo ảnh
 
-<Shot src="/shots/lam-video/tao-anh.png" alt="Khối Tạo ảnh: model, tỷ lệ, luồng/tài khoản, upscale, gỡ logo — LVC Image Gen" caption="① Model · ② Tỷ lệ · ③ Luồng/tài khoản · ④ Upscale · ⑤ Gỡ logo" />
+<Shot src="/shots/lam-video/tao-anh.png" alt="Khối Tạo ảnh: model, tỷ lệ, luồng/tài khoản, upscale, gỡ logo — LVC Image Gen" caption="① Model ảnh · ② Tỉ lệ ảnh · ③ Luồng / tài khoản · ④ Upscale · ⑤ Gỡ logo Gemini ở góc ảnh" />
 
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
-| **Model ảnh** | Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** là tên mới của *Banana2* từ bản 1.1.66 (cùng một model, chỉ đổi tên cho đúng model đang chạy). Muse AI dùng tài khoản ở **Tài Khoản → 🎭 Muse AI**; GPT Image dùng **Tài Khoản → 💬 ChatGPT**. ImageGen4 không nhận ảnh tham chiếu. |
+| **Model ảnh** | Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Từ bản 1.1.70 có thêm **Banana 3** (mặc định); **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. Muse AI dùng tài khoản ở **Tài Khoản → 🎭 Muse AI**; GPT Image dùng **Tài Khoản → 💬 ChatGPT**. |
 | **Tỉ lệ ảnh** | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang 16:9 | Ô này và ô **Khung hình** ở thẻ 4 **luôn cùng hướng**: đổi ô này sang Dọc thì Khung hình tự sang Dọc cùng độ nét (720p ↔ 720p dọc), và ngược lại. Không còn cảnh ảnh dọc nằm giữa video ngang. |
 | **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** | Ngay trước khi vẽ ảnh, tool đo video nguồn: video đứng (Shorts, TikTok, Reels) thì đặt ảnh 9:16 + khung dọc; video nằm thì ảnh 16:9 + khung ngang. Giữ độ nét đang chọn. Log ghi *“📐 Video nguồn dọc 9:16 → ảnh dọc 9:16, video 720x1280”*. | Bật | Nguồn là phụ đề hoặc âm thanh (không có hình) thì giữ tỉ lệ đang chọn. Dự án đã có ảnh thì không đổi nữa (tránh ảnh cũ một hướng, ảnh mới một hướng). Chế độ *Tạo lại ảnh còn thiếu* cũng không đổi. **Tắt** khi bạn cố ý đổi hướng, ví dụ làm video dọc TikTok từ video YouTube ngang. |
 | **Luồng / tài khoản** | Số ảnh vẽ cùng lúc **trên mỗi tài khoản**, 1–10. Tổng ảnh chạy cùng lúc = số này × số tài khoản đang tích. Ví dụ 2 luồng × 3 tài khoản = 6 ảnh cùng lúc. | 3 | Trước bản 1.1.65 ô này tên **Luồng** và là tổng chung. Muốn nhanh hơn, **tích thêm tài khoản** an toàn hơn là tăng số này: một tài khoản bắn dồn dập dễ bị Google báo “hoạt động bất thường”. |
-| **Upscale** | Phóng ảnh lên 2K hoặc 4K sau khi vẽ. | Không | Chỉ Banana 2.1, BananaPro, BananaLite làm được; model khác hiện cảnh báo và bỏ qua bước này. Mỗi ảnh thêm một lượt gọi nên chậm hơn. |
+| **Upscale** | Phóng ảnh lên 2K hoặc 4K sau khi vẽ. | Không | Chỉ Banana 3, Banana 2.1, Banana Lite làm được; model khác hiện cảnh báo và bỏ qua bước này. Mỗi ảnh thêm một lượt gọi nên chậm hơn. |
 | **🧍 Giữ nhân vật cố định (bộ 9 góc)** | Trước khi vẽ cảnh, vẽ cho mỗi nhân vật **một ảnh lưới 3x3** gồm 9 góc nhìn, rồi đính ảnh đó làm tham chiếu cho mọi cảnh có nhân vật ấy. | Tắt | Mỗi nhân vật tốn thêm một lượt (tối đa 12 nhân vật). Bị khoá khi model ảnh là ImageGen4. Bước này lỗi thì tool vẫn vẽ cảnh bình thường, chỉ không có tham chiếu. |
 | **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** | AI liệt kê các địa điểm; mỗi nơi được vẽ một ảnh nền không người rồi đính vào mọi cảnh diễn ra ở đó. | Tắt | Mỗi địa điểm tốn thêm một lượt. Bị khoá khi model ảnh là ImageGen4. |
 | **Số địa điểm** | Tối đa bao nhiêu địa điểm được vẽ ảnh nền, 0–8. | Tự động | Chỉ hiện khi bật Giữ bối cảnh. *Tự động* = AI tự đếm, tối đa 8. Đặt số thấp nếu chỉ cần vài nơi chính. |
@@ -373,7 +412,7 @@ Bật khối **📦 Đóng gói để đăng** thì mỗi video ghép xong đư�
 
 <TutorialVideo id="publish-package" />
 
-<Shot src="/shots/lam-video/dong-goi-dang.png" alt="Khối Đóng gói để đăng: bật đóng gói, số video giữ lại, titles, description, tags — LVC Image Gen" caption="① Ô tích bật đóng gói · ② Số video giữ lại · ③ Titles / Description / Tags / Thumbnail" />
+<Shot src="/shots/lam-video/dong-goi-dang.png" alt="Khối Đóng gói để đăng: bật đóng gói, số video giữ lại, titles, description, tags — LVC Image Gen" caption="① Tích Đóng gói để đăng · ② Thư mục xuất + Chọn… · ③ Giới hạn video trong thư mục · ④ Thumbnail ở đầu video · ⑤ Xoá file trung gian" />
 
 ### Bật ở đâu
 

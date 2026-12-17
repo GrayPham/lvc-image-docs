@@ -15,19 +15,33 @@ Khác với [API Server](/cong-cu/api-server/) (lệnh vào, ảnh ra), Trợ l�
 
 <TutorialVideo id="ai-assistant" />
 
-<Shot src="/shots/cong-cu/tro-ly-ai.png" alt="Tab Trợ lý AI: máy chủ đang chạy, khoá kết nối, cài vào trợ lý — LVC Image Gen" caption="① 1 · MÁY CHỦ · ② 2 · KHOÁ KẾT NỐI + Tạo khoá mới · ③ Nút Bật/tắt + trạng thái 🟢 · ④ 3 · CÀI VÀO TRỢ LÝ · ⑤ Cột phải: Cách nối + Nhật ký" />
+<Shot src="/shots/cong-cu/tro-ly-ai.png" alt="Tab Trợ lý AI: máy chủ đang chạy, khoá kết nối, cài vào trợ lý — LVC Image Gen" caption="① 1 · MÁY CHỦ · ② 2 · KHOÁ KẾT NỐI · ③ Nút bật/tắt và dòng trạng thái · ④ 3 · CÀI VÀO TRỢ LÝ · ⑤ Cột phải: Cách nối vào trợ lý và Nhật ký" />
 
 ## Cài đặt
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **🧩 Trợ lý AI**.
+1. Ở thanh bên trái, bấm **Trợ lý AI**.
+
+   <Shot src="/shots/cong-cu/tro-ly-ai/b01-mo-tab.png" alt="Bước 1: bấm Trợ lý AI ở thanh bên trái" />
 
 2. Bấm <kbd>Tạo khoá mới</kbd> ở mục **2 · KHOÁ KẾT NỐI**.
 
+   <Shot src="/shots/cong-cu/tro-ly-ai/b02-tao-khoa.png" alt="Bước 2: nút Tạo khoá mới" />
+
 3. Bấm <kbd>▶  Bật máy chủ</kbd>. Trạng thái báo **🟢 Đang chạy**.
 
+   <Shot src="/shots/cong-cu/tro-ly-ai/b03-bat.png" alt="Bước 3: nút Bật máy chủ và dòng trạng thái đang chạy" />
+
 4. Ở mục **3 · CÀI VÀO TRỢ LÝ**, bấm <kbd>Cài</kbd> cạnh trợ lý bạn dùng. Tool tự ghi cấu hình, bạn không phải gõ lệnh.
+
+   <Shot src="/shots/cong-cu/tro-ly-ai/b04-cai.png" alt="Bước 4: nút Cài ở dòng Claude Code" />
+
+   Tool hiện hộp **Đã cài**. Bấm <kbd>OK</kbd>. Chữ trạng thái của dòng đó đổi thành **đã cài**.
+
+   <Shot src="/shots/cong-cu/tro-ly-ai/b04-da-cai.png" alt="Hộp Đã cài" />
 
 5. Khởi động lại trợ lý theo bảng dưới.
 
@@ -53,12 +67,16 @@ Tab chia hai cột. **Cột trái** là cấu hình, nút bật/tắt và phần
 
 ### 1 · MÁY CHỦ
 
+<Shot src="/shots/cong-cu/tro-ly-ai-may-chu.png" alt="Thẻ 1 · MÁY CHỦ" caption="① Nghe ở · ② Cổng" />
+
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
 | **Nghe ở** | Chọn ai được nối vào. Hai lựa chọn: *Chỉ máy này (127.0.0.1)* và *Mọi máy trong mạng (0.0.0.0)*. | Chỉ máy này (127.0.0.1) | Claude, Cursor chạy trên cùng máy thì để *Chỉ máy này*. Chọn *Mọi máy trong mạng* tool hiện cảnh báo **Mở ra mạng ngoài**: ai có khoá là điều khiển được tool và tiêu credit của bạn. Chỉ bật khi thật sự cần. |
 | **Cổng** | Số cổng máy chủ lắng nghe, từ 1024 đến 65535. | 5200 | Khác cổng 5199 của [API Server](/cong-cu/api-server/), để hai thứ chạy cùng lúc được. Chỉ đổi khi cổng đang bị chương trình khác dùng. Đổi cổng xong, bấm <kbd>▶  Bật máy chủ</kbd> một lần để tool nhớ, rồi bấm **Cài lại** ở các trợ lý. |
 
 ### 2 · KHOÁ KẾT NỐI
+
+<Shot src="/shots/cong-cu/tro-ly-ai-khoa.png" alt="Thẻ 2 · KHOÁ KẾT NỐI" caption="① Ô Khoá · ② 👁 · ③ 📋 · ④ Tạo khoá mới · ⑤ Dòng chữ cam" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -70,6 +88,8 @@ Tab chia hai cột. **Cột trái** là cấu hình, nút bật/tắt và phần
 
 ### Bật / tắt và trạng thái
 
+<Shot src="/shots/cong-cu/tro-ly-ai-bat-tat.png" alt="Nút bật/tắt, dòng trạng thái và ô Tự bật khi mở tool" caption="① Bật / Tắt máy chủ · ② Dòng trạng thái · ③ Tự bật khi mở tool" />
+
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | <kbd>▶  Bật máy chủ</kbd> | Lưu cài đặt rồi mở máy chủ tại `http://127.0.0.1:<cổng>/mcp`. Nhật ký ghi *✅ MCP bật: http://127.0.0.1:5200/mcp · 14 tool*. | Khi đang chạy, nút đổi thành <kbd>■  Tắt máy chủ</kbd>. Lỗi thì hiện hộp **Không bật được**. |
@@ -79,6 +99,8 @@ Tab chia hai cột. **Cột trái** là cấu hình, nút bật/tắt và phần
 | **Tự bật khi mở tool** | Mở tool là máy chủ tự bật, kể cả khi bạn không vào tab này. | Nên tích nếu bạn dùng trợ lý hằng ngày. Chưa có khoá thì tool bỏ qua và ghi *⚠️ "Tự bật" bỏ qua: chưa có khoá kết nối.* |
 
 ### 3 · CÀI VÀO TRỢ LÝ
+
+<Shot src="/shots/cong-cu/tro-ly-ai-cai-vao.png" alt="Thẻ 3 · CÀI VÀO TRỢ LÝ" caption="① Tên trợ lý · ② Chữ trạng thái · ③ Cài · ④ Gỡ" />
 
 Mỗi trợ lý một dòng: **Claude Desktop**, **Claude Code**, **Cursor**, **Antigravity**. Rê chuột lên dòng để xem đường dẫn file cấu hình và lời dặn sau khi cài.
 
@@ -98,6 +120,8 @@ Mỗi trợ lý một dòng: **Claude Desktop**, **Claude Code**, **Cursor**, **
 
 ### Cột phải · Cách nối vào trợ lý
 
+<Shot src="/shots/cong-cu/tro-ly-ai-cach-noi.png" alt="Cột phải: Cách nối vào trợ lý" caption="① Chép lệnh Claude Code · ② Chép JSON (Cursor · Antigravity) · ③ Khung hướng dẫn" />
+
 Dùng khi bạn muốn tự dán cấu hình thay vì bấm <kbd>Cài</kbd>, hoặc trợ lý không có trong danh sách.
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
@@ -107,6 +131,8 @@ Dùng khi bạn muốn tự dán cấu hình thay vì bấm <kbd>Cài</kbd>, ho�
 | Khung hướng dẫn | Hiện lệnh Claude Code, khối JSON, bảng **14 tool trợ lý dùng được** và mục **Cần biết**. | Khung này hiện **khoá đầy đủ**, không che. Đừng chụp màn hình gửi người khác. |
 
 ### Cột phải · Nhật ký
+
+<Shot src="/shots/cong-cu/tro-ly-ai-nhat-ky.png" alt="Cột phải: Nhật ký" caption="① Khung nhật ký · ② Xóa" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -122,6 +148,10 @@ Dùng khi bạn muốn tự dán cấu hình thay vì bấm <kbd>Cài</kbd>, ho�
 | **Chưa có khoá** | Bấm <kbd>Cài</kbd> khi ô khoá trống. | Bấm <kbd>Tạo khoá mới</kbd> trước. |
 | **Đã cài** | Cài thành công. | Khởi động lại trợ lý theo bảng ở mục Cài đặt. |
 | **Không cài được** / **Không gỡ được** | Ghi file cấu hình thất bại. | Đọc lý do. Thường là file cấu hình hỏng hoặc không có quyền ghi. |
+
+<Shot src="/shots/cong-cu/tro-ly-ai-hop-mang-ngoai.png" alt="Hộp Mở ra mạng ngoài" caption="Hộp **Mở ra mạng ngoài**" />
+
+<Shot src="/shots/cong-cu/tro-ly-ai-hop-chua-co-khoa.png" alt="Hộp Chưa có khoá" caption="Hộp **Chưa có khoá**" />
 
 ## Trợ lý làm được gì
 

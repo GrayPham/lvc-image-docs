@@ -13,23 +13,37 @@ import Shot from '../../../components/Shot.astro';
 
 <TutorialVideo id="api-server" />
 
-<Shot src="/shots/cong-cu/api-server.png" alt="Tab API Server: máy chủ đang chạy, khoá API, mặc định, cách gọi và nhật ký — LVC Image Gen" caption="① 1 · MÁY CHỦ (Nghe ở, Cổng) · ② 2 · KHOÁ API · ③ 3 · MẶC ĐỊNH · ④ Nút Bật/tắt + trạng thái 🟢 · ⑤ Cột phải: cách gọi + Nhật ký" />
+<Shot src="/shots/cong-cu/api-server.png" alt="Tab API Server: máy chủ đang chạy, khoá API, mặc định, cách gọi và nhật ký — LVC Image Gen" caption="① 1 · MÁY CHỦ · ② 2 · KHOÁ API · ③ 3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ · ④ Nút bật/tắt và dòng trạng thái · ⑤ Cột phải: Cách gọi và Nhật ký" />
 
 ## Bật máy chủ
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
-1. Ở thanh bên trái, bấm **🔌 API Server**.
+1. Ở thanh bên trái, bấm **API Server**.
+
+   <Shot src="/shots/cong-cu/api-server/b01-mo-tab.png" alt="Bước 1: bấm API Server ở thanh bên trái" />
 
 2. **1 · MÁY CHỦ**: để **Nghe ở** là *Chỉ máy này (127.0.0.1)*, **Cổng** 5199, **Luồng** 2.
 
+   <Shot src="/shots/cong-cu/api-server/b02-may-chu.png" alt="Bước 2: thẻ 1 · MÁY CHỦ" />
+
 3. **2 · KHOÁ API**: bấm <kbd>Tạo khoá mới</kbd>. Bấm <kbd>📋</kbd> để chép khoá.
 
-4. **3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ**: chọn **Model**, **Tỉ lệ** và thư mục **Lưu ảnh** dùng khi lệnh không ghi rõ.
+   <Shot src="/shots/cong-cu/api-server/b03-khoa.png" alt="Bước 3: ô Khoá và nút Tạo khoá mới" />
 
-5. Bấm <kbd>▶  Bật máy chủ</kbd>. Chờ dòng trạng thái báo **🟢 Đang chạy — sẵn sàng nhận lệnh**.
+4. **3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ**: chọn **Model**, **Tỉ lệ** và thư mục **Lưu ảnh** dùng khi lệnh không ghi rõ. Nên chọn `banana3`.
+
+   <Shot src="/shots/cong-cu/api-server/b04-mac-dinh.png" alt="Bước 4: thẻ 3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ" />
+
+5. Bấm <kbd>▶  Bật máy chủ</kbd>. Chờ dòng trạng thái báo **🟢 Đang chạy — sẵn sàng nhận lệnh**. Nút đổi thành <kbd>■  Tắt máy chủ</kbd>.
+
+   <Shot src="/shots/cong-cu/api-server/b05-bat.png" alt="Bước 5: nút Bật máy chủ và dòng trạng thái đang chạy" />
 
 6. Bên phải, bấm <kbd>Chép mã Python</kbd> hoặc <kbd>Chép lệnh curl</kbd>. Mã đã điền sẵn địa chỉ và khoá của bạn, dán vào là chạy.
+
+   <Shot src="/shots/cong-cu/api-server/b06-chep-ma.png" alt="Bước 6: nút Chép lệnh curl và Chép mã Python" />
 
 </Steps>
 
@@ -47,6 +61,8 @@ Tab chia hai cột. **Cột trái** là phần cấu hình và nút bật/tắt.
 
 ### 1 · MÁY CHỦ
 
+<Shot src="/shots/cong-cu/api-server-may-chu.png" alt="Thẻ 1 · MÁY CHỦ" caption="① Nghe ở · ② Cổng · ③ Luồng" />
+
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
 | **Nghe ở** | Chọn ai được gọi vào máy chủ. Có hai lựa chọn: *Chỉ máy này (127.0.0.1)* và *Mở ra mạng ngoài (0.0.0.0)*. | Chỉ máy này (127.0.0.1) | *Chỉ máy này* là an toàn: chỉ chương trình chạy trên chính máy bạn gọi được. Chọn *Mở ra mạng ngoài* khi máy khác (máy chạy n8n, máy đồng nghiệp) cần gọi vào. Chọn xong tool hiện cảnh báo **Mở ra mạng ngoài**. Máy khác gọi bằng địa chỉ IP nội bộ của máy này, không dùng `127.0.0.1`. |
@@ -54,6 +70,8 @@ Tab chia hai cột. **Cột trái** là phần cấu hình và nút bật/tắt.
 | **Luồng** | Số lệnh máy chủ xử lý cùng lúc, từ 1 đến 6. | 2 | Cao quá thì Google siết (lỗi 429) và tài khoản bị cho nghỉ. Các lệnh dùng cùng một nhà cung cấp (ví dụ cùng Google Flow) vẫn được làm lần lượt, để model và tỉ lệ của lệnh này không lẫn sang lệnh kia. Luồng giúp lệnh của các nhà cung cấp khác nhau chạy song song. |
 
 ### 2 · KHOÁ API
+
+<Shot src="/shots/cong-cu/api-server-khoa.png" alt="Thẻ 2 · KHOÁ API" caption="① Ô Khoá · ② 👁 · ③ 📋 · ④ Tạo khoá mới · ⑤ Dòng cảnh báo" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -65,16 +83,20 @@ Tab chia hai cột. **Cột trái** là phần cấu hình và nút bật/tắt.
 
 ### 3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ
 
+<Shot src="/shots/cong-cu/api-server-mac-dinh.png" alt="Thẻ 3 · MẶC ĐỊNH KHI LỆNH KHÔNG GHI RÕ" caption="① Model · ② Tỉ lệ · ③ Lưu ảnh · ④ 📁" />
+
 Lệnh gửi vào có thể tự ghi model và tỉ lệ. Phần này chỉ dùng khi lệnh **bỏ trống** các trường đó.
 
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
-| **Model** | Model dùng khi lệnh không có trường `model`. Có 6 lựa chọn: `banana2`, `bananapro`, `bananalite`, `imagen4` (chạy trên Google Flow), `muse` (Muse AI), `chatgpt` (ChatGPT). | `banana2` | Model này cũng quyết định tool chuẩn bị tài khoản của nhà cung cấp nào **ngay lúc bật**. Nhà cung cấp khác chỉ được chuẩn bị khi có lệnh đầu tiên gọi tới, nên lệnh đó chậm hơn hẳn. Xem bảng năng lực ở mục [Tạo ảnh](#tạo-ảnh-post-v1images). |
+| **Model** | Model dùng khi lệnh không có trường `model`. Lựa chọn: `banana3` (Banana 3), `banana2.1` và `banana21` (Banana 2.1), `bananalite` (Banana Lite), `muse` (Muse AI), `chatgpt` (ChatGPT). Tên cũ `banana2`, `bananapro`, `imagen4` vẫn còn để hệ thống cũ không lỗi. | `banana2` (tên cũ) | Nên đổi sang `banana3`.  Model này cũng quyết định tool chuẩn bị tài khoản của nhà cung cấp nào **ngay lúc bật**. Nhà cung cấp khác chỉ được chuẩn bị khi có lệnh đầu tiên gọi tới, nên lệnh đó chậm hơn hẳn. Xem bảng năng lực ở mục [Tạo ảnh](#tạo-ảnh-post-v1images). |
 | **Tỉ lệ** | Tỉ lệ khung ảnh khi lệnh không có trường `ty_le`: `1:1`, `9:16`, `16:9`. | `1:1` | Chọn theo nơi đăng ảnh: `9:16` cho video dọc, `16:9` cho YouTube. |
 | **Lưu ảnh** | Thư mục lưu ảnh máy chủ tạo ra. Ô chỉ để xem, không gõ được. | Thư mục `api_output` cạnh tool | Ảnh lưu tên `<id>_<số>.png`. Ảnh tham chiếu khách gửi lên cũng lưu ở đây (tên `ref_…png`) và không tự xoá, nên thỉnh thoảng hãy dọn. |
 | <kbd>📁</kbd> | Mở hộp chọn thư mục **Thư mục lưu ảnh của API**. Chọn xong tool lưu ngay. | — | Đổi thư mục khi máy chủ đang chạy thì phải tắt rồi bật lại mới áp dụng. |
 
 ### Bật / tắt và trạng thái
+
+<Shot src="/shots/cong-cu/api-server-bat-tat.png" alt="Nút bật/tắt, dòng trạng thái và ô Tự bật khi mở tool" caption="① Bật / Tắt máy chủ · ② Dòng trạng thái · ③ Tự bật khi mở tool" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -93,6 +115,8 @@ Lệnh gửi vào có thể tự ghi model và tỉ lệ. Phần này chỉ dùn
 
 ### Cột phải · Cách gọi
 
+<Shot src="/shots/cong-cu/api-server-cach-goi.png" alt="Cột phải: Cách gọi" caption="① Chép lệnh curl · ② Chép mã Python · ③ Khung hướng dẫn" />
+
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | <kbd>Chép lệnh curl</kbd> | Chép một lệnh `curl` tạo ảnh, đã điền địa chỉ, khoá, model và tỉ lệ mặc định. Nhật ký ghi *📋 Đã chép lệnh curl*. | Lệnh viết cho **cmd của Windows** (xuống dòng bằng `^`). Dán vào PowerShell sẽ lỗi. Chưa có khoá thì lệnh để chữ `<khoá>`. |
@@ -100,10 +124,12 @@ Lệnh gửi vào có thể tự ghi model và tỉ lệ. Phần này chỉ dùn
 | Khung hướng dẫn | Bảng tra nhanh ngay trong tool: header khoá (khoá bị che, chỉ hiện 10 ký tự đầu), danh sách đường dẫn, các trường của lệnh tạo ảnh, model nào upscale / nhận ảnh tham chiếu, và mục **Cần biết**. | Khung cập nhật khi bạn tạo khoá, đổi **Nghe ở** hoặc bật máy chủ. |
 
 <Aside type="caution" title="Mã mẫu luôn có upscale 4K">
-Mã mẫu của cả hai nút luôn có `"upscale": "4K"`. Nếu **Model** mặc định là `imagen4`, `muse` hoặc `chatgpt`, lệnh mẫu bị từ chối với lỗi *Model "…" không upscale được.* Xoá phần `upscale` trong mã, hoặc đổi model sang `banana2`, `bananapro`, `bananalite`.
+Mã mẫu của cả hai nút luôn có `"upscale": "4K"`. Nếu **Model** mặc định là `imagen4`, `muse` hoặc `chatgpt`, lệnh mẫu bị từ chối với lỗi *Model "…" không upscale được.* Xoá phần `upscale` trong mã, hoặc đổi model sang `banana3`, `banana2.1`, `bananalite`.
 </Aside>
 
 ### Cột phải · Nhật ký
+
+<Shot src="/shots/cong-cu/api-server-nhat-ky.png" alt="Cột phải: Nhật ký" caption="① Khung nhật ký · ② Xóa" />
 
 | Nút / ô | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
@@ -126,12 +152,18 @@ Một số dòng hay gặp:
 
 ### Hộp thoại
 
+<Shot src="/shots/cong-cu/api-server-hop-khoa-moi.png" alt="Hộp Tạo khoá mới hỏi trước khi đổi khoá" caption="① Yes: đổi khoá · ② No: giữ khoá cũ" />
+
 | Hộp thoại | Hiện khi | Nên làm |
 | --- | --- | --- |
 | **Tạo khoá mới** | Bấm <kbd>Tạo khoá mới</kbd> khi ô đã có khoá. | **Yes** để đổi khoá (nhớ cập nhật khoá ở mọi hệ thống đang gọi), **No** để giữ. |
 | **Mở ra mạng ngoài** | Chọn *Mở ra mạng ngoài (0.0.0.0)*. | Đọc cảnh báo rồi bấm OK. Dùng khoá do tool tạo, đừng tự đặt khoá ngắn. |
 | **Không bật được** | Bấm <kbd>▶  Bật máy chủ</kbd> mà có lỗi. | Đọc lý do, xem bảng [Lỗi khi bật máy chủ](#lỗi-khi-bật-máy-chủ). |
 | **Thư mục lưu ảnh của API** | Bấm <kbd>📁</kbd>. | Chọn thư mục rồi bấm **Select Folder**. |
+
+<Shot src="/shots/cong-cu/api-server-hop-mang-ngoai.png" alt="Hộp Mở ra mạng ngoài" caption="Hộp **Mở ra mạng ngoài**" />
+
+<Shot src="/shots/cong-cu/api-server-hop-khong-bat.png" alt="Hộp Không bật được: cổng đang bị chương trình khác dùng" caption="Hộp **Không bật được** khi cổng đang bận" />
 
 ## Xác thực
 
@@ -163,9 +195,9 @@ Máy chủ cho phép gọi từ trang web khác (CORS mở), nên code JavaScrip
 | --- | --- | --- |
 | `prompt` | chuỗi | **Bắt buộc.** Lời tả ảnh. |
 | `so_luong` | số | Số ảnh, 1–8. Mặc định 1. |
-| `model` | chuỗi | `banana2`, `bananapro`, `bananalite`, `imagen4`, `muse`, `chatgpt`. Bỏ trống thì lấy **Model** ở tab. |
+| `model` | chuỗi | `banana3`, `banana2.1`, `banana21`, `bananalite`, `muse`, `chatgpt`. Tên cũ `banana2`, `bananapro`, `imagen4` vẫn nhận. Bỏ trống thì lấy **Model** ở tab. |
 | `ty_le` | chuỗi | `1:1`, `9:16`, `16:9`. Bỏ trống thì lấy **Tỉ lệ** ở tab. |
-| `upscale` | chuỗi | Bỏ trống là không upscale; `2K` hoặc `4K`. Chỉ `banana2`, `bananapro`, `bananalite`. |
+| `upscale` | chuỗi | Bỏ trống là không upscale; `2K` hoặc `4K`. Chỉ model Google Flow: `banana3`, `banana2.1`, `banana21`, `bananalite` (và tên cũ `banana2`, `bananapro`). |
 | `anh_tham_chieu` | mảng | Ảnh tham chiếu dạng base64 hoặc data URI, tối đa 3. Gửi một chuỗi đơn cũng được. Viết `images` thay cho `anh_tham_chieu` cũng được. |
 | `cho` | true/false | `true`: đợi xong mới trả kết quả. `false` (mặc định): trả `id` ngay, hỏi tiến độ sau. |
 | `han_giay` | số | Thời gian đợi tối đa khi `cho: true`. Mặc định 300, trong khoảng 10–900 giây. |
@@ -174,10 +206,11 @@ Model nào làm được gì:
 
 | Model | Nhà cung cấp · tài khoản dùng | Ảnh tham chiếu | Upscale 2K/4K |
 | --- | --- | --- | --- |
-| `banana2` | Google Flow · tài khoản Google đang tích ở tab [Tài Khoản](/tai-khoan/google-flow/) | Có | Có |
-| `bananapro` | Google Flow | Có | Có |
+| `banana3` | Google Flow · tài khoản Google đang tích ở tab [Tài Khoản](/tai-khoan/google-flow/) | Có | Có |
+| `banana2.1` · `banana21` | Google Flow | Có | Có |
 | `bananalite` | Google Flow | Có | Có |
-| `imagen4` | Google Flow | Không | Không |
+| `banana2` · `bananapro` (tên cũ) | Google Flow, tool tự chạy bằng Banana 2.1 | Có | Có |
+| `imagen4` (tên cũ) | Google Flow | Không | Không |
 | `muse` | Muse AI · tab Tài Khoản → [🎭 Muse AI](/tai-khoan/muse-ai/) | Có | Không |
 | `chatgpt` | ChatGPT · tab Tài Khoản → [💬 ChatGPT](/tai-khoan/chatgpt/) | Có | Không |
 
@@ -198,7 +231,7 @@ H    = {"Authorization": "Bearer " + KHOA}
 # TEXT -> ẢNH (đợi xong rồi trả về)
 r = requests.post(GOC + "/v1/images", headers=H, json={
     "prompt": "a golden retriever astronaut on Mars",
-    "so_luong": 1, "model": "banana2", "ty_le": "1:1",
+    "so_luong": 1, "model": "banana3", "ty_le": "1:1",
     "upscale": "4K", "cho": True,
 }, timeout=600).json()
 print(r["trang_thai"], r.get("loi", ""))
@@ -223,7 +256,7 @@ r2 = requests.post(GOC + "/v1/images", headers=H, json={
 curl -X POST http://127.0.0.1:5199/v1/images ^
   -H "Authorization: Bearer <khoá>" ^
   -H "Content-Type: application/json" ^
-  -d "{\"prompt\": \"a golden retriever astronaut on Mars, cinematic\", \"so_luong\": 1, \"model\": \"banana2\", \"ty_le\": \"1:1\", \"upscale\": \"4K\", \"cho\": true}"
+  -d "{\"prompt\": \"a golden retriever astronaut on Mars, cinematic\", \"so_luong\": 1, \"model\": \"banana3\", \"ty_le\": \"1:1\", \"upscale\": \"4K\", \"cho\": true}"
 ```
 
 </TabItem>
@@ -259,7 +292,7 @@ print(r["trang_thai"], [a["url"] for a in r["anh"]])
   "trang_thai": "xong",
   "prompt": "a golden retriever astronaut on Mars",
   "so_luong": 1,
-  "model": "banana2",
+  "model": "banana3",
   "ty_le": "1:1",
   "upscale": "4K",
   "so_anh_tham_chieu": 0,

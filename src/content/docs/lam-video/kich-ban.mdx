@@ -54,7 +54,7 @@ Rê chuột vào đường chia giữa hai cột rồi kéo sang phải để c�
 <Shot src="/shots/kich-ban/kb-buoc-3.png" alt="Thẻ 3 Phân cảnh — LVC Image Gen" caption="① Mỗi cảnh + AI viết kịch bản · ② Phong cách (ảnh) · ③ Prompt · ④ Ngôn ngữ prompt · ⑤ Bối cảnh, Ghi chú cho AI" />
 
 1. **Mỗi cảnh**: một cảnh dài bao nhiêu giây (mặc định 5). Ô bên cạnh chọn AI chia cảnh: *Gemini 3.8 Flash* hợp hầu hết video; kịch bản dài nên chọn *Gemini 3.1 Pro*.
-2. **Phong cách (ảnh)**: kiểu ảnh của cả video. Lượt chạy mẫu chọn *Cinematic Photorealistic* (ảnh như phim). <kbd>Quản lý</kbd> để thêm phong cách riêng.
+2. **Phong cách (ảnh)**: kiểu ảnh của cả video. Ảnh mẫu chọn *3D Pixar Animation*; *Cinematic Photorealistic* cho ảnh như phim. <kbd>Quản lý</kbd> để thêm phong cách riêng.
 3. **Prompt**: để *Mặc định hệ thống*, trừ khi bạn có mẫu riêng.
 4. **Ngôn ngữ prompt**: để *English*, model vẽ hiểu tốt nhất.
 5. **Bối cảnh** và **Ghi chú cho AI**: không bắt buộc. Gõ bối cảnh khi ảnh hay ra sai nơi chốn, sai thời kỳ.
@@ -63,7 +63,7 @@ Rê chuột vào đường chia giữa hai cột rồi kéo sang phải để c�
 
 <Shot src="/shots/kich-ban/kb-buoc-4.png" alt="Thẻ 4 Tạo ảnh — LVC Image Gen" caption="① Model ảnh · ② Tỉ lệ ảnh + Luồng · ③ Upscale · ④ Gỡ logo Gemini · ⑤ Tài khoản xoay" />
 
-1. **Model ảnh**: *Banana 2.1* (mặc định), BananaPro, BananaLite, **🎭 Muse AI** hoặc **💬 GPT Image**. Muse AI và GPT Image dùng tài khoản riêng ở tab **Tài Khoản** (phải đang đăng nhập). Tránh *ImageGen4* nếu cần giữ mặt nhân vật: model này không nhận ảnh tham chiếu.
+1. **Model ảnh**: *Banana 3* (mặc định), Banana 2.1, Banana Lite, **🎭 Muse AI** hoặc **💬 GPT Image**. Muse AI và GPT Image dùng tài khoản riêng ở tab **Tài Khoản** (phải đang đăng nhập).
 2. **Tỉ lệ ảnh**: *Ngang 16:9* cho YouTube, *Dọc 9:16* cho TikTok. **Luồng**: số ảnh vẽ cùng lúc, để 3.
 3. **Upscale**: *Không*, hoặc 2K/4K nếu cần ảnh nét (chỉ dòng Banana).
 4. **Gỡ logo Gemini ở góc ảnh**: bật nếu ảnh có ngôi sao Gemini ở góc.
@@ -184,6 +184,8 @@ Với Gemini, tool dùng các tài khoản **đang tích** ở danh sách **Tài
 
 Mở bằng nút <kbd>Quản lý</kbd> hoặc dòng *⚙ Tùy chỉnh…* ở cuối ô chọn.
 
+<Shot src="/shots/kich-ban/kb-kho-phong-cach.png" alt="Hộp Kho phong cách: danh sách, Thêm mới, Xóa, Khôi phục, Trích xuất, Lưu mục này, Xong — LVC Image Gen" caption="① Danh sách phong cách · ② Thêm mới / Xóa · ③ Khôi phục mục mặc định · ④ Trích xuất từ ảnh / video · ⑤ Lưu mục này · ⑥ Xong" />
+
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
 | Danh sách bên trái | Các mục đang có trong kho. Bấm một mục để xem, sửa. | Rê chuột thấy *Mục mặc định của hệ thống* là mục có sẵn. |
@@ -200,11 +202,11 @@ Mở bằng nút <kbd>Quản lý</kbd> hoặc dòng *⚙ Tùy chỉnh…* ở cu
 
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
-| **Model ảnh** | Chọn model vẽ: Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** là tên mới của *Banana2* từ bản 1.1.66 (cùng model). **ImageGen4 không nhận ảnh tham chiếu**, nên nhân vật không giữ được mặt. Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản. |
+| **Model ảnh** | Chọn model vẽ: Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Từ bản 1.1.70 có thêm **Banana 3** (mặc định); **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản. |
 | **Tỉ lệ ảnh** | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang 16:9 | Nên khớp với **Khung hình** ở thẻ 5. |
 | **Luồng** | Tổng số ảnh vẽ cùng lúc, từ 1 tới 10. | 3 | Ở tab này vẫn là tổng chung, không nhân theo số tài khoản (khác ô **Luồng / tài khoản** của tab Phụ đề/âm thanh → Video). Để cao quá dễ bị Google siết. |
-| **Upscale** | Nâng độ phân giải ảnh sau khi vẽ: Không, 2K, 4K. | Không | Chỉ Banana 2.1, BananaPro, BananaLite làm được. |
-| Dòng cảnh báo model | Báo khi model đang chọn không upscale được hoặc không nhận ảnh tham chiếu nhân vật, kèm gợi ý đổi model. | Trống | Ví dụ *“"ImageGen4" không nhận ảnh tham chiếu nhân vật — đổi sang Banana 2.1 / BananaPro / BananaLite”*. |
+| **Upscale** | Nâng độ phân giải ảnh sau khi vẽ: Không, 2K, 4K. | Không | Chỉ Banana 3, Banana 2.1, Banana Lite làm được. |
+| Dòng cảnh báo model | Báo khi model đang chọn không upscale được hoặc không nhận ảnh tham chiếu nhân vật, kèm gợi ý đổi model. | Trống | Ví dụ khi chọn Muse AI hoặc GPT Image mà đặt Upscale: hai model này không upscale được. |
 | **Gỡ logo Gemini ở góc ảnh** | Gỡ ngôi sao Gemini ở góc phải dưới sau khi vẽ. Từ bản 1.1.66 tool **kiểm từng ảnh**: ảnh có ngôi sao thì gỡ (kể cả khi chỉ vẽ lại 1–2 ảnh), ảnh không có logo (ảnh Flow / Banana 2.1) giữ nguyên. | Tắt (tool nhớ lựa chọn của bạn) | Không còn cần đủ 4 ảnh một lượt, không còn in hằn ngôi sao tối lên ảnh sạch. Không gỡ dấu ẩn SynthID. |
 | **Tài khoản xoay** | Danh sách tài khoản Google. Tích tài khoản nào thì tool dùng tài khoản đó, chia ảnh cho các tài khoản đang tích. | Theo tích ở tab Tài Khoản | Dòng ✓ là đã đăng nhập, dòng ✗ chữ đỏ là chưa đăng nhập. Tích ở đây cũng đổi tích ở tab Tài Khoản (dùng chung). |
 | <kbd>Chọn hết</kbd> | Tích mọi tài khoản. | — | |
@@ -310,6 +312,8 @@ Sửa prompt xong, ảnh cũ chưa đổi. Chuột phải dòng đó → *Đặt
 
 Chọn nhiều dòng bằng <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd>.
 
+<Shot src="/shots/kich-ban/kb-menu-bang.png" alt="Menu chuột phải bảng phân cảnh khi chọn cảnh 2 — LVC Image Gen" />
+
 | Mục | Làm gì |
 | --- | --- |
 | *Xem chi tiết cảnh N* | Mở hộp chi tiết của cảnh đầu tiên đang chọn. |
@@ -320,6 +324,10 @@ Chọn nhiều dòng bằng <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd>.
 File ảnh cũ trên ổ đĩa không bị xoá khi đặt lại trạng thái.
 
 ### Hộp chi tiết cảnh
+
+Mở bằng nhấp đúp một dòng, bấm 🔍 ở cuối dòng, hoặc chuột phải → *Xem chi tiết cảnh N*.
+
+<Shot src="/shots/kich-ban/kb-chi-tiet-canh.png" alt="Hộp chi tiết Cảnh 1: ảnh đã tạo, thoại, prompt sửa được — LVC Image Gen" caption="① Mở file ảnh · ② Mở thư mục · ③ Copy prompt · ④ Lưu prompt · ⑤ Đóng" />
 
 | Nút / ô | Làm gì |
 | --- | --- |

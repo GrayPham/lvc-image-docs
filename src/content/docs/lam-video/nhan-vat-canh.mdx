@@ -15,7 +15,7 @@ Trang này có ở cả **Phụ đề/âm thanh → Video** và **Kịch Bản �
 
 <TutorialVideo id="cast-page" />
 
-<Shot src="/shots/lam-video/nhan-vat-canh.png" alt="Trang Nhân vật & bối cảnh với bảng dàn nhân vật đã có ảnh — LVC Image Gen" caption="① Hàng nút (Phân tích, 🎨 Tạo ảnh, Kho) · ② Bảng dàn nhân vật · ③ Cột Trạng thái (Đã có ảnh) · ④ Nút gắn ảnh của bạn" />
+<Shot src="/shots/lam-video/nhan-vat-canh.png" alt="Trang Nhân vật & bối cảnh với bảng dàn nhân vật đã có ảnh — LVC Image Gen" caption="① Nút trang 1. Nhân vật/cảnh (số dòng trong ngoặc) · ② Hàng nút · ③ Bảng dàn nhân vật (cột Ảnh, Trạng thái) · ④ Dòng gợi ý thao tác chuột" />
 
 Mở trang bằng một trong ba cách:
 
@@ -25,6 +25,8 @@ Mở trang bằng một trong ba cách:
 
 ## Các bước
 
+Số trong vòng đỏ ở mỗi ảnh trùng với số bước.
+
 <Steps>
 
 1. **Chuẩn bị nội dung**:
@@ -33,18 +35,30 @@ Mở trang bằng một trong ba cách:
 
 2. Bấm <kbd>✨ Phân tích nhân vật</kbd>. AI đọc nội dung và lập dàn nhân vật, bối cảnh (tối đa 12 nhân vật, 8 bối cảnh). Tên bạn đã đặt được giữ nguyên.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b02-phan-tich.png" alt="Nút Phân tích nhân vật — LVC Image Gen" />
+
 3. **Kiểm tra bảng**. Nhấp đúp một dòng để sửa **Tên**, **Loại** và **Mô tả**. Mô tả là thứ AI dùng để vẽ ảnh, tả càng rõ càng đúng.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b03-kiem-tra.png" alt="Các cột Tên, Loại, Mô tả của bảng dàn nhân vật — LVC Image Gen" />
+
 4. **Gắn ảnh của bạn** nếu có (xem [Gắn ảnh của bạn](#gắn-ảnh-của-bạn)). Dòng có ảnh của bạn thì tool dùng luôn, **không vẽ lại, không tốn lượt**.
+
+   <Shot src="/shots/lam-video/nhan-vat-canh/b04-gan-anh.png" alt="Dòng Mimi đã gắn ảnh, cột Trạng thái ghi Ảnh của bạn — LVC Image Gen" />
 
 5. Bấm <kbd>🎨 Tạo ảnh</kbd> để vẽ ảnh cho các dòng còn thiếu.
    - Đang chọn dòng nào thì vẽ đúng các dòng đó.
    - Không chọn dòng nào thì vẽ mọi dòng chưa có ảnh.
    - Mỗi ảnh tốn 1 lượt tạo ảnh.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b05-tao-anh.png" alt="Nút Tạo ảnh — LVC Image Gen" />
+
 6. Bấm <kbd>▶ Tạo kịch bản với nhân vật</kbd> để chia cảnh bằng đúng dàn này. Tool chuyển sang trang **2. Phân cảnh & ảnh**.
 
-7. Chọn chế độ chạy để vẽ ảnh cảnh và xuất video, ví dụ *Tạo lại từ ảnh tới video* ở tab Kịch Bản → Video.
+   <Shot src="/shots/lam-video/nhan-vat-canh/b06-tao-kich-ban.png" alt="Nút Tạo kịch bản với nhân vật — LVC Image Gen" />
+
+7. Chọn chế độ chạy để vẽ ảnh cảnh và xuất video, ví dụ *Tạo lại từ ảnh tới video* ở tab Kịch Bản → Video. Rồi bấm <kbd>Bắt đầu</kbd>.
+
+   <Shot src="/shots/lam-video/nhan-vat-canh/b07-che-do-chay.png" alt="Ô Chế độ chạy và nút Bắt đầu ở cột trái — LVC Image Gen" />
 
 </Steps>
 
@@ -63,6 +77,8 @@ Nhân vật có thể là con vật, đồ vật, hay bất cứ thứ gì trong
 
 ### Hàng nút
 
+<Shot src="/shots/lam-video/nhan-vat-canh-nut.png" alt="Bảy nút trên bảng dàn nhân vật — LVC Image Gen" caption="① ✨ Phân tích nhân vật · ② 🎨 Tạo ảnh · ③ ➕ Thêm · ④ 🗃️ Kho nhân vật · ⑤ 🔄 Đặt lại · ⑥ 🗑️ Xóa · ⑦ ▶ Tạo kịch bản với nhân vật" />
+
 | Nút | Làm gì | Khi nào dùng · lưu ý |
 | --- | --- | --- |
 | <kbd>✨ Phân tích nhân vật</kbd> | AI đọc thoại / lời dẫn rồi lập dàn nhân vật và bối cảnh, thêm vào bảng. Tên bạn đã đặt được giữ nguyên, AI chỉ thêm người, nơi còn thiếu và điền mô tả còn trống. | Dùng model viết kịch bản đang chọn ở tab, và giới hạn ở ô **Số nhân vật**, **Số địa điểm** (nếu tab có). Không tốn lượt tạo ảnh. |
@@ -76,6 +92,8 @@ Nhân vật có thể là con vật, đồ vật, hay bất cứ thứ gì trong
 Khi tool đang chạy một bước, các nút trên bị khoá cho tới khi xong hoặc bấm <kbd>Dừng</kbd>.
 
 Menu của nút <kbd>➕ Thêm</kbd>:
+
+<Shot src="/shots/lam-video/nhan-vat-canh-menu-them.png" alt="Menu của nút Thêm: thêm nhân vật, bối cảnh, nhiều ảnh — LVC Image Gen" />
 
 | Mục | Làm gì |
 | --- | --- |
@@ -108,6 +126,8 @@ Thao tác chuột trên bảng:
 
 Chuột phải **một dòng**:
 
+<Shot src="/shots/lam-video/nhan-vat-canh-menu-dong.png" alt="Menu chuột phải một dòng đã có ảnh — LVC Image Gen" />
+
 | Mục | Làm gì |
 | --- | --- |
 | *✏️ Sửa…* | Mở hộp sửa dòng. |
@@ -127,6 +147,8 @@ Chuột phải vào **vùng trống** của bảng: *🧍 Thêm nhân vật…* 
 
 Mở khi bấm *Thêm nhân vật… / Thêm bối cảnh…*, nhấp đúp một dòng, hoặc chuột phải → *✏️ Sửa…*.
 
+<Shot src="/shots/lam-video/nhan-vat-canh-sua.png" alt="Hộp sửa nhân vật Bão: Tên, Loại, Mô tả, ảnh xem trước, Chọn ảnh, Bỏ ảnh, Lưu, Huỷ — LVC Image Gen" />
+
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
 | **Tên** | Tên gọi trong kịch bản. | Bắt buộc. Trùng tên với dòng cùng loại thì tool báo **Trùng tên**. |
@@ -141,6 +163,8 @@ Mở khi bấm *Thêm nhân vật… / Thêm bối cảnh…*, nhấp đúp mộ
 ### Hộp Kho nhân vật & bối cảnh
 
 Kho dùng chung **mọi dự án** và mọi tab. Mở bằng nút <kbd>🗃️ Kho nhân vật</kbd>.
+
+<Shot src="/shots/lam-video/nhan-vat-canh-kho.png" alt="Hộp Kho nhân vật & bối cảnh với 5 mục — LVC Image Gen" caption="① Ô lọc loại và ô tìm · ② ➕ Thêm vào kho… · ③ Bảng kho · ④ Dòng đếm · ⑤ 🗑️ Xoá khỏi kho · ⑥ Đóng · ⑦ ✅ Đưa vào dự án" />
 
 | Nút / ô | Làm gì | Lưu ý |
 | --- | --- | --- |
@@ -199,8 +223,8 @@ Trang không có ô cài đặt riêng. Khi vẽ và phân tích, nó lấy cài
 
 ## Lưu ý
 
-<Aside type="caution" title="Model ảnh phải nhận được ảnh tham chiếu">
-Ảnh nhân vật chỉ có tác dụng với **Banana 2.1, BananaPro, BananaLite, 🎭 Muse AI** và **💬 GPT Image (ChatGPT)**. Model **ImageGen4** không nhận ảnh tham chiếu. (Banana 2.1 là tên mới của Banana2 từ bản 1.1.66.)
+<Aside type="note" title="Model ảnh nào nhận ảnh tham chiếu">
+Mọi model ảnh hiện có (**Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image**) đều nhận ảnh tham chiếu. **ImageGen4** (đã ẩn từ bản 1.1.70) không nhận ảnh tham chiếu.
 </Aside>
 
 - Xoá một dòng ở bảng thì nhân vật đó cũng bị bỏ khỏi dàn tool dùng để vẽ cảnh.
@@ -214,7 +238,7 @@ Trang không có ô cài đặt riêng. Khi vẽ và phân tích, nó lấy cài
 | **Chưa có nội dung** | Chạy *1. Tách sub* (hoặc nạp `.srt`), hay viết / dán lời dẫn trước, rồi bấm <kbd>✨ Phân tích nhân vật</kbd>. Cũng có thể tự thêm bằng <kbd>➕ Thêm</kbd>. |
 | **Không phân tích được nhân vật** | AI trả về nội dung không đọc được sau 3 lần thử. Bấm lại, hoặc đổi model viết kịch bản. |
 | **Chưa chọn model ảnh** | Chọn model ảnh ở thẻ Tạo ảnh trước. |
-| **Model này không dùng được ảnh tham chiếu** | Đổi model ảnh sang Banana 2.1, BananaPro, BananaLite, Muse AI hoặc GPT Image. |
+| **Model này không dùng được ảnh tham chiếu** | Đổi model ảnh sang Banana 3, Banana 2.1, Banana Lite, Muse AI hoặc GPT Image. |
 | **Chưa có tài khoản dùng được** | Tích tài khoản đã đăng nhập ở danh sách **Tài khoản xoay** của tab. |
 | **Mọi dòng đã có ảnh** | Không có gì cần vẽ. Muốn vẽ lại thì chọn dòng rồi bấm <kbd>🎨 Tạo ảnh</kbd>, hoặc bấm <kbd>🔄 Đặt lại</kbd> trước. |
 | **Chưa chọn dòng nào** | Chọn dòng cần xoá rồi bấm <kbd>🗑️ Xóa</kbd> lại. |

@@ -15,7 +15,7 @@ Mỗi tài khoản Muse có một hồ sơ Firefox riêng. Phiên đăng nhập 
 
 <TutorialVideo id="accounts-muse" />
 
-<Shot src="/shots/tai-khoan/muse-ai.png" alt="Tab con Muse AI: hàng nút, thanh lọc, bảng tài khoản Muse — LVC Image Gen" caption="① Hàng Thao Tác Nhanh · ② Thanh lọc · ③ Bảng tài khoản Muse · ④ Cột Trạng thái + Hành động" />
+<Shot src="/shots/tai-khoan/muse-ai.png" alt="Tab con Muse AI: hàng nút, thanh lọc, bảng tài khoản Muse — LVC Image Gen" caption="① Hàng ⚡ Thao Tác Nhanh · ② Hàng ⚙️ Quản Lý · ③ Thanh lọc · ④ Bảng tài khoản Muse · ⑤ Cột Trạng thái · ⑥ Cột Hành động" />
 
 ## Thêm tài khoản
 
@@ -25,10 +25,21 @@ Mỗi tài khoản Muse có một hồ sơ Firefox riêng. Phiên đăng nhập 
 <Steps>
 
 1. Bấm <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd>.
+
+   <Shot src="/shots/tai-khoan/muse-ai/l01-bam-them.png" alt="Nút Thêm Tài Khoản (Đăng Nhập Tay) — LVC Image Gen" />
+
 2. Điền **📧 Email**. **🔑 Mật khẩu**, **🎟 Mã mời** và **🌐 Proxy** không bắt buộc.
+
+   <Shot src="/shots/tai-khoan/muse-ai/l02-dien-email.png" width={480} alt="Các ô Email, Mật khẩu, Mã mời, Proxy — LVC Image Gen" />
+
 3. Ô **Cách thêm** đã chọn sẵn *🌐 Đăng nhập thủ công (mở trình duyệt)*. Bấm <kbd>🌐 Thêm & Mở Firefox</kbd>.
+
+   <Shot src="/shots/tai-khoan/muse-ai/l03-them-mo-firefox.png" width={480} alt="Nút Thêm & Mở Firefox — LVC Image Gen" />
+
 4. Tool mở Firefox. Bạn tự đăng nhập muse.ai (kể cả mã OTP) **trong vòng 5 phút**. Nếu đã lưu email, mật khẩu, một khung nhỏ hiện cạnh Firefox để bạn bấm *Chép* rồi dán.
 5. Đăng nhập tới khi **vào hẳn trang Muse**, rồi **chờ** tool tự nhận và tự đóng cửa sổ. Đừng tự đóng cửa sổ quá sớm. Cột Trạng thái báo **✅ Hoạt động**.
+
+   <Shot src="/shots/tai-khoan/muse-ai/l04-trang-thai.png" alt="Cột Trạng thái của bảng Muse — LVC Image Gen" />
 
 </Steps>
 
@@ -38,8 +49,16 @@ Mỗi tài khoản Muse có một hồ sơ Firefox riêng. Phiên đăng nhập 
 <Steps>
 
 1. Bấm <kbd>🍪 Thêm Bằng Cookie</kbd>.
+
+   <Shot src="/shots/tai-khoan/muse-ai/c01-bam-cookie.png" alt="Nút Thêm Bằng Cookie — LVC Image Gen" />
+
 2. Điền **📧 Email**, dán cookie muse.ai vào ô lớn: chuỗi `tên=giá trị; …`, JSON xuất từ Cookie-Editor hoặc nội dung tệp `cookies.txt`.
+
+   <Shot src="/shots/tai-khoan/muse-ai/c02-dan-cookie.png" width={480} alt="Ô Email và ô dán cookie — LVC Image Gen" />
+
 3. Bấm <kbd>🍪 Thêm & Nạp Cookie</kbd>. Tool nạp cookie vào hồ sơ rồi tự kiểm tra.
+
+   <Shot src="/shots/tai-khoan/muse-ai/c03-nap-cookie.png" width={480} alt="Nút Thêm & Nạp Cookie — LVC Image Gen" />
 
 </Steps>
 
@@ -51,9 +70,20 @@ Cookie dán vào phải có `hatch_sess`. Thiếu nó, tool hỏi *“Thiếu co
 <Steps>
 
 1. Bấm <kbd>📄 Thêm Hàng Loạt</kbd>.
+
+   <Shot src="/shots/tai-khoan/muse-ai/k01-bam-hang-loat.png" alt="Nút Thêm Hàng Loạt — LVC Image Gen" />
+
 2. Dán danh sách, mỗi dòng một tài khoản, các cột ngăn bằng dấu `|`, vd. `email|mật khẩu|mã mời|cookie`. Email, cookie và proxy để ở cột nào cũng được. **Mật khẩu phải đứng trước mã mời** (xem lưu ý bên dưới).
+
+   <Shot src="/shots/tai-khoan/muse-ai/k02-dan-danh-sach.png" alt="Ô dán danh sách tài khoản Muse — LVC Image Gen" />
+
 3. Xem bảng xem trước, chọn lại loại cột nếu tool đoán sai.
+
+   <Shot src="/shots/tai-khoan/muse-ai/k03-xem-truoc.png" alt="Bảng xem trước — LVC Image Gen" />
+
 4. Bấm <kbd>Thêm N tài khoản</kbd>.
+
+   <Shot src="/shots/tai-khoan/muse-ai/k04-them.png" alt="Nút Thêm N tài khoản — LVC Image Gen" />
 
 </Steps>
 
@@ -176,6 +206,8 @@ Nhật ký ghi `🔄 Kiểm tra phiên Muse sau khi đóng cửa sổ…`, rồi
 | *🗑 Xoá thư mục profile* | Chỉ xoá thư mục hồ sơ (cookie, cache). Tài khoản ở lại với email, mật khẩu, mã mời, proxy. | Bấm 🔄 là tạo hồ sơ mới, đăng nhập lại. Không hoàn tác được. |
 
 ### Hộp 🎭 Thêm Tài Khoản Muse AI
+
+<Shot src="/shots/tai-khoan/them-muse.png" width={480} alt="Hộp Thêm Tài Khoản Muse AI — LVC Image Gen" caption="① 📧 Email · ② 🔑 Mật khẩu · ③ 🎟 Mã mời · ④ 🌐 Proxy · ⑤ Cách thêm (đăng nhập tay / dán cookie / hàng loạt) · ⑥ Nút thêm" />
 
 | Ô / nút | Làm gì | Lưu ý |
 | --- | --- | --- |

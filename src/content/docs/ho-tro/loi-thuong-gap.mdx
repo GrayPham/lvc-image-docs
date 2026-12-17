@@ -1,6 +1,6 @@
 ---
 title: Lỗi thường gặp
-description: Các lỗi hay gặp khi dùng LVC Image Gen, đúng câu tool báo, và cách tự xử lý.
+description: Các lỗi hay gặp khi dùng LVC Image Gen, đúng câu tool báo. Mỗi lỗi có cách nhận biết, cách xử lý và cách tránh gặp lại.
 sidebar:
   order: 1
 ---
@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 
-Tìm nhanh bằng <kbd>Ctrl</kbd>+<kbd>F</kbd>, hoặc bấm ô **Tìm kiếm** ở đầu trang rồi gõ vài chữ trong thông báo lỗi.
+Tìm nhanh bằng <kbd>Ctrl</kbd>+<kbd>F</kbd>, hoặc bấm ô **Tìm kiếm** ở đầu trang rồi gõ mã lỗi (`403`, `502`, `UNUSUAL`…) hoặc vài chữ trong thông báo.
 
 <TutorialVideo id="troubleshooting" />
 
@@ -16,38 +16,351 @@ Tìm nhanh bằng <kbd>Ctrl</kbd>+<kbd>F</kbd>, hoặc bấm ô **Tìm kiếm** 
 
 | Chỗ | Hiện gì | Mẹo |
 | --- | --- | --- |
-| Cột **Trạng thái** / **Kết quả** trong bảng | Câu ngắn: *bị gì — làm gì*, ví dụ *Google chặn mã xác minh/IP — chạy lại task lỗi*. | **Rê chuột** lên ô để xem mã lỗi và câu hướng dẫn đầy đủ. |
-| Khung **Nhật ký** / **Log** của từng tab | Từng bước tool làm, lỗi có ❌ hoặc ⚠️. | Ở tab Tài Khoản, khung **Nhật ký** tự mở khi có lỗi mới và có nút <kbd>Chép toàn bộ</kbd>. |
+| Cột **Trạng thái** / **Kết quả** trong bảng | Câu ngắn: *bị gì — làm gì*, ví dụ *Google chặn mã xác minh/IP — chạy lại task lỗi*. | **Rê chuột** lên ô để xem mã lỗi (`HTTP 403`, `PUBLIC_ERROR_…`) và câu hướng dẫn đầy đủ. |
+| Khung **Nhật ký** / **Log** của từng tab | Từng bước tool làm, lỗi có ❌ hoặc ⚠️, kèm mã lỗi thô. | Ở tab Tài Khoản, khung **Nhật ký** tự mở khi có lỗi mới và có nút <kbd>Chép toàn bộ</kbd>. |
 | Hộp thông báo bật lên | Lỗi chặn việc đang làm (thiếu file, chưa có tài khoản…). | Đọc tiêu đề hộp, tra tiêu đề đó trên trang này. |
+
+### Lỗi thuộc nhóm nào
+
+Đọc phần **sau dấu gạch** trong ô Kết quả để biết hướng xử lý. Chọn sai hướng thì chạy lại bao nhiêu lần cũng hỏng.
+
+| Nhóm | Dấu hiệu | Việc phải làm |
+| --- | --- | --- |
+| **Lỗi nội dung** | *… — sửa lời tả*, *… — đổi ảnh*, *… — bỏ tên riêng* | Sửa prompt hoặc đổi ảnh tham chiếu. Chạy lại y nguyên vẫn bị chặn. Tài khoản không bị ảnh hưởng. |
+| **Lỗi tài khoản** | *… — đăng nhập lại*, *… — đổi tài khoản*, mã `401`, `DAILY_QUOTA`, `USER_MINOR` | Đăng nhập lại, nạp lại cookie, hoặc dùng tài khoản khác. Sửa prompt vô ích. |
+| **Lỗi IP / tốc độ** | *… — giảm Luồng*, *Google chặn mã xác minh/IP*, mã `429`, `UNUSUAL_ACTIVITY` | Giảm **Luồng**, đổi proxy, chờ vài phút. Sửa prompt vô ích. |
+| **Lỗi phía Google** | *… — chạy lại sau ít phút*, mã `500`, `502`, `503`, `HIGH_TRAFFIC` | Chờ rồi bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>. Không cần sửa gì. |
+
+## Mã lỗi khi tạo ảnh (Google Flow)
+
+Gặp ở tab **Tạo Image**, **🎞️ Phụ đề/âm thanh → Video**, **Kịch Bản → Video**, **Thay thế** và lệnh API dùng model Flow (`banana3`, `banana2.1`, `bananalite`, `imagen4`…).
+
+### HTTP 401 — Tài khoản hết phiên
+
+- **Nhận biết:** Ô Kết quả ghi *Tài khoản hết phiên — đăng nhập lại*. Nhật ký ghi *⛔ tài khoản: HTTP 401 — phiên hết hạn, cookie không còn dùng được. Bỏ tài khoản này…*. Các ảnh sau tự chuyển sang tài khoản khác.
+- **Nguyên nhân:** Cookie đăng nhập Google của tài khoản đã hết hạn hoặc bị Google thu hồi (đổi mật khẩu, đăng xuất ở máy khác, Google bắt xác minh lại).
+- **Cách xử lý:**
+  1. Vào tab **👤 Tài Khoản**, chuột phải tài khoản báo lỗi → **🔄 Reload cookie (Flow + Gemini)**.
+  2. Cột **Trạng thái** về **✅ Hoạt động** là xong. Vẫn lỗi thì chuột phải → **🔐 Đăng nhập tự động (mail\|pass\|2fa)**.
+  3. Quay lại tab đang chạy, bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>.
+- **Cách tránh:** Không đăng xuất hay đổi mật khẩu tài khoản Google khi tool đang dùng nó. Trước mẻ lớn, chọn hết tài khoản → chuột phải → **🔍 Kiểm tra ▸ → Phiên đăng nhập** để lọc tài khoản hết phiên.
+
+### HTTP 403 — Google từ chối tài khoản
+
+- **Nhận biết:** Ô Kết quả ghi *Google từ chối tài khoản — đăng nhập lại*. Rê chuột thấy `HTTP 403`. Hay đi kèm các dòng *"bất thường"* trong Nhật ký.
+- **Nguyên nhân:** Một trong hai:
+  - Google coi lượt gửi là **hoạt động bất thường**: mã xác minh hỏng, hoặc IP của máy / proxy đang bị soi. Đây là ca hay gặp nhất.
+  - Cookie không khớp tài khoản (dán nhầm cookie của tài khoản khác), hoặc dự án Flow không thuộc tài khoản đang dùng.
+- **Cách xử lý:**
+  - Tool tự chuyển ảnh sang tài khoản khác (và đổi IP nếu bật Kho proxy) ngay trong lượt chạy. Hết mẻ còn ảnh lỗi thì bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>.
+  - Chỉ **một** tài khoản luôn 403 qua nhiều lần chạy: chuột phải tài khoản → **🔄 Reload cookie (Flow + Gemini)**, không được thì **🔐 Đăng nhập tự động (mail\|pass\|2fa)**.
+  - **Nhiều** tài khoản cùng 403: lỗi nằm ở IP. Đổi proxy, hoặc bật [Kho proxy](/tai-khoan/kho-proxy/).
+- **Cách tránh:** Không dán cookie của tài khoản khác. Không cho quá nhiều tài khoản dùng chung một IP. Giữ **Luồng** vừa phải (xem mục 429 ngay dưới).
+
+<Aside type="note">
+Thấy *tải ảnh HTTP 403 (link ký có thể đã hết hạn)* thì đó là lỗi **tải ảnh về**, không phải lỗi tạo ảnh. Xem [Tải ảnh hỏng](#tải-ảnh-hỏng-sau-khi-tạo-xong).
+</Aside>
+
+### HTTP 429 / TOO_MUCH_TRAFFIC — Bắn quá nhiều cùng lúc
+
+- **Nhận biết:** Ô Kết quả ghi *Bắn quá nhiều cùng lúc — giảm Luồng* hoặc *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút*. Rê chuột thấy `HTTP 429` hoặc `PUBLIC_ERROR_UNUSUAL_ACTIVITY_TOO_MUCH_TRAFFIC`.
+- **Nguyên nhân:** Gửi quá nhiều yêu cầu trong một phút. Google siết theo phút.
+- **Cách xử lý:** Tool tự cho tài khoản nghỉ 1 → 2,5 → 5 → 10 phút. Hết mẻ còn ảnh lỗi: giảm ô **Luồng**, chờ 5 phút, bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>.
+- **Cách tránh:** Ô **Luồng** là **tổng** số ảnh chạy cùng lúc, không nhân theo số tài khoản. Bắt đầu với Luồng thấp (khoảng 3), gặp 429 thì giảm. Mẻ lớn thì thêm tài khoản thay vì tăng Luồng.
+
+### HTTP 500 · 502 · 503 — Máy chủ Google lỗi
+
+- **Nhận biết:** Ô Kết quả ghi *Máy chủ Google lỗi — chạy lại sau ít phút* (`HTTP 500`, `HTTP 502`) hoặc *Máy chủ Google quá tải — chạy lại sau ít phút* (`HTTP 503`).
+- **Nguyên nhân:** Máy chủ Google trục trặc hoặc quá tải. **Không phải** lỗi tài khoản, prompt hay máy bạn. Tool không cho tài khoản nghỉ vì lỗi này.
+- **Cách xử lý:** Chờ 3–5 phút, bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. Mọi tài khoản cùng lỗi kéo dài trên 30 phút: Google đang sự cố, chờ lâu hơn.
+- **Cách tránh:** Không tránh được. Mẻ lớn thì để chạy hết rồi chạy lại task lỗi một lượt cuối, đừng xoá task lỗi.
+
+<Aside type="caution">
+`502` trả về từ **API Server của tool** (khi gọi `POST /v1/images` với `cho: true`) có nghĩa khác: việc tạo ảnh đã hỏng. Xem [Lỗi gọi API](#lỗi-gọi-api-api-server).
+</Aside>
+
+### PUBLIC_ERROR_UNUSUAL_ACTIVITY — Google chặn mã xác minh/IP
+
+- **Nhận biết:** Ô Kết quả ghi *Google chặn mã xác minh/IP — chạy lại task lỗi*. Bản 1.1.66 trở về trước ghi *Hỏng mã xác minh — bấm chạy lại task lỗi*. Nhật ký có các dòng *😴 … "bất thường" … nghỉ N phút*.
+- **Nguyên nhân:** Google báo **hoạt động bất thường**: mã xác minh (token reCAPTCHA) hỏng / hết hạn, hoặc IP của máy / proxy bị soi vì gửi quá dồn. **Không phải lỗi prompt**.
+- **Cách xử lý:** Tool tự xử lý trong lúc chạy: đổi IP (nếu bật Kho proxy), chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ 2 → 5 → 10 phút rồi gửi thử (xem [Tài khoản tự nghỉ](#tài-khoản-tự-nghỉ-vì-hoạt-động-bất-thường)). Hết mẻ còn ảnh lỗi: bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>.
+- **Cách tránh:**
+  - Bật [Kho proxy](/tai-khoan/kho-proxy/) với vài proxy sạch để tool có IP mà đổi.
+  - Giảm **Luồng** khi cả loạt cùng dính.
+  - Chia mẻ lớn cho nhiều tài khoản, đừng dồn một tài khoản chạy liên tục hàng giờ.
+
+### ERROR_3 — Mã xác minh đã dùng rồi
+
+- **Nhận biết:** Ô Kết quả ghi *Mã xác minh đã dùng rồi — bấm chạy lại*.
+- **Nguyên nhân:** Mỗi mã xác minh chỉ dùng được một lần. Mạng chập làm tool gửi lại yêu cầu cũ là gặp.
+- **Cách xử lý:** Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. Tool lấy mã mới.
+- **Cách tránh:** Giữ mạng ổn định. Vài ảnh lỗi lẻ tẻ trong mẻ trăm ảnh là bình thường.
+
+### PUBLIC_ERROR_HIGH_TRAFFIC — Google đang quá tải
+
+- **Nhận biết:** Ô Kết quả ghi *Google đang quá tải — chờ vài phút*.
+- **Cách xử lý:** Chờ vài phút rồi chạy lại task lỗi.
+- **Cách tránh:** Không tránh được. Giờ cao điểm thì giảm Luồng.
+
+### DAILY_QUOTA — Hết lượt hôm nay của model
+
+- **Nhận biết:** Ô Kết quả ghi *Hết lượt hôm nay của model — đổi tài khoản* (`PUBLIC_ERROR_PER_MODEL_DAILY_QUOTA_REACHED`). Nhật ký ghi *⛔ tài khoản: hết hạn mức NGÀY của model này — bỏ tài khoản cho tới khi Google sang ngày mới.*
+- **Nguyên nhân:** Tài khoản đã dùng hết hạn mức ngày của model đang chọn.
+- **Cách xử lý:** Tool tự cho tài khoản nghỉ 6 tiếng và chuyển ảnh sang tài khoản khác. Hết tài khoản thì đổi model ở ô **Model**, thêm tài khoản, hoặc chờ sang ngày.
+- **Cách tránh:** Chia mẻ lớn cho nhiều tài khoản. Kiểm credit trước khi chạy: chọn tài khoản → chuột phải → **💰 Kiểm tra Credit**.
+
+### PUBLIC_ERROR_USER_MINOR — Tài khoản chưa xác minh tuổi
+
+- **Nhận biết:** Ô Kết quả ghi *Tài khoản chưa xác minh tuổi — đổi tài khoản*. Đổi prompt thành vài chữ đơn giản vẫn báo y nguyên.
+- **Nguyên nhân:** Google coi tài khoản là của người chưa đủ tuổi nên cấm tạo ảnh. **Không phải** do prompt.
+- **Cách xử lý:** Xác minh tuổi cho tài khoản tại myaccount.google.com, hoặc tắt công tắc **Dùng** của tài khoản đó và dùng tài khoản khác.
+- **Cách tránh:** Tài khoản mới phải có ngày sinh đủ 18 tuổi. Tạo thử 1 ảnh với tài khoản mới trước khi đưa vào mẻ lớn.
+
+### Mã ERROR_số khác
+
+Rê chuột lên ô Kết quả thấy `ERROR_` kèm một số:
+
+| Mã | Nghĩa là | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| `ERROR_5` | Google không tìm thấy thứ được yêu cầu, hay gặp nhất là **model** đã bị Google bỏ. | Đổi model khác ở ô **Model**. Mọi model đều lỗi thì [báo hỗ trợ](/ho-tro/lien-he/). | Cập nhật tool lên bản mới nhất, bản mới có mã model mới. |
+| `ERROR_7` | Tài khoản không có quyền dùng Flow. | Nạp lại cookie. Vẫn lỗi thì dùng tài khoản khác. | Tạo thử 1 ảnh trên trang Flow bằng tài khoản đó trước khi thêm vào tool. |
+| `ERROR_8` | Hết hạn mức. | Đổi tài khoản hoặc chờ. | Chia mẻ cho nhiều tài khoản. |
+| `ERROR_9` | Chưa đủ điều kiện chạy, thường là dự án Flow không hợp lệ. | Chuột phải tài khoản → **🔄 Reload cookie (Flow + Gemini)**, chạy lại. Vẫn lỗi thì [báo hỗ trợ](/ho-tro/lien-he/). | Không xoá dự án trên trang Flow khi tool đang chạy. |
+| `ERROR_13` · `ERROR_14` | Lỗi nội bộ / máy chủ Google tạm không phục vụ. | Chờ vài phút rồi chạy lại. | Không tránh được. |
+| `ERROR_16` | Chưa đăng nhập. | Nạp lại cookie hoặc đăng nhập lại. | Như mục [401](#http-401--tài-khoản-hết-phiên). |
+
+### Tải ảnh hỏng sau khi tạo xong
+
+- **Nhận biết:** Ô Kết quả hoặc Nhật ký ghi một trong các câu:
+  - *tải ảnh HTTP 403 (link ký có thể đã hết hạn)*
+  - *tải ảnh qua trình duyệt hỏng (link hiển thị hết hạn hoặc phiên tài khoản lỗi)*
+  - *link ảnh mới cần tài khoản để tải nhưng không rõ tài khoản nào (tích đúng 1 tài khoản)*
+  - *tải ảnh về 0 byte*
+- **Nguyên nhân:** Ảnh đã tạo xong trên Google nhưng tool không tải về được. Link ảnh có hạn dùng ngắn, và từ giữa tháng 12/2026 Google chỉ cho tải qua phiên đăng nhập của đúng tài khoản đã tạo.
+- **Cách xử lý:** Cập nhật tool lên bản mới nhất (bản mới tải ảnh qua trình duyệt của tài khoản). Chạy lại task lỗi. Câu báo có *phiên tài khoản lỗi* thì nạp lại cookie tài khoản đó.
+- **Cách tránh:** Đừng đóng cửa sổ trình duyệt của tool khi đang chạy. Giữ mạng ổn định. Ổ đĩa lưu ảnh phải còn chỗ trống.
+
+### Tài khoản tự nghỉ vì “hoạt động bất thường”
+
+Từ bản 1.1.65, tài khoản bị Google báo “hoạt động bất thường” mà đổi IP (hoặc đổi tài khoản) vẫn bị thì **cả tài khoản tự nghỉ**: 2 phút, bị lại thì 5 phút, rồi 10 phút. Hết giờ, tool gửi thử 1 ảnh; ra ảnh thì chạy lại đủ luồng. Trong lúc nghỉ, ảnh chuyển sang tài khoản khác đang rảnh. Bạn **không cần làm gì**.
+
+| Nhật ký báo | Nghĩa · cách xử lý |
+| --- | --- |
+| *😴 tài khoản: "bất thường" … — CẢ tài khoản nghỉ N phút (bậc a/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | Tài khoản đang nghỉ. Chờ, tool tự chạy tiếp. |
+| *⏳ tài khoản đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | Mọi tài khoản khác đều bận hoặc đang nghỉ. Tool không treo, chỉ đang chờ. Thêm tài khoản để đỡ phải chờ. |
+| *🛑 tài khoản: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* | Đổi IP không cứu được, tool cho tài khoản nghỉ. Hay bị: giảm **Luồng**. |
+| *⚠️ tài khoản: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* | Mọi proxy trong kho đang bị chặn hoặc tắt. Thêm proxy, hoặc mở hộp Kho proxy bấm <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd>. |
+| *✅ tài khoản: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* | Tài khoản chạy lại bình thường. |
+
+**Cách tránh:** Giữ **Luồng** vừa phải, thêm tài khoản cho mẻ lớn, bật [Kho proxy](/tai-khoan/kho-proxy/).
+
+### Lỗi lấy mã xác minh (token reCAPTCHA)
+
+Mỗi ảnh Flow cần một mã xác minh do trình duyệt lấy. Cách lấy chọn ở **⚙️ Cài Đặt → ③ Lấy mã xác minh (token reCAPTCHA)**; nên để **Theo profile tài khoản** (khuyên dùng).
+
+| Tool báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Trình duyệt lấy mã xác minh không phản hồi — bấm Dừng, chờ 30 giây rồi chạy lại. | Làm đúng như câu báo. | Máy yếu thì giảm Luồng; đóng bớt chương trình nặng. |
+| Trình duyệt lấy mã xác minh bị đóng giữa chừng — chạy lại; nếu lặp lại thì khởi động lại tool. | Chạy lại. Lặp lại thì tắt hẳn tool, mở lại. | Đừng tự đóng cửa sổ trình duyệt tool đang dùng. |
+| Chưa lấy được mã xác minh — kiểm tra Chrome còn chạy không, rồi chạy lại. | Kiểm tra Chrome, chạy lại. | Không tắt Chrome bằng Task Manager khi tool đang chạy. |
+| Trang Google không nạp được phần xác minh — kiểm tra mạng hoặc phần mềm diệt virus chặn HTTPS. | Tắt tính năng quét HTTPS của phần mềm diệt virus, hoặc thêm tool vào loại trừ. | Thêm thư mục tool vào loại trừ của phần mềm diệt virus ngay khi cài. |
+| Máy chưa cài Chrome hoặc Chrome bị chặn — cài Chrome rồi chạy lại. | Cài Chrome, hoặc chuyển tài khoản sang Firefox. | Cài Chrome trước khi thêm tài khoản Chrome. |
+| Thiếu thư viện trình duyệt trong bản cài — báo dev, đổi tài khoản vô ích. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/), vẫn lỗi thì [báo hỗ trợ](/ho-tro/lien-he/). | Giải nén đủ cả thư mục, không tách riêng file `.exe`. |
+
+### Tài khoản Firefox kẹt ở “Thử xưởng token…”
+
+- **Nhận biết:** Tạo ảnh bằng tài khoản **🦊 Firefox**, Nhật ký dừng lâu ở dòng **🔎 Thử xưởng token…** và không ra ảnh nào.
+- **Cách xử lý:**
+  1. Cập nhật tool lên **1.1.73** trở lên. Từ bản này tài khoản Firefox lấy mã xác minh, phiên Gemini và cookie bằng chính Firefox.
+  2. Vẫn kẹt: chụp màn hình dòng đang kẹt và khung Nhật ký, gửi cho [LVC Media](/ho-tro/lien-he/).
+- **Cách tránh:** Không chỉnh hay tự cập nhật Firefox đi kèm trong thư mục `data\firefox-portable\`. Thêm thư mục tool vào loại trừ của phần mềm diệt virus.
+
+<Aside type="note">
+Nút **▶ Mở profile** không đi qua bước lấy mã xác minh. Firefox mở được **không có nghĩa** là tạo ảnh đã chạy được.
+</Aside>
+
+## Ảnh vi phạm chính sách nội dung
+
+- **Nhận biết:** Ô Kết quả kết thúc bằng *— sửa lời tả*, *— đổi ảnh* hoặc *— bỏ tên riêng*. Rê chuột thấy mã `PUBLIC_ERROR_…` như bảng dưới.
+- **Nguyên nhân:** Bộ lọc nội dung của Google chặn prompt hoặc ảnh tham chiếu.
+- **Lưu ý:** Lỗi này **không hại tài khoản**, tool không cho tài khoản nghỉ. Nhưng chạy lại y nguyên **vẫn bị chặn**: phải sửa prompt hoặc đổi ảnh.
+
+| Câu trong ô (mã) | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Nội dung vi phạm chính sách — sửa lời tả (`UNSAFE_GENERATION`) | Viết lời tả nhẹ nhàng hơn, bỏ chi tiết nhạy cảm. | Tả cảnh theo hướng gợi ý, không tả trực diện chi tiết nhạy cảm. |
+| Nội dung tình dục — sửa lời tả (`SEXUAL_CONTENT`) | Bỏ chi tiết khoả thân, gợi dục, đồ lót, tư thế nhạy cảm. | Mô tả trang phục kín đáo, rõ ràng. |
+| Nội dung bạo lực — sửa lời tả (`VIOLENCE_FILTER`) | Bỏ máu, vết thương, vũ khí đang dùng, xác người. | Tả cảm xúc, hậu quả gián tiếp thay cho cảnh đổ máu. |
+| Ngôn từ thù ghét — sửa lời tả (`HATE_SPEECH`) | Bỏ từ miệt thị dân tộc, tôn giáo, giới tính. | Không đưa câu thoại xúc phạm vào prompt. |
+| Dính trẻ vị thành niên — sửa lời tả (`MINOR`) | Bỏ chi tiết tuổi nhỏ, trẻ em khi đi kèm cảnh nhạy cảm. | Cảnh có trẻ em thì giữ hoàn toàn trong sáng. |
+| Dính người nổi tiếng — bỏ tên riêng (`PROMINENT_PEOPLE_FILTER_FAILED`) | Bỏ tên người thật (ca sĩ, chính trị gia, diễn viên…). | Tả ngoại hình chung thay cho tên riêng. |
+| Ảnh tham chiếu có người nổi tiếng — đổi ảnh (`PROMINENT_PEOPLE_UPLOAD`) | Dùng ảnh tham chiếu khác. | Dùng ảnh nhân vật do bạn tạo, không dùng ảnh người nổi tiếng. |
+| Ảnh tham chiếu có trẻ em — đổi ảnh (`MINOR_UPLOAD`) | Dùng ảnh tham chiếu khác. | Không dùng ảnh trẻ em thật làm tham chiếu. |
+| Prompt phải viết bằng tiếng Anh (`NON_ENGLISH_PROMPT`) | Đổi **Ngôn ngữ prompt** sang English. | Để **Ngôn ngữ prompt** là English khi dùng Flow. |
+| Tiếng bị lọc, ảnh vẫn ra (`AUDIO_FILTERED`) | Ảnh vẫn dùng được, chỉ mất phần tiếng. | |
+
+<Aside type="caution" title="Phụ đề / kịch bản có nội dung nhạy cảm">
+Ở tab **🎞️ Phụ đề/âm thanh → Video** và **Kịch Bản → Video**, prompt do Gemini viết từ nội dung của bạn. Kênh có nội dung bạo lực, tội phạm, kinh dị thì nhiều cảnh dễ bị chặn. Sửa lời tả ngay trong bảng phân cảnh rồi chạy lại cảnh lỗi.
+</Aside>
+
+## Lỗi setup tài khoản
+
+### Khi thêm tài khoản
+
+| Tool báo | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **Khoá 2FA sai dạng**: Khoá 2FA chỉ gồm chữ A–Z và số 2–7… không phải mã 6 số. | Dán mã 6 số đang hiện trên app xác thực, thay vì khoá bí mật. | Dán đúng chuỗi khoá Google hiện lúc bật xác minh 2 bước (khoảng trắng không sao). | Khi bật 2FA, lưu lại chuỗi khoá chữ, không chỉ quét QR. |
+| **Proxy sai dạng** / **Proxy không hợp lệ**: Không đọc được proxy vừa nhập. | Gõ sai định dạng, thiếu IP hoặc cổng. | Sửa theo dạng `ip:port`, `ip:port:user:pass` hoặc `user:pass@ip:port`. | Chép proxy nguyên dòng từ bên bán, không gõ tay. |
+| **Có dòng không hợp lệ**: Bỏ qua các dòng sau (thiếu IP hoặc cổng) | Đổi proxy hàng loạt, có dòng thiếu IP hoặc cổng. | Sửa các dòng được liệt kê rồi làm lại. | Mỗi dòng một proxy đủ IP và cổng. |
+| Thêm hàng loạt — dòng báo *thiếu email* / *email sai dạng* | Dòng không có email, hoặc email gõ sai. | Sửa dòng đó theo dạng `mail\|pass\|2fa`. | Xem cột **Email** trong khung xem trước trước khi bấm thêm. |
+| Thêm hàng loạt — *email trùng với dòng N ở trên* / *email trùng với tài khoản đã có* / *hồ sơ "…" đã có trên máy* | Tài khoản đã có trong tool. | Bỏ dòng trùng. Muốn sửa thì chuột phải tài khoản cũ → **✏️ Sửa ▸**. | Lọc trùng danh sách trước khi dán. |
+| Thêm hàng loạt — *mã 2FA sai dạng* / *proxy sai dạng* / *cookie không đọc được* | Cột 2FA, proxy hoặc cookie sai dạng. | Sửa ô đó theo gợi ý ngay trong câu báo. | Cookie phải là chuỗi `SID=…; HSID=…` hoặc JSON xuất từ Cookie-Editor. |
+| **Lỗi**: Chưa mở được kho tài khoản… Mở lại tab Tài khoản rồi thử lại. | Tab Tài khoản chưa nạp xong. | Bấm sang tab khác rồi quay lại, hoặc mở lại tool. | Chờ tool mở xong hẳn rồi mới thêm tài khoản. |
+| **Lỗi**: BrowserController không khả dụng! | Bản cài thiếu thành phần trình duyệt. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/). | Giải nén đủ cả thư mục; thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
+| **Chưa chọn**: Chưa chọn tài khoản nào… | Bấm nút làm hàng loạt mà chưa tích dòng nào. | Tích ô vuông đầu dòng tài khoản rồi bấm lại. | |
+
+Từ bản 1.1.73, thêm tài khoản xong tool **tự lấy cookie Flow + Gemini rồi kiểm credit**. Thêm hàng loạt xong, hộp **Đăng nhập sau khi thêm hàng loạt** liệt kê tài khoản nào cần bạn làm tiếp.
+
+### Cột Trạng thái
+
+| Trạng thái | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| ✅ Hoạt động | Phiên còn sống, dùng được. | | |
+| ❓ Chưa kiểm | Tool chưa kiểm tài khoản này. | Chuột phải → **🔍 Kiểm tra ▸ → Phiên đăng nhập**. | |
+| 🔒 Cần đăng nhập | Hồ sơ chưa đăng nhập Google, hoặc phiên đã mất. | Chuột phải → **🔐 Đăng nhập tự động (mail\|pass\|2fa)** hoặc **👤 Đăng nhập thủ công**. | Đăng nhập tay xong thì chờ tool tự đóng cửa sổ, đừng đóng sớm. |
+| ⚠️ Hết hạn | **Hết phiên** (cookie không dùng được kể cả sau khi tool tự lấy lại) hoặc **hết credit**. Tool tự **tắt công tắc Dùng**. | Rê chuột lên ô xem lý do. Hết phiên: đăng nhập lại. Hết credit: nạp thêm hoặc chờ gói làm mới, rồi bật lại **Dùng**. | Kiểm credit trước mẻ lớn. Không đăng xuất Google ở máy khác. |
+| 🚫 Giới hạn | Google đang giới hạn hoặc khoá tài khoản. | Cho tài khoản nghỉ vài giờ, dùng tài khoản khác. | Không dồn một tài khoản chạy liên tục hàng giờ. |
+| 🌐 Proxy lỗi | Proxy của tài khoản không đi được. Tool **không** mở trình duyệt bằng IP máy thay thế. | Chuột phải → **🔑 Đổi proxy…**, rồi **🔍 Kiểm tra ▸ → Proxy**. | Kiểm proxy trước khi gán; gia hạn proxy trước ngày hết hạn. |
+| 📱 Cần quét QR | Google đòi xác minh bằng mã QR trên điện thoại. Tool đã đóng cửa sổ. | Chuột phải → **▶ Mở profile**, tự đăng nhập và quét QR bằng điện thoại, đóng cửa sổ rồi chọn **🔄 Reload cookie (Flow + Gemini)**. | Mỗi tài khoản giữ một proxy cố định, ít đổi IP. |
+| ✋ Cần xác minh · 📧 Cần OTP | Google đòi captcha, mã gửi qua email / tin nhắn, hoặc duyệt trên thiết bị khác. | Làm theo yêu cầu trên cửa sổ trình duyệt đang mở (tool chờ mã OTP tối đa 3 phút), rồi chuột phải → **🔄 Reload cookie (Flow + Gemini)**. | Điền đủ khoá 2FA khi thêm tài khoản. |
+| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA | Thông tin đăng nhập sai. | Chuột phải → **✏️ Sửa ▸** sửa mật khẩu hoặc khoá 2FA, rồi đăng nhập lại. | Đổi mật khẩu Google thì sửa luôn trong tool. |
+| ⛔ Google tạm chặn | Google tạm chặn đăng nhập vì thử quá nhiều lần. | Chờ một thời gian rồi thử lại, hoặc đổi proxy. | Không bấm đăng nhập lại liên tục khi đã báo sai. |
+| ❌ Lỗi | Lỗi khác (mạng, cửa sổ bị đóng…). | Rê chuột lên ô và xem khung **Nhật ký**. | |
+
+Chi tiết các nút ở [Tài khoản Google Flow](/tai-khoan/google-flow/).
+
+### Thông báo về tài khoản khi chạy
+
+| Thông báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Chưa chọn tài khoản nào để xoay. | Tích chọn tài khoản ở mục tài khoản của tab đang chạy, hoặc vào tab **👤 Tài Khoản** đăng nhập rồi bấm <kbd>Làm mới</kbd>. | Bật công tắc **Dùng** cho tài khoản trước khi bấm chạy. |
+| **Chưa có tài khoản dùng được**: Không có tài khoản nào vừa được tích chọn vừa đăng nhập. | Như trên. | Như trên. |
+| Không còn tài khoản dùng được — hết phiên (401) hoặc hết hạn mức ngày… | Mọi tài khoản đã chọn đều hỏng. Nạp lại cookie ở tab Tài Khoản, hoặc thêm tài khoản khác. | Kiểm phiên và credit trước mẻ lớn; có sẵn tài khoản dự phòng. |
+| 💸 *tài khoản*: chỉ còn N credit — nạp thêm hoặc dùng tài khoản khác. | Nạp thêm credit hoặc dùng tài khoản khác. | Kiểm credit trước khi chạy. |
+| 🔒 *tài khoản*: hồ sơ chưa đăng nhập Google… | Chuột phải → **🔐 Đăng nhập tự động** hoặc **👤 Đăng nhập thủ công**. | |
+| ⚠️ *tài khoản*: cookie đang lưu không còn dùng được… | Chuột phải → **🔐 Đăng nhập tự động** để đăng nhập lại. | |
+
+### Proxy
+
+Câu báo có dạng *“Proxy lỗi — tài khoản: lý do. Đổi proxy (chuột phải → 🔑 Đổi proxy…) rồi …”*. Proxy trong **Kho proxy** thì kiểm bằng nút <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> trong hộp kho, lý do hiện ở cột **Ghi chú** (xem [Kho proxy](/tai-khoan/kho-proxy/)).
+
+| Lý do trong câu báo | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| proxy … từ chối tên đăng nhập/mật khẩu (mã 407) | Sai user hoặc mật khẩu của proxy, hoặc proxy hết hạn. | Kiểm tra lại dạng `ip:port:user:pass`, gia hạn proxy. | Ghi lại ngày hết hạn proxy, gia hạn trước. |
+| ô proxy sai dạng — cần ip:port hoặc ip:port:user:pass | Gõ sai định dạng. | Sửa lại ô proxy. | Chép nguyên dòng từ bên bán. |
+| không nối được tới … — máy proxy đang tắt hoặc sai cổng | Proxy chết hoặc sai cổng. | Đổi proxy. | Kiểm proxy (**🔍 Kiểm tra ▸ → Proxy**) trước mỗi mẻ lớn. |
+| nối tới … quá N giây không trả lời | Proxy quá chậm hoặc đang tắt. | Đổi proxy. | Tránh proxy miễn phí, proxy ở quá xa. |
+| không tìm ra địa chỉ IP của “…” | Tên miền proxy không trỏ về máy nào (DDNS chưa cập nhật, tên miền hết hạn). | Hỏi bên bán proxy, hoặc dùng địa chỉ IP. | Dùng proxy dạng IP. |
+| proxy … trả lời không đúng kiểu proxy HTTP | Proxy là kiểu khác (ví dụ SOCKS) hoặc sai cổng. | Kiểm tra lại loại proxy. | Mua proxy loại HTTP. |
+| proxy … trả mã N khi mở đường tới Google | Proxy chặn đường tới Google. | Đổi proxy. | Chọn bên bán proxy cho vào Google. |
+
+## Lỗi gọi API (API Server)
+
+Gặp khi chương trình khác gọi tool qua tab **🔌 API Server**. Lỗi trả JSON dạng `{"ok": false, "loi": "…", "goi_y": "…"}`. Đọc trường `loi` trước. Chi tiết lệnh ở [API Server](/cong-cu/api-server/).
+
+### Khi bấm bật máy chủ
+
+| Tool báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Chưa có khoá API. Bấm "Tạo khoá mới" trước khi bật. | Bấm <kbd>Tạo khoá mới</kbd> rồi bật lại. | |
+| Mở ra mạng ngoài thì khoá phải dài ít nhất 24 ký tự. Bấm "Tạo khoá mới". | Bấm <kbd>Tạo khoá mới</kbd> (khoá tool sinh luôn đủ dài). | Dùng khoá tool sinh, không tự gõ khoá ngắn. |
+| Cổng N đang bị chương trình khác dùng. Đổi cổng khác. | Đổi số ở ô cổng rồi bật lại, hoặc tắt chương trình đang chiếm cổng. | Không mở hai bản tool cùng lúc. Giữ cổng mặc định 5199 nếu không có lý do đổi. |
+| Không tạo được thư mục ảnh: … | Chọn thư mục lưu ảnh khác, ổ còn chỗ và có quyền ghi. | Không để thư mục ảnh trên ổ mạng hoặc USB hay rút ra. |
+
+### Mã HTTP trả về
+
+| Mã · chữ trong `loi` | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| `400` · *Thiếu "prompt".* | Thân lệnh không có `prompt`. | Thêm trường `prompt`. | |
+| `400` · *"so_luong" phải từ 1 đến 8.* · *"so_luong" phải là số nguyên.* | Xin quá 8 ảnh, hoặc ghi số dạng chữ. | Chia thành nhiều lệnh; ghi số nguyên. | |
+| `400` · *Model "…" không có.* | Sai tên model. | Dùng tên trong `goi_y`, hoặc gọi `GET /v1/models` lấy danh sách. | Lấy tên model từ `/v1/models`, không gõ tay. |
+| `400` · *Tỉ lệ "…" không có.* · *upscale "…" không có.* | Sai tỉ lệ hoặc mức upscale. | Dùng giá trị trong `goi_y`. | |
+| `400` · *Model "…" không upscale được.* · *Model "…" không nhận ảnh tham chiếu.* | `imagen4` không nhận cả hai; `muse`, `chatgpt` không upscale. | Đổi model theo `goi_y`, hoặc bỏ `upscale` / `anh_tham_chieu`. | Xem cột `upscale`, `anh_tham_chieu` của `/v1/models`. |
+| `400` · *Tối đa 3 ảnh tham chiếu, bạn gửi N.* | Gửi quá 3 ảnh. | Bớt còn 3 ảnh. | |
+| `400` · *Ảnh tham chiếu #N: ảnh tham chiếu không phải base64 hợp lệ* · *Ảnh tham chiếu #N rỗng.* | Mã hoá ảnh sai. | Gửi base64 của file ảnh (có hoặc không có tiền tố `data:image/…;base64,`). | |
+| `400` · *Thân request không phải JSON hợp lệ.* | Thân lệnh sai cú pháp JSON. | Gửi `Content-Type: application/json` và JSON đúng. | Dùng thư viện tạo JSON, không ghép chuỗi tay. |
+| `401` · *Thiếu hoặc sai khoá API.* | Thiếu header khoá, hoặc khoá đã bị đổi. | Gửi `Authorization: Bearer <khoá>` (hoặc `X-API-Key`) với khoá đang hiện trong tab. | Đổi khoá thì cập nhật ngay mọi chỗ đang gọi. |
+| `404` · *Không có việc nào mang mã đó.* · *Không có ảnh đó.* · *Không có đường dẫn này.* | Sai mã việc / đường dẫn, hoặc máy chủ đã bật lại nên mất danh sách việc cũ. | Kiểm tra đường dẫn; gửi lại lệnh tạo ảnh. | Tải ảnh về ngay khi việc `xong`. Tool chỉ giữ 500 việc gần nhất. |
+| `404` · *Tệp ảnh đã bị xoá khỏi đĩa.* | File ảnh trong thư mục ảnh đã bị xoá. | Tạo lại ảnh. | Không dọn thư mục ảnh khi chương trình gọi còn cần ảnh. |
+| `413` · *Thân request quá lớn (tối đa 24 MB).* | Ảnh tham chiếu quá nặng. | Thu nhỏ hoặc nén ảnh rồi gửi lại. | Nén ảnh JPG trước khi gửi. |
+| `500` · *Không ghi được ảnh tham chiếu: …* | Ổ đĩa đầy hoặc không có quyền ghi thư mục ảnh. | Dọn ổ đĩa, đổi thư mục ảnh. | |
+| `502` | Gửi `cho: true` mà việc **hỏng** hoặc **bị huỷ**. | Đọc trường `loi` của kết quả, tra bảng [Việc báo hong](#việc-báo-hong) ngay dưới. | |
+| `202` kèm *Chưa xong trong hạn chờ — hỏi lại bằng GET /v1/images/&lt;id&gt;* | Ảnh chưa xong trong `han_giay`. Không phải lỗi. | Hỏi lại bằng `GET /v1/images/<id>`. | Tăng `han_giay` (tối đa 900), hoặc bỏ `cho` và hỏi lại định kỳ. |
+
+### Việc báo `hong`
+
+`GET /v1/images/<id>` trả `trang_thai: "hong"` kèm trường `loi`:
+
+| Chữ trong `loi` | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Chưa tích tài khoản nào ở tab Tài Khoản — API không có tài khoản Google Flow để tạo ảnh. | Vào tab **👤 Tài Khoản**, bật công tắc **Dùng** cho ít nhất một tài khoản đã đăng nhập, rồi gọi lại. | Gọi `GET /v1/health` trước khi gửi mẻ lệnh: `nha_cung_cap.flow` phải là `san_sang`. |
+| Không tài khoản Google nào sẵn sàng. Đăng nhập lại ở tab Tài Khoản rồi gọi lại. | Mọi tài khoản đã bật đều hết phiên. Nạp lại cookie, đăng nhập lại. | Như mục [401](#http-401--tài-khoản-hết-phiên). |
+| Chưa có tài khoản Muse AI nào bật. Thêm ở tab Tài Khoản → 🎭 Muse AI rồi gọi lại. | Thêm và bật tài khoản Muse. | |
+| Chưa có tài khoản ChatGPT nào bật. Thêm ở tab Tài Khoản → 💬 ChatGPT rồi gọi lại. | Thêm và bật tài khoản ChatGPT. | |
+| Có mã Google (`HTTP 403`, `PUBLIC_ERROR_…`, `ERROR_…`) | Tra mã đó ở [Mã lỗi khi tạo ảnh](#mã-lỗi-khi-tạo-ảnh-google-flow). | |
+| tải ảnh hỏng: … | Xem [Tải ảnh hỏng](#tải-ảnh-hỏng-sau-khi-tạo-xong). | |
+| Máy chủ đã tắt | Máy chủ bị tắt giữa chừng (`trang_thai: "huy"`). Bật lại và gửi lại lệnh. | Không tắt máy chủ khi còn việc đang chạy. |
+
+Ảnh ra được nhưng upscale hỏng thì ảnh gốc vẫn giữ, mục ảnh có thêm trường `upscale_loi`. Nhật ký ghi *⚠️ … upscale … hỏng (…) — giữ ảnh gốc*.
+
+<Aside type="note">
+Chuẩn bị tài khoản hỏng thì máy chủ chờ 1 phút mới thử lại. Sửa xong tài khoản mà lệnh vẫn báo lỗi cũ: chờ 1 phút rồi gọi lại, hoặc tắt rồi bật lại máy chủ.
+</Aside>
+
+### Trợ lý AI (MCP)
+
+| Tool báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| Chưa có khoá MCP. Bấm "Tạo khoá mới" trước. | Bấm <kbd>Tạo khoá mới</kbd> rồi bật lại. | |
+| Mở ra mạng ngoài thì khoá phải dài ít nhất 32 ký tự. Bấm "Tạo khoá mới". | Bấm <kbd>Tạo khoá mới</kbd>. | Dùng khoá tool sinh. |
+| Cổng N đang bị chương trình khác dùng. Đổi cổng khác. | Đổi cổng, bật lại, rồi bấm **Cài lại** ở các trợ lý. | Giữ cổng mặc định 5200, khác cổng 5199 của API Server. |
+| Trợ lý AI báo *Thiếu hoặc sai khoá MCP.* (401) | Khoá trong cấu hình trợ lý đã cũ. Bấm **Cài lại** ở trợ lý đó. | Bấm <kbd>Tạo khoá mới</kbd> xong thì cài lại vào mọi trợ lý đang dùng. |
+| Chưa có khoá kết nối — bấm "Tạo khoá mới". | Tạo khoá trước khi bấm <kbd>Cài</kbd>. | |
+| Không sao lưu được cấu hình cũ (…) nên tool KHÔNG ghi đè. Kiểm tra quyền ghi thư mục đó. · Không ghi được: … | Tắt trợ lý AI đang mở, bấm <kbd>Cài</kbd> lại. Vẫn lỗi thì dùng nút chép JSON và dán tay. | Tắt trợ lý AI trước khi bấm cài. |
+
+Chi tiết ở [Trợ lý AI (MCP)](/cong-cu/tro-ly-ai/).
 
 ## Khởi động và đăng nhập bản quyền
 
-| Thông báo | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| **LVC Image Gen đang mở rồi** | Bạn đang mở tool lần thứ hai. | Bấm <kbd>Close</kbd> rồi chuyển sang cửa sổ đang mở. Chỉ bấm <kbd>Ignore</kbd> (nút “Vẫn mở”) khi chắc bản kia đã treo cứng. Hai bản cùng chạy sẽ ghi đè hàng đợi và cài đặt của nhau. |
-| ❌ Đăng nhập thất bại: … | Sai tên/mật khẩu tool, hoặc lỗi mạng (lý do có chữ `HTTPSConnectionPool`, `timed out`). | Kiểm tra lại tên, mật khẩu. Lỗi mạng: kiểm tra Internet, tắt VPN. |
-| ❌ Kích hoạt thất bại: … | Key sai, hết hạn, hết số thiết bị, hoặc lỗi mạng. | Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). |
-| ⏰ License đã hết hạn vào … | Key hết hạn. | Liên hệ LVC Media gia hạn, rồi bấm <kbd>Kích Hoạt</kbd> với key mới. |
-| **Lỗi Kết Nối Server** | Không hỏi được máy chủ bản quyền. | Chọn gì cũng cần mạng mới vào được. Kiểm tra mạng rồi mở lại tool. |
-| **Lỗi Auto-Login** | Phiên đã lưu hỏng, hoặc thư mục tool vừa chép sang máy khác. | Bấm <kbd>OK</kbd>, đăng nhập lại bằng tay. |
-| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. | Máy chủ báo key không hợp lệ. | Đăng xuất, đăng nhập và kích hoạt lại. |
-| **License Hết Hạn**: Bản quyền đã hết hạn. Ứng dụng sẽ đóng. | Key hết hạn trong lúc tool đang mở (tool kiểm tra mỗi giờ). | Gia hạn rồi mở lại tool. |
-| **Lỗi mở tab**: Không mở được tab này… | Một mục trong thanh bên trái không dựng được. | Các mục khác vẫn dùng được. Tắt hẳn tool, mở lại. Vẫn lỗi thì gửi ảnh chụp cho hỗ trợ. |
-| **Lỗi không mong muốn**: Ứng dụng gặp lỗi… | Lỗi ngoài dự kiến. Chi tiết đã ghi vào `crash.log` cạnh file `.exe`. | Gửi `crash.log` và `app_debug.log` cho [bên hỗ trợ](/ho-tro/lien-he/). |
+| Thông báo | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **LVC Image Gen đang mở rồi** | Bạn đang mở tool lần thứ hai. | Bấm <kbd>Close</kbd> rồi chuyển sang cửa sổ đang mở. Chỉ bấm <kbd>Ignore</kbd> (nút “Vẫn mở”) khi chắc bản kia đã treo cứng. | Xem thanh tác vụ trước khi mở. Hai bản cùng chạy sẽ ghi đè hàng đợi và cài đặt của nhau. |
+| ❌ Đăng nhập thất bại: … | Sai tên/mật khẩu tool, hoặc lỗi mạng (lý do có chữ `HTTPSConnectionPool`, `timed out`). | Kiểm tra lại tên, mật khẩu. Lỗi mạng: kiểm tra Internet, tắt VPN. | |
+| ❌ Kích hoạt thất bại: … | Key sai, hết hạn, hết số thiết bị, hoặc lỗi mạng. | Xem [Đăng nhập bản quyền](/bat-dau/dang-nhap/). | Chép key nguyên văn, không thừa khoảng trắng. |
+| ⏰ License đã hết hạn vào … | Key hết hạn. | Liên hệ LVC Media gia hạn, rồi bấm <kbd>Kích Hoạt</kbd> với key mới. | Gia hạn trước ngày hết hạn. |
+| **Lỗi Kết Nối Server** | Không hỏi được máy chủ bản quyền. | Kiểm tra mạng rồi mở lại tool. | |
+| **Lỗi Auto-Login** | Phiên đã lưu hỏng, hoặc thư mục tool vừa chép sang máy khác. | Bấm <kbd>OK</kbd>, đăng nhập lại bằng tay. | |
+| **Lỗi License**: Bản quyền không hợp lệ. Vui lòng kích hoạt lại. | Máy chủ báo key không hợp lệ. | Đăng xuất, đăng nhập và kích hoạt lại. | |
+| **License Hết Hạn**: Bản quyền đã hết hạn. Ứng dụng sẽ đóng. | Key hết hạn trong lúc tool đang mở (tool kiểm tra mỗi giờ). | Gia hạn rồi mở lại tool. | Gia hạn trước ngày hết hạn. |
+| **Lỗi mở tab**: Không mở được tab này… | Một mục trong thanh bên trái không dựng được. | Các mục khác vẫn dùng được. Tắt hẳn tool, mở lại. Vẫn lỗi thì gửi ảnh chụp cho hỗ trợ. | |
+| **Lỗi không mong muốn**: Ứng dụng gặp lỗi… | Lỗi ngoài dự kiến. Chi tiết đã ghi vào `crash.log` cạnh file `.exe`. | Gửi `crash.log` và `app_debug.log` cho [bên hỗ trợ](/ho-tro/lien-he/). | Cập nhật tool lên bản mới nhất. |
 
 ## Cập nhật
 
-| Thông báo | Cách xử lý |
-| --- | --- |
-| **Lỗi kết nối**: Không thể kết nối đến server cập nhật… | Kiểm tra mạng rồi bấm <kbd>🔄 Cập nhật</kbd> lại. |
-| **Lỗi**: Không tìm thấy file cập nhật… | **Đã sửa ở bản 1.1.64.** Hay gặp khi mở tool từ biểu tượng **ghim trên thanh tác vụ**: đường dẫn trong câu báo nằm trong `AppData\Local\LVC_Image_Gen\…` thay vì thư mục cài. Tắt tool, mở bằng `LVC Image Gen.exe` **trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd>. Từ 1.1.64, mở từ biểu tượng ghim cũng tự mở đúng bản trong thư mục cài. Đường dẫn đúng là thư mục cài mà vẫn báo thì thiếu `lvc_image_update.exe`: chép đè bộ cài đầy đủ. |
-| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử… | Mạng chập. Thử lại sau ít phút, hoặc chép đè bộ cài đầy đủ. |
-| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | File tải về hỏng. Cập nhật lại. |
-| **Lỗi cập nhật**: Không thể xóa file cũ … | Tool cũ còn chạy. Tắt hẳn (kiểm tra Task Manager) rồi thử lại. |
+| Thông báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| **Lỗi kết nối**: Không thể kết nối đến server cập nhật… | Kiểm tra mạng rồi bấm <kbd>🔄 Cập nhật</kbd> lại. | |
+| **Lỗi**: Không tìm thấy file cập nhật… | **Đã sửa ở bản 1.1.64.** Tắt tool, mở bằng `LVC Image Gen.exe` **trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd>. Đường dẫn đúng là thư mục cài mà vẫn báo thì thiếu `lvc_image_update.exe`: chép đè bộ cài đầy đủ. | Ghim tool lên thanh tác vụ từ file `.exe` trong thư mục cài. |
+| **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử… | Mạng chập. Thử lại sau ít phút, hoặc chép đè bộ cài đầy đủ. | |
+| **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | File tải về hỏng. Cập nhật lại. | |
+| **Lỗi cập nhật**: Không thể xóa file cũ … | Tool cũ còn chạy. Tắt hẳn (kiểm tra Task Manager) rồi thử lại. | Tắt hẳn tool trước khi cập nhật; thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
 
 Chi tiết từng bước ở [Cập nhật tool](/bat-dau/cap-nhat/).
 
 ## Thiếu file đi kèm
+
+<Aside type="tip" title="Cách tránh chung">
+Luôn giải nén **đủ cả thư mục** bộ cài và chạy `LVC Image Gen.exe` ngay trong thư mục đó. Thêm thư mục tool vào loại trừ của phần mềm diệt virus để file đi kèm không bị xoá.
+</Aside>
 
 ### Thiếu ffmpeg
 
@@ -70,7 +383,7 @@ Tải link YouTube ở tab **🎞️ Phụ đề/âm thanh → Video** báo *“
 
 </Steps>
 
-Chi tiết ở [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/#kho-cookie-youtube).
+**Cách tránh:** Không tải dồn quá nhiều link liên tục từ cùng một IP. Giữ sẵn vài proxy trong [Kho proxy](/tai-khoan/kho-proxy/#kho-cookie-youtube).
 
 ### Chưa tách được sub
 
@@ -94,154 +407,37 @@ Thông báo có chữ *“Cannot find an appropriate cached snapshot”*, *“HF
 
 ## Trình duyệt
 
-| Thông báo | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| Không tìm thấy Google Chrome trên máy. Hãy cài Google Chrome, hoặc chuyển tài khoản này sang trình duyệt Firefox đi kèm tool. | Máy chưa cài Chrome. | Cài Google Chrome, hoặc chuột phải tài khoản → **🔁 Chuyển trình duyệt ▸ → 🦊 Sang Firefox (mang cookie theo)**. |
-| ❌ Không tìm thấy ChromeDriver khớp Chrome! | Tool không tải được bộ điều khiển Chrome (~10 MB). Dòng ngay dưới ghi lý do thật. | Theo thứ tự: kiểm tra mạng; xem phần mềm diệt virus có xoá `chromedriver.exe` trong thư mục `.wdm` của người dùng không (thêm vào loại trừ); Chrome vừa tự cập nhật lên bản quá mới thì chờ vài ngày. **Cài lại Chrome không sửa được** các nguyên nhân này. |
-| Bản tool này chưa có sẵn trình duyệt Firefox đi kèm… | Thiếu thư mục `data\firefox-portable\`. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/), hoặc vào **👤 Tài Khoản → ⚙️ Cài đặt** chọn đường dẫn tới `FirefoxPortable.exe`. |
-| Không thấy trình duyệt Firefox ở đường dẫn bạn đã chọn… | Đường dẫn Firefox tự chọn đã sai (file bị dời, xoá). | Mở **Cài đặt** của tab Tài khoản, chọn lại đường dẫn. |
-| Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (AutoConfig)… | Firefox vừa tự cập nhật, hoặc phần mềm diệt virus chặn ghi vào thư mục Firefox. | Mở lại tool rồi thử lại. Vẫn lỗi: chọn lại đường dẫn Firefox trong Cài đặt của tab Tài khoản, và thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
-| Firefox không mở được trang … trong … giây. | Mạng hoặc proxy của tài khoản không vào được trang. | Kiểm tra mạng, kiểm tra proxy (xem mục Proxy bên dưới). |
-
-### Xưởng token Firefox bị kẹt / không tạo được ảnh
-
-<Aside type="caution" title="Tạo ảnh kẹt ở “Thử xưởng token… Firefox”">
-Gặp ở tài khoản chạy bằng **🦊 Firefox**. **Chuyển tài khoản sang chế độ Chrome là tạo ảnh được ngay.**
-</Aside>
-
-**Triệu chứng:** Khi tạo ảnh bằng tài khoản Firefox, tool kẹt ở dòng **“Thử xưởng token… Firefox”** (bước lấy mã xác minh). Chờ mãi không ra token, nên **không tạo được ảnh nào**.
-
-**Cách xử lý trước mắt — chuyển sang chế độ Chrome:** Ở tab **👤 Tài Khoản**, chuột phải tài khoản đang kẹt → **🔁 Chuyển trình duyệt ▸ → Sang Chrome (mang cookie theo)** (máy cần có Google Chrome). Tài khoản Chrome lấy mã xác minh theo đường khác, ổn định và không phụ thuộc xưởng token Firefox, nên tạo ảnh chạy lại bình thường.
-
-**Cách tự kiểm tra nhanh:** Vẫn ở tab **👤 Tài Khoản**, bấm nút **Mở trình duyệt** (nút ▶ ở cột Hành động) của tài khoản đó. Nếu Firefox **vẫn mở bình thường** mà **tạo ảnh vẫn kẹt** ở “Thử xưởng token… Firefox”, hãy chụp lại màn hình (cả dòng đang kẹt và khung Nhật ký) rồi **gửi cho LVC Media** để được hỗ trợ. Nút Mở trình duyệt không đi qua xưởng token, nên nó mở được **không có nghĩa** là tạo ảnh đã chạy được.
-
-<Aside type="note">
-Trong lúc LVC xử lý, cứ dùng **chế độ Chrome** để tạo ảnh cho kịp việc.
-</Aside>
-
-## Tài khoản Google: cột Trạng thái
-
-| Trạng thái | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| ✅ Hoạt động | Phiên còn sống, dùng được. | |
-| ❓ Chưa kiểm | Tool chưa kiểm tài khoản này. | Chuột phải → **🔍 Kiểm tra ▸ → Phiên đăng nhập**. |
-| 🔒 Cần đăng nhập | Hồ sơ chưa đăng nhập Google, hoặc phiên đã mất. | Chuột phải → **🔐 Đăng nhập tự động (mail\|pass\|2fa)** hoặc **👤 Đăng nhập thủ công**. |
-| ⚠️ Hết hạn | Một trong hai: **hết phiên** (cookie không dùng được kể cả sau khi tool tự lấy lại) hoặc **hết credit**. Tool tự **tắt công tắc Dùng**. | Rê chuột lên ô để xem lý do. Hết phiên: đăng nhập lại. Hết credit: nạp thêm hoặc chờ gói làm mới, rồi bật lại **Dùng**. |
-| 🚫 Giới hạn | Google đang giới hạn tài khoản. | Cho tài khoản nghỉ, dùng tài khoản khác. |
-| 🌐 Proxy lỗi | Proxy của tài khoản không đi được. Tool **không** mở trình duyệt bằng IP máy thay thế. | Chuột phải → **🔑 Đổi proxy…**, rồi **🔍 Kiểm tra ▸ → Proxy**. |
-| 📱 Cần quét QR · ✋ Cần xác minh · 📧 Cần OTP | Google đòi bạn xác minh bằng tay. | Làm theo yêu cầu trên cửa sổ trình duyệt đang mở, rồi chuột phải → **🔄 Reload cookie (Flow + Gemini)**. |
-| 🔑 Sai mật khẩu · 🔑 Sai mã 2FA | Thông tin đăng nhập sai. | Chuột phải → **✏️ Sửa ▸** sửa mật khẩu hoặc khoá 2FA, rồi đăng nhập lại. |
-| ⛔ Google tạm chặn | Google tạm chặn đăng nhập tài khoản này. | Chờ một thời gian rồi thử lại, hoặc đổi proxy. |
-| ❌ Lỗi | Lỗi khác. | Rê chuột lên ô và xem khung **Nhật ký**. |
-
-Chi tiết các nút ở [Tài khoản Google Flow](/tai-khoan/google-flow/).
-
-### Thông báo về tài khoản khi chạy
-
-| Thông báo | Cách xử lý |
-| --- | --- |
-| Chưa chọn tài khoản nào để xoay. | Tích chọn tài khoản ở mục tài khoản của tab đang chạy, hoặc vào tab **👤 Tài Khoản** đăng nhập rồi bấm <kbd>Làm mới</kbd>. |
-| **Chưa có tài khoản dùng được**: Không có tài khoản nào vừa được tích chọn vừa đăng nhập. | Như trên. |
-| Không còn tài khoản dùng được — hết phiên (401) hoặc hết hạn mức ngày… | Mọi tài khoản đã chọn đều hỏng. Nạp lại cookie ở tab Tài Khoản, hoặc thêm tài khoản khác. |
-| 💸 *tài khoản*: chỉ còn N credit — nạp thêm hoặc dùng tài khoản khác. | Tài khoản hết credit. |
-| 🔒 *tài khoản*: hồ sơ chưa đăng nhập Google… | Chuột phải → **🔐 Đăng nhập tự động** hoặc **👤 Đăng nhập thủ công**. |
-| ⚠️ *tài khoản*: cookie đang lưu không còn dùng được… | Chuột phải → **🔐 Đăng nhập tự động** để đăng nhập lại. |
-
-## Proxy
-
-Câu báo có dạng *“Proxy lỗi — tài khoản: lý do. Đổi proxy (chuột phải → 🔑 Đổi proxy…) rồi …”*. Proxy trong **Kho proxy** thì kiểm bằng nút <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> trong hộp kho, lý do hiện ở cột **Ghi chú** (xem [Kho proxy](/tai-khoan/kho-proxy/)). Lý do thường gặp:
-
-| Lý do trong câu báo | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| proxy … từ chối tên đăng nhập/mật khẩu (mã 407) | Sai user hoặc mật khẩu của proxy, hoặc proxy hết hạn. | Kiểm tra lại dạng `ip:port:user:pass`, gia hạn proxy. |
-| ô proxy sai dạng — cần ip:port hoặc ip:port:user:pass | Gõ sai định dạng. | Sửa lại ô proxy. |
-| không nối được tới … — máy proxy đang tắt hoặc sai cổng | Proxy chết hoặc sai cổng. | Đổi proxy. |
-| nối tới … quá N giây không trả lời | Proxy quá chậm hoặc đang tắt. | Đổi proxy. |
-| không tìm ra địa chỉ IP của “…” | Tên miền proxy không trỏ về máy nào (DDNS chưa cập nhật, tên miền hết hạn). | Hỏi bên bán proxy, hoặc dùng địa chỉ IP. |
-| proxy … trả lời không đúng kiểu proxy HTTP | Proxy là kiểu khác (ví dụ SOCKS) hoặc sai cổng. | Kiểm tra lại loại proxy. |
-| proxy … trả mã N khi mở đường tới Google | Proxy chặn đường tới Google. | Đổi proxy. |
-
-## Lỗi khi tạo ảnh (Google Flow)
-
-Ô **Kết quả** hiện câu ngắn, rê chuột để xem mã. Bảng dưới theo câu ngắn trong ô:
-
-| Câu trong ô (mã lỗi) | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| Google chặn mã xác minh/IP — chạy lại task lỗi (`PUBLIC_ERROR_UNUSUAL_ACTIVITY`) | Google báo **“hoạt động bất thường”** và chặn lượt gửi: mã xác minh (token reCAPTCHA) hỏng / hết hạn, hoặc IP của máy / proxy đang bị Google soi vì gửi quá dồn. **Không phải lỗi prompt**, sửa lời tả vô ích. Bản 1.1.66 trở về trước ô này ghi *“Hỏng mã xác minh — bấm chạy lại task lỗi”*. | Từ 1.1.65 tool tự xử lý trong lúc chạy: đổi IP (nếu bật Kho proxy), chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ 2 → 5 → 10 phút rồi gửi thử (xem mục ngay dưới). Ảnh vẫn lỗi khi hết lượt: bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. Nhiều tài khoản cùng dính: đổi proxy hoặc bật [Kho proxy](/tai-khoan/kho-proxy/). Cả loạt dính: giảm **Luồng**, thêm tài khoản. |
-| Mã xác minh đã dùng rồi — bấm chạy lại (`ERROR_3`) | Mã xác minh chỉ dùng được một lần. | Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>. |
-| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (`…TOO_MUCH_TRAFFIC`, `HTTP 429`) | Gửi quá nhiều yêu cầu một lúc. | Giảm ô **Luồng**, chờ vài phút. Sửa prompt không cứu được. |
-| Google đang quá tải — chờ vài phút (`PUBLIC_ERROR_HIGH_TRAFFIC`) | Máy chủ Google quá tải. | Chờ rồi chạy lại. |
-| Hết lượt hôm nay của model — đổi tài khoản (`…DAILY_QUOTA_REACHED`) | Tài khoản hết hạn mức ngày của model đang chọn. | Đổi tài khoản, đổi model, hoặc chờ sang ngày. Tool tự cho tài khoản nghỉ 6 tiếng. |
-| Tài khoản hết phiên — đăng nhập lại (`HTTP 401`) | Cookie hết hạn. | Tab Tài Khoản → chuột phải → **🔄 Reload cookie (Flow + Gemini)**. Không được thì đăng nhập lại. |
-| Google từ chối tài khoản — đăng nhập lại (`HTTP 403`) | Cookie sai tài khoản, hoặc dự án không thuộc tài khoản này. | Như trên. |
-| Tài khoản chưa xác minh tuổi — đổi tài khoản (`PUBLIC_ERROR_USER_MINOR`) | Google coi tài khoản là của người chưa đủ tuổi. Sửa prompt vô ích. | Xác minh tuổi tại myaccount.google.com, hoặc dùng tài khoản khác. |
-| Google lỗi chung — chạy lại task lỗi | Lỗi tạm thời phía Google. | Chạy lại sau ít phút. |
-| Máy chủ Google lỗi / quá tải — chạy lại sau ít phút (`HTTP 500/502/503`) | Lỗi phía Google. | Chờ rồi chạy lại. |
-| `ERROR_5` | Google không tìm thấy thứ được yêu cầu, hay gặp nhất là **model** đã bị bỏ. | Đổi model khác ở ô **Model**. Mọi model đều lỗi thì báo hỗ trợ. |
-| `ERROR_7` · `ERROR_16` | Tài khoản không có quyền / chưa đăng nhập. | Nạp lại cookie hoặc đăng nhập lại. |
-| `ERROR_8` | Hết hạn mức. | Đổi tài khoản hoặc chờ. |
-
-### Tài khoản tự nghỉ vì “hoạt động bất thường”
-
-Từ bản 1.1.65, tài khoản bị Google báo “hoạt động bất thường” mà đổi IP (hoặc đổi tài khoản) vẫn bị thì **cả tài khoản tự nghỉ**: 2 phút, bị lại thì 5 phút, rồi 10 phút. Hết giờ, tool gửi thử 1 ảnh; ra ảnh thì chạy lại đủ luồng. Trong lúc nghỉ, ảnh chuyển sang tài khoản khác đang rảnh. Bạn **không cần làm gì**.
-
-| Nhật ký báo | Nghĩa · cách xử lý |
-| --- | --- |
-| *😴 tài khoản: "bất thường" … — CẢ tài khoản nghỉ N phút (bậc a/3: 2 → 5 → 10 phút). Hết giờ gửi thử 1 ảnh trước rồi mới mở lại đủ luồng.* | Tài khoản đang nghỉ. Chờ, tool tự chạy tiếp. |
-| *⏳ tài khoản đang nghỉ — luồng này chờ …s (không còn tài khoản nào khác rảnh để thay ca).* | Mọi tài khoản khác đều bận hoặc đang nghỉ. Tool không treo, chỉ đang chờ. Thêm tài khoản để đỡ phải chờ. |
-| *🛑 tài khoản: đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản (Google đang siết), không phải IP…* | Đổi IP không cứu được, tool cho tài khoản nghỉ. Hay bị: giảm **Luồng**. |
-| *⚠️ tài khoản: kho proxy không còn IP sạch nào để đổi — thêm proxy vào kho hoặc bấm "Bỏ cờ" ở hộp Kho proxy* | Mọi proxy trong kho đang bị chặn hoặc tắt. Thêm proxy, hoặc mở hộp Kho proxy bấm <kbd>♻️ Bỏ cờ (dòng chọn / tất cả)</kbd>. |
-| *✅ tài khoản: ảnh gửi thử sau khi nghỉ đã ra — mở lại đủ luồng.* | Tài khoản chạy lại bình thường. |
-
-Chi tiết ở [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/).
-
-### Lỗi lấy mã xác minh (token reCAPTCHA)
-
-Mỗi ảnh Flow cần một mã xác minh do trình duyệt lấy. Cách lấy chọn ở **⚙️ Cài Đặt → ③ Lấy mã xác minh (token reCAPTCHA)**; nên để **Theo profile tài khoản** (khuyên dùng).
-
-| Tool báo | Cách xử lý |
-| --- | --- |
-| Trình duyệt lấy mã xác minh không phản hồi — bấm Dừng, chờ 30 giây rồi chạy lại. | Làm đúng như câu báo. |
-| Trình duyệt lấy mã xác minh bị đóng giữa chừng — chạy lại; nếu lặp lại thì khởi động lại tool. | Đừng tự đóng cửa sổ trình duyệt tool đang dùng. |
-| Chưa lấy được mã xác minh — kiểm tra Chrome còn chạy không, rồi chạy lại. | Kiểm tra Chrome, chạy lại. |
-| Trang Google không nạp được phần xác minh — kiểm tra mạng hoặc phần mềm diệt virus chặn HTTPS. | Tắt tính năng quét HTTPS của phần mềm diệt virus, hoặc thêm tool vào loại trừ. |
-| Máy chưa cài Chrome hoặc Chrome bị chặn — cài Chrome rồi chạy lại. | Cài Chrome, hoặc chuyển tài khoản sang Firefox. |
-
-## Nội dung bị chặn
-
-Các lỗi này **không hại tài khoản**, nhưng chạy lại y nguyên vẫn bị chặn: phải sửa prompt hoặc đổi ảnh.
-
-| Câu trong ô | Cách xử lý |
-| --- | --- |
-| Nội dung vi phạm chính sách — sửa lời tả | Viết lời tả nhẹ nhàng hơn. |
-| Nội dung tình dục / bạo lực / Ngôn từ thù ghét — sửa lời tả | Bỏ chi tiết bị chặn. |
-| Dính trẻ vị thành niên — sửa lời tả | Bỏ chi tiết tuổi, trẻ em. |
-| Dính người nổi tiếng — bỏ tên riêng | Bỏ tên người thật khỏi prompt. |
-| Ảnh tham chiếu có người nổi tiếng — đổi ảnh · Ảnh tham chiếu có trẻ em — đổi ảnh | Dùng ảnh tham chiếu khác. |
-| Prompt phải viết bằng tiếng Anh | Đổi **Ngôn ngữ prompt** sang English. |
-| Tiếng bị lọc, ảnh vẫn ra | Ảnh vẫn dùng được, chỉ mất phần tiếng. |
+| Thông báo | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| Không tìm thấy Google Chrome trên máy. Hãy cài Google Chrome, hoặc chuyển tài khoản này sang trình duyệt Firefox đi kèm tool. | Máy chưa cài Chrome. | Cài Google Chrome, hoặc chuột phải tài khoản → **🔁 Chuyển trình duyệt ▸ → 🦊 Sang Firefox (mang cookie theo)**. | Chọn trình duyệt phù hợp máy ngay lúc thêm tài khoản. |
+| ❌ Không tìm thấy ChromeDriver khớp Chrome! | Tool không tải được bộ điều khiển Chrome (~10 MB). Dòng ngay dưới ghi lý do thật. | Theo thứ tự: kiểm tra mạng; xem phần mềm diệt virus có xoá `chromedriver.exe` trong thư mục `.wdm` của người dùng không (thêm vào loại trừ); Chrome vừa tự cập nhật lên bản quá mới thì chờ vài ngày. **Cài lại Chrome không sửa được** các nguyên nhân này. | Thêm thư mục `.wdm` vào loại trừ của phần mềm diệt virus. |
+| Bản tool này chưa có sẵn trình duyệt Firefox đi kèm… | Thiếu thư mục `data\firefox-portable\`. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/), hoặc vào **👤 Tài Khoản → ⚙️ Cài đặt** chọn đường dẫn tới `FirefoxPortable.exe`. | Không xoá thư mục `data\`. |
+| Không thấy trình duyệt Firefox ở đường dẫn bạn đã chọn… | Đường dẫn Firefox tự chọn đã sai (file bị dời, xoá). | Mở **Cài đặt** của tab Tài khoản, chọn lại đường dẫn. | Không dời thư mục tool sau khi đã chọn đường dẫn. |
+| Firefox đã mở nhưng phần điều khiển của tool chưa nạp vào trình duyệt (AutoConfig)… | Firefox vừa tự cập nhật, hoặc phần mềm diệt virus chặn ghi vào thư mục Firefox. | Mở lại tool rồi thử lại. Vẫn lỗi: chọn lại đường dẫn Firefox trong Cài đặt của tab Tài khoản, và thêm thư mục tool vào loại trừ của phần mềm diệt virus. | Không tự cập nhật Firefox đi kèm. |
+| Firefox không mở được trang … trong … giây. | Mạng hoặc proxy của tài khoản không vào được trang. | Kiểm tra mạng, kiểm tra proxy (xem mục [Proxy](#proxy)). | Kiểm proxy trước mẻ lớn. |
 
 ## Phân cảnh bằng Gemini
 
 Bước phân cảnh ở tab **🎞️ Phụ đề/âm thanh → Video** và **Kịch Bản → Video** dùng Gemini qua tài khoản Google trong tool.
 
-| Thông báo | Nghĩa là | Cách xử lý |
-| --- | --- | --- |
-| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… | Mọi tài khoản đã thử đều không trả về cảnh nào. Từ bản 1.1.66, phần nào hỏng trên một tài khoản thì tool **tự chuyển sang tài khoản khác**, và câu báo liệt kê đúng các tài khoản đã thử. | Đọc các dòng ❌ phía trên trong Nhật ký. Mở từng tài khoản được liệt kê ở tab **👤 Tài Khoản** (nút <kbd>▶</kbd>), vào gemini.google.com xem còn đăng nhập không. Hết phiên thì chuột phải → *🔄 Tải lại cookie Gemini* hoặc đăng nhập lại, rồi chạy lại. |
-| ❌ Gói init bị từ chối: HTTP 400 | Tài khoản Gemini **gói thường** không nhận model đã chọn. | **Đã sửa ở 1.1.66**: tool tự gửi lại bằng model mặc định của tài khoản, Nhật ký ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*. Bản cũ hơn thì cập nhật tool. |
+| Thông báo | Nguyên nhân | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… | Mọi tài khoản đã thử đều không trả về cảnh nào. Từ bản 1.1.66, phần nào hỏng trên một tài khoản thì tool **tự chuyển sang tài khoản khác**. | Đọc các dòng ❌ phía trên trong Nhật ký. Mở từng tài khoản được liệt kê (nút <kbd>▶</kbd>), vào gemini.google.com xem còn đăng nhập không. Hết phiên thì chuột phải → **🔄 Tải lại cookie Gemini** hoặc đăng nhập lại, rồi chạy lại. | Bật **Dùng** cho vài tài khoản đã đăng nhập Gemini, không chỉ một. |
+| ❌ Gói init bị từ chối: HTTP 400 | Tài khoản Gemini **gói thường** không nhận model đã chọn. | **Đã sửa ở 1.1.66**: tool tự gửi lại bằng model mặc định của tài khoản, Nhật ký ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*. Bản cũ hơn thì cập nhật tool. | Cập nhật tool lên bản mới nhất. |
 
 ## ChatGPT
 
-| Thông báo | Cách xử lý |
-| --- | --- |
-| *'charmap' codec can't encode character …* | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu (ví dụ “Thảo”, “Hải”). Cập nhật tool lên bản mới nhất. |
-| Cloudflare chặn (403) | Đổi proxy hoặc IP, hoặc mở tài khoản đăng nhập tay một lần. |
-| ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn | Đăng nhập lại tài khoản. |
-| phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản | Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). |
-| ⛔ Đã TẮT tài khoản ChatGPT … — không lấy được token (hết phiên) | Đăng nhập lại ở **Tài Khoản → 💬 ChatGPT**, rồi bật lại công tắc **Dùng**. |
-| Tài khoản đã hết lượt tạo ảnh · 📭 Hết lượt hôm nay | Chờ sang ngày hoặc dùng tài khoản khác. |
-| ChatGPT đang chặn tốc độ (429) — chờ rồi thử lại | Giảm Luồng, chờ rồi thử lại. |
-| ChatGPT trả lời bằng lời, không tạo ảnh | Prompt bị hiểu là câu hỏi. Viết rõ là cần vẽ ảnh, hoặc sửa nội dung nhẹ hơn. |
+| Thông báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| *'charmap' codec can't encode character …* | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu. Cập nhật tool lên bản mới nhất. | |
+| Cloudflare chặn (403) | Đổi proxy hoặc IP, hoặc mở tài khoản đăng nhập tay một lần. | Dùng proxy sạch, ổn định cho tài khoản ChatGPT. |
+| ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn | Đăng nhập lại tài khoản. Tool đã tự thử lại vài lần trước khi báo. | Không dùng một tài khoản ChatGPT ở quá nhiều nơi cùng lúc. |
+| phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản | Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). | Không đăng xuất ChatGPT ở trình duyệt khác. |
+| ⛔ Đã TẮT tài khoản ChatGPT … — không lấy được token (hết phiên) | Đăng nhập lại ở **Tài Khoản → 💬 ChatGPT**, rồi bật lại công tắc **Dùng**. | |
+| Tài khoản đã hết lượt tạo ảnh · 🚫 hết lượt hôm nay — chuyển tài khoản | Chờ sang ngày hoặc dùng tài khoản khác. Tool tự chuyển nếu còn tài khoản. | Chia mẻ cho nhiều tài khoản. |
+| ChatGPT đang chặn tốc độ (429) — chờ rồi thử lại | Giảm Luồng, chờ rồi thử lại. | Giữ Luồng thấp. |
+| ChatGPT trả lời bằng lời, không tạo ảnh | Prompt bị hiểu là câu hỏi hoặc bị từ chối. Viết rõ là cần vẽ ảnh, hoặc sửa nội dung nhẹ hơn. | Viết prompt là mô tả hình ảnh, không đặt câu hỏi. |
+| 🔁 ảnh bị bộ lọc chặn — vẽ lại | Tool tự vẽ lại. Lặp mãi thì sửa prompt nhẹ hơn. | Như mục [Ảnh vi phạm chính sách](#ảnh-vi-phạm-chính-sách-nội-dung). |
 
 ## Muse AI
 
@@ -252,14 +448,14 @@ Bước phân cảnh ở tab **🎞️ Phụ đề/âm thanh → Video** và **K
 | ⚠️ Chưa đăng nhập · ⚠️ Chưa kiểm tra | Bấm 🔄. |
 | 🌐 Proxy lỗi | Chuột phải → **🛡 Đổi proxy…**, rồi **🔍 Kiểm tra ▸ Proxy** lại. |
 
-| Thông báo | Cách xử lý |
-| --- | --- |
-| *'charmap' codec can't encode character …* (khi kiểm tra, làm mới, đăng nhập hoặc tạo ảnh) | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu (ví dụ “Thảo”, “Hải”). Cập nhật tool, rồi bấm 🔄 ở tài khoản đó. |
-| *No module named 'websockets.asyncio'* | **Đã sửa ở 1.1.63.** Cập nhật tool, rồi bấm 🔄 ở tài khoản báo lỗi này để đăng nhập lại. |
-| **HTTP 401** ngay sau khi vừa đăng nhập tay | Hồ sơ còn phiên cũ. **Đã sửa ở 1.1.63**: cập nhật tool. Khi đăng nhập tay, đăng nhập tới khi vào hẳn trang Muse rồi **chờ tool tự đóng cửa sổ**, đừng tự đóng sớm. |
-| Nhật ký: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* | Cửa sổ bị đóng trước khi Muse kịp lưu phiên mới. Bấm 🔄 đăng nhập lại và chờ tool tự đóng cửa sổ. |
+| Thông báo | Cách xử lý | Cách tránh |
+| --- | --- | --- |
+| *'charmap' codec can't encode character …* (khi kiểm tra, làm mới, đăng nhập hoặc tạo ảnh) | **Đã sửa ở 1.1.66.** Cập nhật tool, rồi bấm 🔄 ở tài khoản đó. | |
+| *No module named 'websockets.asyncio'* | **Đã sửa ở 1.1.63.** Cập nhật tool, rồi bấm 🔄 ở tài khoản báo lỗi này để đăng nhập lại. | |
+| **HTTP 401** ngay sau khi vừa đăng nhập tay | Hồ sơ còn phiên cũ. Cập nhật tool, đăng nhập lại. | Đăng nhập tới khi vào hẳn trang Muse rồi **chờ tool tự đóng cửa sổ**, đừng tự đóng sớm. |
+| Nhật ký: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* | Bấm 🔄 đăng nhập lại và chờ tool tự đóng cửa sổ. | Như trên. |
 
-Từ bản 1.1.66, đăng nhập trên cửa sổ Firefox mở bằng nút <kbd>▶</kbd> ở cột **Hành động** (Nhật ký ghi *🌐 … mở Firefox*) rồi đóng lại thì bảng **tự cập nhật** trạng thái (thành **✅ Hoạt động** nếu phiên dùng được), không phải bấm thêm 🔄.
+Từ bản 1.1.66, đăng nhập trên cửa sổ Firefox mở bằng nút <kbd>▶</kbd> ở cột **Hành động** rồi đóng lại thì bảng **tự cập nhật** trạng thái (thành **✅ Hoạt động** nếu phiên dùng được), không phải bấm thêm 🔄.
 
 Xem [Tài khoản Muse AI](/tai-khoan/muse-ai/).
 
