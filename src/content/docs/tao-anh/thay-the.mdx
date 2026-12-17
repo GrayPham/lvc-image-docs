@@ -17,9 +17,18 @@ Tab này cũng **xoá** được một vật hay một người khỏi ảnh: b�
 
 <Shot src="/shots/tao-anh/thay-the.png" alt="Bố cục tab Thay Thế: 3 bước ở cột trái, bảng kết quả ảnh gốc và ảnh sau thay thế — LVC Image Gen" caption="① Bước 1: Import ảnh · ② Bước 2: Chọn ảnh thay thế · ③ Bước 3: Mô tả + 📋 Áp dụng cho tất cả · ④ 🚀 Bắt đầu / ⏹️ Dừng · ⑤ Bảng kết quả · ⑥ Thống kê, lọc, chạy lại lỗi, mở thư mục, xoá" />
 
+
+<Aside type="tip" title="Đầu vào của tab này">
+File nào nhận, đuôi gì, giới hạn bao nhiêu và cách xử lý khi đầu vào sai: xem [Chuẩn bị đầu vào](/bat-dau/dau-vao/#thay-thế).
+</Aside>
+
 ## Làm nhanh
 
 Số trong vòng đỏ trên mỗi ảnh là số bước. Khung đỏ là chỗ cần bấm hoặc cần điền.
+
+<Aside type="caution" title="Tích đúng 1 tài khoản trước khi chạy">
+Tab này tải ảnh gốc lên **đúng tài khoản sẽ vẽ**, nên ở tab **Tài Khoản** chỉ được tích **một** tài khoản Google Flow. Tích 0 hoặc từ 2 tài khoản trở lên thì mọi dòng thử lại tới hết số lần retry rồi báo lỗi.
+</Aside>
 
 <Steps>
 
@@ -274,6 +283,7 @@ Mở lại tool, tab Thay Thế tự nạp lại:
 | ❌ Không có ảnh thay thế | Làm Bước 2, hoặc bỏ tích **Dùng ảnh thay thế** nếu muốn xoá vật thể. |
 | ❌ Không có prompt | Gõ ô Bước 3 rồi bấm 📋, hoặc chuột phải → ✏️ Sửa prompt. |
 | ❌ Failed to generate replacement after 30 attempts | Thử hết 30 lần vẫn không vẽ được. Thường do tài khoản hết lượt/hết phiên hoặc prompt bị Google chặn. Kiểm tra tài khoản ở tab **Tài Khoản**, viết prompt nhẹ nhàng hơn, rồi chạy lại. |
+| Log *Chế độ CDP: chưa biết dùng tài khoản nào để upload ảnh tham chiếu. Tích đúng 1 tài khoản ở tab Tài Khoản rồi thử lại.* | Đang tích 0 hoặc nhiều tài khoản. Bấm ⏹️ Dừng tác vụ, ở tab **Tài Khoản** chỉ để tích **một** tài khoản, rồi bấm 🔄 Chạy lại tất cả task lỗi. |
 | ❌ Failed to upload original image after N attempts | Không tải được ảnh gốc lên. Kiểm tra mạng, tài khoản; ảnh quá nặng thì giảm dung lượng. |
 | ❌ File không tồn tại: … | Ảnh gốc đã bị xoá hoặc chuyển chỗ. Xoá dòng đó và nạp lại ảnh. |
 | ❌ File ảnh thay thế không tồn tại: … | Ảnh mẫu đã bị xoá hoặc chuyển chỗ. Chọn lại ảnh mẫu. |

@@ -23,6 +23,7 @@ export const navigation = [
 			{ label: 'Đăng nhập bản quyền', en: 'License sign-in', link: '/bat-dau/dang-nhap/', icon: 'padlock' },
 			{ label: 'Cập nhật tool', en: 'Update the tool', link: '/bat-dau/cap-nhat/', icon: 'cloud-download' },
 			{ label: 'Làm video đầu tiên', en: 'Your first video', link: '/bat-dau/video-dau-tien/', icon: 'rocket' },
+			{ label: 'Chuẩn bị đầu vào', en: 'Preparing inputs', link: '/bat-dau/dau-vao/', icon: 'document' },
 		],
 	},
 	{

@@ -1,0 +1,265 @@
+---
+title: Chuẩn bị đầu vào
+description: Mỗi tab cần nguyên liệu gì, nhận định dạng file nào, giới hạn bao nhiêu, và xử lý ra sao khi đầu vào sai.
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Phần lớn lỗi "chạy không ra" bắt nguồn từ đầu vào: file sai đuôi, chữ sai mã hoá, chưa tích tài khoản, ảnh nằm trong thư mục con. Trang này gom **đầu vào của mọi tab** vào một chỗ. Chuẩn bị đúng trước khi bấm chạy là tránh được gần hết.
+
+Mỗi tab có ba phần:
+
+- **Cần chuẩn bị**: tool nhận gì, định dạng nào, giới hạn bao nhiêu.
+- **Tool tự xử lý**: những chỗ tool lặng lẽ sửa hoặc bỏ qua, không báo.
+- **Khi đầu vào sai**: câu tool hiện ra → vì sao → cách xử lý → cách tránh.
+
+## Tab nào cần gì
+
+| Tab | Nguyên liệu chính | Phải có sẵn trước |
+| --- | --- | --- |
+| [🔥 Tạo Image](#tạo-image) | Prompt (gõ, dán, file `.txt` / `.json`). Ảnh tham chiếu nếu cần giữ mặt nhân vật. | Ít nhất 1 tài khoản đã tích ở tab Tài Khoản. |
+| [🔄 Thay Thế](#thay-thế) | Ảnh gốc cần sửa + **một** ảnh thay thế + câu yêu cầu. | **Đúng 1** tài khoản Google Flow được tích. |
+| [📖 Kịch Bản → Video](#kịch-bản--video) | Ý tưởng **hoặc** lời dẫn có sẵn. Ảnh nhân vật, nhạc nếu muốn. | Tài khoản Google đã tích **và** đã đăng nhập. `ffmpeg.exe`. |
+| [🎞️ Phụ đề/âm thanh → Video](#phụ-đềâm-thanh--video) | Một file phụ đề, âm thanh hoặc video, hoặc một link video. | Tài khoản Google. `ffmpeg.exe`, `ffprobe.exe`, `transcribe_worker.exe`, `yt-dlp.exe` (nếu dùng link). |
+| [✂️ Auto Cap](#auto-cap) | Thư mục ảnh/clip + file tiếng (tuỳ chọn) + `.srt` (tuỳ chọn). | CapCut đã cài và đã mở ít nhất một dự án. Không cần tài khoản. |
+| [🔌 API Server](/cong-cu/api-server/) | Lệnh gọi từ chương trình khác: prompt, tối đa 3 ảnh tham chiếu, tối đa 8 ảnh mỗi lệnh. | Máy chủ đang bật, có khoá API, có tài khoản sẵn sàng. |
+
+## Quy tắc chung cho mọi tab
+
+| Quy tắc | Vì sao | Cách làm |
+| --- | --- | --- |
+| **File chữ lưu dạng UTF-8** | Tool đọc `.txt`, `.json`, `.srt` theo UTF-8. File lưu kiểu *ANSI* (mặc định của Notepad đời cũ, của Word khi *Save as Plain Text*) thì báo lỗi đọc file hoặc ra chữ lỗi font. | Mở file bằng Notepad → *File → Save As* → ô **Encoding** chọn **UTF-8** → Save. |
+| **Đặt ảnh/video thẳng trong thư mục đã chọn** | Mọi tab chọn thư mục đều **không** quét thư mục con. | Gom file vào một thư mục phẳng. Cần chia nhóm thì dùng nhiều thư mục (Auto Cap) hoặc nhiều lần chọn. |
+| **Đặt tên file có số thứ tự đầu** | Tab Kịch Bản (*Dùng folder ảnh có sẵn*) và Auto Cap xếp file theo **tên**. | Đặt `001_...`, `002_...`, … thay vì `1`, `2`, `10` (để `10` không đứng trước `2`). |
+| **Đường dẫn ngắn** | Windows giới hạn đường dẫn 260 ký tự. Auto Cap báo lỗi khi vượt. | Để dự án gần gốc ổ đĩa, ví dụ `D:\Video\Tap01`. |
+| **Không xoá, đổi tên, di chuyển file khi đang chạy** | Tool giữ đường dẫn lúc nạp. File biến mất thì dòng đó lỗi *File không tồn tại*. | Chuẩn bị xong hết rồi mới nạp. Lỡ di chuyển thì nạp lại. |
+| **Tích và đăng nhập tài khoản trước** | Tab tạo ảnh và tạo video đều lấy tài khoản đang tích ở tab Tài Khoản. | Xem [Tổng quan tài khoản](/tai-khoan/tong-quan/). Cột **Trạng thái** phải là ✅. |
+
+## Tạo Image
+
+### Cần chuẩn bị
+
+**Prompt.** Bấm <kbd>➕ Thêm Prompts</kbd> để mở hộp **📝 Quản lý Prompts**. Prompt mới luôn được **nối thêm** vào bảng, không thay bảng cũ.
+
+| Cách đưa prompt vào | Tool cắt thế nào | Hợp với |
+| --- | --- | --- |
+| **➕ Thêm hàng loạt — mỗi dòng một prompt** (mặc định) | Mỗi dòng có chữ là một prompt. Dòng trống bị bỏ. Khoảng trắng đầu/cuối dòng bị cắt. | Danh sách prompt ngắn. |
+| **📑 Tách theo mốc — SHOT 1, P1, Cảnh 1, \| …** | Cắt ở **dòng mốc**, không cắt theo dòng. Mỗi cảnh dài bao nhiêu dòng cũng được. | Kịch bản nhiều cảnh, mỗi cảnh nhiều dòng. |
+| **📝 Thêm 1 prompt — cả khối là một prompt** | Cả ô là một prompt. | Một prompt dài, chi tiết. |
+| **🧩 Dán JSON — mỗi đối tượng một prompt** | Mỗi đối tượng trong mảng JSON là một prompt. | File `scenes.json` của tab Phụ đề, JSON từ chatbot. |
+| <kbd>📂 Import từ file</kbd> | Nạp file `.txt` hoặc `.json` vào ô nhập. File `.json` tự chuyển sang chế độ JSON. | Prompt soạn sẵn ở nơi khác. |
+
+Kiểu mốc ở chế độ **Tách theo mốc**: *Tự nhận (khuyên dùng)*, *Mỗi dòng một prompt*, *Dòng trống ngăn cách*, *Ký tự |*, *SHOT 1, SHOT 2…*, *SCENE 1 / Cảnh 1…*, *P1, P2, P3…*, *1. / 2) / 3 -…*, *✏️ Tự đặt mốc…*.
+
+- Dòng mốc phải **bắt đầu dòng** và **kèm số**, ví dụ `Cảnh 3`, `SHOT 12`, `P4`, `5.`.
+- Chữ nằm **trước** mốc đầu tiên bị bỏ. Đặt tiêu đề, ghi chú lên trên thì không sao; đặt nội dung cảnh 1 lên trên mà quên mốc thì mất cảnh đó.
+- *Tự nhận* thử lần lượt SHOT, SCENE, P, số, `|`, dòng trống, rồi mỗi dòng. Kiểu nào cắt ra từ 2 cảnh trở lên thì dùng kiểu đó.
+- *Tự đặt mốc*: gõ tối đa 12 từ mốc, ngăn bằng dấu phẩy, `|` hoặc `;`, ví dụ `Phân cảnh, Đoạn`.
+
+JSON nhận các dạng: mảng đối tượng `[{"prompt": "..."}]`, mảng chuỗi `["...", "..."]`, đối tượng bọc ngoài `{"scenes": [...]}` (hoặc `prompts`, `items`, `data`, `results`, `list`), một đối tượng đơn, hoặc mỗi dòng một đối tượng. Khung ```` ```json ```` dán từ chatbot được tự gỡ. Tool lấy chữ ở khoá đầu tiên tìm thấy theo thứ tự `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`, `scene_prompt`, `desc`.
+
+**Ảnh tham chiếu** (giữ mặt nhân vật, giữ sản phẩm):
+
+| Mục | Quy định |
+| --- | --- |
+| Đuôi file | `.png`, `.jpg`, `.jpeg`, `.webp`. Nút *👥 Thêm nhân vật hàng loạt* nhận thêm `.gif`; *Gán lần lượt* nhận thêm `.bmp`. |
+| Số ảnh mỗi prompt | Tối đa **10** với Banana. **Muse AI chỉ dùng 6 ảnh đầu**, phần thừa bị bỏ không báo. |
+| Dung lượng | Tool không thu nhỏ hay đổi định dạng ảnh, gửi nguyên file. |
+| Tên file khi thêm nhân vật hàng loạt | Tên file (bỏ đuôi, bỏ tiền tố `character_` / `char_`) là **tên nhân vật**. Tool gắn ảnh vào prompt nào **có chứa tên đó** (không phân biệt hoa thường, `_` coi như dấu cách). Tên dài được dò trước. |
+
+**Các ô cài đặt** (đều có mặc định, chỉ đổi khi cần): **📐 Tỷ lệ** Portrait 9:16 · **🎨 Ảnh/prompt** 2 (1–4) · **⚡ Luồng** 3 (1–10, là tổng số ảnh chạy cùng lúc) · **Model** Banana 3 · **Định dạng** Tự động · **Tải xuống** `Downloads\GeminiImages`. Một tab tác vụ chứa được tối đa 30 tác vụ.
+
+### Tool tự xử lý
+
+- Prompt trùng nhau **không** bị gộp. Dán hai lần là tạo hai lần, tốn gấp đôi lượt.
+- Ô xem trước chỉ liệt kê 200 mục đầu, nhưng số đếm vẫn đúng tổng.
+- Dòng không có ảnh tham chiếu được tạo như ảnh từ chữ thường.
+- Ảnh tham chiếu bị xoá sau khi gắn: cột ảnh hiện `?`. Lúc chạy, tool **bỏ ảnh đó và vẫn tạo ảnh**, log ghi *upload ảnh tham chiếu hỏng, bỏ ảnh này*. Ảnh ra sẽ không giống nhân vật.
+- Tắt *Tự động tải về* hoặc để trống thư mục lưu: ảnh vẫn tạo nhưng **không lưu xuống máy**, tool không nhắc.
+
+### Khi đầu vào sai
+
+| Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **Lỗi** — *Không thể đọc file: 'utf-8' codec can't decode…* | File `.txt` / `.json` không lưu dạng UTF-8. | Mở file bằng Notepad → *Save As* → Encoding **UTF-8** → import lại. | Luôn lưu file prompt dạng UTF-8. |
+| *❌ Không tìm thấy mốc nào. Đổi ô "Mốc" sang đúng kiểu bạn đang dùng…* | Chọn **Tách theo mốc** nhưng văn bản không có dòng mốc khớp kiểu đã chọn. | Đổi ô **Mốc** sang *Tự nhận*, hoặc chọn **Thêm hàng loạt**. | Viết mốc ở đầu dòng, kèm số: `Cảnh 1`, `SHOT 1`. |
+| *❌ Không thấy dòng nào mở đầu bằng … kèm SỐ…* | Mốc tự đặt có trong bài nhưng không kèm số, hoặc không đứng đầu dòng. | Sửa văn bản thành `Phân cảnh 1`, `Phân cảnh 2`… | Như trên. |
+| *❌ JSON không hợp lệ: …* | Thiếu dấu phẩy, ngoặc, hoặc dùng nháy cong `“ ”` thay vì nháy thẳng `" "`. | Dán JSON vào một trang kiểm tra JSON để tìm dòng lỗi, hoặc nhờ chatbot xuất lại "chỉ JSON". | Copy JSON bằng nút *Copy code* của chatbot, không bôi đen tay. |
+| *Đọc được N đối tượng nhưng không đối tượng nào có khoá prompt…* | JSON đúng cú pháp nhưng tên khoá lạ, ví dụ `"mo_ta"`. | Đổi tên khoá thành `prompt` (hoặc `image_prompt`, `description`…). | Khi nhờ chatbot, yêu cầu khoá tên `prompt`. |
+| *Chưa có prompt nào!* / *⚠️ Vui lòng nhập ít nhất một prompt* | Ô nhập trống, hoặc mọi mục đã bị *🚫 Bỏ mục này*. | Nhập prompt rồi bấm OK. | — |
+| *Vui lòng nhập prompts!* khi bấm Bắt đầu | Bảng tác vụ không có dòng nào. | Bấm <kbd>➕ Thêm Prompts</kbd> trước. | — |
+| *Tất cả các ảnh đã được tạo thành công! Không có ảnh nào cần tạo thêm.* | <kbd>▶ Bắt đầu</kbd> chỉ chạy dòng đang **chờ**. Dòng ✅, ❌, 🚫 đều bị bỏ qua, nên câu này hiện cả khi **mọi dòng đều lỗi**. | Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>, hoặc chuột phải dòng → *Đặt lại trạng thái*. | — |
+| *Bạn đã đạt tối đa 10 nhân vật!* | Đã đủ 10 ô ảnh tham chiếu chung. | Bỏ bớt ảnh ít quan trọng. Ghép nhiều nhân vật vào một ảnh nếu cần. | Chỉ gắn nhân vật có mặt trong cảnh. |
+| Ảnh ra không giống nhân vật dù đã thêm hàng loạt | Tên nhân vật (tên file) không xuất hiện trong prompt, nên không được gắn. Hoặc tên quá ngắn (dưới 3 ký tự, tool tô cam) nên gắn nhầm. | Đặt tên file đúng tên gọi trong prompt, ví dụ `Lan.png` cho prompt có chữ "Lan". | Dùng tên riêng, dài từ 3 ký tự, không trùng một từ thông dụng. |
+| *Chưa chọn thư mục lưu ảnh!* / *Không thể tạo thư mục:…* | Ô **Tải xuống** trống, hoặc ổ đĩa không ghi được (ổ USB đã rút, ổ mạng mất kết nối). | Bấm 📁 chọn thư mục trên ổ cứng của máy. | Không lưu thẳng vào ổ USB hay ổ mạng. |
+| Log *❌ Đa tài khoản: chưa có tài khoản nào ở tab Tài Khoản.* | Chưa thêm hoặc chưa tích tài khoản. | Thêm tài khoản và tích ô ở tab Tài Khoản. | — |
+
+## Thay Thế
+
+### Cần chuẩn bị
+
+| Nguyên liệu | Quy định |
+| --- | --- |
+| **Ảnh gốc** (Bước 1) | `.png`, `.jpg`, `.jpeg`, `.webp`. <kbd>📁 Chọn ảnh (File)</kbd> chọn nhiều file; <kbd>📂 Chọn ảnh (Thư mục)</kbd> lấy ảnh **ngay trong** thư mục, không lấy thư mục con. Không giới hạn số ảnh. Ảnh mới nối vào cuối bảng; ảnh đã có (cùng đường dẫn) bị bỏ qua. |
+| **Ảnh thay thế** (Bước 2) | **Một** ảnh dùng chung cho mọi dòng. Lấy từ *📚 Kho*, *📤 Upload* (cùng 4 đuôi trên) hoặc *🤖 AI* tạo mới. Bỏ tích *Dùng ảnh thay thế* ở dòng nào thì dòng đó chỉ chạy theo câu yêu cầu (ví dụ xoá vật thể). |
+| **Câu yêu cầu** (Bước 3) | Cả ô là một câu. Chọn ảnh thay thế lúc ô đang trống thì tool tự điền *Thay thế nhân vật trong ảnh bằng `<tên file>`*. |
+| **Tài khoản** | Tích **đúng 1** tài khoản Google Flow ở tab Tài Khoản. Ảnh gốc phải được tải lên đúng tài khoản sẽ tạo ảnh, nên tool không tự chọn khi có 0 hoặc từ 2 tài khoản được tích. |
+
+Cài đặt: **Tỷ lệ** 16:9 · **Model** Banana 3 · **Số luồng** 3 (1–10) · **Số lần retry** 30 (0–50, mỗi lần chờ 15 giây). Mỗi ảnh gốc ra **1** ảnh `.jpg`, lưu ở `data\character_replacement\session_<ngày giờ>\` trong thư mục tool.
+
+### Tool tự xử lý
+
+- File đuôi khác và thư mục con bị bỏ qua, không báo.
+- Tỷ lệ và model **không** được nhớ khi tắt tool. Mỗi lần mở lại, kiểm tra lại hai ô này.
+
+### Khi đầu vào sai
+
+| Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| Log *Chế độ CDP: chưa biết dùng tài khoản nào để upload ảnh tham chiếu. Tích đúng 1 tài khoản ở tab Tài Khoản rồi thử lại.* | Đang tích 0 tài khoản, hoặc từ 2 tài khoản trở lên. Dòng sẽ thử lại tới 30 lần (khoảng 7–8 phút) rồi mới báo lỗi. | Bấm <kbd>⏹️ Dừng</kbd>, sang tab Tài Khoản tích đúng 1 tài khoản, rồi chạy lại dòng lỗi. | Trước khi chạy Thay Thế, bỏ tích hết, chỉ để 1 tài khoản. |
+| *Không tìm thấy ảnh nào trong thư mục!* | Thư mục không có ảnh đúng đuôi, hoặc ảnh nằm trong thư mục con. | Chọn đúng thư mục chứa ảnh, hoặc chọn file lẻ. | Gom ảnh vào một thư mục phẳng. |
+| *Tất cả các ảnh đã được thêm vào danh sách!* | Mọi ảnh vừa chọn đã có trong bảng. | Không cần làm gì. | — |
+| *Vui lòng chọn ảnh thay thế!* | Bấm ✅ Chọn khi chưa chọn ảnh nào. | Bấm vào một ảnh trong Kho hoặc Upload trước. | — |
+| Trạng thái dòng *❌ Không có ảnh thay thế* | Dòng đang tích *Dùng ảnh thay thế* mà chưa có ảnh thay thế. | Chọn ảnh ở Bước 2, hoặc bỏ tích ở dòng đó. | — |
+| Trạng thái dòng *❌ Không có prompt* | Dòng không có câu yêu cầu. | Gõ câu ở Bước 3 → bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd>. | — |
+| Ảnh ra vẫn theo câu cũ dù đã sửa ô Prompt trong bảng | Sửa thẳng trong ô bảng **không** đổi câu tool dùng. | Sửa bằng chuột phải → *✏️ Sửa prompt…*, hoặc nút 📋 ở Bước 3. | Không nhấp đúp sửa trong ô Prompt. |
+| *Không có tác vụ nào đang chờ xử lý…* | Mọi dòng đã ✅ hoặc ❌. | Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>, hoặc chuột phải → *🔄 Đặt lại trạng thái*. | — |
+| *File không tồn tại: …* / *File ảnh thay thế không tồn tại: …* | Ảnh bị xoá hoặc di chuyển sau khi nạp. | Nạp lại ảnh. | Không dọn thư mục ảnh khi tool đang mở. |
+| *Cần cấu hình ImageFX token trong Settings!* (thẻ 🤖 AI) | Thẻ AI cần mã tạo ảnh mà chưa có. | Dùng thẻ *📤 Upload* với ảnh có sẵn. | — |
+
+## Kịch Bản → Video
+
+### Cần chuẩn bị
+
+| Nguyên liệu | Quy định |
+| --- | --- |
+| **Ý tưởng** (chế độ *Từ ý tưởng (AI viết)*) | Một câu hoặc một đoạn mô tả. Không giới hạn độ dài. AI viết lời dẫn theo **Thời lượng**, **Ngôn ngữ**, **Lĩnh vực**. |
+| **Lời dẫn** (chế độ *Đã có sẵn truyện*) | Dán nguyên văn truyện. Tool **không** cắt theo dòng; AI tự chia cảnh. Truyện dài được chia phần khoảng 15 cảnh mỗi phần, cắt ở ranh giới đoạn/câu. Không nhận file, chỉ dán chữ. |
+| **Thời lượng** | 10–99999 giây (mặc định 60). Từ 12 phút trở lên, AI viết theo chương. Có lời đọc sẵn thì đặt bằng độ dài file đó. |
+| **Ảnh nhân vật / bối cảnh** (tuỳ chọn) | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. Tên file thành tên nhân vật. Kéo thả ảnh vào dòng là gắn ảnh cho dòng đó. Dòng đã có ảnh thì tool không vẽ lại. Xem [Nhân vật & bối cảnh](/lam-video/nhan-vat-canh/). |
+| **Âm thanh** (nhạc nền / lời đọc, tuỳ chọn) | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma`. Tự lặp cho đủ video và nhỏ dần ở cuối. Âm lượng 0–200 %, mặc định 60. |
+| **Folder ảnh có sẵn** (tuỳ chọn) | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. Xếp theo **tên**, gán lần lượt cho cảnh 1, 2, 3… Phải phân cảnh xong trước. |
+| **Dự án** | Nhập gói `.lvcproj` xuất từ chính tab này. |
+| **Tài khoản** | Tài khoản Google vừa **được tích** vừa **đã đăng nhập** (dấu ✗ đỏ là chưa). Model ChatGPT cần tài khoản ở *💬 ChatGPT*; OpenRouter cần khoá ở tab Cài Đặt. |
+
+### Tool tự xử lý
+
+- Truyện không có nhân vật nào: tool bỏ bước nhân vật, vẽ từng cảnh độc lập.
+- Số nhân vật vượt mức đặt: nhân vật thừa bị bỏ, log ghi tên.
+- Vẽ ảnh nền bối cảnh hỏng: tool vẫn tạo ảnh cảnh, không có ảnh nền.
+- Truyện ngắn hơn nhiều so với thời lượng: log báo ảnh sẽ bị kéo dài.
+- Cảnh chưa có ảnh bị bỏ khi xuất video. Không chọn nhạc thì video không tiếng, kèm file `.srt`.
+
+### Khi đầu vào sai
+
+| Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **Chưa có ý tưởng** — *Nhập ý tưởng để AI viết lời dẫn.* | Chế độ *Từ ý tưởng* mà ô trống. | Gõ ý tưởng, hoặc đổi sang *Đã có sẵn truyện* nếu đã có lời. | — |
+| **Chưa có lời dẫn** — *Chế độ "Đã có sẵn truyện" cần bạn dán lời dẫn vào ô Lời dẫn.* | Ô Lời dẫn trống. | Dán truyện vào ô. | — |
+| **Chưa có lời dẫn** — *Cần lời dẫn trước khi tạo nhân vật / phân cảnh.* | Bấm chạy riêng bước 2 hoặc 3 khi chưa có lời dẫn. | Chạy bước viết lời dẫn trước, hoặc dán lời dẫn. | — |
+| **Chưa có tài khoản dùng được** — *Không có tài khoản nào vừa được tích chọn vừa đăng nhập.* | Tài khoản đang tích đều chưa đăng nhập, hoặc chưa tích. | Tích tài khoản ở mục **4 · Tạo ảnh**; chưa đăng nhập thì vào tab Tài Khoản đăng nhập từ Profile; rồi bấm **Làm mới**. | Kiểm tra danh sách tài khoản không còn dấu ✗ đỏ trước khi chạy. |
+| *Không tìm thấy tài khoản Gemini nào đã đăng nhập…* | Bước viết lời / chia cảnh cần phiên Gemini mà không có. | Đăng nhập lại một tài khoản Google ở tab Tài Khoản. | — |
+| *Chưa có tài khoản ChatGPT nào đang bật…* | Chọn model ChatGPT mà chưa thêm tài khoản ChatGPT. | Thêm ở tab Tài Khoản → 💬 ChatGPT, hoặc đổi về model Gemini. | — |
+| *Chưa có API key OpenRouter…* | Chọn model OpenRouter mà chưa nhập khoá. | Nhập ở tab Cài Đặt → **API Key OpenRouter**, hoặc đổi về Gemini. | — |
+| *"X" … không nhận ảnh tham chiếu nhân vật* (chữ đỏ dưới ô model) | Model ảnh đang chọn không dùng được ảnh nhân vật. | Đổi sang Banana 3 / Banana 2.1 / Banana Lite. | Giữ nhân vật thì dùng model Banana. |
+| **Chưa phân cảnh** / *Cần có phân cảnh trước khi gán ảnh.* | Bấm tạo ảnh hoặc gán folder ảnh khi chưa chia cảnh. | Chạy bước Phân cảnh trước. | — |
+| **Folder rỗng** — *Không thấy ảnh nào.* | Thư mục chọn không có ảnh đúng đuôi. | Chọn đúng thư mục. | — |
+| **Chưa có ảnh** — *Cần ít nhất một cảnh có ảnh để render.* | Bấm xuất video khi chưa cảnh nào có ảnh. | Tạo ảnh trước. | — |
+| **Thiếu ffmpeg** — *Cần ffmpeg để render video…* | `ffmpeg.exe` không nằm cạnh tool. | Chép `ffmpeg.exe` từ bộ cài vào thư mục tool, mở lại. | Giải nén **cả** bộ cài, không tách riêng file exe. |
+| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 2.1 / BananaPro / BananaLite / ImageGen4.* | Model ảnh đang chọn không chạy được ở bước này. Câu gợi ý còn ghi tên model cũ. | Chọn **Banana 3**, **Banana 2.1** hoặc **Banana Lite**. | — |
+
+## Phụ đề/âm thanh → Video
+
+### Cần chuẩn bị
+
+| Loại nguồn | Đuôi file nhận | Ghi chú |
+| --- | --- | --- |
+| Phụ đề | `.srt`, `.vtt` | Đọc ngay khi chọn, bỏ qua bước tách sub. Video ra **không có tiếng**. `.ass`, `.txt` bị từ chối. |
+| Âm thanh | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma` | Tool tự nghe, viết phụ đề, ghép tiếng gốc vào video. |
+| Video | `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`, `.wmv`, `.flv`, `.ts` | Tool tách tiếng rồi làm như âm thanh. Video phải **có tiếng**. |
+| Link | Mọi link `http://` / `https://` mà yt-dlp tải được: YouTube, TikTok, Facebook… | Chỉ tải **một** video, không tải cả playlist. Chất lượng tải: *Chỉ tiếng*, 480p (mặc định), 720p, 1080p. |
+| Cookie | `.txt` (dạng Netscape), JSON xuất từ extension, hoặc chuỗi `tên=giá trị` | Cho video cần đăng nhập. Nhận YouTube, TikTok, Douyin, Facebook, Instagram, X, Bilibili, Vimeo. |
+
+Mốc thời gian `.srt` dạng `00:01:02,500 --> 00:01:05,000`; `.vtt` được bỏ giờ (`01:02.500`). Không giới hạn dung lượng hay độ dài nguồn; dùng **✂️ Chỉ lấy một đoạn** để làm một phần của nguồn dài.
+
+**Hàng đợi** ([Hàng đợi kịch bản](/lam-video/hang-doi/)): hộp *Thêm kịch bản* nhận file (chọn lẻ hoặc *Chọn cả thư mục…*, không lấy thư mục con) và link (mỗi dòng một link), trộn được trong một mẻ. Mỗi file / link thành một kịch bản. Dòng link chỉ được tải khi tới lượt.
+
+**Phải có sẵn** (dòng trạng thái dưới khối nguồn báo *Sẵn sàng* hoặc *Còn thiếu: …*):
+
+- `ffmpeg.exe`, `ffprobe.exe`: tách tiếng, xuất video.
+- `transcribe_worker.exe`: tách sub từ âm thanh/video. Lần đầu chạy, tool tải mô hình nhận dạng (75 MB tới 3 GB tuỳ cỡ chọn).
+- `yt-dlp.exe`: thiếu thì ô dán link bị khoá.
+- Tài khoản Google đã tích và đăng nhập (chia cảnh + tạo ảnh).
+
+### Tool tự xử lý
+
+- Mã hoá phụ đề: thử UTF-8, UTF-16, rồi kiểu Windows. File lạ **không bị từ chối** nhưng chữ có thể lỗi font.
+- Thẻ định dạng (`<i>`, `{\an8}`) bị gỡ; câu nhiều dòng được nối thành một dòng.
+- Khối phụ đề thiếu mốc thời gian hoặc không có chữ bị bỏ.
+- Hàng đợi bỏ dòng trùng: cùng file, hoặc cùng video YouTube dù link khác dạng (`watch`, `youtu.be`, `shorts`…).
+- Video đã tải trong dự án được dùng lại, không tải lại.
+- Tách sub bằng card đồ hoạ lỗi thì tự chuyển sang CPU.
+- Dòng hàng đợi lỗi mà chưa có ảnh nào được tự chạy lại **một lần** ở cuối hàng đợi.
+
+### Khi đầu vào sai
+
+| Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **Định dạng lạ** — *Chỉ nhận file sub (.srt/.vtt), audio hoặc video.* | Chọn `.ass`, `.txt`, `.docx`… | Đổi phụ đề sang `.srt` (CapCut, Subtitle Edit xuất được). Chữ thuần thì dùng tab Kịch Bản → Video, chế độ *Đã có sẵn truyện*. | — |
+| **Sub rỗng** — *Không đọc được câu thoại nào trong file.* | File `.srt` sai mốc thời gian (thiếu `-->`, dùng `00:01:02:500`…). | Mở file bằng Notepad, sửa mốc đúng dạng `00:01:02,500 --> 00:01:05,000`, hoặc xuất lại từ phần mềm làm phụ đề. | Xuất phụ đề từ phần mềm, không gõ tay. |
+| Chữ trong bảng cảnh bị lỗi font (`Ã`, `Æ`, `�`) | File phụ đề không lưu UTF-8. | Mở `.srt` bằng Notepad → *Save As* → **UTF-8**, chọn lại file. | Luôn lưu phụ đề dạng UTF-8. |
+| *Video "…" không có luồng tiếng nào.* | Video câm (chỉ hình). | Dùng file tiếng riêng hoặc phụ đề. | — |
+| *Không nhận dạng được câu thoại nào trong file.* | Nguồn chỉ có nhạc, không có lời, hoặc lời quá nhỏ. | Dùng file có giọng nói rõ, hoặc dùng phụ đề có sẵn. | — |
+| Log *⚠️ Có N dòng liền nhau trùng một câu… đoạn đó có thể là nhạc/không lời hoặc sai ngôn ngữ.* | Đoạn nhạc bị nghe thành chữ, hoặc ô ngôn ngữ nhận dạng sai. | Chọn đúng ô **Ngôn ngữ** trong *Cài đặt nhận dạng chi tiết ▾*; cắt bỏ đoạn nhạc bằng *✂️ Chỉ lấy một đoạn*. | — |
+| **Chưa tách được sub** — *Cần file transcribe_worker.exe đặt CẠNH file "LVC Image Gen.exe".* | Thiếu file tách sub. | Chép `transcribe_worker.exe` từ bộ cài vào thư mục tool, mở lại. Trong lúc chờ, dùng `.srt` có sẵn. | Giải nén **cả** bộ cài. |
+| **Thiếu ffmpeg** — *Cần ffmpeg để tách tiếng khỏi video.* | Thiếu `ffmpeg.exe`. | Chép từ bộ cài vào thư mục tool. | Như trên. |
+| **Đoạn cắt sai** — *mốc "đến" phải sau mốc "từ"* / *bắt đầu ở … nhưng nguồn chỉ dài …* | Mốc **Từ / đến** sai. | Sửa mốc: **đến** lớn hơn **Từ**, **Từ** nhỏ hơn độ dài nguồn. `00:00:00` ở ô **đến** là lấy tới hết. | — |
+| *Không có câu thoại nào trong đoạn …* | Đoạn cắt rơi vào chỗ không có lời. | Nới rộng đoạn cắt. | — |
+| **Link không hợp lệ** — *Dán một link đầy đủ bắt đầu bằng http:// hoặc https://* | Dán thiếu `https://`, hoặc dán chữ không phải link. | Copy lại link từ thanh địa chỉ trình duyệt. | — |
+| *Trang yêu cầu đăng nhập để xác minh không phải robot — cần nạp cookie…* | YouTube chặn tải từ IP/máy này. | Bật **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, hoặc bấm <kbd>Cookie</kbd> nạp `cookies.txt`. | Để ô 🍪 bật sẵn; có [kho proxy](/tai-khoan/kho-proxy/). |
+| *Video riêng tư hoặc chỉ dành cho thành viên — cần cookie.* | Video không công khai. | Nạp cookie của tài khoản xem được video đó. | — |
+| *Trang từ chối tải (403). Thường do yt-dlp đã cũ…* | `yt-dlp.exe` cũ, trang đã đổi cách chặn. | Tải `yt-dlp.exe` mới ở github.com/yt-dlp/yt-dlp/releases, thay file cạnh tool. Vẫn lỗi thì nạp cookie. | Cập nhật tool đều; thay yt-dlp khi tải link lỗi hàng loạt. |
+| *Video không còn tồn tại hoặc bị chặn ở khu vực này.* | Video đã xoá, hoặc chặn theo quốc gia. | Dùng proxy nước khác, hoặc bỏ link đó. | — |
+| *Link không được hỗ trợ.* | yt-dlp không biết trang này. | Tải video về máy bằng cách khác rồi chọn file. | — |
+| *Hết thời gian chờ — mạng chậm hoặc trang không phản hồi.* | Mạng chập chờn. | Chạy lại dòng lỗi. | — |
+| **Không nạp được cookie** — *Không nhận ra dạng cookie…* / *…không ghi trang web nào* | File cookie sai dạng, hoặc chuỗi `tên=giá trị` chưa chọn nền tảng. | Xuất lại `cookies.txt` bằng extension; với chuỗi, chọn ô **Nền tảng** rồi lưu. | — |
+| **Thư mục trống** — *Không thấy video / audio / phụ đề nào nằm thẳng trong thư mục này.* | File nằm trong thư mục con, hoặc sai đuôi. | Chọn đúng thư mục chứa file. | Gom file vào thư mục phẳng. |
+| *Bỏ qua N dòng không phải link…* / *Bỏ qua N link đã có trong danh sách.* | Ô link có dòng thừa hoặc link trùng. | Không cần làm gì, tool đã bỏ. | — |
+| **Không còn file** — *File nguồn của kịch bản này không còn trên đĩa* | File nguồn bị xoá/di chuyển sau khi vào hàng đợi. | Xoá dòng, thêm lại file. | Không dọn thư mục nguồn khi hàng đợi chưa chạy xong. |
+| **Chưa chọn thư mục xuất** | Bật *Đóng gói để đăng* mà chưa chọn thư mục. | Chọn thư mục xuất ở khối Đóng gói. | — |
+
+## Auto Cap
+
+### Cần chuẩn bị
+
+| Nguyên liệu | Quy định |
+| --- | --- |
+| **Thư mục ảnh / video** (bắt buộc) | Ảnh `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`; clip `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`. Không quét thư mục con. Trong mỗi thư mục, ảnh và clip **trộn theo tên** (`001_`, `002_`…); nhiều thư mục thì theo thứ tự dòng. |
+| **File tiếng** (tuỳ chọn) | `.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg` (không nhận `.opus`, `.wma`). Không có tiếng thì mỗi ảnh 5 giây. |
+| **Thư mục audio** (tuỳ chọn) | Nối các file tiếng theo tên. Mỗi file kèm được một `.srt` **cùng tên**. |
+| **File SRT** (tuỳ chọn) | Chỉ `.srt`, nên lưu UTF-8. |
+| **Logo**, **Thư mục nhạc nền** (tuỳ chọn) | Logo là ảnh (PNG nền trong suốt đẹp nhất). Nhạc nền nhận các đuôi tiếng như trên. |
+| **Tên dự án**, **Draft CapCut** (bắt buộc) | Tên tự bỏ dấu, emoji, cắt còn 60 ký tự. Thư mục Draft tool tự dò nếu CapCut đã mở ít nhất một dự án. |
+
+Không cần tài khoản hay khoá. Xuất MP4 cần ffmpeg (tool có sẵn, hoặc dùng ffmpeg của CapCut).
+
+### Khi đầu vào sai
+
+Bảng đầy đủ ở [Auto Cap → Lỗi hay gặp](/cong-cu/auto-cap/#lỗi-hay-gặp). Các lỗi do đầu vào:
+
+| Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
+| --- | --- | --- | --- |
+| **Còn thiếu** — *chưa đặt tên dự án / chưa chọn thư mục ảnh/video / thư mục không tồn tại / chưa chọn thư mục Draft CapCut / đường dẫn audio không hợp lệ / không thấy file SRT* | Ô bắt buộc trống hoặc đường dẫn sai. | Điền đúng ô tool liệt kê. | Dùng nút 📂 chọn thay vì gõ tay đường dẫn. |
+| *Không tìm thấy ảnh hoặc video nào trong các thư mục đã chọn.* | Sai đuôi, hoặc file nằm trong thư mục con. | Chọn đúng thư mục. | Thư mục phẳng. |
+| *Không đọc được thời lượng của N clip* | Clip hỏng hoặc mã hoá lạ. | Xuất lại clip ra MP4 (H.264). | — |
+| *Thư mục audio không có file nào.* | Thư mục chỉ có `.opus`, `.wma` hoặc trống. | Đổi file sang `.mp3` / `.wav`. | — |
+| *Các clip đã chiếm …s, dài hơn cả …s cần lấp* | Tổng clip dài hơn file tiếng. | Đổi **Chia thời lượng theo** sang **Độ dài clip có sẵn**, hoặc dùng file tiếng dài hơn. | — |
+| *Nguồn quá ngắn để hoà tan* | Ảnh/clip ngắn hơn gấp đôi thời gian hoà tan. | Giảm ô **Dài**, bớt ảnh, hoặc dùng tiếng dài hơn. | Khoảng 5 giây một ảnh. |
+| *Đường dẫn bản nháp quá dài so với giới hạn của Windows* | Đường dẫn vượt 260 ký tự. | Chọn thư mục Draft nông hơn, đặt tên dự án ngắn. | — |
+| Phụ đề MP4 có ký tự `�` | File `.srt` không lưu UTF-8. | Lưu lại `.srt` dạng UTF-8. | — |
+
+<Aside type="tip" title="Gửi hỗ trợ khi vẫn lỗi">
+Đã làm đúng các bước trên mà vẫn lỗi: chụp câu báo lỗi, gửi kèm **một file đầu vào mẫu** (file phụ đề, file prompt, ảnh) và file log. Xem [Liên hệ hỗ trợ](/ho-tro/lien-he/). Các mã lỗi khi tạo ảnh (401, 403, 429…) giải thích ở [Lỗi thường gặp](/ho-tro/loi-thuong-gap/).
+</Aside>
