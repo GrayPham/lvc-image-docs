@@ -7,8 +7,11 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 <TutorialVideo id="update" />
+
+<Shot src="/shots/bat-dau/cap-nhat.png" alt="The Có phiên bản mới (New version available) box with the new version number and the Update button — LVC Image Gen" caption="① Yes: update now · ② No: later" />
 
 ## Quick steps
 
@@ -17,12 +20,22 @@ import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 About 2 seconds after the main window opens, the tool asks the server whether there is a new version. If not, it stays silent.
 
+The number in the red circle on each image matches the step number.
+
 <Steps>
 
 1. When there is a new version, the **🎉 Có phiên bản mới!** (New version available) box appears with your current version and the new one. Click <kbd>Yes</kbd>.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b01-co-ban-moi.png" alt="Step 1: the Có phiên bản mới (New version available) box, Yes button" />
 2. The **Xác nhận thoát** (Confirm exit) box asks *“Bạn có chắc muốn đóng ứng dụng?”* (Close the app?). Click <kbd>Yes</kbd>.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b02-xac-nhan-thoat.png" alt="Step 2: the Xác nhận thoát (Confirm exit) box, Yes button" />
 3. The **🔄 Đang cập nhật LVC Image Gen** (Updating) window downloads the new version. When done it shows *✅ Cập nhật lên vX.Y.Z thành công!* (Updated successfully) and reopens the tool 2 seconds later.
+
+   <Shot src="/shots/bat-dau/cap-nhat/b03-dang-tai.png" alt="Step 3: the Đang cập nhật LVC Image Gen (Updating) window with its progress bar" />
 4. The tool signs in by itself, then shows the new version's **🎉 Có gì mới?** (What's new?) box. Click <kbd>👍 Bắt đầu sử dụng</kbd> (Start using).
+
+   <Shot src="/shots/bat-dau/cap-nhat/b04-co-gi-moi.png" alt="Step 4: the Có gì mới? (What's new?) box, Bắt đầu sử dụng button" />
 
 </Steps>
 
@@ -51,6 +64,10 @@ The package contains no accounts, cookies, projects or settings, so copying over
 
 ### Button and version labels in the main window
 
+<Shot src="/shots/bat-dau/cap-nhat-nut.png" alt="The Cập nhật (Update) button and version number in the left sidebar" caption="① 🔄 Cập nhật (Update) · ② Version number" />
+
+<Shot src="/shots/bat-dau/cap-nhat-nhan-day.png" alt="Version number at the right end of the blue bottom bar" caption="① 🔖 Version number on the blue bottom bar" />
+
 | Button / label | Where | What it does | Notes |
 | --- | --- | --- | --- |
 | <kbd>🔄 Cập nhật</kbd> (Update) | Bottom of the left sidebar (only 🔄 when collapsed). | Asks the server now. New version: the **🎉 Có phiên bản mới!** box. Already latest: the **✅ Đã cập nhật** (Up to date) box. Cannot connect: the **Lỗi kết nối** (Connection error) box. | Unlike the silent check at start-up, clicking always gives you an answer. |
@@ -75,6 +92,10 @@ Appears right after you click <kbd>Yes</kbd> above.
 | <kbd>No</kbd> | Keeps the tool open. | The updater **is already running** and keeps downloading. When it finishes it opens another copy, which hits the *LVC Image Gen đang mở rồi* (already open) box. If you clicked No by mistake, close the open tool yourself. |
 
 ### The Đang cập nhật LVC Image Gen (Updating) window
+
+<Shot src="/shots/bat-dau/cap-nhat-xong.png" alt="The updater window reports success, green progress bar at 100%" caption="① Status line reports success, green progress bar" />
+
+<Shot src="/shots/bat-dau/cap-nhat-loi.png" alt="The updater window reports an error, red progress bar and the Đóng (Close) button" caption="① Error line · ② Đóng (Close)" />
 
 Window title: **LVC Image Update - Đang cập nhật...**. It always stays on top and has no X button, so it cannot be closed by accident halfway.
 

@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 ChatGPT accounts are used by the **💬 GPT Image** model and by **ChatGPT script writing**. Go to **👤 Tài Khoản → 💬 ChatGPT** (Accounts → ChatGPT).
 
 This tab mainly runs on **tokens** (no browser is opened for each image). Firefox only opens when you sign in by hand.
 
 <TutorialVideo id="accounts-chatgpt" />
+
+<Shot src="/shots/tai-khoan/chatgpt.png" alt="ChatGPT sub-tab: button rows, Threads per account box, account table — LVC Image Gen" caption="① ⚡ Thao Tác Nhanh (Quick actions) row · ② ⚙️ Quản Lý (Manage) row · ③ 🧵 Luồng/tài khoản (Threads per account) box · ④ Filter bar · ⑤ Account table · ⑥ Quota column · ⑦ Status column" />
 
 ## Add accounts
 
@@ -26,9 +29,20 @@ The fastest way, and the one that lasts longest.
 1. In a browser where you are signed in to ChatGPT, open `https://chatgpt.com/api/auth/session`.
 2. Press <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy the whole page.
 3. In the tool, click <kbd>🔑 Thêm 1 Tài Khoản</kbd> (Add 1 account).
+
+   <Shot src="/shots/tai-khoan/chatgpt/t01-bam-them.png" alt="The Add 1 account button — LVC Image Gen" />
+
 4. Fill in **📧 Email / tài khoản** (Email / account) and paste into **🍪 Cookie / token**. Leave **🏷 Tên gợi nhớ** (Nickname) empty to use the email as the name.
+
+   <Shot src="/shots/tai-khoan/chatgpt/t02-dan-token.png" width={500} alt="The Email box and the Cookie / token box — LVC Image Gen" />
+
 5. Click <kbd>➕ Thêm</kbd> (Add). The tool signs in with the token and reads the quota right away.
+
+   <Shot src="/shots/tai-khoan/chatgpt/t03-them.png" width={500} alt="The Add button — LVC Image Gen" />
+
 6. Turn on the **Dùng** (Use) switch.
+
+   <Shot src="/shots/tai-khoan/chatgpt/t04-bat-dung.png" alt="On switch in the Use column — LVC Image Gen" />
 
 </Steps>
 
@@ -44,7 +58,13 @@ The session page shows your email and sign-in token. Do not screenshot it or sen
 <Steps>
 
 1. Click <kbd>🌐 Đăng Nhập Tay</kbd> (Manual sign-in).
-2. Fill in email, password and 2FA if any (saved; password and 2FA are encrypted). Leave Cookie / token empty. Click <kbd>➕ Thêm</kbd>.
+
+   <Shot src="/shots/tai-khoan/chatgpt/l01-dang-nhap-tay.png" alt="The Manual sign-in button — LVC Image Gen" />
+
+2. Fill in email, password and 2FA if any (saved; password and 2FA are encrypted). Leave Cookie / token empty. Click <kbd>➕ Thêm</kbd> (Add).
+
+   <Shot src="/shots/tai-khoan/chatgpt/l02-dien-va-them.png" width={500} alt="Fill in email and password, then click Add — LVC Image Gen" />
+
 3. The tool opens Firefox with the account's own profile, plus a **🔐 Thông tin đăng nhập** (Sign-in info) window with *Chép* (Copy) buttons so you can copy the email, password and 2FA code and paste them (<kbd>Ctrl</kbd>+<kbd>V</kbd>) into the sign-in page.
 4. Finish signing in within 5 minutes. The tool notices, closes the window and reads the quota.
 
@@ -58,9 +78,20 @@ The tool never types your password. This button **adds a new account**; to sign 
 <Steps>
 
 1. Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in bulk).
+
+   <Shot src="/shots/tai-khoan/chatgpt/k01-bam-hang-loat.png" alt="The Add in bulk button — LVC Image Gen" />
+
 2. Paste the list, one account per line: email/account, password, 2FA, cookie, token, proxy… in any order.
+
+   <Shot src="/shots/tai-khoan/chatgpt/k02-dan-danh-sach.png" alt="The ChatGPT account list paste box — LVC Image Gen" />
+
 3. Check the preview table and re-pick a column type if the guess is wrong.
+
+   <Shot src="/shots/tai-khoan/chatgpt/k03-xem-truoc.png" alt="The preview table — LVC Image Gen" />
+
 4. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
+
+   <Shot src="/shots/tai-khoan/chatgpt/k04-them.png" alt="The Add N accounts button — LVC Image Gen" />
 
 </Steps>
 
@@ -171,6 +202,8 @@ When an account's session ends in the middle of creating images, the tool **swit
 | *🗑 Xoá thư mục profile* (Delete profile folder) | Deletes only the Firefox profile folder. The account stays; cookies/tokens saved in the tool are kept. | With a saved cookie/token, use *🔄 Nạp lại + kiểm tra*; otherwise ▶ to sign in again. |
 
 ### 💬 Thêm tài khoản ChatGPT (Add ChatGPT account) window
+
+<Shot src="/shots/tai-khoan/them-chatgpt.png" width={500} alt="The Add ChatGPT account window — LVC Image Gen" caption="① 📧 Email / tài khoản (Email / account) · ② 🏷 Tên gợi nhớ (Nickname) · ③ 🔑 Mật khẩu (Password) · ④ 🔢 2FA · ⑤ 🍪 Cookie / token · ⑥ 🌐 Proxy · ⑦ ➕ Thêm (Add)" />
 
 | Field / button | What it does | Notes |
 | --- | --- | --- |

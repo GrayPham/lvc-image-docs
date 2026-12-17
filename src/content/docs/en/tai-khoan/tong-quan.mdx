@@ -7,25 +7,45 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 The tool creates images with **your own accounts**. The **👤 Tài Khoản** (Accounts) section in the left sidebar has three sub-tabs:
 
 <CardGrid>
-	<LinkCard title="🎬 Google Flow" description="Banana 2.1, Banana Pro, Banana Lite, ImageGen4 models and Gemini script writing. Used by most features." href="/en/tai-khoan/google-flow/" />
+	<LinkCard title="🎬 Google Flow" description="Banana 3, Banana 2.1, Banana Lite models and Gemini script writing. Used by most features." href="/en/tai-khoan/google-flow/" />
 	<LinkCard title="🎭 Muse AI" description="The Muse AI model. Add accounts by manual sign-in, by pasting a cookie or in bulk." href="/en/tai-khoan/muse-ai/" />
 	<LinkCard title="💬 ChatGPT" description="GPT Image for images and ChatGPT for scripts. Add accounts by token, cookie or manual sign-in." href="/en/tai-khoan/chatgpt/" />
 </CardGrid>
 
 <TutorialVideo id="accounts-overview" />
 
+<Shot src="/shots/tai-khoan/tong-quan.png" alt="Accounts tab: sub-tabs, button rows, filter bar, account table and Log — LVC Image Gen" caption="① Three sub-tabs (Google Flow / Muse AI / ChatGPT) · ② ⚡ Thực Tác Nhanh (Quick actions) row · ③ ⚙️ Quản Lý (Manage) row · ④ Filter bar · ⑤ Account table · ⑥ Log" />
+
 ## Quick start
+
+The number in the red circle on each image is the step number. The red frame marks where to click.
 
 <Steps>
 
-1. Click **👤 Tài Khoản** (Accounts) in the left sidebar and pick a sub-tab (**🎬 Google Flow**, **🎭 Muse AI** or **💬 ChatGPT**).
-2. Add an account with one of the buttons in the **⚡ Thao Tác Nhanh** (Quick actions) row. On the Google Flow tab this row is labelled **⚡ Thực Tác Nhanh**.
-3. Wait until the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active).
-4. Click the switch in the **Dùng** (Use) column so it shows **● Bật** (On). Only accounts that are switched on are used to create images.
+1. **Open the section.** Click **👤 Tài Khoản** (Accounts) in the left sidebar.
+
+   <Shot src="/shots/tai-khoan/tong-quan/b01-mo-tab.png" alt="Click Accounts in the left sidebar — LVC Image Gen" />
+
+2. **Pick a sub-tab.** Click **🎬 Google Flow**, **🎭 Muse AI** or **💬 ChatGPT**.
+
+   <Shot src="/shots/tai-khoan/tong-quan/b02-chon-tab-con.png" alt="The three sub-tabs Google Flow, Muse AI, ChatGPT — LVC Image Gen" />
+
+3. **Add an account.** Click a button in the **⚡ Thao Tác Nhanh** (Quick actions) row (on the Google Flow tab it reads **⚡ Thực Tác Nhanh**). How to fill in each box: see the page of each sub-tab.
+
+   <Shot src="/shots/tai-khoan/tong-quan/b03-them.png" alt="The row of add-account buttons — LVC Image Gen" />
+
+4. **Wait for sign-in to finish.** Wait until the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active).
+
+   <Shot src="/shots/tai-khoan/tong-quan/b04-trang-thai.png" alt="Status column shows Active — LVC Image Gen" />
+
+5. **Switch it on.** Click the switch in the **Dùng** (Use) column so it shows **● Bật** (On). Only accounts that are switched on are used to create images.
+
+   <Shot src="/shots/tai-khoan/tong-quan/b05-cong-tac-dung.png" alt="On / Off switch in the Use column — LVC Image Gen" />
 
 </Steps>
 
@@ -72,6 +92,8 @@ Ticking ✓ does **not** enable the account. To use it, click the **Dùng** swit
 ## Hành động (Actions) column
 
 Each row has three small buttons, in the same order on all three tabs:
+
+<Shot src="/shots/tai-khoan/cot-hanh-dong.png" width={320} alt="The three Actions buttons and the Use switch — LVC Image Gen" caption="① ▶ / ■ open, stop the browser · ② 🔄 reload cookies · ③ 🔍 check · ④ Use switch" />
 
 | Button | Google Flow | Muse AI | ChatGPT |
 | --- | --- | --- | --- |

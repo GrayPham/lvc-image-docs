@@ -17,6 +17,11 @@ Unlike the [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/) tab, ther
 
 <TutorialVideo id="video-from-script" />
 
+
+<Aside type="tip" title="Inputs for this tab">
+Which files are accepted, which extensions, what the limits are and what to do when an input is wrong: see [Preparing inputs](/en/bat-dau/dau-vao/#script--video).
+</Aside>
+
 ## Step by step (with pictures)
 
 In the left sidebar, click **📖 Kịch Bản → Video**. The screen has two columns:
@@ -54,7 +59,7 @@ Hover the divider between the two columns and drag it to the right to widen the 
 <Shot src="/shots/kich-ban/kb-buoc-3.png" alt="Card 3 Scenes — LVC Image Gen" caption="① Seconds per scene + script AI · ② Phong cách (Image style) · ③ Prompt · ④ Prompt language · ⑤ Setting, Notes for AI" />
 
 1. **Mỗi cảnh** (Per scene): seconds per scene (default 5). The box beside it picks the AI that splits scenes: *Gemini 3.8 Flash* suits most videos; long scripts do better with *Gemini 3.1 Pro*.
-2. **Phong cách (ảnh)** (Image style): the look of the whole video. The sample run used *Cinematic Photorealistic*. <kbd>Quản lý</kbd> (Manage) adds your own styles.
+2. **Phong cách (ảnh)** (Image style): the look of the whole video. The sample images use *3D Pixar Animation*; *Cinematic Photorealistic* gives film-like images. <kbd>Quản lý</kbd> (Manage) adds your own styles.
 3. **Prompt**: leave on *Mặc định hệ thống* (System default) unless you have your own template.
 4. **Ngôn ngữ prompt** (Prompt language): leave on *English*; image models understand it best.
 5. **Bối cảnh** (Setting) and **Ghi chú cho AI** (Notes for AI): optional. Fill in a setting when images keep landing in the wrong place or era.
@@ -63,7 +68,7 @@ Hover the divider between the two columns and drag it to the right to widen the 
 
 <Shot src="/shots/kich-ban/kb-buoc-4.png" alt="Card 4 Images — LVC Image Gen" caption="① Image model · ② Aspect ratio + Threads · ③ Upscale · ④ Remove Gemini logo · ⑤ Rotating accounts" />
 
-1. **Model ảnh** (Image model): *Banana 2.1* (default), BananaPro, BananaLite, **🎭 Muse AI** or **💬 GPT Image**. Muse AI and GPT Image use their own accounts in the **Tài Khoản** tab (must be signed in). Avoid *ImageGen4* when you need consistent faces: it takes no reference images.
+1. **Model ảnh** (Image model): *Banana 3* (default), Banana 2.1, Banana Lite, **🎭 Muse AI** or **💬 GPT Image**. Muse AI and GPT Image use their own accounts in the **Tài Khoản** tab (must be signed in).
 2. **Tỉ lệ ảnh** (Aspect ratio): *Ngang 16:9* for YouTube, *Dọc 9:16* for TikTok. **Luồng** (Threads): images drawn at once, keep 3.
 3. **Upscale**: *Không* (None), or 2K/4K for sharper images (Banana models only).
 4. **Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo): turn on if images have the Gemini star in the corner.
@@ -184,6 +189,8 @@ With Gemini, the tool uses the accounts **ticked** in the **Tài khoản xoay** 
 
 Open it with the <kbd>Quản lý</kbd> (Manage) button or the *⚙ Tùy chỉnh…* line at the end of the dropdown.
 
+<Shot src="/shots/kich-ban/kb-kho-phong-cach.png" alt="Kho phong cách (Style library) box: list, Add new, Delete, Restore, Extract, Save this item, Done — LVC Image Gen" caption="① Style list · ② Thêm mới / Xóa (Add new / Delete) · ③ Khôi phục mục mặc định (Restore default items) · ④ Trích xuất từ ảnh / video (Extract from image / video) · ⑤ Lưu mục này (Save this item) · ⑥ Xong (Done)" />
+
 | Button / box | What it does | Notes |
 | --- | --- | --- |
 | List on the left | Items in the library. Click one to view or edit. | Hovering shows *Mục mặc định của hệ thống* (System default item) for built-in items. |
@@ -200,11 +207,11 @@ Open it with the <kbd>Quản lý</kbd> (Manage) button or the *⚙ Tùy chỉnh�
 
 | Button / box | What it does | Default | When to use · notes |
 | --- | --- | --- | --- |
-| **Model ảnh** (Image model) | Picks the drawing model: Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** is the new name of *Banana2* since version 1.1.66 (same model). **ImageGen4 does not accept reference images**, so characters can't keep their faces. Muse AI and GPT Image use their own accounts in the Accounts tab. |
+| **Model ảnh** (Image model) | Picks the drawing model: Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Since version 1.1.70 there is also **Banana 3** (the default); **Banana Pro** and **ImageGen4** are hidden because they stopped working. Muse AI and GPT Image use their own accounts in the Accounts tab. |
 | **Tỉ lệ ảnh** (Aspect ratio) | *Ngang 16:9 · YouTube* (Landscape) or *Dọc 9:16 · TikTok* (Portrait). | Landscape 16:9 | Should match the **Khung hình** (Frame) in card 5. |
 | **Luồng** (Threads) | Total number of images drawn at the same time, 1 to 10. | 3 | In this tab it is still a total, not multiplied by the number of accounts (unlike the **Luồng / tài khoản** box in the Subtitles/audio → Video tab). Too high and Google may throttle you. |
-| **Upscale** | Raises image resolution after drawing: Không (None), 2K, 4K. | Không | Only Banana 2.1, BananaPro, BananaLite can do it. |
-| Model warning line | Warns when the chosen model can't upscale or can't take character references, and suggests switching model. | Empty | For example *“"ImageGen4" không nhận ảnh tham chiếu nhân vật — đổi sang Banana 2.1 / BananaPro / BananaLite”* ("ImageGen4" does not take character references — switch to Banana 2.1 / BananaPro / BananaLite). |
+| **Upscale** | Raises image resolution after drawing: Không (None), 2K, 4K. | Không | Only Banana 3, Banana 2.1, Banana Lite can do it. |
+| Model warning line | Warns when the chosen model can't upscale or can't take character references, and suggests switching model. | Empty | For example when you choose Muse AI or GPT Image and set Upscale: these two models can't upscale. |
 | **Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the corner) | Removes the Gemini star from the bottom-right corner after drawing. Since version 1.1.66 the tool **checks every image on its own**: images with the star are cleaned (even when you redraw only 1–2 images), images without the logo (Flow / Banana 2.1 images) are left untouched. | Off (the tool remembers your choice) | No longer needs 4 images in one run, and no longer stamps a dark star onto clean images. Does not remove the hidden SynthID mark. |
 | **Tài khoản xoay** (Rotating accounts) | List of Google accounts. The tool uses the ticked accounts and spreads images across them. | Follows the ticks in the Accounts tab | ✓ means signed in, a red ✗ means not signed in. Ticking here also changes the tick in the Accounts tab (shared). |
 | <kbd>Chọn hết</kbd> (Select all) | Ticks every account. | — | |
@@ -310,6 +317,8 @@ Editing a prompt does not change the old image. Right-click the row → *Đặt 
 
 Select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>.
 
+<Shot src="/shots/kich-ban/kb-menu-bang.png" alt="Right-click menu of the scene table with scene 2 selected — LVC Image Gen" />
+
 | Item | What it does |
 | --- | --- |
 | *Xem chi tiết cảnh N* (View scene N details) | Opens the details box of the first selected scene. |
@@ -320,6 +329,10 @@ Select several rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>.
 Old image files on disk are not deleted when you reset.
 
 ### Scene details box
+
+Open it by double-clicking a row, clicking 🔍 at the end of the row, or right-click → *Xem chi tiết cảnh N* (View scene N details).
+
+<Shot src="/shots/kich-ban/kb-chi-tiet-canh.png" alt="Scene 1 details box: generated image, dialogue, editable prompt — LVC Image Gen" caption="① Mở file ảnh (Open image) · ② Mở thư mục (Open folder) · ③ Copy prompt · ④ Lưu prompt (Save prompt) · ⑤ Đóng (Close)" />
 
 | Button / box | What it does |
 | --- | --- |

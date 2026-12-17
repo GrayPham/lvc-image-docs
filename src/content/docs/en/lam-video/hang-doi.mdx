@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 The first screen of **🎞️ Phụ đề/âm thanh → Video** (Subtitles/audio → Video) is the **Hàng đợi** (Queue). You add many scripts (files or links), click run once, and the tool works through them **one at a time**. A script that fails is marked red with the reason, and the tool keeps going with the next one. At the end of the batch the tool reruns failed rows once by itself; if the tool gets closed mid-run, it continues by itself when you reopen it.
 
@@ -14,30 +15,49 @@ Right under the top button row there is the **📦 Đóng gói để đăng** (P
 
 <TutorialVideo id="video-queue" />
 
+<Shot src="/shots/lam-video/hang-doi.png" alt="Script queue page with a table of several scripts, one row running — LVC Image Gen" caption="① Top button row · ② Package for upload block · ③ Proxy pool + YouTube cookie pool row · ④ Progress card · ⑤ Script card (buttons + table) · ⑥ Shared log" />
+
+
+<Aside type="tip" title="Inputs for this tab">
+Which files are accepted, which extensions, what the limits are and what to do when an input is wrong: see [Preparing inputs](/en/bat-dau/dau-vao/#subtitlesaudio--video).
+</Aside>
+
 ## Add many videos at once
+
+The number in the red circle on each picture matches the step number.
 
 <Steps>
 
-1. Click <kbd>➕ Thêm nhanh</kbd> (Quick add).
+1. Click <kbd>➕ Thêm kịch bản</kbd> (Add scripts) in the top-right corner.
+
+   <Shot src="/shots/lam-video/hang-doi/b01-them-kich-ban.png" alt="The Thêm kịch bản button at the top of the Queue page — LVC Image Gen" />
 
 2. Choose the **Nguồn** (Source):
    - *Từ video có sẵn trên máy* (From videos on this computer): click <kbd>Chọn video…</kbd> (Choose videos) or <kbd>Chọn cả thư mục…</kbd> (Choose a whole folder). The tool only takes files directly inside the folder, not subfolders.
    - *Từ link video* (From video links): paste links, **one per line**, then click <kbd>Thêm link</kbd> (Add links). Links are only downloaded when their turn comes. For videos that need sign-in, load cookies right there in the **🍪 Cookie tải video** (Video download cookies) row. Pasting yesterday's whole list again is fine: links **already in the queue** (including other forms of the same YouTube video such as `youtu.be/…`, `shorts/…`, links with `&t=`) are skipped, and the log says *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* (Queue: skipped N duplicate rows, already in the queue).
 
+   <Shot src="/shots/lam-video/hang-doi/b02-nguon.png" alt="Source column of the Thêm kịch bản vào hàng đợi box: Source box, file buttons, list — LVC Image Gen" />
+
 3. In the **Áp cho cả mẻ** (Apply to the whole batch) column, pick your channel's **Mẫu cài đặt** (Settings preset) (recommended), then adjust style, script model, image model, ratio, frame size, run mode… if needed. For a batch mixing Shorts and regular videos, leave **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) on. If you only need one part of each video, tick **✂️ Chỉ lấy một đoạn** (Only use one part). To take the style from a sample video, click <kbd>🎨 Trích từ video</kbd> (Extract from video).
+
+   <Shot src="/shots/lam-video/hang-doi/b03-ap-ca-me.png" alt="Áp cho cả mẻ column: Settings preset, Style, models, ratio, run mode — LVC Image Gen" />
 
 4. Read the preview line *“Sẽ thêm N kịch bản — hàng đợi A → B…”* (Will add N scripts — queue A → B), then click <kbd>Thêm N kịch bản</kbd> (Add N scripts).
 
+   <Shot src="/shots/lam-video/hang-doi/b04-them.png" alt="Preview line and the Thêm 4 kịch bản button — LVC Image Gen" />
+
 5. Click <kbd>▶ Chạy hàng đợi</kbd> (Run queue).
+
+   <Shot src="/shots/lam-video/hang-doi/b05-chay.png" alt="The green Chạy hàng đợi button — LVC Image Gen" />
 
 </Steps>
 
 <Aside type="note">
-In the **Thêm nhanh** box, *🧍 Giữ nhân vật cố định* (Keep characters consistent) and *🏞️ Giữ bối cảnh cố định* (Keep settings consistent) are **ticked by default** (each character / location costs one extra drawing turn). On the detail page these two boxes are off by default.
+In the **Thêm kịch bản vào hàng đợi** (Add scripts to the queue) box, *🧍 Giữ nhân vật cố định* (Keep characters consistent) and *🏞️ Giữ bối cảnh cố định* (Keep settings consistent) are **ticked by default** (each character / location costs one extra drawing turn). On the detail page these two boxes are off by default.
 </Aside>
 
 <Aside type="tip">
-After adding, the queue **does not run** until you click *Chạy hàng đợi*. While the queue is running you can still add new scripts with <kbd>➕ Thêm nhanh</kbd>; they go to the end of the line and get their turn automatically.
+After adding, the queue **does not run** until you click *Chạy hàng đợi*. While the queue is running you can still add new scripts with <kbd>➕ Thêm kịch bản</kbd>; they go to the end of the line and get their turn automatically.
 </Aside>
 
 ## Running overnight
@@ -75,7 +95,7 @@ The two **Ảnh tham chiếu** (Reference image) modes need you to pick images b
 
 | Button | What it does | When to use · notes |
 | --- | --- | --- |
-| <kbd>➕ Thêm nhanh</kbd> (Quick add) | Opens the box for picking a batch of files / links and one shared set of settings. | Works even while the queue is running; new rows go to the end. |
+| <kbd>➕ Thêm kịch bản</kbd> (Add scripts) | Opens the box for picking a batch of files / links and one shared set of settings. | Works even while the queue is running; new rows go to the end. |
 | <kbd>🔄 Nạp dự án có sẵn</kbd> (Load existing projects) | Scans the **Lưu tại** (Save to) folder and adds every project that is **already split into scenes** and not yet listed (newest first). Each new row gets the settings currently set on the detail page. | You have many unfinished projects and want to continue them in bulk. Locked while the queue is running. |
 | <kbd>Mở dự án đang làm →</kbd> (Open current project) | Goes to the detail page of the open project (dialogue, prompts, images and all settings). | Making a single video without the queue. |
 
@@ -109,16 +129,20 @@ Right under the Package block is a frame with two rows. These settings apply to 
 
 ### Progress card
 
+<Shot src="/shots/lam-video/hang-doi-tien-do.png" alt="Progress card: scripts done, four counters, Run queue button, Stop button, coloured bar — LVC Image Gen" caption="① Big number X / Y and summary line · ② Four counters Done / Running / Error / Waiting · ③ ▶ Chạy hàng đợi · ④ ⏹ Dừng · ⑤ Coloured bar" />
+
 | Button / box | What it does | Notes |
 | --- | --- | --- |
 | Big number *“X / Y”* | Scripts done / total rows. | — |
-| Line under the number | *“kịch bản xong · còn ~N phút”* (scripts done · about N minutes left). | No estimate until one script finishes. With an empty queue it shows a hint to use Quick add / Load existing projects. While waiting for room in the export folder it shows *“⏸ Thư mục xuất đã đủ giới hạn…”* (export folder limit reached). Right after reopening the tool with an unfinished queue it shows *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây…”* (continuing in 30 seconds). |
+| Line under the number | *“kịch bản xong · còn ~N phút”* (scripts done · about N minutes left). | No estimate until one script finishes. With an empty queue it shows a hint to use Add scripts / Load existing projects. While waiting for room in the export folder it shows *“⏸ Thư mục xuất đã đủ giới hạn…”* (export folder limit reached). Right after reopening the tool with an unfinished queue it shows *“▶ Hàng đợi còn dở từ lần trước — tự chạy tiếp sau 30 giây…”* (continuing in 30 seconds). |
 | Four counters **Xong / Đang chạy / Lỗi / Chờ** (Done / Running / Error / Waiting) | Count rows by status. | *⏸ Đã dừng* (Stopped) rows are not in these four counters. |
 | <kbd>▶ Chạy hàng đợi</kbd> (Run queue) | Runs every **⏳ Chờ** (Waiting) row in order. | Done and Stopped rows are not rerun automatically. Error rows with no image yet are rerun **once** by themselves at the end of the batch. Greyed out while running. |
 | <kbd>⏹ Dừng</kbd> (Stop) | Stops the running script **and** the whole queue **immediately**, in one click. | The running row becomes *⏸ Đã dừng*; finished images are kept. Running that row again continues the work. The <kbd>Dừng</kbd> button on the detail page also stops the whole queue. While waiting for room in the export folder, clicking it stops at once. Right after reopening the tool, while the queue counts down 30 seconds to continue, clicking it **cancels** the auto-continue. |
 | Coloured bar | Green = done, blue = running, red = error. | A glance shows how many rows failed in the batch. |
 
 ### Script card: buttons above the table
+
+<Shot src="/shots/lam-video/hang-doi-nut-bang.png" alt="Button row above the script table — LVC Image Gen" caption="① ↻ Chạy lại dòng lỗi · ② 🧹 Dọn dòng xong · ③ ✎ Đổi tên · ④ ✖ Bỏ dòng · ⑤ ↑ / ↓" />
 
 | Button | What it does | Notes |
 | --- | --- | --- |
@@ -138,6 +162,9 @@ Right under the Package block is a frame with two rows. These settings apply to 
 | **Cảnh / Ảnh** (Scenes / Images) | *“scene count / images done”*, or *chưa tải* (not downloaded, link rows), *chưa phân cảnh* (not split yet, file rows that haven't run). |
 | **Trạng thái** (Status) | Row status (table below). Hover a failed row to read the full reason. |
 | **Chi tiết** (Details) | Three buttons: <kbd>📂 Dự án</kbd>, <kbd>▶ Video</kbd>, <kbd>Xem →</kbd>. |
+
+
+<Shot src="/shots/lam-video/hang-doi-chi-tiet.png" alt="The three buttons in each row's Details column — LVC Image Gen" caption="① 📂 Dự án (Project) · ② ▶ Video (only shown once there is a video) · ③ Xem → (View)" />
 
 | Button in the Details column | What it does |
 | --- | --- |
@@ -161,6 +188,8 @@ The queue is saved when you close the tool. On reopening, a row that was running
 
 Select one or more rows (hold <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) and right-click. Right-clicking a row outside the selection applies the menu to that row only. With several rows selected, items show *“(N kịch bản)”* (N scripts).
 
+<Shot src="/shots/lam-video/hang-doi-menu.png" alt="Right-click menu with 2 rows selected in the queue table — LVC Image Gen" />
+
 | Item | What it does | Notes |
 | --- | --- | --- |
 | *▶ Chạy đã chọn* (Run selected) | Sets these rows to Waiting and runs **only** them; other waiting rows are left alone. | If the queue is already running, these rows are lined up for the next pass. |
@@ -183,7 +212,9 @@ Select one or more rows (hold <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) and right-clic
 
 The **NHẬT KÝ CHUNG** (Shared log) panel under the table records the whole batch: which row starts (*“📋 [2/5] name”*), whether it finished or failed and why, plus the detailed log of every step. The **Xóa** (Clear) link empties it. In the morning, read this panel to see what happened overnight.
 
-## The “Thêm nhanh vào hàng đợi” box
+## The “Thêm kịch bản vào hàng đợi” box
+
+<Shot src="/shots/lam-video/them-nhanh.png" alt="The Thêm kịch bản vào hàng đợi box, source from videos on this computer — LVC Image Gen" caption="① Source · ② Remove selected / Remove all · ③ Chọn video… / Chọn cả thư mục… · ④ File list · ⑤ Settings preset · ⑥ 🎨 Trích từ video · ⑦ Keep characters / settings consistent · ⑧ 🎭 Nhân vật & bối cảnh… · ⑨ Preview line · ⑩ Add N scripts / Cancel" />
 
 ### Left column: sources
 
@@ -194,13 +225,17 @@ The **NHẬT KÝ CHUNG** (Shared log) panel under the table records the whole ba
 | <kbd>Bỏ hết</kbd> (Remove all) | Clears the list. | — |
 | <kbd>Chọn video…</kbd> (Choose videos) | Pick several video, audio or subtitle files. Each file becomes one script. | Duplicates are skipped; files with other extensions are skipped and the tool tells you how many. |
 | <kbd>Chọn cả thư mục…</kbd> (Choose a whole folder) | Takes every video / audio / subtitle file directly inside a folder. | Does not go into subfolders. |
-| Link box | Paste links, **one per line**. | — |
+| Link box | Paste links, **one per line**. Only shown when **Nguồn** (Source) is *Từ link video* (From video links). | — |
 | <kbd>Thêm link</kbd> (Add links) | Adds the links in the box to the list (entries show *🔗 … link · tải lúc chạy*, downloaded at run time). | Lines that aren't links (not starting with `http://` / `https://`) and duplicate links are skipped, reported once. Links matching a row **already in the queue** (even an already-downloaded link, or another form of the same YouTube video) are also skipped when pushed into the queue. Download quality follows the **Tải về** box on the detail page. |
 | **🍪 Cookie tải video** row (Video download cookies) | Cookie status per platform (for example *“✓ đã nạp: YouTube 23 · TikTok 12”*). | Without cookies it shows *“chưa nạp — YouTube hay đòi cookie…”* (not loaded — YouTube often asks for cookies). |
 | <kbd>Nạp file…</kbd> (Load files) | Load one or more `cookies.txt` / JSON files exported from an extension (Cookie-Editor, EditThisCookie…). | One file per platform is fine. |
 | <kbd>Dán cookie…</kbd> (Paste cookies) | Paste cookies per platform. | Adding a new platform doesn't remove the others. |
 | <kbd>Xoá…</kbd> (Remove) | Remove one platform's cookies, or *Bỏ hết cookie* (Remove all cookies). | The tool asks before removing. |
 | List | Files / links to be added, with extension and size. | — |
+
+When **Nguồn** is set to *Từ link video*, the top part turns into a link box:
+
+<Shot src="/shots/lam-video/them-nhanh-link.png" alt="The Thêm kịch bản vào hàng đợi box, source from video links — LVC Image Gen" caption="① Link box, one link per line · ② Thêm link (Add links) · ③ 🍪 Cookie tải video row (Nạp file… / Dán cookie… / Xoá…)" />
 
 ### Right column: Áp cho cả mẻ (Apply to the whole batch)
 
@@ -210,9 +245,9 @@ The **NHẬT KÝ CHUNG** (Shared log) panel under the table records the whole ba
 | **Phong cách** (Style) | Image style. | Pre-filled from the detail page. |
 | <kbd>🎨 Trích từ video</kbd> (Extract from video, next to Style) | Gemini reads the visual style of a sample video (or image), then asks whether to save it. If a **video file** is selected in the left list, that file is used; otherwise a file picker opens. While reading, the button says *“Đang đọc phong cách…”* (Reading style…). When done, the **Phong cách trích xuất được** (Extracted style) box shows the name and description: <kbd>Lưu và dùng cho mẻ này</kbd> (Save and use for this batch) saves it to the **Style library** and selects it for the whole batch, <kbd>Bỏ</kbd> (Discard) drops it. | Uses the Google accounts in the Accounts tab, takes about 20–60 seconds. Link rows that aren't downloaded yet can't be used (no file yet). A name already taken gets a number added. Saved styles can be reused any time later. |
 | **Model kịch bản** (Script model) | AI that splits scenes and writes prompts (step 2). | For long scripts use Gemini 3.1 Pro or ChatGPT. |
-| **Model ảnh** (Image model) | Model that draws the images (step 3). | ImageGen4 locks the two Keep boxes and shows a warning. The default model is now called **Banana 2.1** (formerly Banana2). |
+| **Model ảnh** (Image model) | Model that draws the images (step 3). | Banana 3 (default), Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). Since version 1.1.70 there is also **Banana 3** (the default); **Banana Pro** and **ImageGen4** are hidden because they stopped working. |
 | **Tỉ lệ ảnh** (Aspect ratio) | Landscape 16:9 or portrait 9:16. | Always points the same way as **Khung hình**: change one and the other follows. |
-| **Upscale** | None / 2K / 4K. | Only Banana 2.1, BananaPro, BananaLite. |
+| **Upscale** | None / 2K / 4K. | Only Banana 3, Banana 2.1, Banana Lite. |
 | **Khung hình** (Frame size) | Orientation and resolution of the exported video. | Each row keeps its own frame size. |
 | **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** (Portrait/landscape follows the source video) | When on, **each row** measures its own source video before drawing: upright video gives 9:16 images + portrait video, wide video gives 16:9 images + landscape video. The Aspect ratio / Frame size boxes above then only apply to subtitle / audio sources. | **On by default.** Leave it on for a batch mixing Shorts and regular videos. Turn it off to change orientation on purpose (e.g. portrait TikTok from landscape videos). |
 | **FPS** | 24 / 25 / 30 / 60. | — |
@@ -233,18 +268,20 @@ The **NHẬT KÝ CHUNG** (Shared log) panel under the table records the whole ba
 | <kbd>Huỷ</kbd> (Cancel) | Closes without adding anything. |
 
 <Aside type="caution" title="Without a preset, the remaining settings follow the detail page">
-The Quick add box only has some of the settings. If you don't pick a **Mẫu cài đặt**, settings that aren't in the box (Prompt, Setting, Notes for AI, zoom, music, subtitles, Export as, recognition settings…) use whatever **the detail page shows when that row runs**. To make a whole batch run with exactly one set of settings, save a preset for the channel and pick it in this box.
+The Add scripts box only has some of the settings. If you don't pick a **Mẫu cài đặt**, settings that aren't in the box (Prompt, Setting, Notes for AI, zoom, music, subtitles, Export as, recognition settings…) use whatever **the detail page shows when that row runs**. To make a whole batch run with exactly one set of settings, save a preset for the channel and pick it in this box.
 </Aside>
 
 ## The “Cài đặt cho kịch bản đã chọn” box
 
-Open it with right-click → *⚙ Cài đặt / chọn mẫu…*. The box starts with the settings of the **first** selected row.
+Open it with right-click → *⚙ Cài đặt / chọn mẫu…*. The box starts with the settings of the **first** selected row. The box title shows how many rows are selected, for example *“Cài đặt cho 2 kịch bản”* (Settings for 2 scripts).
+
+<Shot src="/shots/lam-video/hang-doi-cai-dat-dong.png" alt="The Cài đặt cho 2 kịch bản box with the Áp cho 2 kịch bản button — LVC Image Gen" caption="① Áp cho N kịch bản (Apply to N scripts): writes the settings into the selected rows" />
 
 | Button / box | What it does | Notes |
 | --- | --- | --- |
 | **Mẫu cài đặt** (Settings preset) | Applies a whole preset to the rows. | — |
-| Style … Threads boxes, the **📐 Dọc/ngang tự theo video nguồn** box, the **✂️ Chỉ lấy một đoạn** row, the two Keep boxes | Same as in Quick add. Values in the box overwrite each row's settings. | Each row's own prompt, setting and notes are **kept**. Each row's declared characters are kept too: edit them on that row's detail page. |
-| <kbd>🎨 Trích từ video</kbd> (Extract from video, next to Style) | As in Quick add: Gemini reads the visual style of a sample video (or image). This box has no file list, so clicking **always opens a file picker**. While reading, the button says *“Đang đọc phong cách…”* (Reading style…). When done, the **Phong cách trích xuất được** (Extracted style) box shows the name and description: <kbd>Lưu và dùng cho mẻ này</kbd> (Save and use for this batch) saves it to the **Style library** and selects it in this box's Style field, <kbd>Bỏ</kbd> (Discard) drops it. | Hover text: *“…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn.”* (…saves it to the style library and selects it for the selected scripts). The style is written into the rows only when you click <kbd>Áp cho N kịch bản</kbd>. Uses the Google accounts in the Accounts tab, takes about 20–60 seconds. |
+| Style … Threads boxes, the **📐 Dọc/ngang tự theo video nguồn** box, the **✂️ Chỉ lấy một đoạn** row, the two Keep boxes | Same as in the Add scripts box. Values in the box overwrite each row's settings. | Each row's own prompt, setting and notes are **kept**. Each row's declared characters are kept too: edit them on that row's detail page. |
+| <kbd>🎨 Trích từ video</kbd> (Extract from video, next to Style) | As in the Add scripts box: Gemini reads the visual style of a sample video (or image). This box has no file list, so clicking **always opens a file picker**. While reading, the button says *“Đang đọc phong cách…”* (Reading style…). When done, the **Phong cách trích xuất được** (Extracted style) box shows the name and description: <kbd>Lưu và dùng cho mẻ này</kbd> (Save and use for this batch) saves it to the **Style library** and selects it in this box's Style field, <kbd>Bỏ</kbd> (Discard) drops it. | Hover text: *“…lưu vào kho phong cách và chọn luôn cho các kịch bản đã chọn.”* (…saves it to the style library and selects it for the selected scripts). The style is written into the rows only when you click <kbd>Áp cho N kịch bản</kbd>. Uses the Google accounts in the Accounts tab, takes about 20–60 seconds. |
 | <kbd>Áp cho N kịch bản</kbd> (Apply to N scripts; <kbd>Áp</kbd> for one row) | Writes the settings into the selected rows. | The running row is not changed. |
 | <kbd>Huỷ</kbd> (Cancel) | Closes without changes. | — |
 
@@ -269,10 +306,10 @@ When you click <kbd>📂 Dự án</kbd>, the tool also writes `thong_so_du_an.tx
 | --- | --- |
 | **Chưa chọn thư mục xuất** (No export folder chosen) box when you run, log *“❌ Đã bật "Đóng gói để đăng" nhưng chưa chọn thư mục xuất. Hàng đợi đã dừng.”* (Package for upload is on but no export folder chosen. Queue stopped.) | Click <kbd>Chọn…</kbd> in the **📦 Đóng gói để đăng** block, then click <kbd>▶ Chạy hàng đợi</kbd> again. Or untick the Package box. |
 | Queue standing still, summary *“⏸ Thư mục xuất đã đủ giới hạn N/N video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”* (export folder limit reached — waiting) | Not an error. Take some videos out of the export folder, or raise the **Giới hạn video trong thư mục** box (0 = no limit). The tool checks again every 30 seconds. |
-| Link row *❌ Lỗi — không tải được video từ link* (could not download the video from the link) | Keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** on and click <kbd>Kho cookie…</kbd> to see whether any account has YouTube cookies. If it still fails, load cookies in Quick add or with the <kbd>Cookie</kbd> button on the detail page, then <kbd>↻ Chạy lại dòng lỗi</kbd>. |
+| Link row *❌ Lỗi — không tải được video từ link* (could not download the video from the link) | Keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** on and click <kbd>Kho cookie…</kbd> to see whether any account has YouTube cookies. If it still fails, load cookies in the Add scripts box or with the <kbd>Cookie</kbd> button on the detail page, then <kbd>↻ Chạy lại dòng lỗi</kbd>. |
 | Log *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* (skipped N duplicate rows) | Not an error: those links / files are already in the queue, so they aren't added twice. |
 | Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* (row was linked to another video's project — unlinking and redoing from its own file) | The tool fixes a row that was linked to the wrong project folder (a bug in older versions). Nothing to do; the row runs again from its own file. |
 | The queue starts by itself when you open the tool | The tool was closed last time while the queue was running. If you don't want it to run, click <kbd>⏹ Dừng</kbd> within the first 30 seconds. |
-| **Cài đặt cho kịch bản đã chọn** box: clicking <kbd>🎨 Trích từ video</kbd> does nothing | A bug in versions 1.1.65–1.1.66, fixed in 1.1.67 (clicking now opens a file picker for the sample video / image). Update the tool. The button of the same name in Quick add did not have this bug. |
+| **Cài đặt cho kịch bản đã chọn** box: clicking <kbd>🎨 Trích từ video</kbd> does nothing | A bug in versions 1.1.65–1.1.66, fixed in 1.1.67 (clicking now opens a file picker for the sample video / image). Update the tool. The button of the same name in the Add scripts box did not have this bug. |
 
 Errors inside each step (transcription, scene splitting, images, export): see [Subtitles/audio → Video](/en/lam-video/phu-de-am-thanh/#common-errors).

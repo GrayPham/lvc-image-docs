@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 Two pools shared by the whole tool, available since version **1.1.65**:
 
@@ -16,6 +17,8 @@ Two pools shared by the whole tool, available since version **1.1.65**:
 ## Proxy pool
 
 <TutorialVideo id="proxy-pool" />
+
+<Shot src="/shots/tai-khoan/kho-proxy.png" alt="Proxy pool window: paste box, Check IP button, Note column — LVC Image Gen" caption="① Paste box · ② ➕ Thêm vào kho (Add to pool) · ③ Proxies in the pool table (Status, Exit IP, Note) · ④ 🔎 Kiểm IP (Check IP) · ⑤ ♻️ Bỏ cờ (Unflag) · ⑥ ⏯ Bật / tắt dòng chọn (Enable / disable selected) · ⑦ 🗑 Xoá dòng chọn / Xoá hết (Delete selected / Delete all) · ⑧ Đóng (Close)" />
 
 Running many accounts on your computer's single IP makes Google more likely to report **“hoạt động bất thường”** (unusual activity) and block image creation. One IP per account gets blocked far less. The proxy pool does that for you, without assigning a proxy to each account by hand.
 
@@ -29,13 +32,30 @@ Muse AI and ChatGPT accounts don't use this pool. They use the per-account proxy
 
 ### Quick start
 
+The number in the red circle on each image matches the step number.
+
 <Steps>
 
 1. Open the **🌐 Kho proxy** window: click <kbd>Kho proxy…</kbd> in the **🔥 Tạo Image** tab (the **⚙️ Cài đặt** card) or the **🎞️ Phụ đề/âm thanh → Video** tab. In **⚙️ Cài Đặt → ④** (Settings) click <kbd>Mở kho proxy…</kbd> (Open proxy pool).
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b01-mo-kho.png" alt="The Kho proxy… button in the Settings card of the Create Image tab — LVC Image Gen" />
+
 2. Paste proxies into the box under **1. Dán proxy để thêm vào kho** (Paste proxies to add to the pool), one per line, then click <kbd>➕ Thêm vào kho</kbd> (Add to pool).
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b02-dan-them.png" alt="Proxy paste box and the Add to pool button — LVC Image Gen" />
+
 3. Click <kbd>🔎 Kiểm IP (dòng chọn / tất cả)</kbd> (Check IP, selected rows / all). Rows with a number in the **IP ra** (Exit IP) column work.
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b03-kiem-ip.png" alt="Check IP button and the Exit IP column — LVC Image Gen" />
+
 4. Click <kbd>Đóng</kbd> (Close).
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b04-dong.png" alt="The Close button of the Proxy pool window — LVC Image Gen" />
+
 5. In the tab you're about to run, tick **🌐 Lấy proxy ngẫu nhiên từ kho** (Pick a random proxy from the pool).
+
+   <Shot src="/shots/tai-khoan/kho-proxy/b05-tich-lay-proxy.png" alt="The Pick a random proxy from the pool box in the Settings card — LVC Image Gen" />
+
 6. Run as usual. At the start of the run the Log shows *“🌐 Kho proxy: N proxy, M dùng được ngay”* (Proxy pool: N proxies, M usable now).
 
 </Steps>
@@ -150,6 +170,8 @@ Version 1.1.64 and earlier had a **Proxy dùng chung cho bể trình duyệt** (
 
 <TutorialVideo id="youtube-cookie-pool" />
 
+<Shot src="/shots/tai-khoan/cookie-youtube.png" alt="YouTube cookie pool window with the list of accounts that have cookies — LVC Image Gen" caption="① Cookie file counter · ② Account table (Signed in to YouTube, Cookie count, Taken) · ③ 🗑 Xoá dòng chọn (Delete selected) · ④ 📂 Mở thư mục (Open folder) · ⑤ Đóng (Close)" />
+
 YouTube link downloads are often blocked with *“Sign in to confirm you're not a bot”*. The Google accounts in the tool are all Gmail accounts, so they can sign in to YouTube. The tool takes the YouTube cookies of those accounts, one file per account, and downloads again with them.
 
 This pool is used when downloading links in the **🎞️ Phụ đề/âm thanh → Video** tab (the paste-link box and link rows in the queue).
@@ -159,9 +181,17 @@ This pool is used when downloading links in the **🎞️ Phụ đề/âm thanh 
 <Steps>
 
 1. In **👤 Tài Khoản → 🎬 Google Flow**, switch **Dùng** (Use) on for at least one signed-in **🦊 FF Portable** account.
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b01-bat-dung.png" alt="On switch in the Use column, Browser column shows FF Portable — LVC Image Gen" />
+
 2. On the queue page of **🎞️ Phụ đề/âm thanh → Video**, keep **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** (Blocked download: get YouTube cookies + proxy automatically) ticked. It's ticked by default.
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b02-tich-tu-lay.png" alt="The Blocked download: get YouTube cookies + proxy automatically box on the queue page — LVC Image Gen" />
+
 3. Paste the link and run as usual. If YouTube blocks it, the Log shows *“🍪 YouTube chặn tải — tự lấy cookie YouTube mới từ N tài khoản trong tool…”* (YouTube blocked the download — getting fresh YouTube cookies from N accounts…) and the tool downloads again.
 4. To see which accounts have cookies, click <kbd>Kho cookie…</kbd> (Cookie pool).
+
+   <Shot src="/shots/tai-khoan/cookie-youtube/b04-mo-kho.png" alt="The Kho cookie… button at the end of the row — LVC Image Gen" />
 
 </Steps>
 
@@ -189,6 +219,8 @@ Use **secondary accounts**: YouTube may scrutinise accounts that download a lot.
 
 On the queue page of **🎞️ Phụ đề/âm thanh → Video**, just below the **🌐 Lấy proxy ngẫu nhiên từ kho** row.
 
+<Shot src="/shots/tai-khoan/cookie-youtube-hang.png" alt="The box with the proxy pool and cookie pool rows on the queue page — LVC Image Gen" caption="① 🌐 Lấy proxy ngẫu nhiên từ kho row (Pick a random proxy from the pool) · ② 🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy row (Blocked download: get YouTube cookies + proxy automatically)" />
+
 | Button / field | What it does | Default · notes |
 | --- | --- | --- |
 | **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** box | Ticked: when blocked, the tool gets fresh cookies from your accounts and tries through the proxy pool (steps 2 and 3 above). Unticked: only your own cookie file and cookies already in the pool are used. | **Ticked.** Saved as soon as you click. Usually there's nothing to change. |
@@ -215,7 +247,7 @@ On the queue page of **🎞️ Phụ đề/âm thanh → Video**, just below the
 | --- | --- |
 | The counter next to the proxy pool box turns **red** | The box is on but no proxy is usable (pool empty, all disabled, or all blocked). Add proxies, or open the pool window and click <kbd>♻️ Bỏ cờ</kbd>. |
 | *“N dòng sai dạng — cần ip:port hoặc ip:port:user:pass”* (N lines in the wrong format) | Those lines couldn't be read (missing port, extra text…). Fix them and click <kbd>➕ Thêm vào kho</kbd>. |
-| **IP ra** empty with a reason in **Ghi chú** after checking | The proxy is dead, has the wrong port or password, or has expired. Read the reason in **Ghi chú** (same as the [Proxy](/en/ho-tro/loi-thuong-gap/#proxy) table on the Common errors page). Delete or disable it. |
+| **IP ra** empty with a reason in **Ghi chú** after checking | The proxy is dead, has the wrong port or password, or has expired. Read the reason in **Ghi chú** (same as the [Proxy](/en/ho-tro/loi-thuong-gap/) table on the Common errors page). Delete or disable it. |
 | *“⚠️ … kho proxy không còn IP sạch nào để đổi…”* (no clean IP left in the pool) | Every proxy is blocked or disabled. Add new proxies, wait for the rest to end, or click <kbd>♻️ Bỏ cờ</kbd>. |
 | *“🛑 … đã đổi 2 IP trong 5 phút vẫn bị chặn — lỗi nằm ở tài khoản…”* or *“😴 … CẢ tài khoản nghỉ …”* (the whole account rests) | Google is throttling that account, not the IP. Nothing to do: the tool rests it and tests again. If it happens often, lower **Luồng** (threads) or add accounts to spread the load. |
 | Box ticked but the Log says the pool is empty | The pool has no proxies yet. Click <kbd>Kho proxy…</kbd> and paste some. |

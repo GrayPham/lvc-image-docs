@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 The **1. Nhân vật/cảnh** (Characters/settings) page lets you view and edit the cast and settings **before** splitting scenes. With a cast list, AI uses the right names and the tool attaches the right reference images, so characters keep the same face and shape in every scene. Settings work the same way: the same kitchen looks like the same kitchen in every scene.
 
 This page is available in both **Phụ đề/âm thanh → Video** (Subtitles/audio → Video) and **Kịch Bản → Video** (Script → Video), and works the same in both.
 
 <TutorialVideo id="cast-page" />
+
+<Shot src="/shots/lam-video/nhan-vat-canh.png" alt="Characters & settings page with a cast table that already has images — LVC Image Gen" caption="① 1. Nhân vật/cảnh page button (row count in brackets) · ② Button row · ③ Cast table (Image, Status columns) · ④ Mouse-action hint line" />
 
 Open the page in one of three ways:
 
@@ -22,6 +25,8 @@ Open the page in one of three ways:
 
 ## Steps
 
+The number in the red circle on each picture matches the step number.
+
 <Steps>
 
 1. **Prepare the content**:
@@ -30,18 +35,30 @@ Open the page in one of three ways:
 
 2. Click <kbd>✨ Phân tích nhân vật</kbd> (Analyze characters). AI reads the content and builds the cast and settings (up to 12 characters, 8 settings). Names you have already set are kept.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b02-phan-tich.png" alt="The Phân tích nhân vật button — LVC Image Gen" />
+
 3. **Check the table**. Double-click a row to edit **Tên** (Name), **Loại** (Type) and **Mô tả** (Description). The description is what AI uses to draw, so the clearer the better.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b03-kiem-tra.png" alt="The Tên, Loại, Mô tả columns of the cast table — LVC Image Gen" />
+
 4. **Attach your own images** if you have them (see [Attach your own images](#attach-your-own-images)). For rows with your image, the tool uses it directly, **no redrawing, no turns used**.
+
+   <Shot src="/shots/lam-video/nhan-vat-canh/b04-gan-anh.png" alt="The Mimi row with an attached image, Status column reads Ảnh của bạn — LVC Image Gen" />
 
 5. Click <kbd>🎨 Tạo ảnh</kbd> (Create images) to draw images for the rows that are missing them.
    - If rows are selected, only those rows are drawn.
    - If no rows are selected, every row without an image is drawn.
    - Each image uses 1 image generation turn.
 
+   <Shot src="/shots/lam-video/nhan-vat-canh/b05-tao-anh.png" alt="The Tạo ảnh button — LVC Image Gen" />
+
 6. Click <kbd>▶ Tạo kịch bản với nhân vật</kbd> (Create script with characters) to split scenes using exactly this cast. The tool switches to page **2. Phân cảnh & ảnh** (Scenes & images).
 
-7. Choose a run mode to draw the scene images and export the video, e.g. *Tạo lại từ ảnh tới video* (Redo from images through video) in the Script → Video tab.
+   <Shot src="/shots/lam-video/nhan-vat-canh/b06-tao-kich-ban.png" alt="The Tạo kịch bản với nhân vật button — LVC Image Gen" />
+
+7. Choose a run mode to draw the scene images and export the video, e.g. *Tạo lại từ ảnh tới video* (Redo from images through video) in the Script → Video tab. Then click <kbd>Bắt đầu</kbd> (Start).
+
+   <Shot src="/shots/lam-video/nhan-vat-canh/b07-che-do-chay.png" alt="The Chế độ chạy box and the Bắt đầu button in the left column — LVC Image Gen" />
 
 </Steps>
 
@@ -60,6 +77,8 @@ A character can be an animal, an object, or anything in the story. Start the des
 
 ### Button row
 
+<Shot src="/shots/lam-video/nhan-vat-canh-nut.png" alt="The seven buttons above the cast table — LVC Image Gen" caption="① ✨ Phân tích nhân vật · ② 🎨 Tạo ảnh · ③ ➕ Thêm · ④ 🗃️ Kho nhân vật · ⑤ 🔄 Đặt lại · ⑥ 🗑️ Xóa · ⑦ ▶ Tạo kịch bản với nhân vật" />
+
 | Button | What it does | When to use · notes |
 | --- | --- | --- |
 | <kbd>✨ Phân tích nhân vật</kbd> (Analyze characters) | AI reads the dialogue / narration, builds the cast and settings and adds them to the table. Names you set are kept; AI only adds missing people or places and fills empty descriptions. | Uses the tab's script model and the **Số nhân vật** / **Số địa điểm** limits (if the tab has them). Costs no image turns. |
@@ -73,6 +92,8 @@ A character can be an animal, an object, or anything in the story. Start the des
 While the tool is running a step, these buttons are locked until it finishes or you click <kbd>Dừng</kbd> (Stop).
 
 The <kbd>➕ Thêm</kbd> menu:
+
+<Shot src="/shots/lam-video/nhan-vat-canh-menu-them.png" alt="The Thêm button menu: add character, setting, many images — LVC Image Gen" />
 
 | Item | What it does |
 | --- | --- |
@@ -105,6 +126,8 @@ Mouse actions on the table:
 
 Right-click **one row**:
 
+<Shot src="/shots/lam-video/nhan-vat-canh-menu-dong.png" alt="Right-click menu on a row that has an image — LVC Image Gen" />
+
 | Item | What it does |
 | --- | --- |
 | *✏️ Sửa…* (Edit) | Opens the edit box. |
@@ -124,6 +147,8 @@ Right-click an **empty area** of the table: *🧍 Thêm nhân vật…* and *�
 
 Opens from *Thêm nhân vật… / Thêm bối cảnh…*, by double-clicking a row, or right-click → *✏️ Sửa…*.
 
+<Shot src="/shots/lam-video/nhan-vat-canh-sua.png" alt="Edit box for the character Bão: Name, Type, Description, image preview, Choose image, Remove image, Save, Cancel — LVC Image Gen" />
+
 | Button / box | What it does | Notes |
 | --- | --- | --- |
 | **Tên** (Name) | Name used in the script. | Required. A duplicate name of the same type shows **Trùng tên** (Duplicate name). |
@@ -138,6 +163,8 @@ Opens from *Thêm nhân vật… / Thêm bối cảnh…*, by double-clicking a 
 ### Character & setting library box
 
 The library is shared by **all projects** and both tabs. Open it with <kbd>🗃️ Kho nhân vật</kbd>.
+
+<Shot src="/shots/lam-video/nhan-vat-canh-kho.png" alt="Kho nhân vật & bối cảnh (Character & setting library) box with 5 items — LVC Image Gen" caption="① Type filter and search box · ② ➕ Thêm vào kho… · ③ Library table · ④ Count line · ⑤ 🗑️ Xoá khỏi kho · ⑥ Đóng · ⑦ ✅ Đưa vào dự án" />
 
 | Button / box | What it does | Notes |
 | --- | --- | --- |
@@ -196,8 +223,8 @@ The page has no settings of its own. When drawing and analyzing, it uses the set
 
 ## Notes
 
-<Aside type="caution" title="The image model must accept reference images">
-Character images only work with **Banana 2.1, BananaPro, BananaLite, 🎭 Muse AI** and **💬 GPT Image (ChatGPT)**. The **ImageGen4** model does not accept reference images. (Banana 2.1 is the new name of Banana2 since version 1.1.66.)
+<Aside type="note" title="Which image models accept reference images">
+Every image model currently available (**Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image**) accepts reference images. **ImageGen4** (hidden since version 1.1.70) does not accept reference images.
 </Aside>
 
 - Deleting a row from the table also removes that character from the cast the tool uses to draw scenes.
@@ -211,7 +238,7 @@ Character images only work with **Banana 2.1, BananaPro, BananaLite, 🎭 Muse A
 | **Chưa có nội dung** (No content yet) | Run *1. Tách sub* (or load a `.srt`), or write / paste the narration first, then click <kbd>✨ Phân tích nhân vật</kbd>. You can also add rows yourself with <kbd>➕ Thêm</kbd>. |
 | **Không phân tích được nhân vật** (Could not analyze characters) | AI's reply couldn't be read after 3 tries. Click again, or switch the script model. |
 | **Chưa chọn model ảnh** (No image model chosen) | Choose an image model in the Images card first. |
-| **Model này không dùng được ảnh tham chiếu** (This model can't use reference images) | Switch the image model to Banana 2.1, BananaPro, BananaLite, Muse AI or GPT Image. |
+| **Model này không dùng được ảnh tham chiếu** (This model can't use reference images) | Switch the image model to Banana 3, Banana 2.1, Banana Lite, Muse AI or GPT Image. |
 | **Chưa có tài khoản dùng được** (No usable account) | Tick a signed-in account in the tab's **Tài khoản xoay** list. |
 | **Mọi dòng đã có ảnh** (Every row already has an image) | Nothing to draw. To redraw, select rows and click <kbd>🎨 Tạo ảnh</kbd>, or click <kbd>🔄 Đặt lại</kbd> first. |
 | **Chưa chọn dòng nào** (No rows selected) | Select the rows to delete, then click <kbd>🗑️ Xóa</kbd> again. |

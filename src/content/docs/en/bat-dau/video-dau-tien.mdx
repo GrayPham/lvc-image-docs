@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 This page takes you along the shortest path: from a freshly installed tool to your first video. Each step uses only the buttons you need. Full explanations of every button are on each section's own page.
 
@@ -14,25 +15,43 @@ This page takes you along the shortest path: from a freshly installed tool to yo
 
 ## Quick steps
 
+The number in the red circle on each image matches the step number.
+
 <Steps>
 
 1. **Install the tool and sign in to your license**.
    See [Install the tool](/en/bat-dau/cai-dat/) and [License sign-in](/en/bat-dau/dang-nhap/).
 
+   <Shot src="/shots/bat-dau/dang-nhap/b01-dang-nhap.png" alt="Step 1: sign in to the tool account" />
+
 2. **Add at least one Google account**.
    Go to **👤 Tài Khoản → 🎬 Google Flow** → <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add account automatically). Wait until the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active) and the **Dùng** (Use) switch is on.
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b02-them-tai-khoan.png" alt="Step 2: the Thêm Tài Khoản Tự Động (Add account automatically) button, the Dùng (Use) column and the Trạng thái (Status) column" />
 
 3. **Prepare a source**: a `.srt` subtitle file, an audio file, a short video, or a YouTube/TikTok link.
 
 4. **Open 🎞️ Phụ đề/âm thanh → Video** → <kbd>Mở dự án đang làm →</kbd> (Open current project).
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b04-mo-du-an.png" alt="Step 4: the Mở dự án đang làm (Open current project) button" />
+
 5. In **1 · Nguồn đầu vào** (Input source): click <kbd>Chọn file…</kbd> (Choose file) to pick a file on your computer, or paste a link into the *…hoặc dán link video vào đây* (…or paste a video link here) field and click <kbd>Tải về</kbd> (Download).
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b05-nguon.png" alt="Step 5: the Chọn file (Choose file) button and the link field" />
 
 6. In **2 · Phân cảnh** (Scenes), choose the image **Phong cách** (Style). In **3 · Tạo ảnh** (Create images), choose the **Tỉ lệ ảnh** (Aspect ratio) — landscape for YouTube, portrait for TikTok — and check that your Google account is ticked in the list. With a video source you don't need to pick the ratio: **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) is on by default, so Shorts become portrait videos and regular videos become landscape. Leave everything else at the defaults.
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b06-phong-cach.png" alt="Step 6: Phong cách (Style) in 2 · Phân cảnh (Scenes)" />
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b06-ti-le.png" alt="Step 6: Tỉ lệ ảnh (Aspect ratio) in 3 · Tạo ảnh (Create images)" />
+
 7. Set **Chế độ chạy** (Run mode) to *Từ phụ đề ra video · chạy cả 4 bước* (From subtitles to video · all 4 steps), then click <kbd>Bắt đầu</kbd> (Start). The tool goes through: transcribe → split into scenes → create images → export video.
 
+   <Shot src="/shots/bat-dau/video-dau-tien/b07-bat-dau.png" alt="Step 7: Chế độ chạy (Run mode) and the Bắt đầu (Start) button" />
+
 8. Click <kbd>▶ Xem video</kbd> (Watch video) to see the result.
+
+   <Shot src="/shots/bat-dau/video-dau-tien/b08-xem-video.png" alt="Step 8: the Xem video (Watch video) button in the Đã xuất video (Video exported) box" />
 
 </Steps>
 
@@ -82,4 +101,4 @@ Full explanations of every button in this tab: [Subtitles/audio → Video](/en/l
 <LinkCard title="Keep characters the same in every scene" href="/en/lam-video/nhan-vat-canh/" />
 <LinkCard title="Make many videos overnight with the queue" href="/en/lam-video/hang-doi/" />
 <LinkCard title="Make a video from a one-line idea" href="/en/lam-video/kich-ban/" />
-<LinkCard title="Ready-to-post packages: thumbnail, title, description" href="/en/lam-video/phu-de-am-thanh/#packaging-for-upload" />
+<LinkCard title="Ready-to-post packages: thumbnail, title, description" href="/en/lam-video/phu-de-am-thanh/" />

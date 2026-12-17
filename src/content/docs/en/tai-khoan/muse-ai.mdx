@@ -7,12 +7,15 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 Muse AI accounts are used by the **🎭 Muse AI** model in the image tabs. Go to **👤 Tài Khoản → 🎭 Muse AI** (Accounts → Muse AI).
 
 Each Muse account has its own Firefox profile. The muse.ai sign-in lives in a cookie named `hatch_sess` inside that profile.
 
 <TutorialVideo id="accounts-muse" />
+
+<Shot src="/shots/tai-khoan/muse-ai.png" alt="Muse AI sub-tab: button rows, filter bar, Muse account table — LVC Image Gen" caption="① ⚡ Thao Tác Nhanh (Quick actions) row · ② ⚙️ Quản Lý (Manage) row · ③ Filter bar · ④ Muse account table · ⑤ Status column · ⑥ Actions column" />
 
 ## Add accounts
 
@@ -22,10 +25,21 @@ Each Muse account has its own Firefox profile. The muse.ai sign-in lives in a co
 <Steps>
 
 1. Click <kbd>🌐 Thêm Tài Khoản (Đăng Nhập Tay)</kbd> (Add account, manual sign-in).
+
+   <Shot src="/shots/tai-khoan/muse-ai/l01-bam-them.png" alt="The Add account (manual sign-in) button — LVC Image Gen" />
+
 2. Fill in **📧 Email**. **🔑 Mật khẩu** (Password), **🎟 Mã mời** (Invite code) and **🌐 Proxy** are optional.
+
+   <Shot src="/shots/tai-khoan/muse-ai/l02-dien-email.png" width={480} alt="The Email, Password, Invite code and Proxy boxes — LVC Image Gen" />
+
 3. **Cách thêm** (How to add) is already set to *🌐 Đăng nhập thủ công (mở trình duyệt)* (manual sign-in). Click <kbd>🌐 Thêm & Mở Firefox</kbd> (Add & open Firefox).
+
+   <Shot src="/shots/tai-khoan/muse-ai/l03-them-mo-firefox.png" width={480} alt="The Add & open Firefox button — LVC Image Gen" />
+
 4. The tool opens Firefox. Sign in to muse.ai yourself (including the OTP code) **within 5 minutes**. If you saved an email and password, a small window appears next to Firefox so you can click *Chép* (Copy) and paste.
-5. Sign in until you are **fully inside the Muse site**, then **wait** for the tool to notice and close the window itself. Do not close it too early. The Status column shows **✅ Hoạt động** (Active).
+5. Sign in until you are **fully inside the Muse site**, then **wait** for the tool to notice and close the window itself. Do not close it too early. The **Trạng thái** (Status) column shows **✅ Hoạt động** (Active).
+
+   <Shot src="/shots/tai-khoan/muse-ai/l04-trang-thai.png" alt="The Status column of the Muse table — LVC Image Gen" />
 
 </Steps>
 
@@ -35,8 +49,16 @@ Each Muse account has its own Firefox profile. The muse.ai sign-in lives in a co
 <Steps>
 
 1. Click <kbd>🍪 Thêm Bằng Cookie</kbd> (Add by cookie).
+
+   <Shot src="/shots/tai-khoan/muse-ai/c01-bam-cookie.png" alt="The Add by cookie button — LVC Image Gen" />
+
 2. Fill in **📧 Email** and paste the muse.ai cookie into the large box: a `name=value; …` string, JSON exported from Cookie-Editor, or the contents of a `cookies.txt` file.
+
+   <Shot src="/shots/tai-khoan/muse-ai/c02-dan-cookie.png" width={480} alt="The Email box and the cookie paste box — LVC Image Gen" />
+
 3. Click <kbd>🍪 Thêm & Nạp Cookie</kbd> (Add & load cookie). The tool loads the cookie into the profile and checks it.
+
+   <Shot src="/shots/tai-khoan/muse-ai/c03-nap-cookie.png" width={480} alt="The Add & load cookie button — LVC Image Gen" />
 
 </Steps>
 
@@ -48,9 +70,20 @@ The pasted cookie must contain `hatch_sess`. Without it the tool asks *“Thiế
 <Steps>
 
 1. Click <kbd>📄 Thêm Hàng Loạt</kbd> (Add in bulk).
+
+   <Shot src="/shots/tai-khoan/muse-ai/k01-bam-hang-loat.png" alt="The Add in bulk button — LVC Image Gen" />
+
 2. Paste the list, one account per line, columns separated by `|`, e.g. `email|password|invite code|cookie`. Email, cookie and proxy can be in any column. **The password must come before the invite code** (see the note below).
+
+   <Shot src="/shots/tai-khoan/muse-ai/k02-dan-danh-sach.png" alt="The Muse account list paste box — LVC Image Gen" />
+
 3. Check the preview table and re-pick a column type if the tool guessed wrong.
+
+   <Shot src="/shots/tai-khoan/muse-ai/k03-xem-truoc.png" alt="The preview table — LVC Image Gen" />
+
 4. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
+
+   <Shot src="/shots/tai-khoan/muse-ai/k04-them.png" alt="The Add N accounts button — LVC Image Gen" />
 
 </Steps>
 
@@ -173,6 +206,8 @@ The Log says `🔄 Kiểm tra phiên Muse sau khi đóng cửa sổ…` (checkin
 | *🗑 Xoá thư mục profile* (Delete profile folder) | Deletes only the profile folder (cookies, cache). The account stays with its email, password, invite code and proxy. | Click 🔄 to build a new profile and sign in again. Cannot be undone. |
 
 ### 🎭 Thêm Tài Khoản Muse AI (Add Muse AI account) window
+
+<Shot src="/shots/tai-khoan/them-muse.png" width={480} alt="The Add Muse AI account window — LVC Image Gen" caption="① 📧 Email · ② 🔑 Mật khẩu (Password) · ③ 🎟 Mã mời (Invite code) · ④ 🌐 Proxy · ⑤ Cách thêm (How to add: manual sign-in / paste cookie / bulk) · ⑥ Add button" />
 
 | Field / button | What it does | Notes |
 | --- | --- | --- |

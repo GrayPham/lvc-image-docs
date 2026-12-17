@@ -7,10 +7,13 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
-Google accounts are used for the **Banana 2.1, Banana Pro, Banana Lite, ImageGen4** models and for the **Gemini** AI that writes scripts. Go to **👤 Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
+Google accounts are used for the **Banana 3, Banana 2.1, Banana Lite** models and for the **Gemini** AI that writes scripts. Go to **👤 Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
 
 Each account runs in its own browser with its own profile: **🦊 Firefox Portable** (bundled with the tool, the default for new accounts) or **🌐 Chrome** installed on your computer.
+
+<Shot src="/shots/tai-khoan/google-flow.png" alt="Google Flow sub-tab: button rows, filter bar, account table, Status and Actions columns — LVC Image Gen" caption="① ⚡ Thực Tác Nhanh (Quick actions) row · ② ⚙️ Quản Lý (Manage) row · ③ Filter bar · ④ Account table · ⑤ Status column · ⑥ Actions column" />
 
 ## Add accounts
 
@@ -24,10 +27,24 @@ The tool signs in with your email and password and fills in the 2FA code by itse
 <Steps>
 
 1. Click <kbd>🤖 Thêm Tài Khoản Tự Động</kbd> (Add account automatically).
+
+   <Shot src="/shots/tai-khoan/google-flow/a01-bam-tu-dong.png" alt="The Add account automatically button — LVC Image Gen" />
+
 2. Choose the **🧭 Trình duyệt** (Browser): 🦊 Firefox Portable or 🌐 Chrome.
+
+   <Shot src="/shots/tai-khoan/google-flow/a02-trinh-duyet.png" width={480} alt="The Browser box in the Add account automatically window — LVC Image Gen" />
+
 3. Fill in **📧 Email** and **🔑 Password**. If the account uses 2-step verification, paste the **🔐 Khoá 2FA** (2FA key).
+
+   <Shot src="/shots/tai-khoan/google-flow/a03-email-mat-khau.png" width={480} alt="The Email, Password and 2FA key boxes — LVC Image Gen" />
+
 4. Fill in **🌐 Proxy** if you have one, then click **OK**.
-5. If Google asks for more verification (captcha, scanning a QR code, tapping “Yes” on your phone…), the Firefox window **waits for you to do it by hand** right there (up to 10 minutes). When you are done, the tool continues and saves by itself.
+
+   <Shot src="/shots/tai-khoan/google-flow/a04-proxy-ok.png" width={480} alt="The Proxy box and the OK button — LVC Image Gen" />
+
+5. If Google asks for more verification (captcha, scanning a QR code, tapping “Yes” on your phone…), the Firefox window **waits for you to do it by hand** right there (up to 10 minutes). When you are done, the tool continues and saves by itself. The account row appears in the table and the **Trạng thái** (Status) column shows **✅ Hoạt động** (Active).
+
+   <Shot src="/shots/tai-khoan/tong-quan/b04-trang-thai.png" alt="Status column shows Active — LVC Image Gen" />
 
 </Steps>
 
@@ -47,7 +64,13 @@ Use this when you want to sign in yourself in the browser window.
 <Steps>
 
 1. Click <kbd>➕ Thêm Tài Khoản Thủ Công</kbd> (Add account manually).
+
+   <Shot src="/shots/tai-khoan/google-flow/m01-bam-thu-cong.png" alt="The Add account manually button — LVC Image Gen" />
+
 2. Choose the browser, fill in the Email (the password is optional, fill it in to keep it), and a Proxy if you have one. Click **OK**.
+
+   <Shot src="/shots/tai-khoan/google-flow/m02-dien-email.png" width={480} alt="The Add account manually window and the OK button — LVC Image Gen" />
+
 3. The tool opens the Google sign-in page in a new profile. Sign in as usual.
 4. When you are signed in, **close the browser window**.
 
@@ -64,10 +87,24 @@ Use this when you want to sign in yourself in the browser window.
 <Steps>
 
 1. Click <kbd>📋 Thêm Hàng Loạt</kbd> (Add in bulk).
+
+   <Shot src="/shots/tai-khoan/google-flow/k01-bam-hang-loat.png" alt="The Add in bulk button — LVC Image Gen" />
+
 2. Choose the **🧭 Trình duyệt cho cả mẻ** (Browser for the whole batch).
+
+   <Shot src="/shots/tai-khoan/google-flow/k02-trinh-duyet.png" alt="The Browser for the whole batch box — LVC Image Gen" />
+
 3. Paste your list, **one account per line**. Only the email is required. Columns can be separated by `|`, Tab (copied from Excel) or `:`, in any order.
+
+   <Shot src="/shots/tai-khoan/google-flow/k03-dan-danh-sach.png" alt="The account list paste box — LVC Image Gen" />
+
 4. Check the preview table. If the tool guessed a column wrong, pick the right type in the drop-down at the top of that column.
+
+   <Shot src="/shots/tai-khoan/google-flow/k04-xem-truoc.png" alt="Preview table with a column-type drop-down at the top of each column — LVC Image Gen" />
+
 5. Click <kbd>Thêm N tài khoản</kbd> (Add N accounts).
+
+   <Shot src="/shots/tai-khoan/google-flow/k05-them.png" alt="The Add 3 accounts button — LVC Image Gen" />
 
 </Steps>
 
@@ -84,7 +121,17 @@ Empty lines and lines starting with `#` are skipped. Bad lines are listed right 
 
 ## Check credits
 
-Tick the accounts and click <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> (Check credits of selected). The tool checks up to **3 accounts at a time**.
+<Steps>
+
+1. Tick ✓ on the accounts you want to check.
+
+   <Shot src="/shots/tai-khoan/google-flow/c01-tich-dong.png" alt="Tick the box at the start of the row — LVC Image Gen" />
+
+2. Click <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> (Check credits of selected). The tool checks up to **3 accounts at a time**.
+
+   <Shot src="/shots/tai-khoan/google-flow/c02-kiem-tra-credit.png" alt="The Check credits of selected button — LVC Image Gen" />
+
+</Steps>
 
 - It asks for credits with the saved cookies. If that fails, it opens the profile (hidden) to get fresh cookies and asks once more.
 - **Out of credits**: the account is **switched off** automatically and the Status column shows **⛔ Hết credit · đã tắt** (Out of credits · switched off).
@@ -108,6 +155,8 @@ Resting only shows in the **Log** of the running tab (lines with 😴). It does 
 
 ### ⚡ Thực Tác Nhanh (Quick actions) row
 
+<Shot src="/shots/tai-khoan/hang-thao-tac-nhanh.png" alt="The Quick actions button row — LVC Image Gen" caption="① 🤖 Thêm Tài Khoản Tự Động (Add automatically) · ② ➕ Thêm Tài Khoản Thủ Công (Add manually) · ③ 📋 Thêm Hàng Loạt (Add in bulk) · ④ 🔎 Quét Thư Mục (Scan folders) · ⑤ 📁 Profiles Đã Lưu (Saved profiles)" />
+
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
 | **🔌 Tài khoản đang dùng — a / b** (right of the title strip) | Accounts switched on in the **Dùng** column out of all accounts. | Not the number of ticked rows. |
@@ -121,6 +170,8 @@ Every button changes to ⏳ and locks for a moment after a click, so you know th
 
 ### ⚙️ Quản Lý (Manage) row
 
+<Shot src="/shots/tai-khoan/hang-quan-ly.png" width={720} alt="The Manage button row — LVC Image Gen" caption="① 💰 Kiểm Tra Credit Đã Chọn (Check credits of selected) · ② 🗑️ Xoá Đã Chọn (Delete selected) · ③ ▶ Mở Đã Chọn (Open selected) · ④ ■ Đóng Đã Chọn (Close selected) · ⑤ 🚫 Đóng Trình Duyệt (Close browsers)" />
+
 | Button | What it does | When to use · notes |
 | --- | --- | --- |
 | <kbd>💰 Kiểm Tra Credit Đã Chọn</kbd> | Checks credits for the selected rows, 3 accounts at a time. While running the button reads **⏳ Đang kiểm tra...** (Checking...). | Before every big image batch. Accounts out of credits or with an expired session are switched off. |
@@ -130,6 +181,8 @@ Every button changes to ⏳ and locks for a moment after a click, so you know th
 | <kbd>🚫 Đóng Trình Duyệt</kbd> (Close browsers) | Closes **every** browser the tool opened, including the window used for verification tokens (the Google Flow window). | Asks first. Your personal Chrome is not affected. |
 
 ### Filter bar
+
+<Shot src="/shots/tai-khoan/thanh-loc.png" alt="The account table filter bar — LVC Image Gen" caption="① Search box · ② Tất cả nhóm (All groups) · ③ Tất cả trạng thái (All statuses) · ④ Tất cả loại TK (All account types) · ⑤ Cả hai trình duyệt (Both browsers) · ⑥ Đang dùng & đã tắt (In use & switched off) · ⑦ ⚙️ Cài đặt (Settings)" />
 
 | Field / button | What it does | Default · notes |
 | --- | --- | --- |
@@ -174,6 +227,8 @@ Columns from left to right. Columns marked * are hidden by default; turn them on
 
 ### Hành động (Actions) column
 
+<Shot src="/shots/tai-khoan/cot-hanh-dong.png" width={320} alt="The three Actions buttons and the Use switch — LVC Image Gen" caption="① ▶ / ■ · ② 🔄 · ③ 🔍 · ④ Use switch" />
+
 | Button | What it does | Notes |
 | --- | --- | --- |
 | <kbd>▶</kbd> (blue) | Opens the browser with the account's profile. | For signing in by hand, verifying, or looking at the account. |
@@ -205,6 +260,8 @@ The green strip shows: **📊 Tổng** (Total) · **🔌 Đang dùng a / b** (In
 ### Right-click menu
 
 Items in the order they appear.
+
+<Shot src="/shots/tai-khoan/menu-chuot-phai.png" alt="Right-click menu of a Google Flow account with all command groups — LVC Image Gen" width={340} caption="① 🔄 Reload cookie (Flow + Gemini) · ② 🔍 Kiểm tra ▸ (Check) · ③ 🔐 Đăng nhập tự động (Automatic sign-in) · ④ 🔑 Đổi proxy… (Change proxy) · ⑤ 🔁 Chuyển trình duyệt ▸ (Switch browser). A greyed-out item cannot be done for that account (hover to see why)." />
 
 | Item | What it does | Notes |
 | --- | --- | --- |
@@ -244,6 +301,8 @@ Items in the order they appear.
 
 ### 🤖 Thêm Tài Khoản Tự Động window
 
+<Shot src="/shots/tai-khoan/them-tu-dong.png" width={480} alt="The Add account automatically window — LVC Image Gen" caption="① 🧭 Trình duyệt (Browser) · ② 📧 Email · ③ 🔑 Password (👁️ to show) · ④ 🔐 Khoá 2FA (2FA key) · ⑤ 🌐 Proxy (? for the format) · ⑥ OK" />
+
 | Field / button | What it does | Default · notes |
 | --- | --- | --- |
 | Hint box (blue) | Explains what the tool will do; changes with the chosen browser. | |
@@ -267,6 +326,8 @@ If the email already exists but uses the other browser, the tool does not add it
 | **OK** / **Cancel** | Create the profile and open the browser / cancel. | |
 
 ### Bulk add window
+
+<Shot src="/shots/tai-khoan/google-flow/k04-xem-truoc.png" alt="The bulk add window with the preview table — LVC Image Gen" caption="④ Preview table: each column has a type drop-down (Email, Password, Recovery email, 2FA, Proxy…)" />
 
 | Field / button | What it does | Notes |
 | --- | --- | --- |
@@ -325,6 +386,8 @@ The Details and Edit windows can show the password and 2FA key. Do not open them
 
 ### ⚙️ Cài đặt tab Tài khoản (Accounts tab settings) window
 
+<Shot src="/shots/tai-khoan/cai-dat-tab-tai-khoan.png" width={560} alt="The Accounts tab settings window — LVC Image Gen" caption="① Chrome · ② Firefox Portable · ③ Mặc định cho tài khoản mới (Default for new accounts) · ④ Số trình duyệt mở cùng lúc (Browsers open at once) · ⑤ Hiện mật khẩu trong bảng (Show passwords in the table) · ⑥ Cột hiển thị (Visible columns) · ⑦ Lưu (Save)" />
+
 Everything in this window **is remembered** between sessions. <kbd>Lưu</kbd> (Save) writes it, <kbd>Huỷ</kbd> (Cancel) changes nothing.
 
 | Item | What it does | Default |
@@ -341,6 +404,8 @@ Everything in this window **is remembered** between sessions. <kbd>Lưu</kbd> (S
 
 ### Quét thư mục hồ sơ (Profile folder scan) window
 
+<Shot src="/shots/tai-khoan/quet-thu-muc.png" width={560} alt="The Profile folder scan window — LVC Image Gen" caption="① Folders on disk without an account · ② Accounts missing their profile folder (mark only) · ③ Tích hết / Bỏ tích hết (Tick all / Untick all) · ④ Áp dụng (Apply)" />
+
 Opened by <kbd>🔎 Quét Thư Mục</kbd>. If disk and list match, the tool only says *“Kho tài khoản và thư mục hồ sơ trên đĩa khớp nhau.”* (Accounts and profile folders match.)
 
 | Area / button | What it does | Notes |
@@ -353,6 +418,8 @@ Opened by <kbd>🔎 Quét Thư Mục</kbd>. If disk and list match, the tool onl
 | <kbd>Huỷ</kbd> / <kbd>Áp dụng</kbd> (Cancel / Apply) | Write nothing / apply the ticked lines. | |
 
 ### 📁 Profiles Đã Lưu (Saved profiles) window
+
+<Shot src="/shots/tai-khoan/profiles-da-luu.png" width={560} alt="The Saved profiles window — LVC Image Gen" caption="① Hiện (Show): filter by browser · ② Profile list · ③ 🌐 Mở Chrome (Open Chrome) · ④ 🔐 Lấy Token (Get token) · ⑤ 🗑️ Xóa Profile (Delete profile)" />
 
 | Area / button | What it does | Notes |
 | --- | --- | --- |

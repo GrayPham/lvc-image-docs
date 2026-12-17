@@ -1,0 +1,265 @@
+---
+title: Prepare your inputs
+description: What each tab needs, which file types it accepts, what the limits are, and what to do when an input is wrong.
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Most "it runs but nothing comes out" problems start with the input: wrong file extension, wrong text encoding, no account ticked, images inside a subfolder. This page puts **the inputs of every tab** in one place. Prepare them correctly before you click run and you avoid almost all of these problems.
+
+Each tab has three parts:
+
+- **What to prepare**: what the tool accepts, which formats, what the limits are.
+- **What the tool handles by itself**: things the tool quietly fixes or skips without telling you.
+- **When the input is wrong**: the message the tool shows → why → how to fix it → how to avoid it.
+
+## What each tab needs
+
+| Tab | Main inputs | Must have ready first |
+| --- | --- | --- |
+| [🔥 Tạo Image](#create-images) (Create images) | Prompts (typed, pasted, or a `.txt` / `.json` file). Reference images if you need to keep a character's face. | At least 1 account ticked in the Tài Khoản (Accounts) tab. |
+| [🔄 Thay Thế](#replace) (Replace) | Source images to edit + **one** replacement image + an instruction sentence. | **Exactly 1** Google Flow account ticked. |
+| [📖 Kịch Bản → Video](#script--video) (Script → Video) | An idea **or** a ready-made narration. Character images and music if you want. | A Google account that is ticked **and** signed in. `ffmpeg.exe`. |
+| [🎞️ Phụ đề/âm thanh → Video](#subtitlesaudio--video) (Subtitles/audio → Video) | One subtitle, audio or video file, or one video link. | A Google account. `ffmpeg.exe`, `ffprobe.exe`, `transcribe_worker.exe`, `yt-dlp.exe` (if you use links). |
+| [✂️ Auto Cap](#auto-cap) | A folder of images/clips + an audio file (optional) + an `.srt` (optional). | CapCut installed and at least one project opened in it. No account needed. |
+| [🔌 API Server](/en/cong-cu/api-server/) | Calls from another program: a prompt, up to 3 reference images, up to 8 images per call. | The server is running, an API key exists, an account is ready. |
+
+## General rules for every tab
+
+| Rule | Why | How |
+| --- | --- | --- |
+| **Save text files as UTF-8** | The tool reads `.txt`, `.json` and `.srt` as UTF-8. A file saved as *ANSI* (the default in older Notepad, and in Word's *Save as Plain Text*) gives a file-read error or garbled characters. | Open the file in Notepad → *File → Save As* → set **Encoding** to **UTF-8** → Save. |
+| **Put images/videos directly in the chosen folder** | No tab that picks a folder scans **subfolders**. | Keep files in one flat folder. To group them, use several folders (Auto Cap) or pick several times. |
+| **Start file names with a number** | The Kịch Bản tab (*Dùng folder ảnh có sẵn*, use an existing image folder) and Auto Cap sort files by **name**. | Name them `001_...`, `002_...`, … instead of `1`, `2`, `10` (so `10` does not come before `2`). |
+| **Keep paths short** | Windows limits paths to 260 characters. Auto Cap reports an error when a path is longer. | Keep projects near the root of the drive, for example `D:\Video\Tap01`. |
+| **Do not delete, rename or move files while running** | The tool keeps the path it loaded. If a file disappears, that row fails with *File không tồn tại* (file does not exist). | Finish preparing before you load. If you moved something, load it again. |
+| **Tick and sign in accounts first** | The image and video tabs use the accounts ticked in the Tài Khoản tab. | See [Accounts overview](/en/tai-khoan/tong-quan/). The **Trạng thái** (Status) column must show ✅. |
+
+## Create images
+
+### What to prepare
+
+**Prompts.** Click <kbd>➕ Thêm Prompts</kbd> (Add prompts) to open the **📝 Quản lý Prompts** (Manage prompts) box. New prompts are always **added** to the table; they never replace the old ones.
+
+| How you enter prompts | How the tool splits them | Good for |
+| --- | --- | --- |
+| **➕ Thêm hàng loạt — mỗi dòng một prompt** (Bulk add — one prompt per line, default) | Each line with text is one prompt. Empty lines are dropped. Spaces at the start/end of a line are trimmed. | A list of short prompts. |
+| **📑 Tách theo mốc — SHOT 1, P1, Cảnh 1, \| …** (Split by marker) | Splits at **marker lines**, not at every line. Each scene can be as many lines as you like. | A script with many scenes, each several lines long. |
+| **📝 Thêm 1 prompt — cả khối là một prompt** (Add 1 prompt — the whole block is one prompt) | The whole box is one prompt. | One long, detailed prompt. |
+| **🧩 Dán JSON — mỗi đối tượng một prompt** (Paste JSON — one object per prompt) | Each object in the JSON array is one prompt. | The `scenes.json` file from the Subtitles tab, JSON from a chatbot. |
+| <kbd>📂 Import từ file</kbd> (Import from file) | Loads a `.txt` or `.json` file into the input box. A `.json` file switches to JSON mode by itself. | Prompts written somewhere else. |
+
+Marker types in **Tách theo mốc** (Split by marker) mode: *Tự nhận (khuyên dùng)* (auto-detect, recommended), *Mỗi dòng một prompt* (one prompt per line), *Dòng trống ngăn cách* (separated by empty lines), *Ký tự |* (the `|` character), *SHOT 1, SHOT 2…*, *SCENE 1 / Cảnh 1…*, *P1, P2, P3…*, *1. / 2) / 3 -…*, *✏️ Tự đặt mốc…* (custom marker).
+
+- A marker line must **start the line** and **include a number**, for example `Cảnh 3`, `SHOT 12`, `P4`, `5.`.
+- Text **before** the first marker is dropped. A title or notes on top are fine; but if you put scene 1's content on top and forget its marker, that scene is lost.
+- *Tự nhận* (auto-detect) tries SHOT, SCENE, P, numbers, `|`, empty lines, then one per line, in that order. The first type that produces 2 or more scenes is used.
+- *Tự đặt mốc* (custom marker): type up to 12 marker words, separated by commas, `|` or `;`, for example `Phân cảnh, Đoạn`.
+
+Accepted JSON shapes: an array of objects `[{"prompt": "..."}]`, an array of strings `["...", "..."]`, a wrapper object `{"scenes": [...]}` (or `prompts`, `items`, `data`, `results`, `list`), a single object, or one object per line. A ```` ```json ```` fence pasted from a chatbot is removed automatically. The tool takes the text from the first key it finds, in this order: `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`, `scene_prompt`, `desc`.
+
+**Reference images** (keep a character's face, keep a product):
+
+| Item | Rule |
+| --- | --- |
+| File extension | `.png`, `.jpg`, `.jpeg`, `.webp`. The *👥 Thêm nhân vật hàng loạt* (Add characters in bulk) button also accepts `.gif`; *Gán lần lượt* (Assign in order) also accepts `.bmp`. |
+| Images per prompt | Up to **10** with Banana. **Muse AI only uses the first 6**; the rest are dropped without warning. |
+| File size | The tool does not shrink or convert images; it sends the original file. |
+| File names when adding characters in bulk | The file name (without extension, without the `character_` / `char_` prefix) is the **character name**. The tool attaches the image to every prompt that **contains that name** (case does not matter, `_` counts as a space). Longer names are matched first. |
+
+**Settings** (all have defaults; change them only when needed): **📐 Tỷ lệ** (Aspect ratio) Portrait 9:16 · **🎨 Ảnh/prompt** (Images per prompt) 2 (1–4) · **⚡ Luồng** (Threads) 3 (1–10, the total number of images running at once) · **Model** Banana 3 · **Định dạng** (Format) Tự động (Auto) · **Tải xuống** (Download to) `Downloads\GeminiImages`. One task tab holds up to 30 tasks.
+
+### What the tool handles by itself
+
+- Duplicate prompts are **not** merged. Paste twice and they are created twice, costing twice the quota.
+- The preview box lists only the first 200 items, but the count still shows the full total.
+- Rows without a reference image are created as normal text-to-image.
+- If a reference image is deleted after it was attached, the image column shows `?`. When running, the tool **drops that image and still creates the picture**; the log says *upload ảnh tham chiếu hỏng, bỏ ảnh này* (reference image upload failed, skipping it). The result will not look like the character.
+- If you turn off *Tự động tải về* (Auto download) or leave the save folder empty, images are still created but **not saved to your computer**, and the tool does not warn you.
+
+### When the input is wrong
+
+| You see | Why | Fix | Avoid it |
+| --- | --- | --- | --- |
+| **Lỗi** — *File không lưu dạng UTF-8 nên tool không đọc được chữ tiếng Việt.* (The file is not saved as UTF-8, so the tool cannot read Vietnamese text.) Version 1.1.73 and earlier show *Không thể đọc file: 'utf-8' codec can't decode…* instead. | The `.txt` / `.json` file is not saved as UTF-8. | Open the file in Notepad → *Save As* → Encoding **UTF-8** → import again. | Always save prompt files as UTF-8. |
+| *❌ Không tìm thấy mốc nào. Đổi ô "Mốc" sang đúng kiểu bạn đang dùng…* (No marker found. Set the "Marker" box to the type you use) | You chose **Tách theo mốc** but the text has no marker lines of the chosen type. | Set the **Mốc** (Marker) box to *Tự nhận*, or choose **Thêm hàng loạt**. | Write markers at the start of the line, with a number: `Cảnh 1`, `SHOT 1`. |
+| *❌ Không thấy dòng nào mở đầu bằng … kèm SỐ…* (No line starts with … followed by a NUMBER) | Your custom marker is in the text but has no number, or does not start the line. | Change the text to `Phân cảnh 1`, `Phân cảnh 2`… | Same as above. |
+| *❌ JSON không hợp lệ: …* (Invalid JSON) | A missing comma or bracket, or curly quotes `“ ”` instead of straight quotes `" "`. | Paste the JSON into a JSON checker website to find the bad line, or ask the chatbot to output "JSON only" again. | Copy JSON with the chatbot's *Copy code* button, not by selecting it by hand. |
+| *Đọc được N đối tượng nhưng không đối tượng nào có khoá prompt…* (Read N objects but none has a prompt key) | The JSON is valid but uses an unknown key name, for example `"mo_ta"`. | Rename the key to `prompt` (or `image_prompt`, `description`…). | When asking a chatbot, request a key named `prompt`. |
+| *Chưa có prompt nào!* / *⚠️ Vui lòng nhập ít nhất một prompt* (No prompts / Enter at least one prompt) | The input box is empty, or every item was set to *🚫 Bỏ mục này* (Skip this item). | Enter prompts, then click OK. | — |
+| *Vui lòng nhập prompts!* (Please enter prompts) when clicking Start | The task table has no rows. | Click <kbd>➕ Thêm Prompts</kbd> first. | — |
+| *Tất cả các ảnh đã được tạo thành công! Không có ảnh nào cần tạo thêm.* (All images created successfully. Nothing left to create.) | <kbd>▶ Bắt đầu</kbd> (Start) only runs **waiting** rows. ✅, ❌ and 🚫 rows are all skipped, so this message appears even when **every row failed**. | Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks), or right-click a row → *Đặt lại trạng thái* (Reset status). | — |
+| *Bạn đã đạt tối đa 10 nhân vật!* (You reached the maximum of 10 characters) | All 10 shared reference image slots are used. | Remove less important images. Combine several characters into one image if needed. | Only attach characters that appear in the scene. |
+| Images do not look like the character even after adding in bulk | The character name (file name) does not appear in the prompt, so it was not attached. Or the name is too short (under 3 characters; the tool highlights it orange) and gets attached to the wrong prompts. | Name the file exactly as the character is called in the prompt, for example `Lan.png` for a prompt containing "Lan". | Use a proper name, at least 3 characters long, that is not a common word. |
+| *Chưa chọn thư mục lưu ảnh!* / *Không thể tạo thư mục:…* (No save folder chosen / Cannot create folder) | The **Tải xuống** (Download to) box is empty, or the drive cannot be written to (USB drive removed, network drive disconnected). | Click 📁 and pick a folder on the computer's hard drive. | Do not save straight to a USB or network drive. |
+| Log *❌ Đa tài khoản: chưa có tài khoản nào ở tab Tài Khoản.* (Multi-account: no account in the Accounts tab) | No account added or none ticked. | Add an account and tick it in the Tài Khoản tab. | — |
+
+## Replace
+
+### What to prepare
+
+| Input | Rule |
+| --- | --- |
+| **Source images** (Step 1) | `.png`, `.jpg`, `.jpeg`, `.webp`. <kbd>📁 Chọn ảnh (File)</kbd> (Choose images, files) picks several files; <kbd>📂 Chọn ảnh (Thư mục)</kbd> (Choose images, folder) takes images **directly inside** the folder, not from subfolders. No limit on the number of images. New images are added to the end of the table; images already there (same path) are skipped. |
+| **Replacement image** (Step 2) | **One** image shared by every row. Take it from *📚 Kho* (Library), *📤 Upload* (same 4 extensions as above) or have *🤖 AI* create a new one. Untick *Dùng ảnh thay thế* (Use replacement image) on a row and that row runs on the instruction sentence only (for example, removing an object). |
+| **Instruction sentence** (Step 3) | The whole box is one sentence. If you choose a replacement image while the box is empty, the tool fills in *Thay thế nhân vật trong ảnh bằng `<file name>`* (Replace the character in the image with …). |
+| **Account** | Tick **exactly 1** Google Flow account in the Tài Khoản tab. Source images must be uploaded to the same account that creates the images, so the tool does not pick one for you when 0 or 2+ accounts are ticked. |
+
+Settings: **Tỷ lệ** (Aspect ratio) 16:9 · **Model** Banana 3 · **Số luồng** (Threads) 3 (1–10) · **Số lần retry** (Retries) 30 (0–50, 15 seconds wait each). Each source image produces **1** `.jpg` image, saved in `data\character_replacement\session_<date time>\` inside the tool folder.
+
+### What the tool handles by itself
+
+- Files with other extensions and subfolders are skipped without warning.
+- Aspect ratio and model are **not** remembered when you close the tool. Each time you reopen it, check these two boxes again.
+
+### When the input is wrong
+
+| You see | Why | Fix | Avoid it |
+| --- | --- | --- | --- |
+| Log *Chế độ CDP: chưa biết dùng tài khoản nào để upload ảnh tham chiếu. Tích đúng 1 tài khoản ở tab Tài Khoản rồi thử lại.* (CDP mode: don't know which account to upload the reference image to. Tick exactly 1 account in the Accounts tab and try again.) | 0 accounts are ticked, or 2 or more. The row retries up to 30 times (about 7–8 minutes) before it reports the error. | Click <kbd>⏹️ Dừng</kbd> (Stop), go to the Tài Khoản tab, tick exactly 1 account, then rerun the failed rows. | Before running Thay Thế, untick everything and leave only 1 account ticked. |
+| *Không tìm thấy ảnh nào trong thư mục!* (No images found in the folder) | The folder has no images with the right extension, or the images are in a subfolder. | Choose the folder that holds the images, or choose individual files. | Keep images in one flat folder. |
+| *Tất cả các ảnh đã được thêm vào danh sách!* (All images are already in the list) | Every image you just chose is already in the table. | Nothing to do. | — |
+| *Vui lòng chọn ảnh thay thế!* (Please choose a replacement image) | You clicked ✅ Chọn (Choose) before picking an image. | Click an image in Kho or Upload first. | — |
+| Row status *❌ Không có ảnh thay thế* (No replacement image) | The row has *Dùng ảnh thay thế* ticked but there is no replacement image. | Choose an image in Step 2, or untick it on that row. | — |
+| Row status *❌ Không có prompt* (No prompt) | The row has no instruction sentence. | Type the sentence in Step 3 → click <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> (Apply prompt to all rows). | — |
+| Images still follow the old sentence after you edited the Prompt cell in the table | A bug in version 1.1.73 and earlier: editing directly in the table cell does **not** change the sentence the tool uses. Later versions fix this. | Update the tool. On an old version, edit with right-click → *✏️ Sửa prompt…* (Edit prompt), or the 📋 button in Step 3. | Keep the tool updated to the latest version. |
+| *Không có tác vụ nào đang chờ xử lý…* (No tasks waiting) | Every row is ✅ or ❌. | Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks), or right-click → *🔄 Đặt lại trạng thái* (Reset status). | — |
+| *File không tồn tại: …* / *File ảnh thay thế không tồn tại: …* (File / replacement image does not exist) | The image was deleted or moved after loading. | Load the images again. | Do not clean up the image folder while the tool is open. |
+| *Cần cấu hình ImageFX token trong Settings!* (ImageFX token needed in Settings, 🤖 AI card) | The AI card needs an image-creation token that is not set. | Use the *📤 Upload* card with an existing image. | — |
+
+## Script → Video
+
+### What to prepare
+
+| Input | Rule |
+| --- | --- |
+| **Idea** (*Từ ý tưởng (AI viết)* mode, From an idea, AI writes) | One sentence or a paragraph. No length limit. AI writes the narration based on **Thời lượng** (Duration), **Ngôn ngữ** (Language) and **Lĩnh vực** (Topic). |
+| **Narration** (*Đã có sẵn truyện* mode, Story already written) | Paste the full story text. The tool does **not** split by line; AI splits the scenes. Long stories are split into parts of about 15 scenes each, cut at paragraph/sentence boundaries. No file import, paste text only. |
+| **Thời lượng** (Duration) | 10–99999 seconds (default 60). From 12 minutes up, AI writes in chapters. If you already have a voice-over, set it to that file's length. |
+| **Character / setting images** (optional) | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. The file name becomes the character name. Drag an image onto a row to attach it to that row. Rows that already have an image are not redrawn. See [Characters & settings](/en/lam-video/nhan-vat-canh/). |
+| **Audio** (background music / voice-over, optional) | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma`. Loops to fill the video and fades out at the end. Volume 0–200 %, default 60. |
+| **Existing image folder** (optional) | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`. Sorted by **name**, assigned in order to scenes 1, 2, 3… Scenes must be split first. |
+| **Project** | Import a `.lvcproj` package exported from this same tab. |
+| **Account** | A Google account that is both **ticked** and **signed in** (a red ✗ means not signed in). ChatGPT models need an account under *💬 ChatGPT*; OpenRouter needs a key in the Cài Đặt (Settings) tab. |
+
+### What the tool handles by itself
+
+- A story with no characters: the tool skips the character step and draws each scene on its own.
+- More characters than the set limit: extra characters are dropped, and the log lists their names.
+- If drawing the background setting image fails: the tool still creates the scene images, without the background image.
+- A story much shorter than the duration: the log warns that images will be stretched.
+- Scenes without an image are skipped when exporting the video. No music chosen means a silent video, plus an `.srt` file.
+
+### When the input is wrong
+
+| You see | Why | Fix | Avoid it |
+| --- | --- | --- | --- |
+| **Chưa có ý tưởng** — *Nhập ý tưởng để AI viết lời dẫn.* (No idea yet — enter an idea so AI can write the narration) | *Từ ý tưởng* mode with an empty box. | Type an idea, or switch to *Đã có sẵn truyện* if you already have the text. | — |
+| **Chưa có lời dẫn** — *Chế độ "Đã có sẵn truyện" cần bạn dán lời dẫn vào ô Lời dẫn.* (No narration — "Story already written" mode needs you to paste the narration into the Lời dẫn box) | The **Lời dẫn** (Narration) box is empty. | Paste the story into the box. | — |
+| **Chưa có lời dẫn** — *Cần lời dẫn trước khi tạo nhân vật / phân cảnh.* (No narration — narration is needed before creating characters / scenes) | You ran step 2 or 3 on its own without a narration. | Run the narration step first, or paste a narration. | — |
+| **Chưa có tài khoản dùng được** — *Không có tài khoản nào vừa được tích chọn vừa đăng nhập.* (No usable account — no account is both ticked and signed in) | The ticked accounts are not signed in, or none is ticked. | Tick an account in section **4 · Tạo ảnh** (Create images); if it is not signed in, go to the Tài Khoản tab and sign in from its Profile; then click **Làm mới** (Refresh). | Check the account list has no red ✗ before running. |
+| *Không tìm thấy tài khoản Gemini nào đã đăng nhập…* (No signed-in Gemini account found) | The narration / scene step needs a Gemini session and there is none. | Sign in to a Google account again in the Tài Khoản tab. | — |
+| *Chưa có tài khoản ChatGPT nào đang bật…* (No ChatGPT account enabled) | You chose a ChatGPT model but have not added a ChatGPT account. | Add one under Tài Khoản → 💬 ChatGPT, or switch back to a Gemini model. | — |
+| *Chưa có API key OpenRouter…* (No OpenRouter API key) | You chose an OpenRouter model but have not entered the key. | Enter it in the Cài Đặt tab → **API Key OpenRouter**, or switch back to Gemini. | — |
+| *"X" … không nhận ảnh tham chiếu nhân vật* ("X" does not accept character reference images; red text under the model box) | The selected image model cannot use character images. | Switch to Banana 3 / Banana 2.1 / Banana Lite. | To keep characters consistent, use a Banana model. |
+| **Chưa phân cảnh** / *Cần có phân cảnh trước khi gán ảnh.* (No scenes yet — scenes are needed before assigning images) | You clicked create images or assign image folder before splitting scenes. | Run the Phân cảnh (Scenes) step first. | — |
+| **Folder rỗng** — *Không thấy ảnh nào.* (Empty folder — no images found) | The chosen folder has no images with the right extension. | Choose the right folder. | — |
+| **Chưa có ảnh** — *Cần ít nhất một cảnh có ảnh để render.* (No images — at least one scene needs an image to render) | You clicked export video before any scene had an image. | Create images first. | — |
+| **Thiếu ffmpeg** — *Cần ffmpeg để render video…* (ffmpeg missing — ffmpeg is needed to render video) | `ffmpeg.exe` is not next to the tool. | Copy `ffmpeg.exe` from the installer package into the tool folder, then reopen. | Extract the **whole** package; do not pull out the exe on its own. |
+| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 3 / Banana 2.1 / Banana Lite.* (Model not supported — "…" cannot be used yet, choose …) | The selected image model cannot run in this step. Version 1.1.73 and earlier still suggest the removed models *BananaPro / ImageGen4*. | Choose **Banana 3**, **Banana 2.1** or **Banana Lite**. | — |
+
+## Subtitles/audio → Video
+
+### What to prepare
+
+| Source type | Accepted extensions | Notes |
+| --- | --- | --- |
+| Subtitles | `.srt`, `.vtt` | Read as soon as you choose it; the transcribe step is skipped. The video comes out **without sound**. `.ass` and `.txt` are rejected. |
+| Audio | `.mp3`, `.wav`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`, `.wma` | The tool listens, writes subtitles, and puts the original audio into the video. |
+| Video | `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`, `.wmv`, `.flv`, `.ts` | The tool extracts the audio, then works as with audio. The video must **have sound**. |
+| Link | Any `http://` / `https://` link that yt-dlp can download: YouTube, TikTok, Facebook… | Downloads **one** video only, not a whole playlist. Download quality: *Chỉ tiếng* (Audio only), 480p (default), 720p, 1080p. |
+| Cookie | `.txt` (Netscape format), JSON exported from an extension, or a `name=value` string | For videos that need sign-in. Supports YouTube, TikTok, Douyin, Facebook, Instagram, X, Bilibili, Vimeo. |
+
+`.srt` timestamps look like `00:01:02,500 --> 00:01:05,000`; `.vtt` may leave out the hours (`01:02.500`). There is no limit on source size or length; use **✂️ Chỉ lấy một đoạn** (Take only a segment) to work on part of a long source.
+
+**Queue** ([Script queue](/en/lam-video/hang-doi/)): the *Thêm kịch bản* (Add scripts) box accepts files (pick individual files or *Chọn cả thư mục…*, choose a whole folder, no subfolders) and links (one link per line), mixed in one batch. Each file / link becomes one script. Link rows are only downloaded when their turn comes.
+
+**Must have ready** (the status line under the source block shows *Sẵn sàng* (Ready) or *Còn thiếu: …* (Still missing: …)):
+
+- `ffmpeg.exe`, `ffprobe.exe`: extract audio, export video.
+- `transcribe_worker.exe`: transcribe audio/video into subtitles. On first run, the tool downloads the speech recognition model (75 MB to 3 GB depending on the size you choose).
+- `yt-dlp.exe`: without it, the link field is locked.
+- A Google account that is ticked and signed in (scene splitting + image creation).
+
+### What the tool handles by itself
+
+- Subtitle encoding: tries UTF-8, UTF-16, then the Windows encoding. Unusual files are **not rejected**, but characters may come out garbled.
+- Formatting tags (`<i>`, `{\an8}`) are removed; multi-line subtitles are joined into one line.
+- Subtitle blocks without a timestamp or without text are dropped.
+- The queue skips duplicate rows: the same file, or the same YouTube video even if the link looks different (`watch`, `youtu.be`, `shorts`…).
+- A video already downloaded in the project is reused, not downloaded again.
+- If transcribing on the graphics card fails, the tool switches to the CPU.
+- A failed queue row with no images yet is rerun **once** at the end of the queue.
+
+### When the input is wrong
+
+| You see | Why | Fix | Avoid it |
+| --- | --- | --- | --- |
+| **Định dạng lạ** — *Chỉ nhận file sub (.srt/.vtt), audio hoặc video.* (Unknown format — only subtitle (.srt/.vtt), audio or video files) | You chose `.ass`, `.txt`, `.docx`… | Convert the subtitles to `.srt` (CapCut and Subtitle Edit can export it). For plain text, use the Kịch Bản → Video tab in *Đã có sẵn truyện* mode. | — |
+| **Sub rỗng** — *Không đọc được câu thoại nào trong file.* (Empty subtitles — no lines could be read from the file) | The `.srt` file has wrong timestamps (missing `-->`, uses `00:01:02:500`…). | Open the file in Notepad and fix the timestamps to the form `00:01:02,500 --> 00:01:05,000`, or export it again from your subtitle software. | Export subtitles from software; do not type them by hand. |
+| Text in the scene table is garbled (`Ã`, `Æ`, `�`) | The subtitle file is not saved as UTF-8. | Open the `.srt` in Notepad → *Save As* → **UTF-8**, then choose the file again. | Always save subtitles as UTF-8. |
+| *Video "…" không có luồng tiếng nào.* (Video "…" has no audio track) | The video is silent (picture only). | Use a separate audio file or subtitles. | — |
+| *Không nhận dạng được câu thoại nào trong file.* (No speech recognized in the file) | The source has only music, no speech, or the speech is too quiet. | Use a file with clear speech, or use ready-made subtitles. | — |
+| Log *⚠️ Có N dòng liền nhau trùng một câu… đoạn đó có thể là nhạc/không lời hoặc sai ngôn ngữ.* (N consecutive lines repeat the same sentence… that part may be music/no speech or the wrong language) | Music was heard as words, or the recognition language is wrong. | Set the right **Ngôn ngữ** (Language) in *Cài đặt nhận dạng chi tiết ▾* (Detailed recognition settings); cut out the music part with *✂️ Chỉ lấy một đoạn*. | — |
+| **Chưa tách được sub** — *Cần file transcribe_worker.exe đặt CẠNH file "LVC Image Gen.exe".* (Cannot transcribe — transcribe_worker.exe must be NEXT TO "LVC Image Gen.exe") | The transcribe file is missing. | Copy `transcribe_worker.exe` from the installer package into the tool folder, then reopen. Meanwhile, use a ready `.srt`. | Extract the **whole** package. |
+| **Thiếu ffmpeg** — *Cần ffmpeg để tách tiếng khỏi video.* (ffmpeg missing — ffmpeg is needed to extract audio from video) | `ffmpeg.exe` is missing. | Copy it from the installer package into the tool folder. | Same as above. |
+| **Đoạn cắt sai** — *mốc "đến" phải sau mốc "từ"* / *bắt đầu ở … nhưng nguồn chỉ dài …* (Wrong segment — "to" must be after "from" / starts at … but the source is only … long) | The **Từ / đến** (From / to) times are wrong. | Fix them: **đến** (to) must be larger than **Từ** (from), and **Từ** smaller than the source length. `00:00:00` in **đến** means to the end. | — |
+| *Không có câu thoại nào trong đoạn …* (No speech in segment …) | The segment falls on a part with no speech. | Widen the segment. | — |
+| **Link không hợp lệ** — *Dán một link đầy đủ bắt đầu bằng http:// hoặc https://* (Invalid link — paste a full link starting with http:// or https://) | `https://` is missing, or what you pasted is not a link. | Copy the link again from the browser's address bar. | — |
+| *Trang yêu cầu đăng nhập để xác minh không phải robot — cần nạp cookie…* (The site wants sign-in to verify you are not a robot — cookies needed) | YouTube blocks downloads from this IP/computer. | Turn on **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy** (When a link is blocked, use a YouTube cookie + proxy automatically), or click <kbd>Cookie</kbd> and load a `cookies.txt`. | Keep the 🍪 box on; have a [proxy pool](/en/tai-khoan/kho-proxy/). |
+| *Video riêng tư hoặc chỉ dành cho thành viên — cần cookie.* (Private or members-only video — cookie needed) | The video is not public. | Load the cookies of an account that can watch the video. | — |
+| *Trang từ chối tải (403). Thường do yt-dlp đã cũ…* (The site refused the download (403). Usually yt-dlp is outdated) | `yt-dlp.exe` is old; the site changed how it blocks downloads. | Download a new `yt-dlp.exe` from github.com/yt-dlp/yt-dlp/releases and replace the file next to the tool. Still failing: load cookies. | Update the tool regularly; replace yt-dlp when many link downloads fail. |
+| *Video không còn tồn tại hoặc bị chặn ở khu vực này.* (The video no longer exists or is blocked in this region) | The video was deleted, or is blocked by country. | Use a proxy from another country, or drop that link. | — |
+| *Link không được hỗ trợ.* (Link not supported) | yt-dlp does not know this site. | Download the video to your computer another way, then choose the file. | — |
+| *Hết thời gian chờ — mạng chậm hoặc trang không phản hồi.* (Timed out — slow network or the site is not responding) | Unstable network. | Rerun the failed row. | — |
+| **Không nạp được cookie** — *Không nhận ra dạng cookie…* / *…không ghi trang web nào* (Cannot load cookie — unknown cookie format / …no website given) | The cookie file has the wrong format, or a `name=value` string has no platform chosen. | Export `cookies.txt` again with the extension; for a string, choose the **Nền tảng** (Platform) box, then save. | — |
+| **Thư mục trống** — *Không thấy video / audio / phụ đề nào nằm thẳng trong thư mục này.* (Empty folder — no video / audio / subtitles directly in this folder) | The files are in a subfolder, or have the wrong extension. | Choose the folder that holds the files. | Keep files in a flat folder. |
+| *Bỏ qua N dòng không phải link…* / *Bỏ qua N link đã có trong danh sách.* (Skipped N lines that are not links / Skipped N links already in the list) | The link box has extra lines or duplicate links. | Nothing to do; the tool already skipped them. | — |
+| **Không còn file** — *File nguồn của kịch bản này không còn trên đĩa* (File gone — this script's source file is no longer on disk) | The source file was deleted/moved after it entered the queue. | Delete the row and add the file again. | Do not clean up the source folder until the queue has finished. |
+| **Chưa chọn thư mục xuất** (No export folder chosen) | You turned on *Đóng gói để đăng* (Package for posting) without choosing a folder. | Choose an export folder in the packaging block. | — |
+
+## Auto Cap
+
+### What to prepare
+
+| Input | Rule |
+| --- | --- |
+| **Image / video folder** (required) | Images `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`; clips `.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`. Subfolders are not scanned. Inside each folder, images and clips are **mixed by name** (`001_`, `002_`…); with several folders, the row order is used. |
+| **Audio file** (optional) | `.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg` (`.opus` and `.wma` are not accepted). Without audio, each image lasts 5 seconds. |
+| **Audio folder** (optional) | Joins the audio files in name order. Each file can come with an `.srt` that has the **same name**. |
+| **SRT file** (optional) | `.srt` only; save it as UTF-8. |
+| **Logo**, **Background music folder** (optional) | The logo is an image (a PNG with a transparent background looks best). Background music accepts the audio extensions above. |
+| **Project name**, **CapCut Draft** (required) | The name has accents and emoji removed and is cut to 60 characters. The tool finds the Draft folder by itself if CapCut has opened at least one project. |
+
+No account or key needed. Exporting MP4 needs ffmpeg (bundled with the tool, or CapCut's own ffmpeg).
+
+### When the input is wrong
+
+The full table is in [Auto Cap](/en/cong-cu/auto-cap/). Errors caused by inputs:
+
+| You see | Why | Fix | Avoid it |
+| --- | --- | --- | --- |
+| **Còn thiếu** (Still missing) — *chưa đặt tên dự án / chưa chọn thư mục ảnh/video / thư mục không tồn tại / chưa chọn thư mục Draft CapCut / đường dẫn audio không hợp lệ / không thấy file SRT* (no project name / no image/video folder / folder does not exist / no CapCut Draft folder / invalid audio path / SRT file not found) | A required box is empty or a path is wrong. | Fill in the boxes the tool lists. | Use the 📂 button to choose instead of typing paths. |
+| *Không tìm thấy ảnh hoặc video nào trong các thư mục đã chọn.* (No images or videos found in the chosen folders) | Wrong extension, or the files are in a subfolder. | Choose the right folder. | Flat folders. |
+| *Không đọc được thời lượng của N clip* (Cannot read the length of N clips) | The clip is damaged or uses an unusual encoding. | Export the clip again as MP4 (H.264). | — |
+| *Thư mục audio không có file nào.* (The audio folder has no files) | The folder only has `.opus`, `.wma`, or is empty. | Convert the files to `.mp3` / `.wav`. | — |
+| *Các clip đã chiếm …s, dài hơn cả …s cần lấp* (The clips already take …s, longer than the …s to fill) | The clips together are longer than the audio file. | Set **Chia thời lượng theo** (Split duration by) to **Độ dài clip có sẵn** (Existing clip length), or use a longer audio file. | — |
+| *Nguồn quá ngắn để hoà tan* (Source too short to cross-fade) | An image/clip is shorter than twice the cross-fade time. | Lower the **Dài** (Length) box, use fewer images, or use longer audio. | About 5 seconds per image. |
+| *Đường dẫn bản nháp quá dài so với giới hạn của Windows* (Draft path too long for Windows) | The path is over 260 characters. | Choose a shallower Draft folder and a short project name. | — |
+| MP4 subtitles show `�` characters | The `.srt` file is not saved as UTF-8. | Save the `.srt` again as UTF-8. | — |
+
+<Aside type="tip" title="Contact support if it still fails">
+If you followed the steps above and it still fails: take a screenshot of the error message and send it with **one sample input file** (subtitle file, prompt file, image) and the log file. See [Contact support](/en/ho-tro/lien-he/). Image-creation error codes (401, 403, 429…) are explained in [Common errors](/en/ho-tro/loi-thuong-gap/).
+</Aside>

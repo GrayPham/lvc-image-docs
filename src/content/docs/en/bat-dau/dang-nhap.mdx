@@ -7,20 +7,31 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 The first time you open the tool, the **LVC Image Gen - Đăng Nhập** (Sign in) window appears. There are two steps: sign in to your tool account, then activate your license key.
 
 <TutorialVideo id="license-login" />
 
+<Shot src="/shots/bat-dau/dang-nhap.png" alt="LVC Image Gen Đăng Nhập (Sign in) window with username, password fields and the Đăng Nhập button — LVC Image Gen" caption="① Tên đăng nhập (Username) · ② Mật khẩu (Password) · ③ Ghi nhớ thông tin đăng nhập (Remember sign-in details) · ④ Đăng Nhập (Sign in) · ⑤ Thoát (Exit)" />
+
 ## Quick steps
+
+The number in the red circle on each image matches the step number.
 
 <Steps>
 
 1. **Bước 1: Đăng Nhập Tài Khoản** (Step 1: Account sign-in): enter the **Tên đăng nhập** (Username) and **Mật khẩu** (Password) provided by LVC Media. Leave *Ghi nhớ thông tin đăng nhập* (Remember sign-in details) ticked. Click <kbd>Đăng Nhập</kbd> (Sign in).
 
+   <Shot src="/shots/bat-dau/dang-nhap/b01-dang-nhap.png" alt="Step 1: the Thông Tin Tài Khoản (Account details) box and the Đăng Nhập button" />
+
 2. **Bước 2: Kích Hoạt Bản Quyền** (Step 2: License activation): paste your **License Key** (format `XXXX-XXXX-XXXX-XXXX`). Leave *Ghi nhớ mã license* (Remember license key) ticked. Click <kbd>Kích Hoạt</kbd> (Activate).
 
+   <Shot src="/shots/bat-dau/dang-nhap/b02-kich-hoat.png" alt="Step 2: the Mã Bản Quyền (License code) box and the Kích Hoạt button" />
+
 3. The **Kích Hoạt Thành Công** (Activation successful) box shows the expiry date and how many devices you may use. Click <kbd>OK</kbd> to enter the tool.
+
+   <Shot src="/shots/bat-dau/dang-nhap/b03-thanh-cong.png" alt="Step 3: the Kích Hoạt Thành Công (Activation successful) box" />
 
 </Steps>
 
@@ -54,6 +65,8 @@ The **Thông Tin Tài Khoản** (Account details) box:
 
 ### Step 2: Kích Hoạt Bản Quyền (License activation)
 
+<Shot src="/shots/bat-dau/dang-nhap-buoc-2.png" alt="Step 2: Kích Hoạt Bản Quyền (License activation)" caption="① Account · ② License Key · ③ Ghi nhớ mã license (Remember license key) · ④ Thông Tin Thiết Bị (Device information) · ⑤ ◀ Quay lại (Back) · ⑥ Kích Hoạt (Activate)" />
+
 | Button / field | What it does | Default | When to use · notes |
 | --- | --- | --- | --- |
 | **👤 Tài khoản: …** (Account) | The tool account you just signed in with. | | Check it is the right account before activating. |
@@ -86,6 +99,8 @@ The tool does this in order:
 If the key has expired when you open the tool, it goes straight to **Bước 2: Kích Hoạt Bản Quyền** with the old key pre-filled and a red line:
 
 > ⏰ License đã hết hạn vào *date* (*N* ngày trước). Vui lòng nhập key mới hoặc copy key hiện tại để gia hạn. (License expired on *date*. Enter a new key or copy the current key to renew.)
+
+<Shot src="/shots/bat-dau/dang-nhap-het-han.png" alt="Step 2 says the license has expired" caption="① The License Key field is pre-filled with the old key; the red line below shows the expiry date" />
 
 <Steps>
 

@@ -7,10 +7,13 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 You provide a **subtitle file, audio file, video or video link**. The tool extracts the dialogue, splits it into scenes that match each line, has AI draw an image for each scene, then joins them into a video with a zoom and sideways pan effect. You can also export a **CapCut draft** to keep editing, or turn on [📦 Đóng gói để đăng](#packaging-for-upload) (Package for upload) so each video comes out as a folder with a ready thumbnail, title, description and tags.
 
 <TutorialVideo id="video-from-subtitle" />
+
+<Shot src="/shots/lam-video/phu-de-tong-quan.png" alt="Layout of the Subtitles/audio → Video tab: 4 settings cards, Start button, scene table — LVC Image Gen" caption="① Queue strip (← Hàng đợi, ‹ Trước, Sau ›) · ② Settings column: cards 1 → 4, scroll down to see them all · ③ Run mode + Start · ④ Scene table · ⑤ Log" />
 
 This section has two screens:
 
@@ -19,33 +22,76 @@ This section has two screens:
 
 Everything goes through **4 steps**: *1. Tách sub › 2. Phân cảnh › 3. Tạo ảnh › 4. Render video* (1. Transcribe › 2. Scene splitting › 3. Image generation › 4. Render video).
 
+<Aside type="tip" title="Inputs for this tab">
+Which files are accepted, which extensions, what the limits are and what to do when an input is wrong: see [Preparing inputs](/en/bat-dau/dau-vao/#subtitlesaudio--video).
+</Aside>
+
 ## Make a video from start to finish
+
+The number in the red circle on each picture is the step number. The red frame marks what to click or fill in.
 
 <Steps>
 
-1. In the left sidebar, click **🎞️ Phụ đề/âm thanh → Video** (Subtitles/audio → Video), then click <kbd>Mở dự án đang làm →</kbd> (Open current project).
+1. **Open the section.** In the left sidebar, click **🎞️ Phụ đề/âm thanh → Video** (Subtitles/audio → Video). The **Hàng đợi** (Queue) screen appears.
 
-2. **Card 1 · Nguồn đầu vào** (Input source): click <kbd>Chọn file…</kbd> (Choose file) to pick a subtitle, audio or video file.
-   Or paste a link into the *“…hoặc dán link video vào đây”* (…or paste a video link here) box and click <kbd>Tải về</kbd> (Download).
-   If the video is long and you only need part of it, tick **✂️ Chỉ lấy một đoạn** (Only use one part) and type the **Từ** (From) … **đến** (to) … times.
+   <Shot src="/shots/lam-video/phu-de/b01-mo-tab.png" alt="Step 1: click Phụ đề/âm thanh → Video in the left sidebar — LVC Image Gen" />
 
-3. If you saved a preset for your channel, pick it in the **Mẫu cài đặt** (Settings preset) box: the boxes below are filled in from the preset.
+2. **Open the settings page.** Click <kbd>Mở dự án đang làm →</kbd> (Open current project) in the top-right corner.
 
-4. **Card 2 · Phân cảnh** (Scene splitting): choose how many seconds **Mỗi cảnh** (Each scene) lasts (default 5), the script model (the box right next to it) and the image **Phong cách** (Style).
+   <Shot src="/shots/lam-video/phu-de/b02-mo-du-an.png" alt="Step 2: click Mở dự án đang làm — LVC Image Gen" />
 
-5. **Card 3 · Tạo ảnh** (Image generation): choose the **Model ảnh** (Image model), the **Tỉ lệ ảnh** (Aspect ratio) (landscape for YouTube, portrait for TikTok) and tick accounts under **Tài khoản xoay** (Rotating accounts). If the source is a video, leave **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) on: Shorts become portrait videos, regular videos become landscape. To keep characters looking the same in every scene, tick **🧍 Giữ nhân vật cố định** (Keep characters consistent).
+3. **Add the source.** Click <kbd>Chọn file…</kbd> (Choose file) and pick a subtitle, audio or video file.
+   If you have a video link, paste it into the *“…hoặc dán link video vào đây”* (…or paste a video link here) box (the second red frame), then click <kbd>Tải về</kbd> (Download).
+   Done: the line under the button shows the file name and size, for example *“Video: abc.mp4 (52.3MB)”*.
 
-6. **Card 4 · Video**: choose the **Khung hình** (Frame size), background music, **Xuất ra** (Export as) and check the **Lưu tại** (Save to) line.
+   <Shot src="/shots/lam-video/phu-de/b03-chon-file.png" alt="Step 3: click Chọn file, or paste a link and click Tải về — LVC Image Gen" />
 
-7. In the **Chế độ chạy** (Run mode) box, keep *“Từ phụ đề ra video · chạy cả 4 bước”* (Subtitles to video · run all 4 steps) and click <kbd>Bắt đầu</kbd> (Start).
+4. **(Optional) Use only one part.** For a long video where you only need one part: tick **✂️ Chỉ lấy một đoạn** (Only use one part) and type the **Từ** (From) and **đến** (to) times (hours:minutes:seconds). To use the whole video, skip this step.
 
-8. When it finishes, the tool shows *“Đã xuất video.”* (Video exported). Click <kbd>▶ Xem video</kbd> (Watch video) to watch it, or <kbd>📂 Mở dự án</kbd> (Open project) to open the folder with the images and video.
-   If **📦 Đóng gói để đăng** (Package for upload) is on, the tool skips this box and packages the video right away. The status line says *“Đã đóng gói: title”* (Packaged: title) and the log says *“✅ Sẵn sàng đăng: …”* (Ready to post).
+   <Shot src="/shots/lam-video/phu-de/b04-mot-doan.png" alt="Step 4: tick Chỉ lấy một đoạn and type the times — LVC Image Gen" />
+
+5. **Pick a settings preset.** If you saved a preset for your channel, pick it in the **Mẫu cài đặt** (Settings preset) box: every box below fills in from the preset. No preset yet: leave *“— Không dùng mẫu —”* (No preset) and go on.
+
+   <Shot src="/shots/lam-video/phu-de/b05-mau-cai-dat.png" alt="Step 5: pick Mẫu cài đặt — LVC Image Gen" />
+
+6. **Choose scene length and style.** In card **2 · Phân cảnh** (Scene splitting): choose how many seconds **Mỗi cảnh** (Each scene) lasts (default 5), the scene-splitting model in the box on the right (keep *Gemini 3.8 Flash*), and the image **Phong cách** (Style).
+
+   <Shot src="/shots/lam-video/phu-de/b06-phan-canh.png" alt="Step 6: choose Mỗi cảnh, the model and Phong cách — LVC Image Gen" />
+
+7. **Choose the image model and ratio.** In card **3 · Tạo ảnh** (Image generation): choose the **Model ảnh** (Image model) and **Tỉ lệ ảnh** (Aspect ratio) (*Ngang 16:9* landscape for YouTube, *Dọc 9:16* portrait for TikTok). If the source is a video, leave **📐 Dọc/ngang tự theo video nguồn** (Portrait/landscape follows the source video) on.
+
+   <Shot src="/shots/lam-video/phu-de/b07-tao-anh.png" alt="Step 7: choose Model ảnh and Tỉ lệ ảnh — LVC Image Gen" />
+
+8. **Tick the drawing accounts.** Under **Tài khoản xoay** (Rotating accounts), tick the accounts marked **✓** (signed in). The green line under the list must say *“… tài khoản sẵn sàng đang được xoay.”* (… ready accounts rotating). A row with a red **✗** is not signed in: sign it in first in the **Tài Khoản** (Accounts) tab.
+
+   <Shot src="/shots/lam-video/phu-de/b08-tai-khoan.png" alt="Step 8: tick accounts under Tài khoản xoay — LVC Image Gen" />
+
+9. **(Optional) Keep characters' faces.** To make characters look the same in every scene: tick **🧍 Giữ nhân vật cố định (bộ 9 góc)** (Keep characters consistent, 9-angle set).
+
+   <Shot src="/shots/lam-video/phu-de/b09-giu-nhan-vat.png" alt="Step 9: tick Giữ nhân vật cố định — LVC Image Gen" />
+
+10. **Choose the video type.** In card **4 · Video**: choose the **Khung hình** (Frame size), background music (<kbd>Chọn nhạc…</kbd>, Choose music, optional) and **Xuất ra** (Export as: *Video MP4* or *Bản nháp CapCut*, CapCut draft). The small red frame below is the folder where the video is saved (**Lưu tại**, Save to).
+
+    <Shot src="/shots/lam-video/phu-de/b10-video.png" alt="Step 10: choose Khung hình, background music, Xuất ra — LVC Image Gen" />
+
+11. **Choose the run mode.** In the **Chế độ chạy** (Run mode) box, keep *“Từ phụ đề ra video · chạy cả 4 bước”* (Subtitles to video · run all 4 steps).
+
+    <Shot src="/shots/lam-video/phu-de/b11-che-do-chay.png" alt="Step 11: choose Chế độ chạy — LVC Image Gen" />
+
+12. **Click <kbd>Bắt đầu</kbd> (Start).** The button changes to *“Đang chạy…”* (Running…). The table on the right fills in scene by scene; the **Trạng thái** (Status) column turns *Xong* (Done, green) when a scene has its image. Don't close the tool while it runs.
+
+    <Shot src="/shots/lam-video/phu-de/b12-bat-dau.png" alt="Step 12: click Bắt đầu — LVC Image Gen" />
+
+13. **Watch the video.** When it finishes, the tool shows the *“Đã xuất video.”* (Video exported) box. Click <kbd>▶ Xem video</kbd> (Watch video) to watch it, or <kbd>Mở thư mục</kbd> (Open folder) to open the folder with the images and video.
+
+    <Shot src="/shots/lam-video/phu-de/b13-xong.png" alt="Step 13: the Đã xuất video box, click Xem video — LVC Image Gen" width={420} />
+
+    If **📦 Đóng gói để đăng** (Package for upload) is on, the tool skips this box and packages the video right away: the status line says *“Đã đóng gói: tiêu đề”* (Packaged: title) and the log says *“✅ Sẵn sàng đăng: …”* (Ready to post).
 
 </Steps>
 
 <Aside type="tip" title="Want to make many videos at once?">
-Use <kbd>➕ Thêm nhanh</kbd> (Quick add) on the Queue screen to add a whole folder of videos or many links at once, then let the computer run overnight. See [Script queue](/en/lam-video/hang-doi/).
+Use <kbd>➕ Thêm kịch bản</kbd> (Add scripts) on the Queue screen to add a whole folder of videos or many links at once, then let the computer run overnight. See [Script queue](/en/lam-video/hang-doi/).
 </Aside>
 
 <Aside type="caution" title="Every run from the first step is a new project">
@@ -62,10 +108,12 @@ The detail page has two parts: the **left column** holds the settings cards and 
 | --- | --- | --- |
 | <kbd>← Hàng đợi</kbd> (Queue) | Go back to the Queue screen. | If the script you are viewing is in the queue, the settings you just changed are **saved into that row automatically** when you leave. |
 | Position text | *“Kịch bản 2 / 5 · name”* (Script 2 / 5) when viewing a queue row; *“Dự án đang mở · file name”* (Open project) when working on a single project. | Tells you which script you are editing. |
-| <kbd>＋ Đưa vào hàng đợi</kbd> (Add to queue) | Push the open project into the queue, with exactly the settings on screen. | Already split into scenes: the queue continues from where it stopped. Only a file chosen: the queue runs it from the start. While the queue is running, this button says it can't add yet (use <kbd>➕ Thêm nhanh</kbd>). |
+| <kbd>＋ Đưa vào hàng đợi</kbd> (Add to queue) | Push the open project into the queue, with exactly the settings on screen. | Already split into scenes: the queue continues from where it stopped. Only a file chosen: the queue runs it from the start. While the queue is running, this button says it can't add yet (use <kbd>➕ Thêm kịch bản</kbd>, Add scripts). |
 | <kbd>‹ Trước</kbd> / <kbd>Sau ›</kbd> (Previous / Next) | Open the previous / next script in the queue. | Greyed out at the start or end of the list. |
 
 ### 1 · Input source
+
+<Shot src="/shots/lam-video/nguon-dau-vao.png" alt="Input source card: link box, Tải về button, choose SRT/audio file — LVC Image Gen" caption="① Chọn file… · ② Link box + Tải về · ③ Cookie · ④ Mẫu cài đặt · ⑤ Chỉ lấy một đoạn + Từ / đến times" />
 
 | Button / box | What it does | When to use · notes |
 | --- | --- | --- |
@@ -140,13 +188,15 @@ So ticking **several accounts** helps the scene step as well, not only the drawi
 
 ### 3 · Image generation
 
+<Shot src="/shots/lam-video/tao-anh.png" alt="Image generation card: model, ratio, threads/account, upscale, logo removal — LVC Image Gen" caption="① Model ảnh (Image model) · ② Tỉ lệ ảnh (Aspect ratio) · ③ Luồng / tài khoản (Threads per account) · ④ Upscale · ⑤ Gỡ logo Gemini ở góc ảnh (Remove Gemini logo)" />
+
 | Box | What it does | Default | Notes |
 | --- | --- | --- | --- |
-| **Model ảnh** (Image model) | Banana 2.1, BananaPro, BananaLite, ImageGen4, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 2.1 | **Banana 2.1** is the new name of *Banana2* since version 1.1.66 (same model, renamed to match the model actually running). Muse AI uses the account in **Tài Khoản → 🎭 Muse AI**; GPT Image uses **Tài Khoản → 💬 ChatGPT**. ImageGen4 does not accept reference images. |
+| **Model ảnh** (Image model) | Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Since version 1.1.70 there is also **Banana 3** (the default); **Banana Pro** and **ImageGen4** are hidden because they stopped working. Muse AI uses the account in **Tài Khoản → 🎭 Muse AI**; GPT Image uses **Tài Khoản → 💬 ChatGPT**. |
 | **Tỉ lệ ảnh** (Aspect ratio) | *Ngang 16:9 · YouTube* (Landscape) or *Dọc 9:16 · TikTok* (Portrait). | Landscape 16:9 | This box and **Khung hình** (Frame size) in card 4 **always point the same way**: switch this one to Portrait and Frame size switches to portrait at the same sharpness (720p ↔ 720p portrait), and the other way round. No more portrait images inside a landscape video. |
 | **📐 Dọc/ngang tự theo video nguồn (Shorts → dọc, video thường → ngang)** (Portrait/landscape follows the source video) | Right before drawing, the tool measures the source video: an upright video (Shorts, TikTok, Reels) gets 9:16 images + portrait frame; a wide video gets 16:9 images + landscape frame. The chosen sharpness is kept. The log says *“📐 Video nguồn dọc 9:16 → ảnh dọc 9:16, video 720x1280”* (Source video portrait 9:16 → portrait images, 720x1280 video). | On | A subtitle or audio source (no picture) keeps the chosen ratio. Once the project has images it no longer changes (so old and new images don't point different ways). The *Tạo lại ảnh còn thiếu* mode doesn't change it either. **Turn it off** when you want a different orientation on purpose, e.g. a portrait TikTok from a landscape YouTube video. |
 | **Luồng / tài khoản** (Threads per account) | Images drawn at the same time **on each account**, 1–10. Total images at once = this number × the number of ticked accounts. Example: 2 threads × 3 accounts = 6 images at once. | 3 | Before version 1.1.65 this box was called **Luồng** and was one shared total. To go faster, **tick more accounts** rather than raising this number: one account firing too fast easily gets Google's “unusual activity” warning. |
-| **Upscale** | Enlarge images to 2K or 4K after drawing. | Không (None) | Only Banana 2.1, BananaPro, BananaLite can do this; other models show a warning and skip it. Each image takes one extra call, so it is slower. |
+| **Upscale** | Enlarge images to 2K or 4K after drawing. | Không (None) | Only Banana 3, Banana 2.1, Banana Lite can do this; other models show a warning and skip it. Each image takes one extra call, so it is slower. |
 | **🧍 Giữ nhân vật cố định (bộ 9 góc)** (Keep characters consistent, 9-angle set) | Before drawing scenes, draws **one 3x3 grid image** of 9 angles for each character, then attaches it as a reference to every scene with that character. | Off | Each character costs one extra turn (up to 12 characters). Locked when the image model is ImageGen4. If this step fails the tool still draws the scenes, just without references. |
 | **🏞️ Giữ bối cảnh cố định (ảnh địa điểm)** (Keep settings consistent, location images) | AI lists the locations; each place gets one empty background image, attached to every scene set there. | Off | Each location costs one extra turn. Locked when the image model is ImageGen4. |
 | **Số địa điểm** (Number of locations) | Maximum number of locations to draw, 0–8. | Tự động (Auto) | Only shown when Keep settings is on. *Auto* = AI counts, up to 8. Set a low number if you only need a few main places. |
@@ -365,6 +415,8 @@ While the queue is running, the tool **does not show these boxes** (so one box c
 Turn on the **📦 Đóng gói để đăng** (Package for upload) block and each finished video is turned into **one folder ready to post**: the video with the thumbnail at the start, a `thumbnail.jpg` image with a bold headline, and a `metadata.md` file with the title, alternative titles, description, hashtags, tags and a pinned comment. You (or your posting tool) just take that folder and upload it.
 
 <TutorialVideo id="publish-package" />
+
+<Shot src="/shots/lam-video/dong-goi-dang.png" alt="Package for upload block: turn on packaging, number of videos kept, titles, description, tags — LVC Image Gen" caption="① Tick Đóng gói để đăng · ② Export folder + Chọn… · ③ Folder video limit · ④ Thumbnail at the start of the video · ⑤ Delete intermediate files" />
 
 ### Where to turn it on
 

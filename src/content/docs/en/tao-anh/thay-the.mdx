@@ -7,6 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 You already have a set of images and want to change the character in them into a different one. The tool uses AI (Google Flow) to edit each image based on **one sample image** and **one description**. The background, lighting and camera angle of the original are kept; only the character is swapped.
 
@@ -14,26 +15,71 @@ This tab can also **remove** an object or a person from an image: untick the **D
 
 <TutorialVideo id="replace-character" />
 
+<Shot src="/shots/tao-anh/thay-the.png" alt="Layout of the Thay Thế tab: 3 steps in the left column, results table with original and replaced images — LVC Image Gen" caption="① Step 1: Import images · ② Step 2: Choose the replacement image · ③ Step 3: Description + 📋 Apply to all · ④ 🚀 Start / ⏹️ Stop · ⑤ Results table · ⑥ Statistics, filter, rerun failed, open folder, delete" />
+
+
+<Aside type="tip" title="Inputs for this tab">
+Which files it takes, which extensions, the limits, and what to do when an input is wrong: see [Prepare your inputs](/en/bat-dau/dau-vao/#replace).
+</Aside>
+
 ## Quick start
+
+The number in the red circle on each picture is the step number. The red frame marks what to click or fill in.
+
+<Aside type="caution" title="Tick exactly 1 account before running">
+This tab uploads the original images to **the same account that will draw**, so in the **Tài Khoản** (Accounts) tab you must tick **only one** Google Flow account. With 0 or 2+ accounts ticked, every row retries until it runs out of retries and then fails.
+</Aside>
 
 <Steps>
 
-1. In the left sidebar, click **🔄 Thay Thế** (Replace).
+1. **Open the tab.** In the left sidebar, click **🔄 Thay Thế** (Replace).
 
-2. **Bước 1: Import ảnh** (Step 1: Import images): click <kbd>📁 Chọn ảnh (File)</kbd> (Choose images – File) or <kbd>📂 Chọn ảnh (Thư mục)</kbd> (Choose images – Folder). Accepts `.png`, `.jpg`, `.jpeg`, `.webp`. Each image becomes one row in the table on the right.
+   <Shot src="/shots/tao-anh/thay-the/b01-mo-tab.png" alt="Click Thay Thế in the left sidebar — LVC Image Gen" />
 
-3. **Bước 2: Chọn ảnh thay thế** (Step 2: Choose replacement image): click <kbd>🖼️ Chọn ảnh thay thế</kbd>, pick the new character in the **📚 Kho** (Library) or **📤 Upload** tab, then click <kbd>✅ Chọn</kbd> (Choose). The tool fills a sample sentence into the Step 3 box and into the **Prompt** column of every row.
+2. **Load the original images.** In **Bước 1: Import ảnh** (Step 1: Import images), click <kbd>📁 Chọn ảnh (File)</kbd> (Choose images – File) or <kbd>📂 Chọn ảnh (Thư mục)</kbd> (Choose images – Folder). Accepts `.png`, `.jpg`, `.jpeg`, `.webp`. Each image becomes one row in the table on the right.
 
-4. **Bước 3: Yêu cầu thay thế** (Step 3: Replacement request): edit the sentence in the **Mô tả yêu cầu thay thế** (Describe the replacement) box, for example say clearly who to replace. When done, click <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> (Apply prompt to all rows) → **Yes**.
+   <Shot src="/shots/tao-anh/thay-the/b02-nap-anh.png" alt="The two buttons Chọn ảnh (File) and Chọn ảnh (Thư mục) — LVC Image Gen" />
 
-5. In the **⚙️ Cài đặt** (Settings) box, set **📐 Tỷ lệ** (Aspect ratio) to match the original images and pick **🖼️ Model Ảnh** (Image model) — *Banana 2.1* is fine.
+3. **Open the sample picker.** In **Bước 2** (Step 2), click <kbd>🖼️ Chọn ảnh thay thế</kbd> (Choose replacement image).
 
-6. Click <kbd>🚀 Bắt đầu thay thế</kbd> (Start replacing). When it finishes, click <kbd>📁 Mở thư mục</kbd> (Open folder) to see the images.
+   <Shot src="/shots/tao-anh/thay-the/b03-chon-anh-mau.png" alt="The Chọn ảnh thay thế button — LVC Image Gen" />
+
+4. **Pick the new character.** In the **📚 Kho** (Library) tab, click the character. If the image is not in the library yet, go to the **📤 Upload** tab → <kbd>📤 Chọn ảnh</kbd> (Choose image).
+
+   <Shot src="/shots/tao-anh/thay-the/b04-chon-trong-kho.png" width={560} alt="Pick a character in the Library tab — LVC Image Gen" />
+
+5. **Confirm.** Click <kbd>✅ Chọn</kbd> (Choose). The tool fills a sample sentence into the Step 3 box and into the **Prompt** column of every row.
+
+   <Shot src="/shots/tao-anh/thay-the/b05-bam-chon.png" width={560} alt="The Chọn button in the Choose replacement image box — LVC Image Gen" />
+
+6. **Edit the description.** In the **Mô tả yêu cầu thay thế** (Describe the replacement) box, say clearly who to replace, for example *Replace the girl in the red dress with the character in the sample image*.
+
+   <Shot src="/shots/tao-anh/thay-the/b06-mo-ta.png" alt="The Mô tả yêu cầu thay thế box — LVC Image Gen" />
+
+7. **Apply the sentence to every row.** Click <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> (Apply prompt to all rows) → **Yes**.
+
+   <Shot src="/shots/tao-anh/thay-the/b07-ap-dung.png" alt="The Áp dụng prompt cho tất cả dòng button — LVC Image Gen" />
+
+8. **Choose aspect ratio and model.** Scroll the left column down to the **⚙️ Cài đặt** (Settings) box. Set **📐 Tỷ lệ** (Aspect ratio) to match the original images and pick **🖼️ Model Ảnh** (Image model) — *Banana 3* is fine.
+
+   <Shot src="/shots/tao-anh/thay-the/b08-ty-le-model.png" alt="The Tỷ lệ and Model Ảnh fields — LVC Image Gen" />
+
+9. **Run.** Click <kbd>🚀 Bắt đầu thay thế</kbd> (Start replacing).
+
+   <Shot src="/shots/tao-anh/thay-the/b09-bat-dau.png" alt="The Bắt đầu thay thế button — LVC Image Gen" />
+
+10. **Check the results.** The **Ảnh sau thay thế** (Replaced image) column shows the new image, and the **Trạng thái** (Status) column says `✅ Thành công` (Success).
+
+    <Shot src="/shots/tao-anh/thay-the/b10-ket-qua.png" alt="Results table: original image and replaced image — LVC Image Gen" />
+
+11. **Open the image folder.** Click <kbd>📁 Mở thư mục</kbd> (Open folder).
+
+    <Shot src="/shots/tao-anh/thay-the/b11-mo-thu-muc.png" alt="The Mở thư mục button — LVC Image Gen" />
 
 </Steps>
 
 <Aside type="tip">
-Before running, you need at least one Google Flow account **switched on** in the **Tài Khoản** (Accounts) tab. The tool hands images out to the accounts in turn. See [Google Flow accounts](/en/tai-khoan/google-flow/).
+Before running, you need a Google Flow account **switched on** in the **Tài Khoản** (Accounts) tab. The tool hands images out to the accounts in turn. See [Google Flow accounts](/en/tai-khoan/google-flow/).
 </Aside>
 
 <Aside type="caution">
@@ -48,34 +94,36 @@ The screen has two columns: the **left column** holds the steps and settings, th
 
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| <kbd>📁 Chọn ảnh (File)</kbd> | Opens a file picker; you can select several images at once (hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd>). | For a few individual images. New images are **appended** to the table; old ones stay. |
-| <kbd>📂 Chọn ảnh (Thư mục)</kbd> | Takes every `.png`, `.jpg`, `.jpeg`, `.webp` directly inside the chosen folder. | For a whole folder. Sub-folders are **not** scanned. Images already in the table are skipped. |
-| Text under the two buttons | Shows how many images are loaded: *Chưa có ảnh nào* (No images yet) or *Đã chọn N ảnh* (N images selected, in green). | After loading, the tool says *Đã thêm N ảnh vào danh sách!* (Added N images). If all were duplicates, it says *Tất cả các ảnh đã được thêm vào danh sách!* (All images are already in the list). |
+| <kbd>📁 Chọn ảnh (File)</kbd> (Choose images – File) | Opens a file picker; you can select several images at once (hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd>). | For a few individual images. New images are **appended** to the table; old ones stay. |
+| <kbd>📂 Chọn ảnh (Thư mục)</kbd> (Choose images – Folder) | Takes every `.png`, `.jpg`, `.jpeg`, `.webp` directly inside the chosen folder. | For a whole folder. Sub-folders are **not** scanned. Images already in the table are skipped. |
+| Text under the two buttons | Shows how many images are loaded: *Chưa có ảnh nào* (No images yet) or *Đã chọn N ảnh* (N images selected, in green). | After loading, the tool says *Đã thêm N ảnh vào danh sách!* (Added N images to the list). If all were duplicates, it says *Tất cả các ảnh đã được thêm vào danh sách!* (All images are already in the list). |
 
 ### Step 2: Choose the replacement image
 
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| <kbd>🖼️ Chọn ảnh thay thế</kbd> | Opens the dialog to pick the new character (the sample image). | One run uses **one** sample image for every row. To change the character, click again and pick another image. |
+| <kbd>🖼️ Chọn ảnh thay thế</kbd> (Choose replacement image) | Opens the dialog to pick the new character (the sample image). | One run uses **one** sample image for every row. To change the character, click again and pick another image. |
 | Preview box | Shows the chosen sample with a green border; says *Chưa chọn* (Not chosen) otherwise. | A sample with a clear face, clear outfit and a plain background is copied more faithfully. |
 | File name under the box | The sample image's file name. | If the Step 3 box is empty, the tool fills in *Thay thế nhân vật trong ảnh bằng &lt;file name&gt;* (Replace the character in the image with …). If the file name is shorter than 3 characters, the sentence ends with *…bằng nhân vật có trong ảnh được upload* (…with the character in the uploaded image). Give the file a meaningful name so the auto sentence is useful. |
 
 #### The 🖼️ Chọn ảnh thay thế dialog
 
+<Shot src="/shots/tao-anh/chon-anh-thay-the.png" width={560} alt="The Choose replacement image box with the Library and Upload tabs — LVC Image Gen" caption="① 📚 Library tab · ② 📤 Upload tab · ③ ✅ Chọn button. The 🤖 AI tab only appears on some computers." />
+
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| **📚 Kho** (Library) tab | Shows the characters in the **character library** (shared with the Tạo Image tab). Click once to select; **double-click** to select and close the dialog. | When the character is already saved. Empty library = empty tab. Characters just added in Tạo Image appear the next time you open this dialog. |
+| **📚 Kho** (Library) tab | Shows the characters in the **Kho nhân vật** (Character library, shared with the Tạo Image tab). Click once to select; **double-click** to select and close the dialog. | When the character is already saved. Empty library = empty tab. Characters just added in the Tạo Image tab appear as soon as you reopen this dialog. |
 | **📤 Upload** tab → <kbd>📤 Chọn ảnh</kbd> (Choose image) | Picks an image from your computer and shows it in the preview (green border). | When the sample is not in the library. |
-| **🤖 AI** tab → <kbd>🎨 Tạo ảnh bằng AI</kbd> (Generate with AI) | Type a description in **Mô tả ảnh cần tạo** (Describe the image); the tool draws a portrait image to use as the sample. | This tab **only appears when the tool already holds an account access token**, so many machines will not see it. If it is missing, use Library or Upload. |
-| <kbd>✅ Chọn</kbd> | Uses the currently selected image (from the tab you touched **last**) as the sample and closes the dialog. | Clicking with nothing selected shows *Vui lòng chọn ảnh thay thế!* (Please choose a replacement image). |
+| **🤖 AI** tab → <kbd>🎨 Tạo ảnh bằng AI</kbd> (Generate with AI) | Type a description in **Mô tả ảnh cần tạo** (Describe the image); the tool draws a portrait image to use as the sample. | This tab **only appears when the tool already holds an account access token**, so many computers will not see it. If it is missing, use Library or Upload. |
+| <kbd>✅ Chọn</kbd> (Choose) | Uses the currently selected image (from the tab you touched **last**) as the sample and closes the dialog. | Clicking with nothing selected shows *Vui lòng chọn ảnh thay thế!* (Please choose a replacement image). |
 | <kbd>❌ Hủy</kbd> (Cancel) | Closes the dialog and keeps the previous sample. | |
 
 ### Step 3: Replacement request
 
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
-| **Mô tả yêu cầu thay thế** box | The sentence that tells the AI what to replace. Vietnamese or English both work. | Say clearly **who** in the original should be replaced, e.g. *Replace the girl in the red dress with the character in the sample image*. The tool automatically adds instructions to keep the background, lighting and camera angle, so you do not need to write that part. |
-| <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> | Copies the sentence into the **Prompt** column of **every** row, overwriting per-row prompts. Asks for confirmation first. | Click it every time you edit the box. With an empty box it says *Vui lòng nhập prompt trước!* (Please enter a prompt first). If some rows must keep their own prompt, do not click it; edit those rows with right-click instead. |
+| **Mô tả yêu cầu thay thế** (Describe the replacement) box | The sentence that tells the AI what to replace. Vietnamese or English both work. | Say clearly **who** in the original should be replaced, e.g. *Replace the girl in the red dress with the character in the sample image*. The tool automatically adds instructions to keep the background, lighting and camera angle, so you do not need to write that part. |
+| <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> (Apply prompt to all rows) | Copies the sentence into the **Prompt** column of **every** row, overwriting per-row prompts. Asks for confirmation first. | Click it every time you edit the box. With an empty box it says *Vui lòng nhập prompt trước!* (Please enter a prompt first). If some rows must keep their own prompt, do not click it; edit those rows with right-click instead. |
 
 <Aside>
 The Step 3 sentence is copied **automatically** only into rows that have no prompt yet: when you load new images, or when the tool auto-fills the sample sentence after you choose the sample image. In every other case, click <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd>.
@@ -83,10 +131,12 @@ The Step 3 sentence is copied **automatically** only into rows that have no prom
 
 ### ⚙️ Settings
 
+<Shot src="/shots/tao-anh/thay-the-cai-dat.png" width={460} alt="The Settings box of the Thay Thế tab — LVC Image Gen" caption="① 📐 Aspect ratio · ② 🖼️ Image model · ③ ⚙️ Threads · ④ 🔄 Retries · ⑤ 🌐 Proxy" />
+
 | Field | What it does | Default | Notes |
 | --- | --- | --- | --- |
 | **📐 Tỷ lệ** (Aspect ratio) | Output shape: *16:9 (Ngang - Youtube)* landscape, *9:16 (Dọc - Tiktok/Shorts)* portrait, *1:1 (Vuông - Instagram)* square. | 16:9 | Pick the **same shape as the originals**. A different shape forces the AI to reframe the scene, and the layout may drift. |
-| **🖼️ Model Ảnh** (Image model) | Drawing model: *Banana 2.1*, *Banana Pro*, *Banana Lite*, *ImageGen4 (Imagen 3.5)*. | Banana 2.1 | *Banana Pro* looks better but is slower. *Banana Lite* is light and fast. **Do not pick ImageGen4** here: it does not accept input images, so it draws a brand-new picture that ignores both the original and the sample. |
+| **🖼️ Model Ảnh** (Image model) | Drawing model: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* is the newest and sharpest. *Banana Lite* is light and fast. Since version 1.1.70, Banana Pro and ImageGen4 are hidden because they stopped working. |
 | **⚙️ Số luồng** (Threads) | How many images are processed at once (1–10), with the word *concurrent* next to it. | 3 | Raise it when you have many accounts. High values with few accounts easily get you temporarily blocked by Google (error 429). |
 | **🔄 Số lần retry** (Retries) | How many times each step (uploading, drawing) is retried on error (0–50). Retries are 15 seconds apart. | 30 | **Do not set 0**: with 0 the tool makes no attempt at all and the row fails immediately. Account errors (quota used up, session expired) make the tool switch to another account automatically. |
 | **🌐 Proxy** → **Sử dụng Proxy** (Use proxy) | Sends requests through the **enabled** proxies in the [proxy pool](/en/tai-khoan/kho-proxy/) (open it from the [Cài Đặt (Settings) tab](/en/cong-cu/cai-dat/) → *Mở kho proxy…*, or the *Kho proxy…* button in the Tạo Image tab). Next to it: *(N proxy)* in green, or *(Chưa cấu hình)* (Not configured) in red when no proxy in the pool is enabled. | Off | Only turn it on if your network is blocked or throttled. Ticking it with no enabled proxy does nothing. Since version 1.1.65 the proxy list box in the Settings tab has become the proxy pool; your old proxies are moved into the pool automatically. |
@@ -105,7 +155,7 @@ These sit under the Settings box and only show when something is happening.
 
 | Button | What it does | When to use · notes |
 | --- | --- | --- |
-| <kbd>🚀 Bắt đầu thay thế</kbd> | Runs **every row that is ⏳ Chờ** (Waiting). Each click creates a new results folder. | Enabled when the table has images and nothing is running. Rows that are ✅, ❌ or ⏸️ are **not** rerun; reset their status first. |
+| <kbd>🚀 Bắt đầu thay thế</kbd> (Start replacing) | Runs **every row that is ⏳ Chờ** (Waiting). Each click creates a new results folder. | Enabled when the table has images and nothing is running. Rows that are ✅, ❌ or ⏸️ are **not** rerun; reset their status first. |
 | <kbd>⏹️ Dừng tác vụ</kbd> (Stop task) | Stops the current run. Rows in progress or waiting turn *⏸️ Đang dừng...* (Stopping) then *⏸️ Đã hủy* (Cancelled). | Only enabled while running. Stopping can take a few seconds. Finished images are kept. |
 
 When a run ends, the tool shows a **✅ Hoàn thành** (Done) box with the number of successes, failures and the output folder path.
@@ -117,9 +167,9 @@ Each original image is one row. Select several rows with <kbd>Ctrl</kbd> or <kbd
 | Column | Shows | Notes |
 | --- | --- | --- |
 | **Ảnh gốc** (Original) | Thumbnail of the original. | With many images, some cells show *⏳ Đang tải...* (Loading) for a moment. |
-| **Ảnh sau thay thế** (Replaced) | Thumbnail of the result; *Chưa xử lý* (Not processed) if none yet. | |
-| **Prompt** | This row's own request. Hover to read it in full. | Change it via right-click → *✏️ Sửa prompt…* or the 📋 button in Step 3. **Do not double-click and edit the cell directly**: the text changes but the tool still runs the old prompt. |
-| **Dùng ảnh thay thế** (Use replacement image) | Checkbox. **Ticked**: replace the character with the sample. **Unticked**: **remove** the person/object named in the prompt and fill the background. | Ticked by default once a sample is chosen. Untick to remove, e.g. prompt *Remove the person standing on the left*. Ticked without a sample, the row shows *❌ Không có ảnh thay thế*. |
+| **Ảnh sau thay thế** (Replaced image) | Thumbnail of the result; *Chưa xử lý* (Not processed) if none yet. | |
+| **Prompt** | This row's own request. Hover to read it in full. | Change it via right-click → *✏️ Sửa prompt…* or the 📋 button in Step 3. Newer versions let you double-click and edit the cell directly. **On version 1.1.73 and earlier, do not edit the cell directly**: the text changes but the tool still runs the old prompt. |
+| **Dùng ảnh thay thế** (Use replacement image) | Checkbox. **Ticked**: replace the character with the sample. **Unticked**: **remove** the person/object named in the prompt and fill the background. | Ticked by default once a sample is chosen. Untick to remove, e.g. prompt *Remove the person standing on the left*. Ticked without a sample, the row shows *❌ Không có ảnh thay thế* (No replacement image). |
 | **Trạng thái** (Status) | The row's state; see the table just below. | |
 | **Tiến độ** (Progress) | Percentage bar: 10% uploading the original, 40% uploading the sample, 60% drawing, 90% downloading the result, ✅ done. | A **red number** (e.g. `429`, `401`) is the error code returned by Google; the tool is still retrying. |
 | **Hành động** (Action) → <kbd>👁️ Xem</kbd> (View) | Opens the result full size in its own window, with a <kbd>✅ Đóng</kbd> (Close) button. | Only enabled once the row has a result. |
@@ -129,7 +179,7 @@ Each original image is one row. Select several rows with <kbd>Ctrl</kbd> or <kbd
 | Status | Meaning |
 | --- | --- |
 | ⏳ Chờ / ⏳ Chờ xử lý | Waiting; will run when you click Start. |
-| ❌ Không có ảnh thay thế | No replacement image: the row has **Dùng ảnh thay thế** ticked but no sample is chosen. Choosing a sample puts it back to ⏳ Chờ. |
+| ❌ Không có ảnh thay thế | No replacement image: the row has **Dùng ảnh thay thế** ticked but no sample is chosen. Choosing a sample puts the row back to ⏳ Chờ. |
 | ❌ Không có prompt | No prompt for this row. Type in Step 3 and click 📋; the row returns to ⏳ Chờ. |
 | ⏳ Đang xử lý... | Processing, or waiting for its turn. |
 | ✅ Thành công | Success; the result is ready. |
@@ -142,7 +192,7 @@ Each original image is one row. Select several rows with <kbd>Ctrl</kbd> or <kbd
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
 | **📊 Thống kê** (Statistics) line | Counts: Total, ✅ Success, ⏳ Processing, ⏳ Waiting, ❌ Errors. | Always counts the whole table, including rows hidden by the filter. |
-| **🔍 Lọc trạng thái** (Filter by status) | Shows only rows of one status: *Tất cả* (All), *✅ Thành công*, *❌ Lỗi*, *⏳ Đang xử lý*, *⏳ Chờ...*. | With a long table, filter *❌ Lỗi* to find broken rows fast. The filter only hides rows. Remember to switch back to *Tất cả*. |
+| **🔍 Lọc trạng thái** (Filter by status) | Shows only rows of one status: *Tất cả* (All), *✅ Thành công*, *❌ Lỗi*, *⏳ Đang xử lý*, *⏳ Chờ...*. | With a long table, filter *❌ Lỗi* (Error) to find broken rows fast. The filter only hides rows, it does not delete them. Remember to switch back to *Tất cả*. |
 | <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks) | Puts every ❌ row back to *⏳ Chờ xử lý* and clears its old result in the table. Asks for confirmation. When there are errors, the label becomes *🔄 Chạy lại N task lỗi*. | It **does not run yet**: afterwards click <kbd>🚀 Bắt đầu thay thế</kbd>. Only enabled when there are failed rows. Rows with *❌ Upscale lỗi* count as failed too and will be redrawn. |
 | <kbd>📁 Mở thư mục</kbd> (Open folder) | Opens the folder of the **latest run**. If nothing has run yet, it opens the newest folder it finds or lets you choose one. | Hover the button to see the path. |
 | <kbd>🗑️ Xóa tất cả</kbd> (Delete all) | Removes every row from the table. Asks for confirmation. | Only clears the table; image files on disk are **not** deleted. Cannot be undone. |
@@ -153,18 +203,18 @@ Right-click a row (or a group of selected rows). The menu only shows items that 
 
 | Item | What it does | When to use · notes |
 | --- | --- | --- |
-| *✏️ Sửa prompt cho dòng đã chọn* (Edit prompt for selected row; or *…cho N dòng đã chọn*) | Opens the **✏️ Chỉnh sửa Prompt** dialog (table below). | Set a separate prompt for one or more rows. |
+| *✏️ Sửa prompt cho dòng đã chọn* (Edit prompt for selected row; or *…cho N dòng đã chọn*) | Opens the **✏️ Chỉnh sửa Prompt** (Edit prompt) dialog (table below). | Set a separate prompt for one or more rows. |
 | *🔲 Tắt dùng ảnh thay thế* (Turn off replacement image) | Unticks **Dùng ảnh thay thế** for the selected rows. | Switches those rows to **remove** mode. |
 | *☑️ Bật dùng ảnh thay thế* (Turn on replacement image) | Ticks **Dùng ảnh thay thế** again. | With a mix of ticked and unticked rows selected, both items appear. |
 | *👁️ Xem ảnh gốc* (View original) | Opens the original full size. | |
 | *👁️ Xem ảnh sau thay thế* (View replaced image) | Opens the result full size, same as the 👁️ Xem button. | Only looks in the latest run's folder (see [Where results are saved](#where-results-are-saved)). |
 | *🔄 Đặt lại trạng thái* (Reset status) | Puts the row back to ⏳ Chờ and clears the result in the table. Asks for confirmation. | Use it to redraw a row that is ✅, ❌ or ⏸️. Then click <kbd>🚀 Bắt đầu thay thế</kbd>. |
-| *🔄 Đặt lại trạng thái N dòng đã chọn* / *🔄 Đặt lại trạng thái dòng này* | Same as above when several rows are selected: reset the whole group, or only the row you right-clicked. | |
-| *🔍 Upscale (N ảnh)* → *🔍 Upscale 1K* / *2K* / *4K* | Upscales the result to 1K, 2K or 4K. The new file is named `<original name>_upscale_2K.jpg` and saved next to the result. | Only appears for rows **successfully generated since the tool was opened**; after restarting the tool this item is gone. *Banana 2.1*, *Banana Pro* and *Banana Lite* support 2K/4K. |
+| *🔄 Đặt lại trạng thái N dòng đã chọn* / *🔄 Đặt lại trạng thái dòng này* (Reset N selected rows / Reset this row) | Same as above when several rows are selected: reset the whole group, or only the row you right-clicked. | |
+| *🔍 Upscale (N ảnh)* → *🔍 Upscale 1K* / *2K* / *4K* | Upscales the result to 1K, 2K or 4K. The new file is named `<original name>_upscale_2K.jpg` and saved next to the result. | Only appears for rows **successfully generated since the tool was opened**; after restarting the tool this item is gone. *Banana 3*, *Banana 2.1* and *Banana Lite* support 2K/4K. |
 | *🗑️ Xóa dòng đã chọn* (Delete selected row; or *🗑️ Xóa N dòng đã chọn*) | Removes the selected rows from the table. Asks for confirmation. | Does not delete files on disk. |
 | *🗑️ Xóa tất cả* (Delete all) | Same as the 🗑️ Xóa tất cả button under the table. | |
 
-#### The ✏️ Chỉnh sửa Prompt dialog
+#### The ✏️ Chỉnh sửa Prompt (Edit prompt) dialog
 
 The text box is pre-filled with the current prompts of the selected rows, one per line.
 
@@ -175,7 +225,7 @@ The text box is pre-filled with the current prompts of the selected rows, one pe
 | **Nhập prompt** (Enter prompt) box | Where you type. The small text below says how many prompts you entered. | |
 | <kbd>OK</kbd> / <kbd>Cancel</kbd> | Save / discard. | OK with an empty box shows *Vui lòng nhập ít nhất một prompt!* (Please enter at least one prompt). |
 
-### The 📋 Log tác vụ panel
+### The 📋 Log tác vụ (Task log) panel
 
 | Button | What it does | Notes |
 | --- | --- | --- |
@@ -210,7 +260,7 @@ The tool only runs rows that are **⏳ Chờ** (Waiting). To run again:
 </Steps>
 
 <Aside type="tip">
-After clicking ⏹️ Stop, reset the *⏸️ Đã hủy* rows before continuing, so the next run completes cleanly and shows **✅ Hoàn thành** correctly.
+After clicking ⏹️ Dừng (Stop), reset the *⏸️ Đã hủy* rows before continuing, so the next run completes cleanly and shows **✅ Hoàn thành** correctly.
 </Aside>
 
 ## What the tool remembers after a restart
@@ -228,19 +278,20 @@ When you reopen the tool, the Thay Thế tab reloads:
 
 | Message | Meaning · what to do |
 | --- | --- |
-| **Không có tác vụ nào đang chờ xử lý.** Đặt lại trạng thái các dòng cần chạy lại trước. (No tasks waiting. Reset the rows you want to rerun first.) | No row is ⏳ Chờ. Reset the rows you want to run (see above). |
-| **Có N task đang chạy. Vui lòng đợi hoàn thành!** (N tasks are running. Please wait.) | The previous run is not finished. Wait, or click ⏹️ Dừng tác vụ. |
-| ❌ Không có ảnh thay thế (No replacement image) | Do Step 2, or untick **Dùng ảnh thay thế** if you want to remove the object. |
-| ❌ Không có prompt (No prompt) | Type in Step 3 and click 📋, or right-click → ✏️ Sửa prompt. |
+| ***Không có tác vụ nào đang chờ xử lý.*** *Đặt lại trạng thái các dòng cần chạy lại trước.* (No tasks waiting. Reset the rows you want to rerun first.) | No row is ⏳ Chờ. Reset the rows you want to run (see above). |
+| ***Có N task đang chạy. Vui lòng đợi hoàn thành!*** (N tasks are running. Please wait for them to finish.) | The previous run is not finished. Wait, or click ⏹️ Dừng tác vụ. |
+| *❌ Không có ảnh thay thế* (No replacement image) | Do Step 2, or untick **Dùng ảnh thay thế** if you want to remove the object. |
+| *❌ Không có prompt* (No prompt) | Type in Step 3 and click 📋, or right-click → ✏️ Sửa prompt. |
 | ❌ Failed to generate replacement after 30 attempts | All 30 attempts failed. Usually the account is out of quota or its session expired, or Google blocked the prompt. Check accounts in the **Tài Khoản** tab, soften the prompt, then rerun. |
+| Log says *Chế độ CDP: chưa biết dùng tài khoản nào để upload ảnh tham chiếu. Tích đúng 1 tài khoản ở tab Tài Khoản rồi thử lại.* (CDP mode: the tool does not know which account to upload the reference image with. Tick exactly 1 account in the Tài Khoản tab and try again.) | You have 0 or several accounts ticked. Click ⏹️ Dừng tác vụ, keep **only one** account ticked in the **Tài Khoản** tab, then click 🔄 Chạy lại tất cả task lỗi. |
 | ❌ Failed to upload original image after N attempts | The original could not be uploaded. Check your network and accounts; shrink very large images. |
-| ❌ File không tồn tại: … (File does not exist) | The original was deleted or moved. Delete that row and load the image again. |
-| ❌ File ảnh thay thế không tồn tại: … (Replacement file does not exist) | The sample was deleted or moved. Choose the sample again. |
-| Red `429` in the **Tiến độ** column | Google is temporarily throttling you. The tool retries and switches accounts. If it happens often, lower **Số luồng** or add accounts. |
+| *❌ File không tồn tại: …* (File does not exist) | The original was deleted or moved. Delete that row and load the image again. |
+| *❌ File ảnh thay thế không tồn tại: …* (Replacement file does not exist) | The sample was deleted or moved. Choose the sample again. |
+| Red `429` in the **Tiến độ** (Progress) column | Google is temporarily throttling you because requests went out too fast. The tool retries and switches accounts. If it happens often, lower **Số luồng** or add accounts. |
 | Red `401` / `403` | Account session problem. The tool switches accounts; check them in the **Tài Khoản** tab. |
 | Log says *⚠️ Không còn tài khoản nào khác để đổi* (No other account to switch to) | Only one working account is left. Switch on more accounts in the **Tài Khoản** tab. |
-| **Không tìm thấy ảnh** (Image not found, when clicking 👁️ Xem) | The image belongs to an older run or was deleted. Open the old session folder via 📁 Mở thư mục. |
-| **Thư mục output chưa được tạo!** (Output folder not created yet) | You tried to view a result before any run. Click Start first. |
-| **Browser đang bận** (Browser busy) | Another tab is holding the browser (only in some token modes). Wait for that task to finish, then click again. |
+| ***Không tìm thấy ảnh*** (Image not found, when clicking 👁️ Xem) | The image belongs to an older run or was deleted. Open the old session folder via 📁 Mở thư mục. |
+| ***Thư mục output chưa được tạo!*** (Output folder not created yet) | You tried to view a result before any run. Click Start first. |
+| ***Browser đang bận*** (Browser busy) | Another tab is holding the browser (only in some token modes). Wait for that task to finish, then click again. |
 
 For other errors, see [Common errors](/en/ho-tro/loi-thuong-gap/).

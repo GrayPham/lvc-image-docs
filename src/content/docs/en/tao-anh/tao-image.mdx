@@ -7,26 +7,64 @@ sidebar:
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
+import Shot from '../../../../components/Shot.astro';
 
 You paste many prompts (image descriptions) at once. The tool splits the work across your accounts, creates the images in bulk and saves them to your computer automatically.
 
 <TutorialVideo id="create-image" />
 
+<Shot src="/shots/tao-anh/tao-image-tong-quan.png" alt="Layout of the Tạo Image tab: task strip, button bar, settings column, results table and Log — LVC Image Gen" caption="① Task strip · ② Button bar (Thêm Prompts, Bắt đầu, Dừng, 🗑️) · ③ Left column: Reference images, Settings, Download · ④ Preview & Edit table · ⑤ Log panel" />
+
+
+<Aside type="tip" title="Inputs for this tab">
+Which files it takes, which extensions, the limits, and what to do when an input is wrong: see [Prepare your inputs](/en/bat-dau/dau-vao/#create-images).
+</Aside>
+
 ## Quick start
+
+The number in the red circle on each picture is the step number. The red frame marks what to click or fill in.
 
 <Steps>
 
-1. In the left sidebar, click **🔥 Tạo Image** (Create Image).
+1. **Open the tab.** In the left sidebar, click **🔥 Tạo Image** (Create Image).
 
-2. Click <kbd>➕ Thêm Prompts</kbd> (Add Prompts), paste your prompts into the box (by default **one prompt per line**), then click **OK**.
+   <Shot src="/shots/tao-anh/tao-image/b01-mo-tab.png" alt="Click Tạo Image in the left sidebar — LVC Image Gen" />
 
-3. In the **⚙️ Cài đặt** (Settings) panel, choose **📐 Tỷ lệ** (Aspect ratio), **🎨 Ảnh/prompt** (Images per prompt) and **🖼️ Model**.
+2. **Open the prompt box.** Click <kbd>➕ Thêm Prompts</kbd> (Add Prompts).
 
-4. In the **💾 Tải xuống** (Download) panel, check the folder where images are saved. Click <kbd>📁</kbd> to change it.
+   <Shot src="/shots/tao-anh/tao-image/b02-them-prompts.png" alt="The Thêm Prompts button on the button bar — LVC Image Gen" />
 
-5. Click <kbd>▶ Bắt đầu</kbd> (Start).
+3. **Choose how prompts are cut.** Keep the default **➕ Thêm hàng loạt — mỗi dòng một prompt** (Add in bulk — one prompt per line). If you paste a whole multi-scene script, choose **📑 Tách theo mốc** (Split by marker).
 
-6. When it finishes, click <kbd>📁 Mở</kbd> (Open, below the table) to open the image folder.
+   <Shot src="/shots/tao-anh/tao-image/b03-che-do.png" alt="The Add mode field in the Quản lý Prompts box — LVC Image Gen" />
+
+4. **Paste the prompts.** Paste into the **Nhập prompt** (Enter prompts) box, one prompt per line. The **Sẽ tạo ra** (Will create) list on the right shows the prompts the tool cut out.
+
+   <Shot src="/shots/tao-anh/tao-image/b04-dan-prompt.png" alt="Prompts pasted into the Nhập prompt box, the Sẽ tạo ra list on the right — LVC Image Gen" />
+
+5. **Add them to the table.** Click <kbd>OK</kbd>.
+
+   <Shot src="/shots/tao-anh/tao-image/b05-ok.png" alt="The OK button of the Quản lý Prompts box — LVC Image Gen" />
+
+6. **Choose aspect ratio, image count and model.** In the **⚙️ Cài đặt** (Settings) panel, choose **📐 Tỷ lệ** (Aspect ratio), **🎨 Ảnh/prompt** (images per prompt), **⚡ Luồng** (Threads) and **🖼️ Model**.
+
+   <Shot src="/shots/tao-anh/tao-image/b06-ty-le-model.png" alt="The Tỷ lệ, Ảnh/prompt, Luồng and Model fields in the Settings panel — LVC Image Gen" />
+
+7. **Check the save folder.** In the **💾 Tải xuống** (Download) panel, check the path. Click <kbd>📁</kbd> to choose another folder.
+
+   <Shot src="/shots/tao-anh/tao-image/b07-thu-muc.png" alt="The save folder box and the folder button — LVC Image Gen" />
+
+8. **Run.** Click <kbd>▶ Bắt đầu</kbd> (Start).
+
+   <Shot src="/shots/tao-anh/tao-image/b08-bat-dau.png" alt="The Bắt đầu button — LVC Image Gen" />
+
+9. **Watch the progress.** Look at the **Trạng thái** (Status) column: `✅ Hoàn thành` means done, `❌` means an error (hover to see the reason).
+
+   <Shot src="/shots/tao-anh/tao-image/b09-trang-thai.png" alt="The Status column in the table: done, processing, error, waiting — LVC Image Gen" />
+
+10. **Open the images.** Click <kbd>📁 Mở</kbd> (Open) below the table to open the image folder.
+
+    <Shot src="/shots/tao-anh/tao-image/b10-mo-thu-muc.png" alt="The Open image folder button below the table — LVC Image Gen" />
 
 </Steps>
 
@@ -48,6 +86,8 @@ Drag the divider between the two columns to make either one wider.
 ## Every button explained
 
 ### 1. Task strip
+
+<Shot src="/shots/tao-anh/dai-tac-vu.png" alt="Task strip: task tab, add button, pause queue, Queue settings — LVC Image Gen" caption="① Task tab · ② ＋ add a task · ③ ⏸ / ▶ pause / resume the queue · ④ ⚙ Queue settings" />
 
 Each task keeps its own prompts, reference images, settings and results. You can prepare several batches and let them run one after another.
 
@@ -74,6 +114,8 @@ Each task keeps its own prompts, reference images, settings and results. You can
 
 #### ⚙️ Cài đặt hàng đợi (Queue settings) box
 
+<Shot src="/shots/tao-anh/cai-dat-hang-doi.png" width={560} alt="The Queue settings box — LVC Image Gen" caption="① Max threads per account · ② Rest between two tasks · ③ Move on to the next task automatically · ④ When a row fails / When every account runs out of credit · ⑤ Notify + Resume when the app reopens · ⑥ Current tasks + ↑ Up / ↓ Down · ⑦ Save settings" />
+
 | Field | What it does | Default |
 | --- | --- | --- |
 | **Số luồng tối đa mỗi tài khoản** (Max threads per account, 1–12) | One account never gets more images at once than this, even if **⚡ Luồng** is set higher. Piling too many on one account gets it rate-limited. | 3 |
@@ -95,6 +137,8 @@ Up to version 1.1.68, the four fields **Khi một dòng lỗi**, **Khi mọi tà
 
 These four buttons only act on the **task that is open**.
 
+<Shot src="/shots/tao-anh/thanh-nut.png" alt="The task button bar — LVC Image Gen" caption="① Image counter · ② ➕ Thêm Prompts · ③ ▶ Bắt đầu · ④ ⏹️ Dừng · ⑤ 🗑️ Wipe all" />
+
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
 | Counter `10 prompts × 2 = 20 ảnh` | Prompts × images per prompt = total images. With 2 or more tasks it also shows the open task's name. | Check how many images you are about to create. |
@@ -107,13 +151,15 @@ While the task is running, **🎨 Ảnh/prompt**, **📐 Tỷ lệ** and **⚡ L
 
 ### 3. 📝 Quản lý Prompts (Manage Prompts) dialog
 
+<Shot src="/shots/tao-anh/them-prompts.png" alt="The Quản lý Prompts box: cutting mode, input box, Will create list, fixed prompt — LVC Image Gen" caption="① Add mode · ② Nhập prompt box · ③ Sẽ tạo ra list · ④ Fixed prompt + Join at · ⑤ Import from file, Clear all, OK / Cancel" />
+
 Open it with <kbd>➕ Thêm Prompts</kbd>. On the left is the **Nhập prompt** (Enter prompts) box, on the right the **Sẽ tạo ra** (Will create) list.
 
 | Button / field | What it does | When to use · notes |
 | --- | --- | --- |
 | **Chế độ thêm prompt** (Add mode) | How the tool cuts your pasted text into prompts (4 modes, table below). | Default: *➕ Thêm hàng loạt* (Add in bulk). |
 | **Mốc** (Marker) | The kind of marker line used to cut scenes. Only shown in *📑 Tách theo mốc* (Split by marker) mode. | Leave it on **Tự nhận (khuyên dùng)** (Auto-detect, recommended). |
-| Custom marker box | Type the word that starts each scene, without the number, e.g. `Phân cảnh`. Separate several words with commas. | Only shown when you pick **✏️ Tự đặt mốc…** (Custom marker). A **number** must follow the word (`Phân cảnh 1`). |
+| Custom marker box | Type the word that starts each scene, without the number, e.g. `Phân cảnh`. Separate several words with commas. | Only shown when you pick **✏️ Tự đặt mốc…** (Custom marker). A **number** must still follow the word (`Phân cảnh 1`). |
 | **Bỏ dòng mốc** (Drop marker line) | Tick to remove the marker line (e.g. `SHOT 1`) from the prompt. | Kept by default because it often carries useful info (`SHOT 1 — WIDE SHOT`). Tick it when the marker line is only a number. |
 | **Nhập prompt** (Enter prompts) | The box you paste into. The hint text changes with the mode. | |
 | **Sẽ tạo ra** (Will create) | The prompts the tool cut out. Click an item to edit just that item. | Shows up to 200 items; the counter still shows the true total. |
@@ -139,11 +185,13 @@ Open it with <kbd>➕ Thêm Prompts</kbd>. On the left is the **Nhập prompt** 
 | 📝 Thêm 1 prompt — cả khối là một prompt (Add 1 prompt — the whole block is one prompt) | The whole block of text is one prompt. | One detailed, multi-line prompt. |
 | 🧩 Dán JSON — mỗi đối tượng một prompt (Paste JSON — one object per prompt) | Each object in the JSON array becomes one prompt. | Pasting the `scenes.json` file from the Phụ đề/âm thanh → Video (Subtitles/audio → Video) tab, or JSON from a chatbot. |
 
-**Marker options:** Tự nhận (khuyên dùng) (auto-detect) · Mỗi dòng một prompt (one per line) · Dòng trống ngăn cách (blank line between) · Ký tự gạch đứng (the vertical bar character) · SHOT 1, SHOT 2… · SCENE 1 / Cảnh 1… · P1, P2, P3… · `1.` / `2)` / `3 -`… · ✏️ Tự đặt mốc… (custom).
+**Marker options:** Tự nhận (khuyên dùng) (auto-detect, recommended) · Mỗi dòng một prompt (one per line) · Dòng trống ngăn cách (blank line between) · Ký tự gạch đứng (the vertical bar character) · SHOT 1, SHOT 2… · SCENE 1 / Cảnh 1… · P1, P2, P3… · `1.` / `2)` / `3 -`… · ✏️ Tự đặt mốc… (custom).
 
 **Accepted JSON shapes:** an array of objects `[{"prompt": "..."}]`, an array of strings `["...", "..."]`, a whole file with a `scenes` / `prompts` / `items` / `data` key, one object per line, and text pasted from a chatbot that still has code fences. The tool looks for the prompt under the keys `image_prompt`, `prompt`, `description`, `text`, `content`, `caption`…
 
 ### 4. 🖼️ Ảnh tham chiếu — Reference (Tối đa 10) panel
+
+<Shot src="/shots/tao-anh/anh-tham-chieu.png" alt="The Reference images panel with image slots and add-character buttons — LVC Image Gen" width={460} caption="① 🔄 Auto apply · ② Image slots #1 #2 #3 (📁 choose, ❌ remove) · ③ ➕ Add · ④ 👥 Add characters in bulk · ⑤ 📚 Assign from library" />
 
 Reference images help the created images keep the right character face, product or style. This panel holds the **shared images** for the whole task.
 
@@ -186,7 +234,7 @@ Shown after you choose images with <kbd>👥 Thêm nhân vật hàng loạt</kbd
 | <kbd>Hủy</kbd> (Cancel) | Closes without assigning. | Library changes (add, delete, ticks) are still saved. |
 | <kbd>✅ Áp dụng gán nhân vật</kbd> (Apply character assignment) | Assigns characters that are **ticked** and **have an image** to prompts containing their name. | Locked when there are no prompts. If nobody is ticked, the tool asks whether to tick all and assign. |
 
-**The 📦 Thêm nhân vật hàng loạt vào kho table:** one row per image with a tick box, a **Tên nhân vật** (Name) box and a **Mô tả nhân vật** (Description) box, both pre-filled from the file name. <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> tick or untick them all. Duplicate names turn **red** (the tool adds a number, e.g. `Mimi 2`); names shorter than 3 characters turn **orange** (easy to mismatch). Unreadable images show ❌ and are unticked. Click <kbd>📦 Thêm vào kho</kbd> (Add to library) to save.
+**The 📦 Thêm nhân vật hàng loạt vào kho (Add characters to library in bulk) table:** one row per image with a tick box, a **Tên nhân vật** (Name) box and a **Mô tả nhân vật** (Description) box, both pre-filled from the file name. <kbd>☑️ Chọn tất cả</kbd> / <kbd>⬜ Bỏ chọn</kbd> tick or untick them all. Duplicate names turn **red** (the tool adds a number, e.g. `Mimi 2`); names shorter than 3 characters turn **orange** (easy to mismatch). Unreadable images show ❌ and are unticked. Click <kbd>📦 Thêm vào kho</kbd> (Add to library) to save.
 
 #### Assign images by character name
 
@@ -201,16 +249,18 @@ Shown after you choose images with <kbd>👥 Thêm nhân vật hàng loạt</kbd
 
 ### 5. ⚙️ Cài đặt (Settings) panel
 
+<Shot src="/shots/tao-anh/cai-dat.png" width={460} alt="The Settings panel: aspect ratio, images per prompt, threads, model, proxy, upscale, logo removal, format — LVC Image Gen" caption="① 📐 Aspect ratio · ② 🎨 Images per prompt · ③ ⚡ Threads · ④ 🖼️ Model · ⑤ 🌐 Random proxy from the pool + Kho proxy… · ⑥ 🔍 Auto Upscale + 2K / 4K · ⑦ 🧽 Remove Gemini logo · ⑧ 🖼️ Format" />
+
 | Field | What it does | Default | Notes |
 | --- | --- | --- | --- |
-| **📐 Tỷ lệ** (Aspect ratio) | `Portrait (9:16)`, `Landscape (16:9)`, `Square (1:1)`. | Portrait (9:16) | Locked while running. |
+| **📐 Tỷ lệ** (Aspect ratio) | `Portrait (9:16)` tall, `Landscape (16:9)` wide, `Square (1:1)` square. | Portrait (9:16) | Locked while running. |
 | **🎨 Ảnh/prompt** (Images per prompt) | Number of images for each prompt, 1–4. | 2 | Rows in a group (📦) always make 1 image. |
 | **⚡ Luồng** (Threads) | **Total** number of images drawn at once, 1–10. Not multiplied by the number of accounts. | 3 | Never more than *accounts × Max threads per account* (⚙ Queue settings). If you see *Bắn quá nhiều cùng lúc* (too many at once), lower it. The **Luồng / tài khoản** (threads per account) box that multiplies by the number of accounts (2 threads × 3 accounts = 6 images) belongs to the **Phụ đề → Video** tab, not this one. |
-| **🖼️ Model** | Banana 2.1 · Banana Pro · Banana Lite · ImageGen4 (không ref) · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 2.1 | See *Choose a model* below. |
-| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool) | Off: each account uses the proxy assigned to it in the **Tài Khoản** (Accounts) tab, or your own IP if none is assigned. On: accounts **without their own proxy** get a random proxy from the **proxy pool** (one IP per account if the pool is big enough). If Google flags an IP for *unusual activity*, that IP rests and the account switches to another proxy and retries. | Off | Accounts with their own proxy use it first; if Google flags that proxy for unusual activity, the account switches to a pool proxy until the end of the run (the assigned proxy is not deleted). Each task remembers this choice. Replaces the old *🌐 Sử dụng Proxy* box. See [Proxy pool](/en/tai-khoan/kho-proxy/). |
+| **🖼️ Model** | Banana 3 · Banana 2.1 · Banana Lite · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 3 | See *Choose a model* below. |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool) | Off: each account uses the proxy assigned to it in the **Tài Khoản** (Accounts) tab, or your own IP if none is assigned. On: accounts **without their own proxy** get a random proxy from the **Kho proxy** (proxy pool), one IP per account if the pool is big enough. If Google flags an IP for *unusual activity*, that IP rests and the account switches to another proxy and retries. | Off | Accounts with their own proxy use it first; if Google flags that proxy for unusual activity, the account switches to a pool proxy until the end of the run (the assigned proxy is not deleted). Each task remembers this choice. Replaces the old *🌐 Sử dụng Proxy* box. See [Proxy pool](/en/tai-khoan/kho-proxy/). |
 | Text next to the box (e.g. `(5 proxy)`) | How many proxies are in the pool: `(N proxy)`, `(a/b sẵn sàng)` (a of b ready) when some are resting, `(kho trống)` (pool empty) when there are none. | | Turns **red** when the box is ticked but no proxy in the pool is usable. Accounts without their own proxy then run on your own IP. |
 | <kbd>Kho proxy…</kbd> (Proxy pool) | Opens the **🌐 Kho proxy** box to paste, delete and check shared proxies. | | The pool is shared with the Phụ đề → Video tab and the Cài Đặt (Settings) tab. |
-| **🔍 Tự động Upscale** (Auto Upscale) | Enlarges images to **2K** or **4K** right after they are created. If upscaling fails, the original is kept. | Off | Works with Banana 2.1 / Pro / Lite. Images take longer to finish. |
+| **🔍 Tự động Upscale** (Auto Upscale) | Enlarges images to **2K** or **4K** right after they are created. If upscaling fails, the original is kept. | Off | Works with Banana 3 / 2.1 / Lite. Images take longer to finish. |
 | **2K** / **4K** | Upscale resolution. | 4K | Only clickable when *Tự động Upscale* is ticked. |
 | **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the corner) | After download, checks **each image**: images with the Gemini star in the corner are cleaned, images without it are left alone. | Off | See [Remove the Gemini logo](#remove-the-gemini-logo). |
 | **🖼️ Định dạng** (Format) | `Tự động (như bản gốc)` (Auto, as original) · `PNG` · `JPG` · `WEBP`. | Auto | *Auto* keeps the file exactly as the server sent it, no quality loss. *PNG* is much bigger if the original was JPG. *JPG* is light and good for video editing. *WEBP* is the lightest; some old software cannot open it. |
@@ -224,10 +274,11 @@ When you choose **🎭 Muse AI** or **💬 GPT Image**, the *Gỡ logo* and *T�
 
 Uses the Google accounts in **Tài Khoản → 🎬 Google Flow** (Accounts → Google Flow).
 
-- **Banana 2.1**: the default, accepts reference images, upscales to 2K/4K.
-- **Banana Pro**: high quality, accepts reference images, upscales to 2K/4K.
+- **Banana 3**: the default and the newest, accepts reference images, upscales to 2K/4K.
+- **Banana 2.1**: accepts reference images, upscales to 2K/4K.
 - **Banana Lite**: light and fast, accepts reference images, upscales to 2K/4K.
-- **ImageGen4 (không ref)** (no reference): does **not** accept reference images.
+
+Since version 1.1.70, **Banana Pro** and **ImageGen4** are hidden because they stopped working. Old tasks set to either of them switch to Banana 2.1 automatically.
 
 </TabItem>
 <TabItem label="🎭 Muse AI">
@@ -236,7 +287,7 @@ Uses the Google accounts in **Tài Khoản → 🎬 Google Flow** (Accounts → 
 - Slower than Google Flow (each image is one chat turn), no upscaling, no logo removal.
 - Images running at once = the smaller of **⚡ Luồng** and the number of Muse accounts turned on.
 - Sends up to 6 reference images per prompt.
-- With no Muse account turned on, the tool shows *Chưa có tài khoản Muse* (No Muse account) when you start.
+- With no Muse account turned on, the tool shows *Chưa có tài khoản Muse* (No Muse account yet) when you start.
 
 </TabItem>
 <TabItem label="💬 GPT Image">
@@ -245,13 +296,15 @@ Uses the Google accounts in **Tài Khoản → 🎬 Google Flow** (Accounts → 
 - About 70 seconds per image, no upscaling, no logo removal.
 - Images running at once = number of accounts × **Luồng/tài khoản** (Threads per account, set in the ChatGPT tab), not the Luồng field of this tab.
 - The row's reference images are uploaded with the prompt.
-- If a finished image is blocked by the filter, the tool redraws it a few times (the Status cell shows *🔁 Bị chặn, vẽ lại*).
+- If a finished image is blocked by the filter, the tool redraws it a few times (the Status cell shows *🔁 Bị chặn, vẽ lại*, "blocked, redrawing").
 - If every account has used up today's quota, the tool shows *Hết lượt ChatGPT hôm nay* (ChatGPT quota used up today) before running.
 
 </TabItem>
 </Tabs>
 
 ### 6. 💾 Tải xuống (Download) panel
+
+<Shot src="/shots/tao-anh/tai-xuong.png" width={460} alt="The Download panel — LVC Image Gen" caption="① Auto download · ② Path box · ③ 📁 Choose folder" />
 
 | Button / field | What it does | Default | Notes |
 | --- | --- | --- | --- |
@@ -260,6 +313,8 @@ Uses the Google accounts in **Tài Khoản → 🎬 Google Flow** (Accounts → 
 | <kbd>📁</kbd> | Choose another save folder. | | |
 
 ### 7. Bảng Xem Trước & Chỉnh Sửa (Preview & Edit table)
+
+<Shot src="/shots/tao-anh/bang-ket-qua.png" alt="The results table with successful and failed rows and the bar below it — LVC Image Gen" caption="① Batch progress bar · ② Status column · ③ Result column (click an image to view it large) · ④ 🔍 Filter by status · ⑤ 🔄 Rerun all failed tasks · ⑥ 💾 JSON, 📁 Open" />
 
 The progress bar above the table counts `images done / total images (%)` of the running batch.
 
@@ -294,6 +349,8 @@ Drag the edge of the **Trạng thái** and **Kết quả** headers to widen them
 
 Select one or more rows, then right-click. Items appear depending on the selected rows.
 
+<Shot src="/shots/tao-anh/menu-chuot-phai-bang.png" width={420} alt="Right-click menu with 3 rows selected — LVC Image Gen" caption="3 rows selected, then right-click: ① Edit prompts · ② 📦 Group · ③ 🔄 Rerun · ④ 🔍 View details" />
+
 | Item | What it does | Notes |
 | --- | --- | --- |
 | ✏️ Sửa prompt đã chọn / ✏️ Sửa N prompts đã chọn (Edit selected prompts) | Opens **📝 Quản lý Prompts** with those rows' prompts so you can edit the text. | More prompts than rows: the extra ones are dropped. Fewer: the last rows keep their old prompts. The tool asks first in both cases. |
@@ -313,7 +370,7 @@ Select one or more rows, then right-click. Items appear depending on the selecte
 | 🗑️ Xóa dòng đã chọn / 🗑️ Xóa N dòng đã chọn (Delete selected rows) | Removes the rows from the table (asks first). | Image files are not deleted. |
 | ♻️ Đặt lại trạng thái (giữ prompt) (Reset status, keep prompts) | Same as the ♻️ button below the table. | |
 | 🗑️ Xóa tất cả (cả prompt) (Delete all, including prompts) | Same as the 🗑️ button on the button bar. | |
-| 🔍 Xem chi tiết (View details) | Opens **🔍 Chi tiết tác vụ** (Task details) for the row: full prompt, reference images, status, server results. The <kbd>📋 Copy to Clipboard</kbd> button copies it all. | Use it when contacting support. It contains the account email, so blur it before posting publicly. |
+| 🔍 Xem chi tiết (View details) | Opens **🔍 Chi tiết tác vụ** (Task details) for the row: full prompt, reference images, status, server results. The <kbd>📋 Copy to Clipboard</kbd> button copies it all. | Use it when contacting support. It contains the account email, so hide it before posting publicly. |
 
 #### Edit dialogs opened from the menu
 
@@ -333,6 +390,8 @@ Select one or more rows, then right-click. Items appear depending on the selecte
 
 Records every step: prompts added, start, which images finished or failed, downloads, logo removal, upscaling.
 
+<Shot src="/shots/tao-anh/log.png" alt="The Log panel and the Expand button — LVC Image Gen" caption="① ▼ Expand / ▲ Collapse the Log panel" />
+
 | Button | What it does |
 | --- | --- |
 | <kbd>▼ Mở rộng</kbd> / <kbd>▲ Thu nhỏ</kbd> (Expand / Collapse) | Makes the Log taller for reading, or shrinks it back. Collapsed by default. |
@@ -345,13 +404,26 @@ When you need support, send a screenshot of the Log.
 - Click <kbd>⏹️ Dừng</kbd> (Stop) to stop. If other tasks are still queued, the tool asks whether to stop this batch or stop everything.
 
 <Aside type="caution" title="The tool does not rerun failed rows by itself">
-When you click Bắt đầu, the tool skips rows that are ✅ done, ❌ failed or 🚫 skipped. To rerun failed rows:
-
-- Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks) → **Yes**, then click <kbd>▶ Bắt đầu</kbd>.
-- Or select the rows, right-click → *🔄 Chạy lại N dòng đã chọn* (Rerun N selected rows), then click <kbd>▶ Bắt đầu</kbd>.
+When you click Bắt đầu, the tool skips rows that are ✅ done, ❌ failed or 🚫 skipped. To rerun failed rows, follow the steps below.
 
 For content errors (policy violation, famous people…) you must **edit the prompt** first; rerunning it unchanged gets blocked again.
 </Aside>
+
+**Rerun the failed rows:**
+
+<Steps>
+
+1. Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks) → **Yes**. The ❌ rows go back to **⏳ Chờ...** (Waiting).
+
+   <Shot src="/shots/tao-anh/tao-image/r01-chay-lai-loi.png" alt="The Rerun all failed tasks button — LVC Image Gen" />
+
+2. Click <kbd>▶ Bắt đầu</kbd> (Start).
+
+   <Shot src="/shots/tao-anh/tao-image/r02-bat-dau.png" alt="The Bắt đầu button — LVC Image Gen" />
+
+</Steps>
+
+To rerun only a few rows: select them, right-click → *🔄 Chạy lại N dòng đã chọn* (Rerun N selected rows), then click <kbd>▶ Bắt đầu</kbd>.
 
 ## Grouping (a continuous image chain)
 
@@ -377,7 +449,7 @@ Tick **🧽 Gỡ logo Gemini ở góc ảnh** (Remove the Gemini logo in the cor
 
 Notes:
 
-- Only applies to Google Flow images (Banana, ImageGen4).
+- Only applies to Google Flow images (Banana 3, Banana 2.1, Banana Lite).
 - **Tự động tải về** (Auto download) must be on, with a save folder. Cleaning starts once the images of the batch have finished downloading.
 - The tool **overwrites the original file**. Back it up first if you need the version with the logo.
 - It only removes the visible logo, not the hidden SynthID watermark.
@@ -388,30 +460,30 @@ The **📋 Log** panel shows:
 | Log line | Meaning |
 | --- | --- |
 | `🧽 Đang gỡ logo Gemini trên N ảnh...` | Starting to check the N images just downloaded. |
-| `🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh)` | N images had the logo and were cleaned. Followed by `· K ảnh không gỡ được` if some files could not be processed (damaged, open in another program…). |
+| `🧽 Đã gỡ logo khỏi N ảnh (kiểm từng ảnh)` | N images had the logo and were cleaned. Followed by `· K ảnh không gỡ được` (K images could not be cleaned) if some files failed (damaged, open in another program…). |
 | `✅ Không thấy logo trên N ảnh — không đụng vào ảnh nào` | Every image in the run was clean; nothing was changed. This is normal. |
 
 ## What the errors in the table mean
 
 | Message | What to do |
 | --- | --- |
-| Nội dung vi phạm chính sách — sửa lời tả (Policy violation — edit the description) | Make the prompt milder. Rerunning it unchanged gets blocked again. |
-| Nội dung tình dục / Nội dung bạo lực / Ngôn từ thù ghét — sửa lời tả (Sexual / violent / hateful content) | Remove those details from the prompt. |
-| Dính trẻ vị thành niên — sửa lời tả (Involves minors) | Remove details about children from the prompt. |
-| Dính người nổi tiếng — bỏ tên riêng (Famous person — remove the name) | Remove real people's names from the prompt. |
-| Ảnh tham chiếu có người nổi tiếng — đổi ảnh (Reference image shows a famous person) | Use another reference image. |
-| Ảnh tham chiếu có trẻ em — đổi ảnh (Reference image shows a child) | Use another reference image. |
-| Prompt phải viết bằng tiếng Anh (Prompt must be in English) | Rewrite the prompt in English. |
-| Tài khoản chưa xác minh tuổi — đổi tài khoản (Account age not verified) | Verify the Google account's age, or use another account. |
-| Google chặn mã xác minh/IP — chạy lại task lỗi (Google blocked the verification code/IP) | Rerun (version 1.1.66 and earlier show *Hỏng mã xác minh — bấm chạy lại task lỗi* here). The cause is a bad verification code or the IP of your computer / proxy being watched by Google, not the prompt. Many accounts hit at once: change proxy or turn on the proxy pool; the whole batch hit: lower Luồng. When Google keeps flagging one account for *unusual activity*, the tool rests that account (2 → 5 → 10 minutes), then sends 1 test image before continuing. Turn on the [proxy pool](/en/tai-khoan/kho-proxy/) so the tool can switch IPs. |
-| Mã xác minh đã dùng rồi — bấm chạy lại (Verification code already used) | Rerun. |
-| Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút (Too many at once) | Lower **⚡ Luồng** and wait a few minutes. |
-| Hết lượt hôm nay của model — đổi tài khoản (Model's daily quota used up) | Switch account, switch model, or wait for the next day. |
-| Hết lượt của tài khoản / Tài khoản chạm giới hạn — đổi tài khoản (Account quota / limit reached) | Turn that account off in the Tài Khoản tab and use another. |
-| Tài khoản hết phiên — đăng nhập lại (Account session expired — log in again) | In the **Tài Khoản** tab, right-click the account → *🔄 Reload cookie (Flow + Gemini)*. |
-| Google từ chối tài khoản — đăng nhập lại (Google rejected the account) | Same as above. |
-| Google đang quá tải / Máy chủ Google lỗi — chạy lại sau ít phút (Google overloaded / server error) | Wait a few minutes, then rerun. |
-| Google lỗi chung — chạy lại task lỗi (Generic Google error) | Rerun. |
-| ❌ không rõ lý do — xem khung Log (unknown reason — see the Log) | Expand the Log to read it, or right-click the row → *🔍 Xem chi tiết*. |
+| *Nội dung vi phạm chính sách — sửa lời tả* (Policy violation — edit the description) | Make the prompt milder. Rerunning it unchanged gets blocked again. |
+| *Nội dung tình dục / Nội dung bạo lực / Ngôn từ thù ghét — sửa lời tả* (Sexual / violent / hateful content — edit the description) | Remove those details from the prompt. |
+| *Dính trẻ vị thành niên — sửa lời tả* (Involves minors — edit the description) | Remove details about children from the prompt. |
+| *Dính người nổi tiếng — bỏ tên riêng* (Famous person — remove the name) | Remove real people's names from the prompt. |
+| *Ảnh tham chiếu có người nổi tiếng — đổi ảnh* (Reference image shows a famous person — change it) | Use another reference image. |
+| *Ảnh tham chiếu có trẻ em — đổi ảnh* (Reference image shows a child — change it) | Use another reference image. |
+| *Prompt phải viết bằng tiếng Anh* (Prompt must be in English) | Rewrite the prompt in English. |
+| *Tài khoản chưa xác minh tuổi — đổi tài khoản* (Account age not verified — switch account) | Verify the Google account's age, or use another account. |
+| *Google chặn mã xác minh/IP — chạy lại task lỗi* (Google blocked the verification code/IP — rerun failed tasks) | Rerun (version 1.1.66 and earlier show *Hỏng mã xác minh — bấm chạy lại task lỗi* here). The cause is a bad verification code or the IP of your computer / proxy being watched by Google, not the prompt. Many accounts hit at once: change proxy or turn on the proxy pool; the whole batch hit: lower Luồng. When Google keeps flagging one account for *unusual activity*, the tool rests that account (2 → 5 → 10 minutes), then sends 1 test image before continuing. Turn on the [proxy pool](/en/tai-khoan/kho-proxy/) so the tool can switch IPs. |
+| *Mã xác minh đã dùng rồi — bấm chạy lại* (Verification code already used — rerun) | Rerun. |
+| *Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút* (Too many at once — lower Threads, wait 5 minutes) | Lower **⚡ Luồng** and wait a few minutes. |
+| *Hết lượt hôm nay của model — đổi tài khoản* (Model's daily quota used up — switch account) | Switch account, switch model, or wait for the next day. |
+| *Hết lượt của tài khoản / Tài khoản chạm giới hạn — đổi tài khoản* (Account quota / limit reached — switch account) | Turn that account off in the Tài Khoản tab and use another. |
+| *Tài khoản hết phiên — đăng nhập lại* (Account session expired — log in again) | In the **Tài Khoản** tab, right-click the account → *🔄 Reload cookie (Flow + Gemini)*. |
+| *Google từ chối tài khoản — đăng nhập lại* (Google rejected the account — log in again) | Same as above. |
+| *Google đang quá tải / Máy chủ Google lỗi — chạy lại sau ít phút* (Google overloaded / server error — rerun in a few minutes) | Wait a few minutes, then rerun. |
+| *Google lỗi chung — chạy lại task lỗi* (Generic Google error — rerun failed tasks) | Rerun. |
+| *❌ không rõ lý do — xem khung Log* (unknown reason — see the Log) | Expand the Log to read it, or right-click the row → *🔍 Xem chi tiết* (View details). |
 
 See also: [Common errors](/en/ho-tro/loi-thuong-gap/).
