@@ -170,7 +170,7 @@ socks5://1.2.3.4:1080
 
 ### Proxy pool: no need to assign proxies one by one
 
-Since version 1.1.65 there is also a **proxy pool**: paste a list of proxies once, then tick **🌐 Lấy proxy ngẫu nhiên từ kho** (Pick a random proxy from the pool) in the **🔥 Tạo Image** or **🎞️ Phụ đề/âm thanh → Video** tab. While running, Google accounts without their own proxy get a random IP from the pool. If Google reports “hoạt động bất thường” (unusual activity) on an IP, the tool switches IP; if it keeps happening, the account rests for 2 → 5 → 10 minutes and then sends 1 test image.
+The tool has a **proxy pool**: paste a list of proxies once, then tick **🌐 Lấy proxy ngẫu nhiên từ kho** (Pick a random proxy from the pool) in the **🔥 Tạo Image** or **🎞️ Phụ đề/âm thanh → Video** tab. While running, Google accounts without their own proxy get a random IP from the pool. If Google reports “hoạt động bất thường” (unusual activity) on an IP, the tool switches IP; if it keeps happening, the account rests for 2 → 5 → 10 minutes and then sends 1 test image.
 
 - A per-account proxy set here **always wins**. The pool only hands out IPs to accounts without their own proxy.
 - The proxy pool is only used for Google Flow accounts. Muse AI and ChatGPT keep using their own proxy.

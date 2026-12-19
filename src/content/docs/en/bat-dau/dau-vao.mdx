@@ -83,7 +83,7 @@ Accepted JSON shapes: an array of objects `[{"prompt": "..."}]`, an array of str
 
 | You see | Why | Fix | Avoid it |
 | --- | --- | --- | --- |
-| **Lỗi** — *File không lưu dạng UTF-8 nên tool không đọc được chữ tiếng Việt.* (The file is not saved as UTF-8, so the tool cannot read Vietnamese text.) Version 1.1.73 and earlier show *Không thể đọc file: 'utf-8' codec can't decode…* instead. | The `.txt` / `.json` file is not saved as UTF-8. | Open the file in Notepad → *Save As* → Encoding **UTF-8** → import again. | Always save prompt files as UTF-8. |
+| **Lỗi** — *File không lưu dạng UTF-8 nên tool không đọc được chữ tiếng Việt.* (The file is not saved as UTF-8, so the tool cannot read Vietnamese text.) | The `.txt` / `.json` file is not saved as UTF-8. | Open the file in Notepad → *Save As* → Encoding **UTF-8** → import again. | Always save prompt files as UTF-8. |
 | *❌ Không tìm thấy mốc nào. Đổi ô "Mốc" sang đúng kiểu bạn đang dùng…* (No marker found. Set the "Marker" box to the type you use) | You chose **Tách theo mốc** but the text has no marker lines of the chosen type. | Set the **Mốc** (Marker) box to *Tự nhận*, or choose **Thêm hàng loạt**. | Write markers at the start of the line, with a number: `Cảnh 1`, `SHOT 1`. |
 | *❌ Không thấy dòng nào mở đầu bằng … kèm SỐ…* (No line starts with … followed by a NUMBER) | Your custom marker is in the text but has no number, or does not start the line. | Change the text to `Phân cảnh 1`, `Phân cảnh 2`… | Same as above. |
 | *❌ JSON không hợp lệ: …* (Invalid JSON) | A missing comma or bracket, or curly quotes `“ ”` instead of straight quotes `" "`. | Paste the JSON into a JSON checker website to find the bad line, or ask the chatbot to output "JSON only" again. | Copy JSON with the chatbot's *Copy code* button, not by selecting it by hand. |
@@ -124,7 +124,6 @@ Settings: **Tỷ lệ** (Aspect ratio) 16:9 · **Model** Banana 3 · **Số lu�
 | *Vui lòng chọn ảnh thay thế!* (Please choose a replacement image) | You clicked ✅ Chọn (Choose) before picking an image. | Click an image in Kho or Upload first. | — |
 | Row status *❌ Không có ảnh thay thế* (No replacement image) | The row has *Dùng ảnh thay thế* ticked but there is no replacement image. | Choose an image in Step 2, or untick it on that row. | — |
 | Row status *❌ Không có prompt* (No prompt) | The row has no instruction sentence. | Type the sentence in Step 3 → click <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd> (Apply prompt to all rows). | — |
-| Images still follow the old sentence after you edited the Prompt cell in the table | A bug in version 1.1.73 and earlier: editing directly in the table cell does **not** change the sentence the tool uses. Later versions fix this. | Update the tool. On an old version, edit with right-click → *✏️ Sửa prompt…* (Edit prompt), or the 📋 button in Step 3. | Keep the tool updated to the latest version. |
 | *Không có tác vụ nào đang chờ xử lý…* (No tasks waiting) | Every row is ✅ or ❌. | Click <kbd>🔄 Chạy lại tất cả task lỗi</kbd> (Rerun all failed tasks), or right-click → *🔄 Đặt lại trạng thái* (Reset status). | — |
 | *File không tồn tại: …* / *File ảnh thay thế không tồn tại: …* (File / replacement image does not exist) | The image was deleted or moved after loading. | Load the images again. | Do not clean up the image folder while the tool is open. |
 | *Cần cấu hình ImageFX token trong Settings!* (ImageFX token needed in Settings, 🤖 AI card) | The AI card needs an image-creation token that is not set. | Use the *📤 Upload* card with an existing image. | — |
@@ -168,7 +167,7 @@ Settings: **Tỷ lệ** (Aspect ratio) 16:9 · **Model** Banana 3 · **Số lu�
 | **Folder rỗng** — *Không thấy ảnh nào.* (Empty folder — no images found) | The chosen folder has no images with the right extension. | Choose the right folder. | — |
 | **Chưa có ảnh** — *Cần ít nhất một cảnh có ảnh để render.* (No images — at least one scene needs an image to render) | You clicked export video before any scene had an image. | Create images first. | — |
 | **Thiếu ffmpeg** — *Cần ffmpeg để render video…* (ffmpeg missing — ffmpeg is needed to render video) | `ffmpeg.exe` is not next to the tool. | Copy `ffmpeg.exe` from the installer package into the tool folder, then reopen. | Extract the **whole** package; do not pull out the exe on its own. |
-| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 3 / Banana 2.1 / Banana Lite.* (Model not supported — "…" cannot be used yet, choose …) | The selected image model cannot run in this step. Version 1.1.73 and earlier still suggest the removed models *BananaPro / ImageGen4*. | Choose **Banana 3**, **Banana 2.1** or **Banana Lite**. | — |
+| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 3 / Banana 2.1 / Banana Lite.* (Model not supported — "…" cannot be used yet, choose …) | The selected image model cannot run in this step. | Choose **Banana 3**, **Banana 2.1** or **Banana Lite**. | — |
 
 ## Subtitles/audio → Video
 

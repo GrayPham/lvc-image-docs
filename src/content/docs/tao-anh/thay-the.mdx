@@ -136,10 +136,10 @@ Câu trong ô Bước 3 chỉ **tự** chép vào những dòng chưa có prompt
 | Ô | Làm gì | Mặc định | Lưu ý |
 | --- | --- | --- | --- |
 | **📐 Tỷ lệ** | Khổ ảnh kết quả: *16:9 (Ngang - Youtube)*, *9:16 (Dọc - Tiktok/Shorts)*, *1:1 (Vuông - Instagram)*. | 16:9 | Chọn **giống khổ ảnh gốc**. Chọn khác thì AI phải dựng lại khung hình, bố cục dễ lệch. |
-| **🖼️ Model Ảnh** | Model vẽ: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* mới nhất, nét nhất. *Banana Lite* nhanh, nhẹ. Từ bản 1.1.70, Banana Pro và ImageGen4 đã ẩn vì ngừng chạy. |
+| **🖼️ Model Ảnh** | Model vẽ: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* mới nhất, nét nhất. *Banana Lite* nhanh, nhẹ. |
 | **⚙️ Số luồng** | Số ảnh xử lý cùng lúc (1–10), chữ *concurrent* bên cạnh. | 3 | Tăng khi có nhiều tài khoản. Để cao mà ít tài khoản thì dễ bị Google chặn tạm (lỗi 429). |
 | **🔄 Số lần retry** | Số lần tự thử lại mỗi bước (tải ảnh lên, vẽ ảnh) khi lỗi (0–50). Mỗi lần thử cách nhau 15 giây. | 30 | **Đừng đặt 0**: đặt 0 thì tool không thử lần nào, dòng báo lỗi ngay. Lỗi do tài khoản (hết lượt, hết phiên) thì tool tự đổi sang tài khoản khác. |
-| **🌐 Proxy** → ô **Sử dụng Proxy** | Gửi yêu cầu qua các proxy **đang bật** trong [Kho proxy](/tai-khoan/kho-proxy/) (mở ở [tab Cài Đặt](/cong-cu/cai-dat/) → *Mở kho proxy…*, hoặc nút *Kho proxy…* ở tab Tạo Image). Bên cạnh hiện *(N proxy)* màu xanh, hoặc *(Chưa cấu hình)* màu đỏ khi kho không có proxy nào đang bật. | Tắt | Chỉ bật khi mạng của bạn bị chặn hoặc bị giới hạn. Tích mà kho không có proxy đang bật thì không có tác dụng. Từ bản 1.1.65 ô dán danh sách proxy ở tab Cài Đặt đã chuyển thành Kho proxy; proxy cũ được tự chuyển sang kho. |
+| **🌐 Proxy** → ô **Sử dụng Proxy** | Gửi yêu cầu qua các proxy **đang bật** trong [Kho proxy](/tai-khoan/kho-proxy/) (mở ở [tab Cài Đặt](/cong-cu/cai-dat/) → *Mở kho proxy…*, hoặc nút *Kho proxy…* ở tab Tạo Image). Bên cạnh hiện *(N proxy)* màu xanh, hoặc *(Chưa cấu hình)* màu đỏ khi kho không có proxy nào đang bật. | Tắt | Chỉ bật khi mạng của bạn bị chặn hoặc bị giới hạn. Tích mà kho không có proxy đang bật thì không có tác dụng. |
 
 ### Thanh tiến độ và dòng thông báo
 
@@ -168,7 +168,7 @@ Mỗi ảnh gốc là một dòng. Chọn nhiều dòng bằng <kbd>Ctrl</kbd> h
 | --- | --- | --- |
 | **Ảnh gốc** | Ảnh thu nhỏ của ảnh gốc. | Nạp nhiều ảnh thì vài ô hiện *⏳ Đang tải...* một lúc. |
 | **Ảnh sau thay thế** | Ảnh kết quả thu nhỏ. Chưa có thì ghi *Chưa xử lý*. | |
-| **Prompt** | Câu yêu cầu riêng của dòng này. Rê chuột để xem đủ câu. | Đổi prompt bằng chuột phải → *✏️ Sửa prompt…* hoặc nút 📋 ở Bước 3. Bản mới cho nhấp đúp sửa thẳng trong ô. **Bản 1.1.73 trở về trước thì đừng sửa thẳng trong ô**: chữ trong ô đổi nhưng tool vẫn chạy câu cũ. |
+| **Prompt** | Câu yêu cầu riêng của dòng này. Rê chuột để xem đủ câu. | Đổi prompt bằng chuột phải → *✏️ Sửa prompt…* hoặc nút 📋 ở Bước 3. Nhấp đúp vào ô để sửa thẳng cũng được. |
 | **Dùng ảnh thay thế** | Ô tích. **Có tích**: thay nhân vật bằng ảnh mẫu. **Bỏ tích**: **xoá** người/vật được nói trong prompt và lấp nền cho liền. | Mặc định tích khi đã có ảnh mẫu. Bỏ tích để xoá, ví dụ prompt *Xoá người đứng bên trái*. Tích mà chưa có ảnh mẫu thì dòng báo *❌ Không có ảnh thay thế*. |
 | **Trạng thái** | Tình trạng của dòng, xem bảng ngay dưới. | |
 | **Tiến độ** | Thanh phần trăm: 10% tải ảnh gốc lên, 40% tải ảnh mẫu lên, 60% đang vẽ, 90% đang tải ảnh về, ✅ là xong. | Hiện **số đỏ** (ví dụ `429`, `401`) là mã lỗi Google trả về; tool vẫn đang tự thử lại. |

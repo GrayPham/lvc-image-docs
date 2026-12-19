@@ -209,7 +209,7 @@ The page has no settings of its own. When drawing and analyzing, it uses the set
 | Script model | Used by <kbd>✨ Phân tích nhân vật</kbd>. |
 | **Số nhân vật**, **Số địa điểm** | Limit how many rows AI creates. |
 | **Tài khoản xoay** (Rotating accounts) | At least one ticked, signed-in account is required. |
-| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool; Subtitles/audio → Video tab only) | Since version 1.1.65, character / setting images drawn from this page also go through the Proxy pool like scene images when this box is on, so Google no longer flags them as “unusual” for using the computer's real IP. See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** (Take a random proxy from the pool; Subtitles/audio → Video tab only) | When this box is on, character / setting images drawn from this page also go through the Proxy pool like scene images, so Google does not flag them as “unusual” for using the computer's real IP. See [Proxy pool & YouTube cookie pool](/en/tai-khoan/kho-proxy/). |
 
 ## What the Status column means
 
@@ -224,7 +224,7 @@ The page has no settings of its own. When drawing and analyzing, it uses the set
 ## Notes
 
 <Aside type="note" title="Which image models accept reference images">
-Every image model currently available (**Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image**) accepts reference images. **ImageGen4** (hidden since version 1.1.70) does not accept reference images.
+Every image model currently available (**Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image**) accepts reference images.
 </Aside>
 
 - Deleting a row from the table also removes that character from the cast the tool uses to draw scenes.
@@ -245,4 +245,3 @@ Every image model currently available (**Banana 3, Banana 2.1, Banana Lite, 🎭
 | **Trùng tên** (Duplicate name) | A row with the same name and type already exists. Use another name. |
 | **Thiếu tên** (Name missing) | The add/edit box needs a name. |
 | *❌ Vẽ ảnh tham chiếu dừng giữa chừng…* (Reference drawing stopped midway) | Images finished before that are kept. Check the log, then click <kbd>🎨 Tạo ảnh</kbd> to draw the rest. |
-| Script → Video tab: clicking <kbd>🎨 Tạo ảnh</kbd> (or right-click → *🎨 Vẽ (lại) ảnh…*) does nothing | A bug in versions 1.1.65–1.1.66, fixed in 1.1.67. Update the tool and click again. The Subtitles/audio → Video tab did not have this bug. |

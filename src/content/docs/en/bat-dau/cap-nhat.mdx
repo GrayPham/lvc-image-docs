@@ -71,8 +71,8 @@ The package contains no accounts, cookies, projects or settings, so copying over
 | Button / label | Where | What it does | Notes |
 | --- | --- | --- | --- |
 | <kbd>🔄 Cập nhật</kbd> (Update) | Bottom of the left sidebar (only 🔄 when collapsed). | Asks the server now. New version: the **🎉 Có phiên bản mới!** box. Already latest: the **✅ Đã cập nhật** (Up to date) box. Cannot connect: the **Lỗi kết nối** (Connection error) box. | Unlike the silent check at start-up, clicking always gives you an answer. |
-| **v1.1.68** | Under the Update button, left sidebar. | Click to reopen the **🎉 Có gì mới?** box of the running version. | Hidden when the sidebar is collapsed. |
-| **🔖 v1.1.68** | Right end of the blue bar at the bottom. | Same as above. Hover to see *Phiên bản hiện tại* (current version) and *Bấm để xem phiên bản này có gì mới* (click to see what's new). | Always visible. |
+| **v…** (version number) | Under the Update button, left sidebar. | Click to reopen the **🎉 Có gì mới?** box of the running version. | Hidden when the sidebar is collapsed. |
+| **🔖 v…** (version number) | Right end of the blue bar at the bottom. | Same as above. Hover to see *Phiên bản hiện tại* (current version) and *Bấm để xem phiên bản này có gì mới* (click to see what's new). | Always visible. |
 
 ### The 🎉 Có phiên bản mới! (New version available) box
 
@@ -114,7 +114,7 @@ Appears **every time the tool opens** (about half a second after the main window
 
 | Button / line | What it does |
 | --- | --- |
-| Blue title | Version number and release name, e.g. *v1.1.68 - Gỡ Logo Gemini Bắt Được Cả Ngôi Sao Lệch Góc*. |
+| Blue title | Version number and release name, e.g. *v1.1.74 - Sửa Prompt Tab Thay Thế & Đọc File Prompt Tiếng Việt*. |
 | Bullet list | Each line is something new you can do. |
 | *💡 Bấm số phiên bản ở góc dưới để xem lại bất cứ lúc nào* | Reminder: click the version number at the bottom to see this again any time. |
 | <kbd>👍 Bắt đầu sử dụng</kbd> (Start using) | Closes the box at start-up. |
@@ -136,7 +136,6 @@ The **Có gì mới?** box and the **Có phiên bản mới!** box can appear al
 | --- | --- | --- |
 | **Lỗi kết nối**: Không thể kết nối đến server cập nhật. Vui lòng kiểm tra kết nối internet. | Cannot reach the update server. | Check your connection, turn off VPN, then click <kbd>🔄 Cập nhật</kbd> again. |
 | **Lỗi**: Không tìm thấy file cập nhật: … Vui lòng tải lại ứng dụng từ website. | `lvc_image_update.exe` is missing next to the tool (often removed by antivirus). | Copy the full package over. |
-| **Lỗi**: Không tìm thấy file cập nhật: …`AppData\Local\LVC_Image_Gen\<version>\lvc_image_update.exe` | The path in the message is inside `AppData\Local`: the tool was opened from a **pinned taskbar icon**, which points to the temporary unpacked copy instead of the install folder. Happens in 1.1.63 and earlier. | Close the tool, open **`LVC Image Gen.exe` in the install folder**, then click <kbd>🔄 Cập nhật</kbd> again. Since 1.1.64, opening from the pinned icon makes the tool switch to the right file in the install folder by itself, so this error no longer appears. Unpin the old icon and pin it again after opening the tool from the install folder. |
 | **Lỗi**: Không thể khởi chạy updater: … | Windows or antivirus blocked the updater from starting. | Allow the tool folder in your antivirus and try again. |
 | **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử: … Mạng tới cdn.lvcmedia.vn đang chập. | The connection kept dropping during download. | Try again in a few minutes, or copy the full package over. |
 | **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | The downloaded file was damaged in transit. | Click <kbd>Đóng</kbd>, reopen the tool and update again. |

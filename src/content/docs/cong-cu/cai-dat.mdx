@@ -130,11 +130,10 @@ Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **tr�
 | <kbd>Lấy UA Chrome</kbd> | Điền UA theo bản Chrome cài trên máy. Nhật ký ghi *🔍 Đã quét Chrome UA: …* | Máy không có Chrome thì tool điền một UA Chrome chung chung. | — |
 | <kbd>Lấy UA Firefox</kbd> | Điền UA theo bản Firefox cài trên máy (Firefox thường, không phải Firefox Portable của tool). Nhật ký ghi *🦊 Đã quét Firefox UA: …* | Máy không có Firefox thì điền một UA Firefox chung chung. | — |
 | <kbd>Xoá</kbd> | Làm trống ô User-Agent — quay về tự chọn. | Khi lỡ điền UA sai. | — |
-| **Kho proxy dùng chung** + số đếm | Góc phải đếm số proxy trong kho, ví dụ **5 proxy**; có proxy đang bị Google chặn thì ghi thêm, ví dụ **5 proxy · 2 đang bị chặn**. | Số đếm cập nhật khi đóng hộp Kho proxy mở từ đây. Từ bản 1.1.65 ô dán danh sách cũ đã được thay bằng kho này. | Trống |
+| **Kho proxy dùng chung** + số đếm | Góc phải đếm số proxy trong kho, ví dụ **5 proxy**; có proxy đang bị Google chặn thì ghi thêm, ví dụ **5 proxy · 2 đang bị chặn**. | Số đếm cập nhật khi đóng hộp Kho proxy mở từ đây. | Trống |
 | <kbd>Mở kho proxy…</kbd> | Mở hộp **🌐 Kho proxy**: dán proxy, kiểm IP, bỏ cờ, bật/tắt, xoá. | Từng nút của hộp: xem [Kho proxy & cookie YouTube](/tai-khoan/kho-proxy/). Bảng trong hộp không bao giờ hiện mật khẩu proxy, nhưng ô dán thì có — làm mờ khi quay. | — |
 | Dòng gợi ý dưới nút | *Bật "Lấy proxy ngẫu nhiên từ kho" ở tab Tạo ảnh / Phụ đề → Video để tài khoản chưa có proxy riêng bốc IP trong kho. Proxy riêng từng tài khoản đặt ở tab Tài khoản (chuột phải → Đổi proxy).* | Mở kho ở đây chỉ để quản lý danh sách. Muốn tài khoản dùng kho, phải tích ô **🌐 Lấy proxy ngẫu nhiên từ kho** ở tab chạy (tab **🔥 Tạo Image** hoặc **🎞️ Phụ đề/âm thanh → Video**). | — |
 
-- **Proxy cũ tự chuyển sang kho.** Máy đã dán proxy ở ô *Proxy dùng chung cho bể trình duyệt* (bản 1.1.64 trở về trước) thì lần đầu mở bản mới, tool tự đổ danh sách đó vào kho (bỏ trùng), nhật ký ghi *🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy*. Lần lưu cài đặt kế tiếp (tự lưu hoặc bấm <kbd>💾 Lưu cài đặt</kbd>) xoá hẳn danh sách cũ, nên proxy bạn xoá khỏi kho sau đó không bị đổ lại.
 - Ô **Sử dụng Proxy** ở tab **Thay Thế** giờ cũng lấy các proxy đang bật trong kho này.
 - Proxy riêng cho từng tài khoản thì đặt ở tab **Tài Khoản** (chuột phải → **🔑 Đổi proxy…**), và luôn được ưu tiên hơn kho. Xem [Proxy](/tai-khoan/tong-quan/#proxy).
 
@@ -164,5 +163,5 @@ Mỗi ảnh tạo bằng Flow cần một mã xác minh. Mục này chọn **tr�
 | **Không nạp được cookie** / **Có file không nạp được** | File không phải cookies.txt hay JSON cookie hợp lệ. Xuất lại bằng Cookie-Editor rồi nạp. |
 | Tải video báo *403 Forbidden* | yt-dlp đã cũ — bấm <kbd>Cập nhật</kbd>; với YouTube thì nạp thêm cookie. |
 | Nhật ký *❌ Gemini Bearer Token: Chưa nhập* sau khi bấm <kbd>Kiểm tra kết nối</kbd> | Ô cũ, không còn dùng. Bỏ qua. |
-| Không thấy ô dán proxy ở mục ④ nữa | Từ bản 1.1.65 ô đó thay bằng **Kho proxy**. Bấm <kbd>Mở kho proxy…</kbd>. Proxy cũ đã được tự chuyển vào kho. |
+| Không thấy ô dán danh sách proxy ở mục ④ | Proxy dán vào **Kho proxy**. Bấm <kbd>Mở kho proxy…</kbd>. |
 | Nhật ký *⚠️ Không chuyển được danh sách proxy cũ sang kho: …* | Tool không ghi được tệp kho cạnh tool (thư mục không cho ghi). Đặt tool ở thư mục bạn có quyền ghi, mở lại tool. Vẫn lỗi thì mở <kbd>Mở kho proxy…</kbd> và dán lại proxy bằng tay. |

@@ -143,7 +143,7 @@ When you have fixed the problem, remember to **switch the account back on** in t
 
 ## When Google reports “unusual activity”
 
-When you create many images in a row, Google may return `PUBLIC_ERROR_UNUSUAL_ACTIVITY` (“hoạt động bất thường”, unusual activity) for an IP or an account. Since version 1.1.65 the tool handles it itself; you don't have to stop the batch:
+When you create many images in a row, Google may return `PUBLIC_ERROR_UNUSUAL_ACTIVITY` (“hoạt động bất thường”, unusual activity) for an IP or an account. The tool handles it itself; you don't have to stop the batch:
 
 - First time: with the **proxy pool** on, the tool switches to another IP and resends straight away; without it, the image moves to another account.
 - Still blocked: **the whole account rests** for 2 minutes, then 5 minutes, then 10 minutes if it keeps happening. Its waiting images move to other free accounts.

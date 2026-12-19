@@ -136,10 +136,10 @@ The Step 3 sentence is copied **automatically** only into rows that have no prom
 | Field | What it does | Default | Notes |
 | --- | --- | --- | --- |
 | **📐 Tỷ lệ** (Aspect ratio) | Output shape: *16:9 (Ngang - Youtube)* landscape, *9:16 (Dọc - Tiktok/Shorts)* portrait, *1:1 (Vuông - Instagram)* square. | 16:9 | Pick the **same shape as the originals**. A different shape forces the AI to reframe the scene, and the layout may drift. |
-| **🖼️ Model Ảnh** (Image model) | Drawing model: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* is the newest and sharpest. *Banana Lite* is light and fast. Since version 1.1.70, Banana Pro and ImageGen4 are hidden because they stopped working. |
+| **🖼️ Model Ảnh** (Image model) | Drawing model: *Banana 3*, *Banana 2.1*, *Banana Lite*. | Banana 3 | *Banana 3* is the newest and sharpest. *Banana Lite* is light and fast. |
 | **⚙️ Số luồng** (Threads) | How many images are processed at once (1–10), with the word *concurrent* next to it. | 3 | Raise it when you have many accounts. High values with few accounts easily get you temporarily blocked by Google (error 429). |
 | **🔄 Số lần retry** (Retries) | How many times each step (uploading, drawing) is retried on error (0–50). Retries are 15 seconds apart. | 30 | **Do not set 0**: with 0 the tool makes no attempt at all and the row fails immediately. Account errors (quota used up, session expired) make the tool switch to another account automatically. |
-| **🌐 Proxy** → **Sử dụng Proxy** (Use proxy) | Sends requests through the **enabled** proxies in the [proxy pool](/en/tai-khoan/kho-proxy/) (open it from the [Cài Đặt (Settings) tab](/en/cong-cu/cai-dat/) → *Mở kho proxy…*, or the *Kho proxy…* button in the Tạo Image tab). Next to it: *(N proxy)* in green, or *(Chưa cấu hình)* (Not configured) in red when no proxy in the pool is enabled. | Off | Only turn it on if your network is blocked or throttled. Ticking it with no enabled proxy does nothing. Since version 1.1.65 the proxy list box in the Settings tab has become the proxy pool; your old proxies are moved into the pool automatically. |
+| **🌐 Proxy** → **Sử dụng Proxy** (Use proxy) | Sends requests through the **enabled** proxies in the [proxy pool](/en/tai-khoan/kho-proxy/) (open it from the [Cài Đặt (Settings) tab](/en/cong-cu/cai-dat/) → *Mở kho proxy…*, or the *Kho proxy…* button in the Tạo Image tab). Next to it: *(N proxy)* in green, or *(Chưa cấu hình)* (Not configured) in red when no proxy in the pool is enabled. | Off | Only turn it on if your network is blocked or throttled. Ticking it with no enabled proxy does nothing. |
 
 ### Progress bars and status line
 
@@ -168,7 +168,7 @@ Each original image is one row. Select several rows with <kbd>Ctrl</kbd> or <kbd
 | --- | --- | --- |
 | **Ảnh gốc** (Original) | Thumbnail of the original. | With many images, some cells show *⏳ Đang tải...* (Loading) for a moment. |
 | **Ảnh sau thay thế** (Replaced image) | Thumbnail of the result; *Chưa xử lý* (Not processed) if none yet. | |
-| **Prompt** | This row's own request. Hover to read it in full. | Change it via right-click → *✏️ Sửa prompt…* or the 📋 button in Step 3. Newer versions let you double-click and edit the cell directly. **On version 1.1.73 and earlier, do not edit the cell directly**: the text changes but the tool still runs the old prompt. |
+| **Prompt** | This row's own request. Hover to read it in full. | Change it via right-click → *✏️ Sửa prompt…* or the 📋 button in Step 3. You can also double-click the cell and edit it directly. |
 | **Dùng ảnh thay thế** (Use replacement image) | Checkbox. **Ticked**: replace the character with the sample. **Unticked**: **remove** the person/object named in the prompt and fill the background. | Ticked by default once a sample is chosen. Untick to remove, e.g. prompt *Remove the person standing on the left*. Ticked without a sample, the row shows *❌ Không có ảnh thay thế* (No replacement image). |
 | **Trạng thái** (Status) | The row's state; see the table just below. | |
 | **Tiến độ** (Progress) | Percentage bar: 10% uploading the original, 40% uploading the sample, 60% drawing, 90% downloading the result, ✅ done. | A **red number** (e.g. `429`, `401`) is the error code returned by Google; the tool is still retrying. |

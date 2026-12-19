@@ -9,7 +9,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../../components/TutorialVideo.astro';
 import Shot from '../../../../components/Shot.astro';
 
-Two pools shared by the whole tool, available since version **1.1.65**:
+Two pools shared by the whole tool:
 
 - **🌐 Kho proxy** (proxy pool): you paste a list of proxies once. While running, accounts that have no proxy of their own get a random IP from the pool. If Google blocks an IP, the tool switches to another one.
 - **🍪 Kho cookie YouTube** (YouTube cookie pool): when a YouTube link download is blocked with *“Sign in to confirm you're not a bot”*, the tool takes YouTube cookies from the Gmail accounts already in the tool and downloads again.
@@ -90,7 +90,7 @@ A per-account proxy set in the **Tài Khoản** (Accounts) tab (right-click → 
 
 ### When Google reports “unusual activity”
 
-Google returns the code `PUBLIC_ERROR_UNUSUAL_ACTIVITY` when an IP or account sends too much too fast. Since 1.1.65 the tool handles it in these steps. The **account rest** part works even if you **don't** turn on the proxy pool.
+Google returns the code `PUBLIC_ERROR_UNUSUAL_ACTIVITY` when an IP or account sends too much too fast. The tool handles it in these steps. The **account rest** part works even if you **don't** turn on the proxy pool.
 
 <Steps>
 
@@ -161,10 +161,6 @@ Everything is on one screen, from top to bottom: help box, paste box, proxy tabl
 | <kbd>Đóng</kbd> (Close) | Closes the window. | Every change in the window is saved the moment you click; there's no Save button. |
 
 Click a row to select it. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several.
-
-<Aside type="note" title="Where did my old proxy list in Settings go?">
-Version 1.1.64 and earlier had a **Proxy dùng chung cho bể trình duyệt** (Shared proxies for the browser pool) box in **⚙️ Cài Đặt → ④**. The first time you open the new version, the tool **moves** that list into the proxy pool automatically and the Settings log shows *“🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy”* (Moved N proxies from Settings to the proxy pool). You don't need to paste them again.
-</Aside>
 
 ## YouTube cookie pool
 

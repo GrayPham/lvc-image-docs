@@ -83,7 +83,7 @@ JSON nhận các dạng: mảng đối tượng `[{"prompt": "..."}]`, mảng ch
 
 | Bạn thấy | Vì sao | Cách xử lý | Cách tránh |
 | --- | --- | --- | --- |
-| **Lỗi** — *File không lưu dạng UTF-8 nên tool không đọc được chữ tiếng Việt.* (bản 1.1.73 trở về trước báo *Không thể đọc file: 'utf-8' codec can't decode…*) | File `.txt` / `.json` không lưu dạng UTF-8. | Mở file bằng Notepad → *Save As* → Encoding **UTF-8** → import lại. | Luôn lưu file prompt dạng UTF-8. |
+| **Lỗi** — *File không lưu dạng UTF-8 nên tool không đọc được chữ tiếng Việt.* | File `.txt` / `.json` không lưu dạng UTF-8. | Mở file bằng Notepad → *Save As* → Encoding **UTF-8** → import lại. | Luôn lưu file prompt dạng UTF-8. |
 | *❌ Không tìm thấy mốc nào. Đổi ô "Mốc" sang đúng kiểu bạn đang dùng…* | Chọn **Tách theo mốc** nhưng văn bản không có dòng mốc khớp kiểu đã chọn. | Đổi ô **Mốc** sang *Tự nhận*, hoặc chọn **Thêm hàng loạt**. | Viết mốc ở đầu dòng, kèm số: `Cảnh 1`, `SHOT 1`. |
 | *❌ Không thấy dòng nào mở đầu bằng … kèm SỐ…* | Mốc tự đặt có trong bài nhưng không kèm số, hoặc không đứng đầu dòng. | Sửa văn bản thành `Phân cảnh 1`, `Phân cảnh 2`… | Như trên. |
 | *❌ JSON không hợp lệ: …* | Thiếu dấu phẩy, ngoặc, hoặc dùng nháy cong `“ ”` thay vì nháy thẳng `" "`. | Dán JSON vào một trang kiểm tra JSON để tìm dòng lỗi, hoặc nhờ chatbot xuất lại "chỉ JSON". | Copy JSON bằng nút *Copy code* của chatbot, không bôi đen tay. |
@@ -124,7 +124,6 @@ Cài đặt: **Tỷ lệ** 16:9 · **Model** Banana 3 · **Số luồng** 3 (1�
 | *Vui lòng chọn ảnh thay thế!* | Bấm ✅ Chọn khi chưa chọn ảnh nào. | Bấm vào một ảnh trong Kho hoặc Upload trước. | — |
 | Trạng thái dòng *❌ Không có ảnh thay thế* | Dòng đang tích *Dùng ảnh thay thế* mà chưa có ảnh thay thế. | Chọn ảnh ở Bước 2, hoặc bỏ tích ở dòng đó. | — |
 | Trạng thái dòng *❌ Không có prompt* | Dòng không có câu yêu cầu. | Gõ câu ở Bước 3 → bấm <kbd>📋 Áp dụng prompt cho tất cả dòng</kbd>. | — |
-| Ảnh ra vẫn theo câu cũ dù đã sửa ô Prompt trong bảng | Lỗi của bản 1.1.73 trở về trước: sửa thẳng trong ô bảng **không** đổi câu tool dùng. Bản sau đã sửa. | Cập nhật tool. Ở bản cũ, sửa bằng chuột phải → *✏️ Sửa prompt…*, hoặc nút 📋 ở Bước 3. | Cập nhật tool lên bản mới nhất. |
 | *Không có tác vụ nào đang chờ xử lý…* | Mọi dòng đã ✅ hoặc ❌. | Bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd>, hoặc chuột phải → *🔄 Đặt lại trạng thái*. | — |
 | *File không tồn tại: …* / *File ảnh thay thế không tồn tại: …* | Ảnh bị xoá hoặc di chuyển sau khi nạp. | Nạp lại ảnh. | Không dọn thư mục ảnh khi tool đang mở. |
 | *Cần cấu hình ImageFX token trong Settings!* (thẻ 🤖 AI) | Thẻ AI cần mã tạo ảnh mà chưa có. | Dùng thẻ *📤 Upload* với ảnh có sẵn. | — |
@@ -168,7 +167,7 @@ Cài đặt: **Tỷ lệ** 16:9 · **Model** Banana 3 · **Số luồng** 3 (1�
 | **Folder rỗng** — *Không thấy ảnh nào.* | Thư mục chọn không có ảnh đúng đuôi. | Chọn đúng thư mục. | — |
 | **Chưa có ảnh** — *Cần ít nhất một cảnh có ảnh để render.* | Bấm xuất video khi chưa cảnh nào có ảnh. | Tạo ảnh trước. | — |
 | **Thiếu ffmpeg** — *Cần ffmpeg để render video…* | `ffmpeg.exe` không nằm cạnh tool. | Chép `ffmpeg.exe` từ bộ cài vào thư mục tool, mở lại. | Giải nén **cả** bộ cài, không tách riêng file exe. |
-| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 3 / Banana 2.1 / Banana Lite.* | Model ảnh đang chọn không chạy được ở bước này. Bản 1.1.73 trở về trước còn gợi ý tên cũ *BananaPro / ImageGen4*, hai model này đã bị bỏ. | Chọn **Banana 3**, **Banana 2.1** hoặc **Banana Lite**. | — |
+| **Model chưa hỗ trợ** — *"…" chưa dùng được. Hãy chọn Banana 3 / Banana 2.1 / Banana Lite.* | Model ảnh đang chọn không chạy được ở bước này. | Chọn **Banana 3**, **Banana 2.1** hoặc **Banana Lite**. | — |
 
 ## Phụ đề/âm thanh → Video
 

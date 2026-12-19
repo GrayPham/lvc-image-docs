@@ -81,7 +81,7 @@ Thấy *tải ảnh HTTP 403 (link ký có thể đã hết hạn)* thì đó l�
 
 ### PUBLIC_ERROR_UNUSUAL_ACTIVITY — Google chặn mã xác minh/IP
 
-- **Nhận biết:** Ô Kết quả ghi *Google chặn mã xác minh/IP — chạy lại task lỗi*. Bản 1.1.66 trở về trước ghi *Hỏng mã xác minh — bấm chạy lại task lỗi*. Nhật ký có các dòng *😴 … "bất thường" … nghỉ N phút*.
+- **Nhận biết:** Ô Kết quả ghi *Google chặn mã xác minh/IP — chạy lại task lỗi*. Nhật ký có các dòng *😴 … "bất thường" … nghỉ N phút*.
 - **Nguyên nhân:** Google báo **hoạt động bất thường**: mã xác minh (token reCAPTCHA) hỏng / hết hạn, hoặc IP của máy / proxy bị soi vì gửi quá dồn. **Không phải lỗi prompt**.
 - **Cách xử lý:** Tool tự xử lý trong lúc chạy: đổi IP (nếu bật Kho proxy), chuyển ảnh sang tài khoản khác, hoặc cho tài khoản nghỉ 2 → 5 → 10 phút rồi gửi thử (xem [Tài khoản tự nghỉ](#tài-khoản-tự-nghỉ-vì-hoạt-động-bất-thường)). Hết mẻ còn ảnh lỗi: bấm <kbd>🔄 Chạy lại tất cả task lỗi</kbd> rồi <kbd>▶ Bắt đầu</kbd>.
 - **Cách tránh:**
@@ -142,7 +142,7 @@ Rê chuột lên ô Kết quả thấy `ERROR_` kèm một số:
 
 ### Tài khoản tự nghỉ vì “hoạt động bất thường”
 
-Từ bản 1.1.65, tài khoản bị Google báo “hoạt động bất thường” mà đổi IP (hoặc đổi tài khoản) vẫn bị thì **cả tài khoản tự nghỉ**: 2 phút, bị lại thì 5 phút, rồi 10 phút. Hết giờ, tool gửi thử 1 ảnh; ra ảnh thì chạy lại đủ luồng. Trong lúc nghỉ, ảnh chuyển sang tài khoản khác đang rảnh. Bạn **không cần làm gì**.
+Tài khoản bị Google báo “hoạt động bất thường” mà đổi IP (hoặc đổi tài khoản) vẫn bị thì **cả tài khoản tự nghỉ**: 2 phút, bị lại thì 5 phút, rồi 10 phút. Hết giờ, tool gửi thử 1 ảnh; ra ảnh thì chạy lại đủ luồng. Trong lúc nghỉ, ảnh chuyển sang tài khoản khác đang rảnh. Bạn **không cần làm gì**.
 
 | Nhật ký báo | Nghĩa · cách xử lý |
 | --- | --- |
@@ -171,7 +171,7 @@ Mỗi ảnh Flow cần một mã xác minh do trình duyệt lấy. Cách lấy 
 
 - **Nhận biết:** Tạo ảnh bằng tài khoản **🦊 Firefox**, Nhật ký dừng lâu ở dòng **🔎 Thử xưởng token…** và không ra ảnh nào.
 - **Cách xử lý:**
-  1. Cập nhật tool lên **1.1.73** trở lên. Từ bản này tài khoản Firefox lấy mã xác minh, phiên Gemini và cookie bằng chính Firefox.
+  1. Cập nhật tool lên bản mới nhất. Tài khoản Firefox lấy mã xác minh, phiên Gemini và cookie bằng chính Firefox.
   2. Vẫn kẹt: chụp màn hình dòng đang kẹt và khung Nhật ký, gửi cho [LVC Media](/ho-tro/lien-he/).
 - **Cách tránh:** Không chỉnh hay tự cập nhật Firefox đi kèm trong thư mục `data\firefox-portable\`. Thêm thư mục tool vào loại trừ của phần mềm diệt virus.
 
@@ -218,7 +218,7 @@ Nút **▶ Mở profile** không đi qua bước lấy mã xác minh. Firefox m�
 | **Lỗi**: BrowserController không khả dụng! | Bản cài thiếu thành phần trình duyệt. | Chép đè [bộ cài đầy đủ](/bat-dau/cap-nhat/). | Giải nén đủ cả thư mục; thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
 | **Chưa chọn**: Chưa chọn tài khoản nào… | Bấm nút làm hàng loạt mà chưa tích dòng nào. | Tích ô vuông đầu dòng tài khoản rồi bấm lại. | |
 
-Từ bản 1.1.73, thêm tài khoản xong tool **tự lấy cookie Flow + Gemini rồi kiểm credit**. Thêm hàng loạt xong, hộp **Đăng nhập sau khi thêm hàng loạt** liệt kê tài khoản nào cần bạn làm tiếp.
+Thêm tài khoản xong, tool **tự lấy cookie Flow + Gemini rồi kiểm credit**. Thêm hàng loạt xong, hộp **Đăng nhập sau khi thêm hàng loạt** liệt kê tài khoản nào cần bạn làm tiếp.
 
 ### Cột Trạng thái
 
@@ -349,7 +349,7 @@ Chi tiết ở [Trợ lý AI (MCP)](/cong-cu/tro-ly-ai/).
 | Thông báo | Cách xử lý | Cách tránh |
 | --- | --- | --- |
 | **Lỗi kết nối**: Không thể kết nối đến server cập nhật… | Kiểm tra mạng rồi bấm <kbd>🔄 Cập nhật</kbd> lại. | |
-| **Lỗi**: Không tìm thấy file cập nhật… | **Đã sửa ở bản 1.1.64.** Tắt tool, mở bằng `LVC Image Gen.exe` **trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd>. Đường dẫn đúng là thư mục cài mà vẫn báo thì thiếu `lvc_image_update.exe`: chép đè bộ cài đầy đủ. | Ghim tool lên thanh tác vụ từ file `.exe` trong thư mục cài. |
+| **Lỗi**: Không tìm thấy file cập nhật… | Tắt tool, mở bằng `LVC Image Gen.exe` **trong thư mục cài** rồi bấm <kbd>🔄 Cập nhật</kbd>. Đường dẫn đúng là thư mục cài mà vẫn báo thì thiếu `lvc_image_update.exe`: chép đè bộ cài đầy đủ. | Ghim tool lên thanh tác vụ từ file `.exe` trong thư mục cài. |
 | **Lỗi cập nhật**: Lỗi tải file … sau 4 lần thử… | Mạng chập. Thử lại sau ít phút, hoặc chép đè bộ cài đầy đủ. | |
 | **Lỗi cập nhật**: File … bị lỗi (hash không khớp) | File tải về hỏng. Cập nhật lại. | |
 | **Lỗi cập nhật**: Không thể xóa file cũ … | Tool cũ còn chạy. Tắt hẳn (kiểm tra Task Manager) rồi thử lại. | Tắt hẳn tool trước khi cập nhật; thêm thư mục tool vào loại trừ của phần mềm diệt virus. |
@@ -372,7 +372,7 @@ Dòng *“⚠️ Chưa có yt-dlp — đặt yt-dlp.exe cạnh app để dùng �
 
 ### YouTube báo “Sign in to confirm you're not a bot”
 
-Tải link YouTube ở tab **🎞️ Phụ đề/âm thanh → Video** báo *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Từ bản 1.1.65 tool tự lấy cookie YouTube từ tài khoản Gmail trong tool:
+Tải link YouTube ở tab **🎞️ Phụ đề/âm thanh → Video** báo *“Sign in to confirm you're not a bot”* (YouTube đòi đăng nhập để xác minh không phải robot). Tool tự lấy cookie YouTube từ tài khoản Gmail trong tool:
 
 <Steps>
 
@@ -422,14 +422,13 @@ Bước phân cảnh ở tab **🎞️ Phụ đề/âm thanh → Video** và **K
 
 | Thông báo | Nguyên nhân | Cách xử lý | Cách tránh |
 | --- | --- | --- | --- |
-| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… | Mọi tài khoản đã thử đều không trả về cảnh nào. Từ bản 1.1.66, phần nào hỏng trên một tài khoản thì tool **tự chuyển sang tài khoản khác**. | Đọc các dòng ❌ phía trên trong Nhật ký. Mở từng tài khoản được liệt kê (nút <kbd>▶</kbd>), vào gemini.google.com xem còn đăng nhập không. Hết phiên thì chuột phải → **🔄 Tải lại cookie Gemini** hoặc đăng nhập lại, rồi chạy lại. | Bật **Dùng** cho vài tài khoản đã đăng nhập Gemini, không chỉ một. |
-| ❌ Gói init bị từ chối: HTTP 400 | Tài khoản Gemini **gói thường** không nhận model đã chọn. | **Đã sửa ở 1.1.66**: tool tự gửi lại bằng model mặc định của tài khoản, Nhật ký ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*. Bản cũ hơn thì cập nhật tool. | Cập nhật tool lên bản mới nhất. |
+| Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini… | Mọi tài khoản đã thử đều không trả về cảnh nào. Phần nào hỏng trên một tài khoản thì tool **tự chuyển sang tài khoản khác**. | Đọc các dòng ❌ phía trên trong Nhật ký. Mở từng tài khoản được liệt kê (nút <kbd>▶</kbd>), vào gemini.google.com xem còn đăng nhập không. Hết phiên thì chuột phải → **🔄 Tải lại cookie Gemini** hoặc đăng nhập lại, rồi chạy lại. | Bật **Dùng** cho vài tài khoản đã đăng nhập Gemini, không chỉ một. |
+| ❌ Gói init bị từ chối: HTTP 400 | Tài khoản Gemini **gói thường** không nhận model đã chọn. | Tool tự gửi lại bằng model mặc định của tài khoản, Nhật ký ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*. Không cần làm gì. | |
 
 ## ChatGPT
 
 | Thông báo | Cách xử lý | Cách tránh |
 | --- | --- | --- |
-| *'charmap' codec can't encode character …* | **Đã sửa ở 1.1.66.** Gặp trên máy có tên người dùng Windows có dấu. Cập nhật tool lên bản mới nhất. | |
 | Cloudflare chặn (403) | Đổi proxy hoặc IP, hoặc mở tài khoản đăng nhập tay một lần. | Dùng proxy sạch, ổn định cho tài khoản ChatGPT. |
 | ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn | Đăng nhập lại tài khoản. Tool đã tự thử lại vài lần trước khi báo. | Không dùng một tài khoản ChatGPT ở quá nhiều nơi cùng lúc. |
 | phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản | Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). | Không đăng xuất ChatGPT ở trình duyệt khác. |
@@ -450,12 +449,10 @@ Bước phân cảnh ở tab **🎞️ Phụ đề/âm thanh → Video** và **K
 
 | Thông báo | Cách xử lý | Cách tránh |
 | --- | --- | --- |
-| *'charmap' codec can't encode character …* (khi kiểm tra, làm mới, đăng nhập hoặc tạo ảnh) | **Đã sửa ở 1.1.66.** Cập nhật tool, rồi bấm 🔄 ở tài khoản đó. | |
-| *No module named 'websockets.asyncio'* | **Đã sửa ở 1.1.63.** Cập nhật tool, rồi bấm 🔄 ở tài khoản báo lỗi này để đăng nhập lại. | |
 | **HTTP 401** ngay sau khi vừa đăng nhập tay | Hồ sơ còn phiên cũ. Cập nhật tool, đăng nhập lại. | Đăng nhập tới khi vào hẳn trang Muse rồi **chờ tool tự đóng cửa sổ**, đừng tự đóng sớm. |
 | Nhật ký: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* | Bấm 🔄 đăng nhập lại và chờ tool tự đóng cửa sổ. | Như trên. |
 
-Từ bản 1.1.66, đăng nhập trên cửa sổ Firefox mở bằng nút <kbd>▶</kbd> ở cột **Hành động** rồi đóng lại thì bảng **tự cập nhật** trạng thái (thành **✅ Hoạt động** nếu phiên dùng được), không phải bấm thêm 🔄.
+Đăng nhập trên cửa sổ Firefox mở bằng nút <kbd>▶</kbd> ở cột **Hành động** rồi đóng lại thì bảng **tự cập nhật** trạng thái (thành **✅ Hoạt động** nếu phiên dùng được), không phải bấm thêm 🔄.
 
 Xem [Tài khoản Muse AI](/tai-khoan/muse-ai/).
 

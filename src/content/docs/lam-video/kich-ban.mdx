@@ -160,7 +160,7 @@ Nhân vật bạn khai sẵn ở trang **1. Nhân vật/cảnh** luôn được 
 | --- | --- | --- | --- |
 | **Mỗi cảnh** (ô số) | Độ dài mong muốn của một cảnh, từ 2 tới 30 giây. | 5 giây | Tool chia thời lượng thật theo độ dài lời dẫn của từng cảnh, rồi khớp về tổng thời lượng bạn chọn. |
 | Ô model (cạnh Mỗi cảnh) | Chọn AI viết kịch bản. Ô này dùng cho **cả** bước viết lời dẫn, tìm nhân vật, phân tích nhân vật và chia cảnh. | Gemini 3.8 Flash | Xem bảng các model ngay dưới. |
-| **Phong cách (ảnh)** | Quyết định **kiểu ảnh** của mọi cảnh và ảnh nhân vật (3D Pixar, ảnh thật, anime, màu nước, người que…). Từ bản 1.1.65 có thêm *Người que - Explainer nền màu* và *Hoạt hình đầu tròn - Truyện tranh lịch sử*. | Mục đầu tiên trong kho | Rê chuột lên từng dòng để xem mô tả. Dòng cuối *⚙ Tùy chỉnh…* mở kho và tạo phong cách mới. Phong cách mới tự có trong kho sau khi cập nhật. |
+| **Phong cách (ảnh)** | Quyết định **kiểu ảnh** của mọi cảnh và ảnh nhân vật (3D Pixar, ảnh thật, anime, màu nước, người que…). Có cả *Người que - Explainer nền màu* và *Hoạt hình đầu tròn - Truyện tranh lịch sử*. | Mục đầu tiên trong kho | Rê chuột lên từng dòng để xem mô tả. Dòng cuối *⚙ Tùy chỉnh…* mở kho và tạo phong cách mới. Phong cách mới tự có trong kho sau khi cập nhật. |
 | <kbd>Quản lý</kbd> (cạnh Phong cách) | Mở hộp **Kho phong cách**: thêm, sửa, xoá, hoặc trích xuất phong cách từ ảnh/video mẫu. | — | Xem [hộp Kho phong cách và Kho prompt](#hộp-kho-phong-cách-và-kho-prompt-tùy-chỉnh). |
 | **Prompt** | Thêm hướng dẫn riêng cho AI khi chia cảnh và viết prompt ảnh. *Mặc định hệ thống* = không thêm gì. | Mặc định hệ thống | Có sẵn mẫu *Kể chuyện cổ tích cho trẻ em* và *Video kiến thức / giảng bài*. |
 | <kbd>Quản lý</kbd> (cạnh Prompt) | Mở hộp **Kho prompt tùy chỉnh**. | — | Prompt gốc của hệ thống luôn giữ nguyên, nội dung trong kho chỉ là phần thêm. |
@@ -179,7 +179,7 @@ Các lựa chọn của ô model:
 | ChatGPT · Tự động theo gói tài khoản (dùng tài khoản ChatGPT), ChatGPT · GPT-6 Instant (nhanh), ChatGPT · GPT-6 Thinking (kỹ hơn, chậm hơn) | Tài khoản ở **Tài Khoản → 💬 ChatGPT** | *Tự động* an toàn nhất: tài khoản không có model đã chọn thì tự hạ về model của gói. Xem [Tài khoản ChatGPT](/tai-khoan/chatgpt/). |
 | OpenRouter · … (free) | API key OpenRouter ở tab **Cài Đặt** | Chỉ bước chia cảnh đi qua OpenRouter. Bước viết lời dẫn và tìm nhân vật vẫn chạy bằng Gemini, nên vẫn cần tài khoản Google. |
 
-Với Gemini, tool dùng các tài khoản **đang tích** ở danh sách **Tài khoản xoay** (thẻ 4). Một tài khoản bị Google chặn tạm thì tool tự thử tài khoản kế tiếp. Ở bước chia cảnh, từ bản 1.1.66:
+Với Gemini, tool dùng các tài khoản **đang tích** ở danh sách **Tài khoản xoay** (thẻ 4). Một tài khoản bị Google chặn tạm thì tool tự thử tài khoản kế tiếp. Ở bước chia cảnh:
 
 - Một phần kịch bản hỏng trên tài khoản này thì **tự chuyển sang tài khoản khác** chưa thử phần đó (cả phần đầu tiên), log ghi *“🔀 Phần N/M hỏng trên … — chuyển sang tài khoản khác…”*.
 - Tài khoản Gemini **gói thường không nhận model đã chọn** thì tool tự gửi lại bằng model mặc định của tài khoản, log ghi *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”*.
@@ -207,12 +207,12 @@ Mở bằng nút <kbd>Quản lý</kbd> hoặc dòng *⚙ Tùy chỉnh…* ở cu
 
 | Nút / ô | Làm gì | Mặc định | Khi nào dùng · lưu ý |
 | --- | --- | --- | --- |
-| **Model ảnh** | Chọn model vẽ: Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Từ bản 1.1.70 có thêm **Banana 3** (mặc định); **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản. |
+| **Model ảnh** | Chọn model vẽ: Banana 3, Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). | Banana 3 | Muse AI và GPT Image dùng tài khoản riêng ở tab Tài Khoản. |
 | **Tỉ lệ ảnh** | *Ngang 16:9 · YouTube* hoặc *Dọc 9:16 · TikTok*. | Ngang 16:9 | Nên khớp với **Khung hình** ở thẻ 5. |
 | **Luồng** | Tổng số ảnh vẽ cùng lúc, từ 1 tới 10. | 3 | Ở tab này vẫn là tổng chung, không nhân theo số tài khoản (khác ô **Luồng / tài khoản** của tab Phụ đề/âm thanh → Video). Để cao quá dễ bị Google siết. |
 | **Upscale** | Nâng độ phân giải ảnh sau khi vẽ: Không, 2K, 4K. | Không | Chỉ Banana 3, Banana 2.1, Banana Lite làm được. |
 | Dòng cảnh báo model | Báo khi model đang chọn không upscale được hoặc không nhận ảnh tham chiếu nhân vật, kèm gợi ý đổi model. | Trống | Ví dụ khi chọn Muse AI hoặc GPT Image mà đặt Upscale: hai model này không upscale được. |
-| **Gỡ logo Gemini ở góc ảnh** | Gỡ ngôi sao Gemini ở góc phải dưới sau khi vẽ. Từ bản 1.1.66 tool **kiểm từng ảnh**: ảnh có ngôi sao thì gỡ (kể cả khi chỉ vẽ lại 1–2 ảnh), ảnh không có logo (ảnh Flow / Banana 2.1) giữ nguyên. | Tắt (tool nhớ lựa chọn của bạn) | Không còn cần đủ 4 ảnh một lượt, không còn in hằn ngôi sao tối lên ảnh sạch. Không gỡ dấu ẩn SynthID. |
+| **Gỡ logo Gemini ở góc ảnh** | Gỡ ngôi sao Gemini ở góc phải dưới sau khi vẽ. Tool **kiểm từng ảnh**: ảnh có ngôi sao thì gỡ (kể cả khi chỉ vẽ lại 1–2 ảnh), ảnh không có logo (ảnh Flow / Banana 2.1) giữ nguyên. | Tắt (tool nhớ lựa chọn của bạn) | Không gỡ dấu ẩn SynthID. |
 | **Tài khoản xoay** | Danh sách tài khoản Google. Tích tài khoản nào thì tool dùng tài khoản đó, chia ảnh cho các tài khoản đang tích. | Theo tích ở tab Tài Khoản | Dòng ✓ là đã đăng nhập, dòng ✗ chữ đỏ là chưa đăng nhập. Tích ở đây cũng đổi tích ở tab Tài Khoản (dùng chung). |
 | <kbd>Chọn hết</kbd> | Tích mọi tài khoản. | — | |
 | <kbd>Bỏ hết</kbd> | Bỏ tích mọi tài khoản. | — | |
@@ -230,7 +230,7 @@ Tab này **không có** ô Kho proxy, ô tự theo video nguồn hay khối Đó
 | **Khung hình** | Hướng khung và độ nét: Ngang · YouTube 720p (nhanh nhất), 1080p, 2K, 4K; Dọc · TikTok 720p (nhanh nhất), 1080p, 2K. | Ngang · YouTube 720p | Càng nét render càng lâu, file càng nặng. Rê chuột lên từng dòng để xem số pixel. |
 | Ô fps | Số khung hình mỗi giây: 24, 25, 30, 60. | 30 fps | 30 là đủ cho slideshow. |
 | **Zoom mở cảnh** | Mức zoom lúc cảnh bắt đầu, rồi phóng dần tới 100%. Từ 50 tới 99%. | 80 % | Số càng nhỏ, hiệu ứng zoom càng mạnh. |
-| **trôi** | Mức khung hình lia sang trái hoặc sang phải (chọn ngẫu nhiên) trong lúc zoom. Từ 0 tới 100%. | 85 % | 0% = zoom thẳng vào giữa ảnh, không lia. Từ bản 1.1.65 ảnh chỉ lia ngang, không lia dọc / chéo nữa, và chuyển động mượt hơn, hết giật. |
+| **trôi** | Mức khung hình lia sang trái hoặc sang phải (chọn ngẫu nhiên) trong lúc zoom. Từ 0 tới 100%. | 85 % | 0% = zoom thẳng vào giữa ảnh, không lia. Ảnh chỉ lia ngang, không lia dọc / chéo; chuyển động mượt, không giật. |
 | <kbd>Chọn nhạc…</kbd> | Chọn file nhạc nền hoặc file lời đọc. Chọn xong, nút hiện tên file. | Chưa chọn | Nhạc tự lặp cho đủ độ dài video và nhỏ dần ở cuối. Log báo độ dài file để bạn đặt **Thời lượng** cho khớp. Không chọn thì video im lặng. |
 | <kbd>Bỏ</kbd> | Bỏ file âm thanh đã chọn. | Ẩn | Chỉ hiện khi đã chọn file. |
 | Ô âm lượng | Âm lượng của file âm thanh, từ 0 tới 200%. | 60 % | Chỉ chỉnh được khi đã chọn file. |

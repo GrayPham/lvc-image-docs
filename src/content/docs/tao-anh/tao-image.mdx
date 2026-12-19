@@ -130,7 +130,7 @@ Mỗi tác vụ giữ riêng prompt, ảnh tham chiếu, cài đặt và kết q
 | <kbd>Lưu cài đặt</kbd> / <kbd>Huỷ</kbd> | Lưu hoặc bỏ thay đổi. | |
 
 <Aside type="note">
-Đến bản 1.1.68, bốn ô **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** và **Mở lại app thì chạy tiếp hàng đợi còn dở** mới được lưu lại, tool chưa áp chúng khi chạy. Dòng lỗi vẫn giữ ❌ để bạn tự chạy lại (xem [Chạy, dừng và chạy lại ảnh lỗi](#chạy-dừng-và-chạy-lại-ảnh-lỗi)).
+Bốn ô **Khi một dòng lỗi**, **Khi mọi tài khoản hết credit**, **Thông báo khi cả hàng đợi chạy xong** và **Mở lại app thì chạy tiếp hàng đợi còn dở** hiện mới được lưu lại, tool chưa áp chúng khi chạy. Dòng lỗi vẫn giữ ❌ để bạn tự chạy lại (xem [Chạy, dừng và chạy lại ảnh lỗi](#chạy-dừng-và-chạy-lại-ảnh-lỗi)).
 </Aside>
 
 ### 2. Thanh nút của tác vụ
@@ -257,7 +257,7 @@ Hiện sau khi chọn ảnh ở <kbd>👥 Thêm nhân vật hàng loạt</kbd>.
 | **🎨 Ảnh/prompt** | Số ảnh cho mỗi prompt, 1–4. | 2 | Dòng thuộc nhóm (📦) luôn 1 ảnh. |
 | **⚡ Luồng** | **Tổng** số ảnh vẽ cùng lúc, 1–10. Không nhân theo số tài khoản. | 3 | Không vượt quá *số tài khoản × Số luồng tối đa mỗi tài khoản* (⚙ Cài đặt hàng đợi). Bị báo *Bắn quá nhiều cùng lúc* thì giảm ô này. Ô **Luồng / tài khoản** nhân theo số tài khoản (2 luồng × 3 tài khoản = 6 ảnh) là của tab **Phụ đề → Video**, không phải ô này. |
 | **🖼️ Model** | Banana 3 · Banana 2.1 · Banana Lite · 🎭 Muse AI · 💬 GPT Image (ChatGPT). | Banana 3 | Xem phần *Chọn model* bên dưới. |
-| **🌐 Lấy proxy ngẫu nhiên từ kho** | Tắt: tài khoản đi qua proxy riêng gán ở tab **Tài Khoản**, chưa gán thì đi thẳng bằng IP máy. Bật: tài khoản **chưa có proxy riêng** được bốc ngẫu nhiên một proxy trong **Kho proxy** (mỗi tài khoản một IP nếu kho đủ). IP bị Google báo *hoạt động bất thường* thì tạm nghỉ, tài khoản tự đổi sang proxy khác rồi thử lại. | Tắt | Tài khoản đã gán proxy riêng dùng proxy của nó trước; proxy đó bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt chạy (proxy đã gán không bị xoá). Mỗi tác vụ nhớ lựa chọn riêng. Thay cho ô *🌐 Sử dụng Proxy* của bản cũ. Xem [Kho proxy](/tai-khoan/kho-proxy/). |
+| **🌐 Lấy proxy ngẫu nhiên từ kho** | Tắt: tài khoản đi qua proxy riêng gán ở tab **Tài Khoản**, chưa gán thì đi thẳng bằng IP máy. Bật: tài khoản **chưa có proxy riêng** được bốc ngẫu nhiên một proxy trong **Kho proxy** (mỗi tài khoản một IP nếu kho đủ). IP bị Google báo *hoạt động bất thường* thì tạm nghỉ, tài khoản tự đổi sang proxy khác rồi thử lại. | Tắt | Tài khoản đã gán proxy riêng dùng proxy của nó trước; proxy đó bị Google báo bất thường thì tài khoản chuyển sang proxy trong kho tới hết lượt chạy (proxy đã gán không bị xoá). Mỗi tác vụ nhớ lựa chọn riêng. Xem [Kho proxy](/tai-khoan/kho-proxy/). |
 | Chữ cạnh ô (vd. `(5 proxy)`) | Số proxy trong kho: `(N proxy)`, `(a/b sẵn sàng)` khi có proxy đang bị tạm nghỉ, `(kho trống)` khi chưa có proxy nào. | | Chữ chuyển **đỏ** khi đã bật ô mà kho không còn proxy nào dùng được. Lúc đó tài khoản chưa có proxy riêng chạy bằng IP máy. |
 | <kbd>Kho proxy…</kbd> | Mở hộp **🌐 Kho proxy** để dán, xoá, kiểm tra proxy dùng chung. | | Kho dùng chung với tab Phụ đề → Video và tab Cài Đặt. |
 | **🔍 Tự động Upscale** | Phóng ảnh lên **2K** hoặc **4K** ngay khi tạo xong. Upscale lỗi thì vẫn giữ ảnh gốc. | Tắt | Dùng với Banana 3 / 2.1 / Lite. Ảnh lâu xong hơn. |
@@ -278,7 +278,7 @@ Dùng tài khoản Google ở **Tài Khoản → 🎬 Google Flow**.
 - **Banana 2.1**: nhận ảnh tham chiếu, upscale 2K/4K.
 - **Banana Lite**: nhẹ và nhanh, nhận ảnh tham chiếu, upscale 2K/4K.
 
-Từ bản 1.1.70, **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. Tác vụ cũ đang chọn hai model này tự chuyển sang Banana 2.1.
+Tác vụ đã lưu với model **Banana Pro** hoặc **ImageGen4** (không còn trong danh sách) tự chuyển sang Banana 2.1.
 
 </TabItem>
 <TabItem label="🎭 Muse AI">
@@ -440,12 +440,12 @@ Dòng không liền nhau thì tool báo *Chỉ gom nhóm các dòng LIÊN TIẾP
 
 ## Gỡ logo Gemini
 
-Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Từ bản 1.1.66, tool **kiểm từng ảnh một** theo viền ngôi sao ở góc phải dưới:
+Tích **🧽 Gỡ logo Gemini ở góc ảnh**. Tool **kiểm từng ảnh một** theo viền ngôi sao ở góc phải dưới:
 
 - Ảnh **có** ngôi sao Gemini: tool gỡ, kể cả khi lượt đó chỉ có 1 ảnh (vd. bạn chạy lại 1–2 dòng lỗi).
 - Ảnh **không có** logo: tool giữ nguyên, không đụng vào. Ảnh tạo qua Google Flow hiện nay (vd. **Banana 2.1**) thường không đóng logo, nên để ô này tích cũng không sao.
 - Một lượt có cả ảnh có logo lẫn ảnh sạch (nhiều tài khoản khác nhau) vẫn xử lý đúng từng ảnh.
-- Từ bản 1.1.68: ngôi sao nằm **lệch** khỏi chỗ quen (hay gặp ở ảnh ngang) vẫn được gỡ — tool tự dò khắp góc phải dưới, kể cả ảnh 2K/4K. Bản 1.1.66–1.1.67 bỏ sót loại ảnh này, ngôi sao trắng vẫn còn.
+- Ngôi sao nằm **lệch** khỏi chỗ quen (hay gặp ở ảnh ngang) vẫn được gỡ — tool tự dò khắp góc phải dưới, kể cả ảnh 2K/4K.
 
 Lưu ý:
 
@@ -453,7 +453,6 @@ Lưu ý:
 - Phải bật **Tự động tải về** và có thư mục lưu. Tool gỡ khi các ảnh trong mẻ đã tải xong.
 - Tool **ghi đè lên file gốc**. Cần giữ bản có logo thì sao lưu trước.
 - Chỉ gỡ logo nhìn thấy được, không gỡ dấu ẩn SynthID.
-- Ảnh đã bị in hằn ngôi sao tối ở góc khi chạy bản cũ (trước 1.1.66) thì không sửa ngược được. Hãy tạo lại ảnh đó.
 
 Khung **📋 Log** báo:
 
@@ -475,7 +474,7 @@ Khung **📋 Log** báo:
 | Ảnh tham chiếu có trẻ em — đổi ảnh | Dùng ảnh tham chiếu khác. |
 | Prompt phải viết bằng tiếng Anh | Viết lại prompt bằng tiếng Anh. |
 | Tài khoản chưa xác minh tuổi — đổi tài khoản | Xác minh tuổi tài khoản Google, hoặc dùng tài khoản khác. |
-| Google chặn mã xác minh/IP — chạy lại task lỗi | Chạy lại (bản 1.1.66 trở về trước ô ghi *Hỏng mã xác minh — bấm chạy lại task lỗi*). Lỗi do mã xác minh hỏng hoặc IP của máy / proxy bị Google soi, không phải do prompt. Nhiều tài khoản cùng dính thì đổi proxy hoặc bật Kho proxy; cả loạt đều dính thì giảm Luồng. Google báo *hoạt động bất thường* liên tục với một tài khoản thì tool tự cho tài khoản đó nghỉ (2 → 5 → 10 phút), hết giờ gửi thử 1 ảnh rồi mới chạy tiếp. Bật [Kho proxy](/tai-khoan/kho-proxy/) để tool tự đổi IP. |
+| Google chặn mã xác minh/IP — chạy lại task lỗi | Chạy lại. Lỗi do mã xác minh hỏng hoặc IP của máy / proxy bị Google soi, không phải do prompt. Nhiều tài khoản cùng dính thì đổi proxy hoặc bật Kho proxy; cả loạt đều dính thì giảm Luồng. Google báo *hoạt động bất thường* liên tục với một tài khoản thì tool tự cho tài khoản đó nghỉ (2 → 5 → 10 phút), hết giờ gửi thử 1 ảnh rồi mới chạy tiếp. Bật [Kho proxy](/tai-khoan/kho-proxy/) để tool tự đổi IP. |
 | Mã xác minh đã dùng rồi — bấm chạy lại | Chạy lại. |
 | Bắn quá nhiều cùng lúc — giảm Luồng, chờ 5 phút | Giảm **⚡ Luồng**, chờ vài phút. |
 | Hết lượt hôm nay của model — đổi tài khoản | Đổi tài khoản, đổi model hoặc chờ sang ngày mới. |

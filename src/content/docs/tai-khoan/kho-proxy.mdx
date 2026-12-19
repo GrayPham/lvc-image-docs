@@ -9,7 +9,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 import TutorialVideo from '../../../components/TutorialVideo.astro';
 import Shot from '../../../components/Shot.astro';
 
-Hai kho dùng chung cho cả tool, có từ bản **1.1.65**:
+Hai kho dùng chung cho cả tool:
 
 - **🌐 Kho proxy**: bạn dán sẵn một danh sách proxy. Khi chạy, tài khoản chưa có proxy riêng được bốc ngẫu nhiên một IP trong kho. IP bị Google chặn thì tool tự đổi IP khác.
 - **🍪 Kho cookie YouTube**: tải link YouTube bị chặn bằng câu *“Sign in to confirm you're not a bot”* thì tool tự lấy cookie YouTube từ chính các tài khoản Gmail trong tool rồi tải lại.
@@ -90,7 +90,7 @@ Proxy riêng đặt ở tab **Tài Khoản** (chuột phải → **🔑 Đổi p
 
 ### Khi Google báo “hoạt động bất thường”
 
-Google trả mã `PUBLIC_ERROR_UNUSUAL_ACTIVITY` khi soi thấy IP hoặc tài khoản gửi quá dồn. Từ bản 1.1.65, tool tự xử lý theo các bước sau. Phần **cho tài khoản nghỉ** chạy cả khi bạn **không** bật kho proxy.
+Google trả mã `PUBLIC_ERROR_UNUSUAL_ACTIVITY` khi soi thấy IP hoặc tài khoản gửi quá dồn. Tool tự xử lý theo các bước sau. Phần **cho tài khoản nghỉ** chạy cả khi bạn **không** bật kho proxy.
 
 <Steps>
 
@@ -161,10 +161,6 @@ Hộp bày hết trên một màn, từ trên xuống: khung hướng dẫn, ô 
 | <kbd>Đóng</kbd> | Đóng hộp. | Mọi thay đổi trong hộp đã lưu ngay khi bấm, không cần nút Lưu. |
 
 Bấm vào một dòng để chọn. Giữ <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> để chọn nhiều dòng.
-
-<Aside type="note" title="Danh sách proxy cũ ở tab Cài Đặt đi đâu?">
-Bản 1.1.64 trở về trước có ô **Proxy dùng chung cho bể trình duyệt** ở **⚙️ Cài Đặt → ④**. Lần đầu mở bản mới, tool **tự chuyển** danh sách đó vào Kho proxy, nhật ký trang Cài Đặt ghi *“🌐 Đã chuyển N proxy từ Cài đặt sang Kho proxy”*. Bạn không phải dán lại.
-</Aside>
 
 ## Kho cookie YouTube
 

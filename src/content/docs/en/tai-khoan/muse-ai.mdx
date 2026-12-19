@@ -252,7 +252,5 @@ A **🌐 Proxy** box and two buttons, <kbd>❌ Hủy</kbd> / <kbd>💾 Lưu Prox
 | *“Không nhận ra cookie trong nội dung đã dán.”* (No cookie recognised) | Paste the right format: `name=value; …`, Cookie-Editor JSON or `cookies.txt` contents. |
 | *“Thiếu cookie đăng nhập … Vẫn nạp?”* (Sign-in cookie missing… load anyway?) | The cookie lacks `hatch_sess`. Copy it again while signed in to muse.ai. |
 | *“Đang kiểm tra — đợi lượt hiện tại xong.”* (Already checking) in the Log | Wait for the running check or bulk add to finish. |
-| *“'charmap' codec can't encode character …”* when checking, refreshing or generating | A bug in older versions (before 1.1.66) on PCs whose **Windows user name has Vietnamese accents** (e.g. *Thảo*, *Hải*), or when the tool is installed in a folder with accents. Update to 1.1.66 or later and click 🔄 again. |
-| *“No module named 'websockets.asyncio'”* after signing in | A bug in 1.1.62 and earlier. Update, then click <kbd>🔄</kbd> on that row to sign in again. |
-| *“HTTP 401”* right after a manual sign-in | Common before 1.1.63 when the profile still held an old session. Since 1.1.63 the tool only accepts a **new** session. |
+| *“HTTP 401”* right after a manual sign-in | The profile still holds an old session. The tool only accepts a **new** session: click 🔄 to sign in again, get fully into the Muse page, then **wait** for the tool to close the window by itself. |
 | *“⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới…”* (Profile only has an OLD Muse session) in the Log | The window closed before Muse saved the session. Sign in again until you are fully inside Muse, then **wait** for the tool to close the window. |

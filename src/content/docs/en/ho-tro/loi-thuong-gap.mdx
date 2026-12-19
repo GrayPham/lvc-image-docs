@@ -81,7 +81,7 @@ A `502` returned by the **tool's API Server** (when calling `POST /v1/images` wi
 
 ### PUBLIC_ERROR_UNUSUAL_ACTIVITY — Google blocked the verification code/IP
 
-- **How to spot it:** The Result cell says *Google chặn mã xác minh/IP — chạy lại task lỗi* (Google blocked the verification code/IP — rerun failed tasks). Version 1.1.66 and earlier say *Hỏng mã xác minh — bấm chạy lại task lỗi* (Bad verification code — rerun failed tasks). The log has lines like *😴 … "bất thường" … nghỉ N phút* (unusual … resting N minutes).
+- **How to spot it:** The Result cell says *Google chặn mã xác minh/IP — chạy lại task lỗi* (Google blocked the verification code/IP — rerun failed tasks). The log has lines like *😴 … "bất thường" … nghỉ N phút* (unusual … resting N minutes).
 - **Cause:** Google reports **unusual activity**: the verification code (reCAPTCHA token) is bad / expired, or the IP of your computer / proxy is being watched because it sends too much at once. **It is not a prompt error.**
 - **How to fix:** The tool handles it during the run: changes IP (if the proxy pool is on), moves the image to another account, or rests the account 2 → 5 → 10 minutes and then sends a test image (see [Account rests itself](#account-rests-itself-after-unusual-activity)). If failed images remain at the end: click <kbd>🔄 Chạy lại tất cả task lỗi</kbd>, then <kbd>▶ Bắt đầu</kbd>.
 - **How to avoid it:**
@@ -142,7 +142,7 @@ Hovering over the Result cell shows `ERROR_` followed by a number:
 
 ### Account rests itself after unusual activity
 
-Since version 1.1.65, when Google flags an account for “unusual activity” and changing IP (or account) does not help, **the whole account rests by itself**: 2 minutes, then 5 minutes if it happens again, then 10 minutes. When the time is up, the tool sends 1 test image; if an image comes out, the account runs at full threads again. While it rests, images move to other free accounts. You **do not need to do anything**.
+When Google flags an account for “unusual activity” and changing IP (or account) does not help, **the whole account rests by itself**: 2 minutes, then 5 minutes if it happens again, then 10 minutes. When the time is up, the tool sends 1 test image; if an image comes out, the account runs at full threads again. While it rests, images move to other free accounts. You **do not need to do anything**.
 
 | Log says | Meaning · what to do |
 | --- | --- |
@@ -171,7 +171,7 @@ Every Flow image needs a verification code fetched by a browser. The method is c
 
 - **How to spot it:** You create images with a **🦊 Firefox** account, the log stays a long time on the line **🔎 Thử xưởng token…** (Trying the token workshop) and no image comes out.
 - **How to fix:**
-  1. Update the tool to **1.1.73** or later. From this version, Firefox accounts get the verification code, the Gemini session and cookies with Firefox itself.
+  1. Update the tool to the latest version. Firefox accounts get the verification code, the Gemini session and cookies with Firefox itself.
   2. Still stuck: take a screenshot of the stuck line and the log panel, and send them to [LVC Media](/en/ho-tro/lien-he/).
 - **How to avoid it:** Do not modify or manually update the bundled Firefox in the `data\firefox-portable\` folder. Add the tool folder to your antivirus exclusions.
 
@@ -218,7 +218,7 @@ In the **🎞️ Phụ đề/âm thanh → Video** and **Kịch Bản → Video*
 | **Lỗi**: *BrowserController không khả dụng!* (Error: BrowserController is not available!) | The install is missing the browser component. | Copy the [full installer](/en/bat-dau/cap-nhat/) over your install. | Extract the whole folder; add the tool folder to your antivirus exclusions. |
 | **Chưa chọn**: *Chưa chọn tài khoản nào…* (Nothing selected: no account selected…) | You clicked a bulk action without ticking any row. | Tick the box at the start of the account row and click again. | |
 
-Since version 1.1.73, after you add an account the tool **gets the Flow + Gemini cookies and checks credit by itself**. After adding in bulk, the **Đăng nhập sau khi thêm hàng loạt** (Sign in after bulk add) box lists which accounts need more steps from you.
+After you add an account, the tool **gets the Flow + Gemini cookies and checks credit by itself**. After adding in bulk, the **Đăng nhập sau khi thêm hàng loạt** (Sign in after bulk add) box lists which accounts need more steps from you.
 
 ### Status column
 
@@ -349,7 +349,7 @@ Details in [AI assistant (MCP)](/en/cong-cu/tro-ly-ai/).
 | Message | How to fix | How to avoid it |
 | --- | --- | --- |
 | **Lỗi kết nối**: *Không thể kết nối đến server cập nhật…* (Connection error: cannot reach the update server…) | Check your network, then click <kbd>🔄 Cập nhật</kbd> (Update) again. | |
-| **Lỗi**: *Không tìm thấy file cập nhật…* (Error: update file not found…) | **Fixed in version 1.1.64.** Close the tool, open it with `LVC Image Gen.exe` **inside the install folder**, then click <kbd>🔄 Cập nhật</kbd>. If the path is the install folder and it still says this, `lvc_image_update.exe` is missing: copy the full installer over your install. | Pin the tool to the taskbar from the `.exe` file in the install folder. |
+| **Lỗi**: *Không tìm thấy file cập nhật…* (Error: update file not found…) | Close the tool, open it with `LVC Image Gen.exe` **inside the install folder**, then click <kbd>🔄 Cập nhật</kbd>. If the path is the install folder and it still says this, `lvc_image_update.exe` is missing: copy the full installer over your install. | Pin the tool to the taskbar from the `.exe` file in the install folder. |
 | **Lỗi cập nhật**: *Lỗi tải file … sau 4 lần thử…* (Update error: failed to download file … after 4 attempts…) | Network glitch. Try again in a few minutes, or copy the full installer over your install. | |
 | **Lỗi cập nhật**: *File … bị lỗi (hash không khớp)* (Update error: file … is corrupt, hash mismatch) | The downloaded file is broken. Update again. | |
 | **Lỗi cập nhật**: *Không thể xóa file cũ …* (Update error: cannot delete old file …) | The old tool is still running. Close it completely (check Task Manager) and try again. | Close the tool completely before updating; add the tool folder to your antivirus exclusions. |
@@ -372,7 +372,7 @@ The line *“⚠️ Chưa có yt-dlp — đặt yt-dlp.exe cạnh app để dùn
 
 ### YouTube says “Sign in to confirm you're not a bot”
 
-Downloading a YouTube link in the **🎞️ Phụ đề/âm thanh → Video** tab says *“Sign in to confirm you're not a bot”* (YouTube wants you to sign in to prove you are not a robot). Since version 1.1.65 the tool gets a YouTube cookie from the Gmail accounts in the tool by itself:
+Downloading a YouTube link in the **🎞️ Phụ đề/âm thanh → Video** tab says *“Sign in to confirm you're not a bot”* (YouTube wants you to sign in to prove you are not a robot). The tool gets a YouTube cookie from the Gmail accounts in the tool by itself:
 
 <Steps>
 
@@ -422,14 +422,13 @@ The scene splitting step in the **🎞️ Phụ đề/âm thanh → Video** and 
 
 | Message | Cause | How to fix | How to avoid it |
 | --- | --- | --- | --- |
-| *Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini…* (No valid scene could be read from Gemini, tried N/M accounts: …. See the ❌ lines above for the reason; usually the account is not signed in to Gemini…) | None of the accounts tried returned a scene. Since version 1.1.66, when a part fails on one account, the tool **switches to another account by itself**. | Read the ❌ lines above in the log. Open each listed account (the <kbd>▶</kbd> button), go to gemini.google.com and check it is still signed in. Session expired: right-click → **🔄 Tải lại cookie Gemini** (Reload Gemini cookie) or log in again, then rerun. | Turn on **Dùng** (Use) for several accounts signed in to Gemini, not just one. |
-| *❌ Gói init bị từ chối: HTTP 400* (Init package rejected: HTTP 400) | A **free** Gemini account does not accept the selected model. | **Fixed in 1.1.66**: the tool resends with the account's default model, and the log says *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* (the account does not accept the selected model — resending with the account's default model). On older versions, update the tool. | Update the tool to the latest version. |
+| *Không đọc được cảnh nào hợp lệ từ Gemini (đã thử N/M tài khoản: …). Xem các dòng ❌ phía trên để biết lý do; thường là tài khoản chưa đăng nhập Gemini…* (No valid scene could be read from Gemini, tried N/M accounts: …. See the ❌ lines above for the reason; usually the account is not signed in to Gemini…) | None of the accounts tried returned a scene. When a part fails on one account, the tool **switches to another account by itself**. | Read the ❌ lines above in the log. Open each listed account (the <kbd>▶</kbd> button), go to gemini.google.com and check it is still signed in. Session expired: right-click → **🔄 Tải lại cookie Gemini** (Reload Gemini cookie) or log in again, then rerun. | Turn on **Dùng** (Use) for several accounts signed in to Gemini, not just one. |
+| *❌ Gói init bị từ chối: HTTP 400* (Init package rejected: HTTP 400) | A **free** Gemini account does not accept the selected model. | The tool resends with the account's default model, and the log says *“↩️ Tài khoản không nhận model đã chọn — gửi lại bằng model mặc định của tài khoản”* (the account does not accept the selected model — resending with the account's default model). You do not need to do anything. | |
 
 ## ChatGPT
 
 | Message | How to fix | How to avoid it |
 | --- | --- | --- |
-| *'charmap' codec can't encode character …* | **Fixed in 1.1.66.** Seen on computers whose Windows user name has Vietnamese accents. Update the tool to the latest version. | |
 | *Cloudflare chặn (403)* (Cloudflare blocked, 403) | Change proxy or IP, or open the account and sign in by hand once. | Use a clean, stable proxy for ChatGPT accounts. |
 | *ChatGPT từ chối (403) — phiên hỏng hoặc tài khoản bị giới hạn* (ChatGPT refused, 403 — broken session or limited account) | Log in to the account again. The tool has already retried a few times before showing this. | Do not use one ChatGPT account in too many places at once. |
 | *phiên ChatGPT đã hết (401) — đăng nhập lại ở tab Tài Khoản* (ChatGPT session expired, 401 — log in again in the Tài Khoản tab) | See [ChatGPT accounts](/en/tai-khoan/chatgpt/). | Do not sign out of ChatGPT in another browser. |
@@ -450,12 +449,10 @@ The scene splitting step in the **🎞️ Phụ đề/âm thanh → Video** and 
 
 | Message | How to fix | How to avoid it |
 | --- | --- | --- |
-| *'charmap' codec can't encode character …* (when checking, refreshing, logging in or creating images) | **Fixed in 1.1.66.** Update the tool, then click 🔄 on that account. | |
-| *No module named 'websockets.asyncio'* | **Fixed in 1.1.63.** Update the tool, then click 🔄 on the account with this error to log in again. | |
 | **HTTP 401** right after signing in by hand | The profile still holds the old session. Update the tool and log in again. | Sign in until you are fully inside the Muse page, then **wait for the tool to close the window by itself**; do not close it early. |
 | Log: *⚠️ Hồ sơ chỉ có phiên Muse CŨ, chưa thấy phiên mới — có thể cửa sổ đã đóng trước khi Muse lưu phiên…* (The profile only has the OLD Muse session, no new one yet — the window may have closed before Muse saved the session…) | Click 🔄 to log in again and wait for the tool to close the window by itself. | Same as above. |
 
-Since version 1.1.66, if you sign in on the Firefox window opened with the <kbd>▶</kbd> button in the **Hành động** (Action) column and then close it, the table **updates the status by itself** (to **✅ Hoạt động**, Active, if the session works). You do not need to click 🔄 again.
+If you sign in on the Firefox window opened with the <kbd>▶</kbd> button in the **Hành động** (Action) column and then close it, the table **updates the status by itself** (to **✅ Hoạt động**, Active, if the session works). You do not need to click 🔄 again.
 
 See [Muse AI accounts](/en/tai-khoan/muse-ai/).
 

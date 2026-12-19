@@ -245,7 +245,7 @@ Chọn **Nguồn** là *Từ link video* thì phần trên đổi thành ô dán
 | **Phong cách** | Phong cách ảnh. | Lấy sẵn theo trang chi tiết. |
 | <kbd>🎨 Trích từ video</kbd> (cạnh Phong cách) | Gemini đọc phong cách hình ảnh của một video (hoặc ảnh) mẫu, rồi hỏi có lưu không. Đang chọn một **file video** trong danh sách bên trái thì dùng file đó; không chọn thì mở hộp chọn file. Trong lúc đọc, nút đổi thành *“Đang đọc phong cách…”*. Xong, hộp **Phong cách trích xuất được** hiện tên và mô tả: <kbd>Lưu và dùng cho mẻ này</kbd> lưu vào **Kho phong cách** và chọn luôn cho cả mẻ, <kbd>Bỏ</kbd> là thôi. | Dùng tài khoản Google ở tab Tài Khoản, mất khoảng 20–60 giây. Dòng link chưa tải không dùng được (chưa có file). Trùng tên với phong cách có sẵn thì tool thêm số. Phong cách đã lưu dùng lại được ở mọi lần sau. |
 | **Model kịch bản** | AI chia cảnh và viết prompt (bước 2). | Kịch bản dài nên dùng Gemini 3.1 Pro hoặc ChatGPT. |
-| **Model ảnh** | Model vẽ ảnh (bước 3). | Banana 3 (mặc định), Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). Từ bản 1.1.70 có thêm **Banana 3** (mặc định); **Banana Pro** và **ImageGen4** đã ẩn vì ngừng chạy. |
+| **Model ảnh** | Model vẽ ảnh (bước 3). | Banana 3 (mặc định), Banana 2.1, Banana Lite, 🎭 Muse AI, 💬 GPT Image (ChatGPT). |
 | **Tỉ lệ ảnh** | Ngang 16:9 hoặc Dọc 9:16. | Luôn cùng hướng với **Khung hình**: đổi ô này thì ô kia đổi theo, và ngược lại. |
 | **Upscale** | Không / 2K / 4K. | Chỉ Banana 3, Banana 2.1, Banana Lite. |
 | **Khung hình** | Hướng và độ phân giải video xuất ra. | Mỗi dòng giữ khung riêng. |
@@ -308,8 +308,7 @@ Khi bấm <kbd>📂 Dự án</kbd>, tool ghi thêm file `thong_so_du_an.txt` và
 | Hàng đợi đứng yên, dòng tóm tắt *“⏸ Thư mục xuất đã đủ giới hạn N/N video — chờ tool đăng bài lấy bớt rồi tự làm tiếp”* | Không phải lỗi. Lấy bớt video khỏi thư mục xuất, hoặc tăng ô **Giới hạn video trong thư mục** (0 = không giới hạn). Tool tự kiểm lại mỗi 30 giây. |
 | Dòng link *❌ Lỗi — không tải được video từ link* | Để bật ô **🍪 Tải link bị chặn thì tự lấy cookie YouTube + proxy**, bấm <kbd>Kho cookie…</kbd> xem đã có tài khoản nào lấy được cookie chưa. Vẫn lỗi thì nạp cookie ở hộp Thêm kịch bản hoặc nút <kbd>Cookie</kbd> ở trang chi tiết, rồi <kbd>↻ Chạy lại dòng lỗi</kbd>. |
 | Log *“📋 Hàng đợi: bỏ qua N dòng trùng (đã có trong hàng đợi)”* | Không phải lỗi: các link / file đó đã có trong hàng đợi nên tool không thêm lần hai. |
-| Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* | Tool tự sửa một dòng bị gắn nhầm thư mục dự án (lỗi của bản cũ). Không cần làm gì; dòng đó chạy lại từ file của chính nó. |
+| Log *“⚠️ Dòng "…" bị gắn nhầm dự án của video khác — bỏ liên kết đó, làm lại từ file của chính dòng này”* | Tool tự sửa một dòng bị gắn nhầm thư mục dự án. Không cần làm gì; dòng đó chạy lại từ file của chính nó. |
 | Mở tool lên thấy hàng đợi tự chạy | Lần trước tool tắt khi hàng đợi đang chạy. Không muốn chạy thì bấm <kbd>⏹ Dừng</kbd> trong 30 giây đầu. |
-| Hộp **Cài đặt cho kịch bản đã chọn**: bấm <kbd>🎨 Trích từ video</kbd> không có gì xảy ra | Lỗi của bản 1.1.65–1.1.66, đã sửa ở 1.1.67 (bấm là mở hộp chọn file video / ảnh mẫu). Cập nhật tool. Nút cùng tên ở hộp Thêm kịch bản không bị lỗi này. |
 
 Lỗi trong từng bước (tách sub, phân cảnh, tạo ảnh, xuất video): xem [Phụ đề/âm thanh → Video](/lam-video/phu-de-am-thanh/#lỗi-hay-gặp).
